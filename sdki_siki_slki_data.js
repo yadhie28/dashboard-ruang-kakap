@@ -747,6 +747,29 @@
     }
   },
   {
+    "code": "D.0033",
+    "name": "Risiko Disfungsi Motilitas Gastrointestinal",
+    "category": "Fisiologis",
+    "subcategory": "Nutrisi dan Cairan",
+    "definition": "Berisiko mengalami peningkatan, penurunan, atau ketidakefektifan aktivitas peristaltik gastrointestinal.",
+    "commonEtiologies": [
+      "Pembedahan saluran pencernaan / Imobilitas",
+      "Perubahan pola makan atau asupan cairan tidak adekuat",
+      "Efek agen farmakologis (mis. opioid, antikolinergik)"
+    ],
+    "recommendedSiki": {
+      "code": "I.03119",
+      "title": "Manajemen Nutrisi / Pemantauan Motilitas Gastrointestinal",
+      "actionDetail": "Monitor bising usus, distensi abdomen, pola eliminasi fekal, serta kolaborasi diet bertahap",
+      "needsVerification": true
+    },
+    "recommendedSlki": {
+      "code": "L.03023",
+      "title": "Motilitas Gastrointestinal Membaik",
+      "targetDetail": "Bising usus dalam batas normal, nyeri/distensi abdomen menurun, flatus dan defekasi membaik"
+    }
+  },
+  {
     "code": "D.0034",
     "name": "Risiko Hipovolemia",
     "category": "Fisiologis",
@@ -2366,24 +2389,25 @@
   },
   {
     "code": "D.0110",
-    "name": "Ketidakpatuhan",
+    "name": "Defisit Kesehatan Komunitas",
     "category": "Perilaku",
     "subcategory": "Penyuluhan dan Pembelajaran",
-    "definition": "Perilaku individu dan/atau pemberi asuhan tidak mengikuti rencana perawatan/pengobatan yang disepakati.",
+    "definition": "Terdapat masalah kesehatan atau faktor risiko yang dapat mengganggu kesejahteraan pada suatu kelompok (komunitas).",
     "commonEtiologies": [
-      "Ketidakadekuatan pemahaman rencana terapi",
-      "Hambatan finansial atau lingkungan",
-      "Kurang dukungan sistem pendukung (keluarga)"
+      "Hambatan akses ke pemberi pelayanan kesehatan",
+      "Keterbatasan sumber daya atau dukungan program kesehatan"
     ],
     "recommendedSiki": {
-      "code": "I.12463",
-      "title": "Dukungan Kepatuhan Program Pengobatan",
-      "actionDetail": "Diskusikan alasan ketidakpatuhan, libatkan keluarga sebagai pengawas minum obat, buat jadwal minum obat yang praktis"
+      "code": "I.12383",
+      "title": "Edukasi Kesehatan / Pengembangan Kesehatan Masyarakat",
+      "actionDetail": "Identifikasi masalah kesehatan kelompok, fasilitasi edukasi kesehatan dan akses layanan faskes",
+      "needsVerification": true
     },
     "recommendedSlki": {
-      "code": "L.12110",
-      "title": "Tingkat Kepatuhan Meningkat",
-      "targetDetail": "Kepatuhan mengonsumsi obat sesuai instruksi meningkat, perilaku mengikuti program perawatan meningkat"
+      "code": "L.12106",
+      "title": "Status Kesehatan Komunitas / Pemeliharaan Kesehatan Meningkat",
+      "targetDetail": "Ketersediaan program promosi kesehatan meningkat, partisipasi perilaku sehat meningkat",
+      "needsVerification": true
     }
   },
   {
@@ -2398,7 +2422,7 @@
     ],
     "recommendedSiki": {
       "code": "I.12383",
-      "title": "Edukasi Kesehatan & Prosedur Tindakan",
+      "title": "Edukasi Kesehatan",
       "actionDetail": "Identifikasi kesiapan dan kemampuan menerima informasi, sediakan materi dan media pendidikan kesehatan, berikan kesempatan bertanya"
     },
     "recommendedSlki": {
@@ -2417,8 +2441,8 @@
       "Menyatakan minat mengelola penyakit kronis secara mandiri"
     ],
     "recommendedSiki": {
-      "code": "I.12463",
-      "title": "Pemberdayaan Pasien Mandiri",
+      "code": "I.12383",
+      "title": "Edukasi Kesehatan",
       "actionDetail": "Edukasi teknik monitoring mandiri (cek tensi / gula darah mandiri)"
     },
     "recommendedSlki": {
@@ -2438,76 +2462,99 @@
     ],
     "recommendedSiki": {
       "code": "I.12383",
-      "title": "Bimbingan Pembelajaran Kesehatan",
-      "actionDetail": "Sediakan buklet edukasi kesehatan komprehensif"
+      "title": "Edukasi Kesehatan",
+      "actionDetail": "Sediakan materi edukasi kesehatan komprehensif sesuai kebutuhan pasien"
     },
     "recommendedSlki": {
       "code": "L.12111",
-      "title": "Tingkat Pengetahuan Optimal",
+      "title": "Tingkat Pengetahuan Meningkat",
       "targetDetail": "Pemahaman konsep perawatan diri meningkat"
     }
   },
   {
     "code": "D.0114",
+    "name": "Ketidakpatuhan",
+    "category": "Perilaku",
+    "subcategory": "Penyuluhan dan Pembelajaran",
+    "definition": "Perilaku individu dan/atau pemberi asuhan tidak mengikuti rencana perawatan/pengobatan yang disepakati dengan tenaga kesehatan.",
+    "commonEtiologies": [
+      "Ketidakadekuatan pemahaman rencana terapi",
+      "Hambatan finansial atau lingkungan",
+      "Kurang dukungan sistem pendukung (keluarga)"
+    ],
+    "recommendedSiki": {
+      "code": "I.12463",
+      "title": "Dukungan Kepatuhan Program Pengobatan",
+      "actionDetail": "Diskusikan alasan ketidakpatuhan, libatkan keluarga sebagai pengawas minum obat, buat jadwal minum obat yang praktis"
+    },
+    "recommendedSlki": {
+      "code": "L.12110",
+      "title": "Tingkat Kepatuhan Meningkat",
+      "targetDetail": "Kepatuhan mengonsumsi obat sesuai instruksi meningkat, perilaku mengikuti program perawatan meningkat"
+    }
+  },
+  {
+    "code": "D.0115",
     "name": "Manajemen Kesehatan Keluarga Tidak Efektif",
     "category": "Perilaku",
     "subcategory": "Penyuluhan dan Pembelajaran",
-    "definition": "Pola penanganan masalah kesehatan dalam keluarga yang tidak memuaskan untuk memulihkan kondisi kesehatan anggota keluarga.",
+    "definition": "Pola penanganan masalah kesehatan dalam keluarga tidak memuaskan untuk memulihkan kondisi kesehatan anggota keluarga.",
     "commonEtiologies": [
       "Konflik pengambilan keputusan dalam keluarga",
       "Kesulitan ekonomi keluarga"
     ],
     "recommendedSiki": {
       "code": "I.12463",
-      "title": "Pendampingan Perawatan Keluarga",
-      "actionDetail": "Bantu keluarga menyusun prioritas tindakan perawatan anggota keluarga yang sakit"
+      "title": "Dukungan Koping Keluarga / Pendampingan Perawatan Keluarga",
+      "actionDetail": "Bantu keluarga menyusun prioritas tindakan perawatan anggota keluarga yang sakit",
+      "needsVerification": true
     },
     "recommendedSlki": {
       "code": "L.12105",
-      "title": "Manajemen Kesehatan Keluarga Membaik",
-      "targetDetail": "Keluarga aktif mendampingi kontrol rutin"
+      "title": "Manajemen Kesehatan Keluarga Meningkat",
+      "targetDetail": "Keluarga aktif mendampingi kontrol rutin dan pengobatan"
     }
   },
   {
-    "code": "D.0115",
+    "code": "D.0116",
     "name": "Manajemen Kesehatan Tidak Efektif",
     "category": "Perilaku",
     "subcategory": "Penyuluhan dan Pembelajaran",
-    "definition": "Pola pengaturan dan pengintegrasian penanganan masalah kesehatan ke dalam kebiasaan hidup sehari-hari yang tidak memuaskan untuk mencapai tujuan kesehatan.",
+    "definition": "Pola pengaturan dan pengintegrasian penanganan masalah kesehatan ke dalam kebiasaan hidup sehari-hari tidak memuaskan untuk mencapai status kesehatan yang diharapkan.",
     "commonEtiologies": [
       "Kurang dukungan sosial",
       "Tuntutan regimen terapi yang kompleks"
     ],
     "recommendedSiki": {
       "code": "I.12463",
-      "title": "Fasilitasi Manajemen Kesehatan",
-      "actionDetail": "Sederhanakan jadwal pengobatan, buat pengingat minum obat di ponsel"
+      "title": "Dukungan Kepatuhan Program Pengobatan / Edukasi Kesehatan",
+      "actionDetail": "Sederhanakan jadwal pengobatan, bantu pasien menerapkan program perawatan sehari-hari"
     },
     "recommendedSlki": {
       "code": "L.12104",
-      "title": "Manajemen Kesehatan Membaik",
+      "title": "Manajemen Kesehatan Meningkat",
       "targetDetail": "Aktivitas hidup sehari-hari efektif memenuhi tujuan pengobatan"
     }
   },
   {
-    "code": "D.0116",
+    "code": "D.0117",
     "name": "Pemeliharaan Kesehatan Tidak Efektif",
     "category": "Perilaku",
     "subcategory": "Penyuluhan dan Pembelajaran",
-    "definition": "Ketidakmampuan mengidentifikasi, mengelola, dan/atau mencari bantuan untuk mempertahankan kesehatan.",
+    "definition": "Ketidakmampuan mengidentifikasi, mengelola, dan/atau menemukan bantuan untuk mempertahankan kesehatan.",
     "commonEtiologies": [
-      "Ketiadaan akses fasilitas kesehatan",
-      "Keyakinan yang bertentangan dengan sains medis"
+      "Hambatan kognitif atau ketidakcukupan sumber daya",
+      "Ketidakmampuan mengatasi masalah kesehatan yang dihadapi"
     ],
     "recommendedSiki": {
       "code": "I.12383",
-      "title": "Promosi Akses Layanan Kesehatan",
-      "actionDetail": "Bantu menghubungkan dengan faskes primer terdekat dan BPJS Kesehatan"
+      "title": "Edukasi Kesehatan / Promosi Perilaku Upaya Kesehatan",
+      "actionDetail": "Identifikasi kesiapan menerima informasi, jadwalkan pendidikan kesehatan, fasilitasi akses layanan kesehatan"
     },
     "recommendedSlki": {
       "code": "L.12106",
       "title": "Pemeliharaan Kesehatan Meningkat",
-      "targetDetail": "Perilaku mencari bantuan kesehatan tepat waktu"
+      "targetDetail": "Menunjukkan perilaku adaptif dan pemahaman perilaku sehat meningkat"
     }
   },
   {

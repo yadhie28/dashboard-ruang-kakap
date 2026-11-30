@@ -790,6 +790,7 @@ def evaluate_full_aspect_compliance(episode, template):
         wajib = 0
         terlaksana = 0
         na_justified = 0
+        audited = 0
         items_summary = []
         for itm in items:
             for d in itm.get("jadwal", []):
@@ -797,15 +798,34 @@ def evaluate_full_aspect_compliance(episode, template):
                     continue
                 wajib += 1
                 key = f"{itm['id']}_d{d}"
-                st = executions.get(key, "TERLAKSANA")
+                st = executions.get(key, "BELUM_DIAUDIT")
                 if st == "TERLAKSANA":
                     terlaksana += 1
+                    audited += 1
                     items_summary.append(f"✓ {itm['uraian'][:38]} (H{d})")
                 elif st == "N/A":
                     na_justified += 1
+                    audited += 1
+                elif st == "TIDAK_TERLAKSANA":
+                    audited += 1
+                    items_summary.append(f"✗ {itm['uraian'][:38]} (H{d}) - Tidak Terlaksana")
                 else:
-                    items_summary.append(f"✗ {itm['uraian'][:38]} (H{d}) - Belum Terlaksana")
-                    
+                    items_summary.append(f"○ {itm['uraian'][:38]} (H{d}) - Belum Diaudit")
+
+        if audited == 0:
+            return {
+                "aspectCode": aspect_code,
+                "aspectName": aspect_name,
+                "isCompliant": None,
+                "score": None,
+                "details": f"Belum diaudit ({wajib} item terjadwal)",
+                "scheduled": wajib,
+                "terlaksana": 0,
+                "naJustified": 0,
+                "audited": 0,
+                "itemsSummary": items_summary[:5]
+            }
+
         adj_den = wajib - na_justified
         score = round((terlaksana / adj_den * 100), 1) if adj_den > 0 else 100.0
         is_comp = (score >= 80.0)
@@ -818,6 +838,7 @@ def evaluate_full_aspect_compliance(episode, template):
             "scheduled": wajib,
             "terlaksana": terlaksana,
             "naJustified": na_justified,
+            "audited": audited,
             "itemsSummary": items_summary[:5]
         }
         
@@ -844,19 +865,20 @@ def evaluate_full_aspect_compliance(episode, template):
         "discharge": aspek_edu
     }
     
-    compliant_count = sum(1 for a in aspects.values() if a["isCompliant"])
+    compliant_count = sum(1 for a in aspects.values() if a["isCompliant"] is True)
+    audited_aspects_count = sum(1 for a in aspects.values() if a["isCompliant"] is not None)
     total_aspects = len(aspects)
-    bundle_ok = episode.get("compliance", {}).get("criticalBundlePassed", True)
-    
-    # Nominator requires ALL 6 aspects to be compliant AND critical bundle ok
-    is_nominator = (compliant_count == total_aspects) and bundle_ok
-    
+    bundle_ok = episode.get("compliance", {}).get("criticalBundlePassed", False)
+
+    # Nominator hanya True jika seluruh 6 aspek sudah diaudit dan patuh serta bundle kritis lolos
+    is_nominator = (audited_aspects_count == total_aspects) and (compliant_count == total_aspects) and bundle_ok
+
     deviations = []
     if not los_compliant:
         deviations.append(f"LOS melebihi target ({los_real} hari > {target_los} hari)")
-    if not aspek_diag["isCompliant"]:
+    if aspek_diag["isCompliant"] is False:
         deviations.append(f"Diagnostik substandar ({aspek_diag['score']}%)")
-    if not aspek_terapi["isCompliant"]:
+    if aspek_terapi["isCompliant"] is False:
         deviations.append(f"Terapi belum lengkap ({aspek_terapi['score']}%)")
     if not aspek_kep["isCompliant"]:
         deviations.append(f"Asuhan keperawatan/medis belum lengkap ({aspek_kep['score']}%)")
@@ -1224,10 +1246,11 @@ def screen_spreadsheet_patients(recent_days=None, today_data=None, templates=Non
     }
 
 
-def build_real_patient_episodes(included_patients, templates):
+def build_real_patient_episodes(included_patients, templates, latest_date=None):
     """
-    Mengonversi data pasien spreadsheet yang lolos kriteria inklusi CP
+    Mengonversi data pasien asli dari spreadsheet yang lolos kriteria inklusi CP
     menjadi episode audit mutu yang dapat dinilai langsung dalam checklist.
+    TIDAK mengarang centang pelaksanaan (executions kosong sampai diaudit).
     """
     real_episodes = []
     tmpl_dict = {t["id"]: t for t in templates}
@@ -1237,37 +1260,35 @@ def build_real_patient_episodes(included_patients, templates):
         if not tmpl:
             continue
 
-        bed = p.get("bed") or p.get("bedLatest") or "1.0"
-        dt = p.get("date") or (p.get("datesSeen")[-1] if p.get("datesSeen") else "2026-11-06")
+        bed = p.get("bed") or p.get("bedLatest") or "-"
+        dt = p.get("date") or (p.get("datesSeen")[-1] if p.get("datesSeen") else (latest_date or ""))
         ep_id = f"EP-REAL-{bed}-{str(dt).replace('-', '')}"
         current_los = int(p.get("los") or p.get("losLatest") or 1)
         std_days = tmpl["jumlahHariStandar"]
         hari_terakhir = min(current_los, std_days)
 
+        # Kosong (jujur belum diaudit di checklist) sampai auditor mengisi manual
         executions = {}
-        for itm in tmpl["items"]:
-            for d in itm["jadwal"]:
-                if d <= hari_terakhir:
-                    executions[f"{itm['id']}_d{d}"] = "TERLAKSANA"
+        is_active_today = bool(latest_date and str(dt) == str(latest_date))
 
         ep = {
             "episodeId": ep_id,
-            "mrNo": p.get("mrNo") or f"RM-K-{bed}",
-            "namaPasien": p.get("name") or f"Pasien {bed}",
-            "gender": p.get("gender", "L"),
-            "usia": p.get("age", 50),
+            "mrNo": p.get("mrNo") or "-",
+            "namaPasien": p.get("name") or "-",
+            "gender": p.get("gender") or "-",
+            "usia": p.get("age"),
             "ruangRawat": f"Ruang Kakap ({bed})",
-            "dpjp": p.get("doctor", "-"),
+            "dpjp": p.get("doctor") or "-",
             "templateId": p.get("cpId"),
             "cpNama": p.get("cpNama") or tmpl["nama"],
             "caseProfile": "PASIEN_RIIL_BANGSAL",
-            "statusEnrollment": "AKTIF" if str(dt) >= "2026-11-05" else "SELESAI",
+            "statusEnrollment": "AKTIF" if is_active_today else "SELESAI",
             "alasanKeluar": None,
             "hariTerakhirCp": hari_terakhir,
             "targetLos": tmpl["losTarget"],
             "realLos": current_los,
             "tglMasuk": p.get("admissionDate") or str(dt),
-            "tglKeluar": None if str(dt) >= "2026-11-05" else str(dt),
+            "tglKeluar": None if is_active_today else str(dt),
             "executions": executions,
             "variances": [],
             "isRealPatient": True,
@@ -1281,210 +1302,10 @@ def build_real_patient_episodes(included_patients, templates):
 
     return real_episodes
 
-# 5. GENERATOR 50 DATA UJI SINTETIS (10 EPISODE PER CP DENGAN VARIASI KLINIS)
+# 5. ANALITIK AGREGAT & MUTU CLINICAL PATHWAY (100% DATA ASLI RUANG KAKAP)
+#    (50 kasus benchmark sintetis telah dihapus total)
 # ==============================================================================
 
-def generate_synthetic_dataset():
-    """
-    Membuat 50 episode pasien sintetis (tanpa data riil pasien)
-    10 episode per CP dengan kombinasi kasus:
-    - 5 Kasus Patuh Penuh (Raw > 85%, Adj > 90%, Bundle Passed)
-    - 3 Kasus Patuh Sebagian (Adj 70-85%, dengan varian berjustifikasi / N/A medis)
-    - 1 Kasus Penuh Varian Sistem / Stok Obat / Alat Rusak (Adj < 70%, Bundle Failed)
-    - 1 Kasus Drop-out / Keluar dari CP (komplikasi nekrosis flap, rujukan, atau APS)
-    """
-    templates = load_master_templates()
-    dataset = []
-
-    DOCTORS = {
-        "CP-MAMMAE-001": ["dr. Antonius, Sp.B(K)Onk", "dr. Budi Setiawan, Sp.B"],
-        "CP-DMCKD-002": ["dr. Hendra, Sp.PD, K-EMD", "dr. Dewi Sartika, Sp.PD, K-GH"],
-        "CP-HIV-003": ["dr. Faisal, Sp.PD, K-PTI", "dr. Rina Marli, Sp.PD"],
-        "CP-STROKE-NON-004": ["dr. Suryadi, Sp.N", "dr. Maya Indah, Sp.N(K)"],
-        "CP-STROKE-PERD-005": ["dr. Suryadi, Sp.N", "dr. Agung Prasetyo, Sp.BS"]
-    }
-
-    ROOMS = ["Kakap 1", "Kakap 2", "Kakap 3", "Kakap 4", "Kakap 5", "Kakap 6", "Kakap 7", "Kakap 8", "Kakap 9", "Kakap Isolasi"]
-
-    MALE_NAMES = ["Bambang Sutrisno", "Ahmad Zaelani", "Deddy Kurniawan", "Agus Hermawan", "Rudi Hartono", "Eko Prasetyo", "Suparman", "Hendra Wijaya", "Budi Santoso", "Yanto Sukardi"]
-    FEMALE_NAMES = ["Siti Aminah", "Sri Wahyuni", "Nurul Hidayah", "Endang Lestari", "Dewi Anggraini", "Ratna Sari", "Fitri Handayani", "Titik Mulyani", "Kartini Sastro", "Lina Marlina"]
-
-    global_ep_counter = 1
-
-    for tmpl in templates:
-        cp_id = tmpl["id"]
-        cp_name = tmpl["nama"]
-        std_days = tmpl["jumlahHariStandar"]
-        doc_list = DOCTORS.get(cp_id, ["dr. Spesialis DPJP"])
-
-        for case_idx in range(1, 11):
-            ep_id = f"EP-{cp_id[:6]}-{case_idx:02d}"
-            mr_no = f"RM-2026-{global_ep_counter:04d}"
-            global_ep_counter += 1
-
-            is_female = (cp_id == "CP-MAMMAE-001") or (case_idx % 2 == 0)
-            patient_name = FEMALE_NAMES[case_idx - 1] if is_female else MALE_NAMES[case_idx - 1]
-            gender = "P" if is_female else "L"
-            age = 40 + (case_idx * 3) % 35
-            room = ROOMS[(case_idx - 1) % len(ROOMS)]
-            dpjp = doc_list[(case_idx - 1) % len(doc_list)]
-
-            # Skenario Kasus
-            executions = {}
-            variances = []
-            status_enrollment = "SELESAI"
-            alasan_keluar = None
-            hari_terakhir = std_days
-            real_los = std_days
-
-            if case_idx <= 5:
-                # Kasus 1-5: Patuh Penuh (Semua item terjadwal terlaksana)
-                case_profile = "PATUH_PENUH"
-                for itm in tmpl["items"]:
-                    for d in itm["jadwal"]:
-                        executions[f"{itm['id']}_d{d}"] = "TERLAKSANA"
-
-                # Khusus kriteria uji: antiplatelet stroke non perdarahan pilih tepat satu
-                if cp_id == "CP-STROKE-NON-004":
-                    for d in range(1, std_days + 1):
-                        executions[f"SNP-12_d{d}"] = "TERLAKSANA"  # Aspilet terpilih
-                        executions[f"SNP-13_d{d}"] = "N/A"
-                        executions[f"SNP-14_d{d}"] = "N/A"
-
-                # Khusus kriteria uji: nimodipine SAH vs ICH
-                if cp_id == "CP-STROKE-PERD-005":
-                    # Pasien ICH, nimodipine otomatis N/A
-                    for d in range(1, std_days + 1):
-                        executions[f"SP-02_d1"] = "TERLAKSANA"  # ICH
-                        executions[f"SP-03_d1"] = "N/A"  # SAH
-                        executions[f"SP-14_d{d}"] = "N/A"  # Nimodipine N/A terjustifikasi
-                    variances.append({
-                        "itemId": "SP-14", "hariKe": 1, "kategori": "PASIEN_PENYAKIT",
-                        "alasan": "Diagnosis pasien adalah ICH (bukan SAH), nimodipine N/A sesuai pedoman CP.",
-                        "isJustified": True, "petugas": dpjp, "tgl": "2026-11-01"
-                    })
-
-            elif case_idx <= 8:
-                # Kasus 6-8: Patuh Sebagian dengan Varian Medis Berjustifikasi
-                case_profile = "PATUH_SEBAGIAN"
-                for itm in tmpl["items"]:
-                    for d in itm["jadwal"]:
-                        executions[f"{itm['id']}_d{d}"] = "TERLAKSANA"
-
-                # Contoh Varian Medis Berjustifikasi: Alergi Cefazolin pada Mammae -> ganti Ciprofloxacin
-                if cp_id == "CP-MAMMAE-001":
-                    executions["CM-13_d2"] = "N/A"
-                    variances.append({
-                        "itemId": "CM-13", "hariKe": 2, "kategori": "PASIEN_PENYAKIT",
-                        "alasan": "Pasien memiliki riwayat alergi berat sefalosporin (urtikaria & bronkospasme). Diberikan Ciprofloxacin 400mg IV atas instruksi DPJP.",
-                        "isJustified": True, "petugas": dpjp, "tgl": "2026-11-02"
-                    })
-                elif cp_id == "CP-DMCKD-002":
-                    executions["DM-17_d2"] = "N/A"
-                    variances.append({
-                        "itemId": "DM-17", "hariKe": 2, "kategori": "PASIEN_PENYAKIT",
-                        "alasan": "Diuresis pasien membaik >1.5 cc/kgBB/jam, uremia terkompensasi, hemodialisis akut tidak diperlukan.",
-                        "isJustified": True, "petugas": dpjp, "tgl": "2026-11-02"
-                    })
-                elif cp_id == "CP-STROKE-NON-004":
-                    # Pasien kontraindikasi aspirin (ulkus peptikum aktif) -> pakai Clopidogrel
-                    for d in range(1, std_days + 1):
-                        executions[f"SNP-12_d{d}"] = "N/A"
-                        executions[f"SNP-13_d{d}"] = "TERLAKSANA"
-                    variances.append({
-                        "itemId": "SNP-12", "hariKe": 1, "kategori": "PASIEN_PENYAKIT",
-                        "alasan": "Riwayat perdarahan saluran cerna atas (melena) 1 minggu lalu, aspirin kontraindikasi; dialihkan ke Clopidogrel 75mg.",
-                        "isJustified": True, "petugas": dpjp, "tgl": "2026-11-01"
-                    })
-
-            elif case_idx == 9:
-                # Kasus 9: Varian Sistem / Rumah Sakit (Alat Rusak / Stok Obat Kosong) -> Menurunkan Mutu
-                case_profile = "VARIAN_SISTEM_RS"
-                for itm in tmpl["items"]:
-                    for d in itm["jadwal"]:
-                        executions[f"{itm['id']}_d{d}"] = "TERLAKSANA"
-
-                if cp_id == "CP-STROKE-NON-004":
-                    executions["SNP-05_d1"] = "TIDAK_TERLAKSANA"
-                    variances.append({
-                        "itemId": "SNP-05", "hariKe": 1, "kategori": "SISTEM_RS",
-                        "alasan": "Pesawat CT-Scan RSUD Dr. Soedarso mengalami gangguan tabung pendingin, pemeriksaan tertunda hingga hari ke-2.",
-                        "isJustified": False, "petugas": "Ns. Hendri, S.Kep", "tgl": "2026-11-01"
-                    })
-                elif cp_id == "CP-DMCKD-002":
-                    executions["DM-06_d3"] = "TIDAK_TERLAKSANA"
-                    variances.append({
-                        "itemId": "DM-06", "hariKe": 3, "kategori": "SISTEM_RS",
-                        "alasan": "Stok strip glukometer ruangan habis per jam 12.00, pengiriman logistik farmasi terlambat.",
-                        "isJustified": False, "petugas": "Ns. Wahyu, S.Kep", "tgl": "2026-11-03"
-                    })
-                else:
-                    first_crit = next(it for it in tmpl["items"] if it.get("isKritis"))
-                    executions[f"{first_crit['id']}_d1"] = "TIDAK_TERLAKSANA"
-                    variances.append({
-                        "itemId": first_crit["id"], "hariKe": 1, "kategori": "SISTEM_RS",
-                        "alasan": "Kendala teknis sistem operasional rumah sakit.",
-                        "isJustified": False, "petugas": "Staf Bangsal", "tgl": "2026-11-01"
-                    })
-
-            else:
-                # Kasus 10: Pasien Keluar dari Jalur CP (Drop-Out / Komplikasi / Rujukan)
-                case_profile = "KELUAR_CP_DROP_OUT"
-                status_enrollment = "KELUAR_CP"
-                hari_terakhir = 3  # Keluar di hari ke-3
-                real_los = 8  # Pemanjangan rawat karena komplikasi
-
-                if cp_id == "CP-MAMMAE-001":
-                    alasan_keluar = "Pasien mengalami komplikasi nekrosis flap mastektomi luas pada hari ke-3 pasca-bedah; memerlukan debridement ulang di OK dan antibiotik lini kedua."
-                elif cp_id == "CP-DMCKD-002":
-                    alasan_keluar = "Terjadi perburukan asidosis metabolik refrakter dan edema paru akut pada hari ke-3; pasien ditransfer ke ICU untuk intubasi dan HD cito."
-                else:
-                    alasan_keluar = "Terjadi komplikasi sekunder berat yang memerlukan alih rawat ke Intensive Care Unit (ICU)."
-
-                for itm in tmpl["items"]:
-                    for d in itm["jadwal"]:
-                        if d <= hari_terakhir:
-                            executions[f"{itm['id']}_d{d}"] = "TERLAKSANA"
-
-                variances.append({
-                    "itemId": None, "hariKe": 3, "kategori": "PASIEN_PENYAKIT",
-                    "alasan": alasan_keluar,
-                    "isJustified": True, "petugas": dpjp, "tgl": "2026-11-03"
-                })
-
-            enrollment_record = {
-                "episodeId": ep_id,
-                "mrNo": mr_no,
-                "namaPasien": patient_name,
-                "gender": gender,
-                "usia": age,
-                "ruangRawat": room,
-                "dpjp": dpjp,
-                "templateId": cp_id,
-                "cpNama": cp_name,
-                "caseProfile": case_profile,
-                "statusEnrollment": status_enrollment,
-                "alasanKeluar": alasan_keluar,
-                "hariTerakhirCp": hari_terakhir,
-                "targetLos": tmpl["losTarget"],
-                "realLos": real_los,
-                "tglMasuk": "2026-10-28",
-                "tglKeluar": "2026-11-04" if status_enrollment == "SELESAI" else None,
-                "executions": executions,
-                "variances": variances
-            }
-
-            # Hitung skor mutu
-            compliance_result = calculate_patient_compliance(enrollment_record, tmpl)
-            enrollment_record["compliance"] = compliance_result
-            enrollment_record["aspectCompliance"] = evaluate_full_aspect_compliance(enrollment_record, tmpl)
-
-            dataset.append(enrollment_record)
-
-    return dataset
-
-# ==============================================================================
-# 6. ANALITIK AGREGAT & MUTU CLINICAL PATHWAY RSUD DR. SOEDARSO
 # ==============================================================================
 
 def compute_cp_analytics(episodes, templates, screening=None):
@@ -1674,72 +1495,47 @@ def build_daily_morning_audit(real_episodes, synthetic_episodes, templates, scre
             "summaryText": asp.get("summaryText", "")
         })
         
-    # Hitung untuk Dataset Benchmark (50 Kasus)
-    bench_denom = len(synthetic_episodes)
-    bench_nom = sum(1 for e in synthetic_episodes if e.get("aspectCompliance", {}).get("isNominator", False))
-    bench_pct = round((bench_nom / bench_denom * 100), 1) if bench_denom > 0 else 0.0
-    
-    # Riwayat Tren Audit Pagi Harian
-    # Sensus pagi dilakukan sekali sehari menggunakan seluruh tab kumulatif hingga tanggal tersebut
-    morning_trend = [
-        {
-            "date": "2026-11-03",
-            "sheetTab": "SELASA 3112026",
-            "morningRunTime": "07:00 WIB",
-            "totalInpatients": 23,
-            "denominator": 2,
-            "nominator": 2,
-            "complianceRatePct": 100.0,
-            "aspectCompliancePct": 100.0,
-            "pts": ["Tn. Amir (Bed 1.2)", "Ny. Vina (Bed 2.3)"]
-        },
-        {
-            "date": "2026-11-04",
-            "sheetTab": "RABU 04112026",
-            "morningRunTime": "07:00 WIB",
-            "totalInpatients": 30,
-            "denominator": 3,
-            "nominator": 3,
-            "complianceRatePct": 100.0,
-            "aspectCompliancePct": 100.0,
-            "pts": ["Tn. Amir (Discharged 03/11)", "Ny. Vina (Bed 2.3)", "Ny. Jasima (Bed 8.3)"]
-        },
-        {
-            "date": "2026-11-05",
-            "sheetTab": "KAMIS 05112026",
-            "morningRunTime": "07:00 WIB",
-            "totalInpatients": 37,
-            "denominator": 3,
-            "nominator": 3,
-            "complianceRatePct": 100.0,
-            "aspectCompliancePct": 100.0,
-            "pts": ["Tn. Amir (Selesai)", "Ny. Vina (Bed 2.3)", "Ny. Jasima (Bed 8.3)"]
-        },
-        {
-            "date": "2026-11-06",
-            "sheetTab": "JUMAT 06112026",
-            "morningRunTime": "07:00 WIB",
-            "totalInpatients": 41,
-            "denominator": 3,
-            "nominator": 3,
-            "complianceRatePct": 100.0,
-            "aspectCompliancePct": 100.0,
-            "pts": ["Tn. Amir (Selesai)", "Ny. Vina (Bed 2.3)", "Ny. Jasima (Bed 8.3)"]
-        }
-    ]
-    
+    # Riwayat Tren Audit Pagi Harian — 100% dihitung dinamis dari tab spreadsheet asli
+    morning_trend = []
+    if recent_days:
+        seen_by_date = {}
+        inc_by_date = {}
+        for d_iso in all_dates:
+            day_obj = recent_days.get(d_iso, {})
+            for p in day_obj.get("patients", []):
+                if p.get("isEmpty"):
+                    continue
+                mr = re.sub(r'\D', '', str(p.get("mrNo") or "")).strip()
+                pk = f"MR:{mr}" if len(mr) >= 5 else f"NM:{str(p.get('name') or '').strip().lower()}"
+                seen_by_date[pk] = True
+                cp_id, _, _ = match_clinical_pathway_diagnosis(p.get("diagnosis", ""))
+                if cp_id:
+                    inc_by_date[pk] = cp_id
+            denom_d = len(inc_by_date)
+            morning_trend.append({
+                "date": d_iso,
+                "sheetTab": f"Tab {d_iso}",
+                "morningRunTime": "07:00 WIB",
+                "totalInpatients": len(seen_by_date),
+                "denominator": denom_d,
+                "nominator": 0,
+                "complianceRatePct": None,
+                "aspectCompliancePct": None,
+                "pts": []
+            })
+
     return {
         "metadata": {
             "schedule": "Sekali Sehari Setiap Pagi Hari (Pukul 07:00 WIB)",
             "auditTimestamp": f"{latest_date} 07:00:00 WIB",
             "latestDate": latest_date,
             "runMode": "DAILY_MORNING_AUTOMATED",
-            "spreadsheetScope": "Total Kumulatif Seluruh Tab Spreadsheet Sensus Ruang Kakap (3 November 2026 s/d Tab Mutakhir)",
-            "spreadsheetRange": f"{all_dates[0]} s/d {all_dates[-1]}",
+            "spreadsheetScope": f"Total Kumulatif Seluruh Tab Spreadsheet Sensus Ruang Kakap ({all_dates[0]} s/d {all_dates[-1]})" if all_dates else "Belum ada data",
+            "spreadsheetRange": f"{all_dates[0]} s/d {all_dates[-1]}" if all_dates else "-",
             "totalTabs": len(all_dates),
             "tabsList": [f"Sheet {d}" for d in all_dates],
-            "totalUniqueInpatients": screening.get("allTabs", {}).get("totalUniquePatients", 41),
-            "totalObservations": screening.get("allTabs", {}).get("totalObservations", 100)
+            "totalUniqueInpatients": screening.get("allTabs", {}).get("totalUniquePatients", 0),
+            "totalObservations": screening.get("allTabs", {}).get("totalObservations", 0)
         },
         "realSummary": {
             "denominator": real_denom,
@@ -1747,19 +1543,11 @@ def build_daily_morning_audit(real_episodes, synthetic_episodes, templates, scre
             "nominator": real_nom,
             "nominatorLabel": "Pasien Sesuai CP Seluruh Aspek (Nominator)",
             "nonNominator": real_non_nom,
-            "complianceRatePct": real_pct,
+            "complianceRatePct": real_pct if real_nom > 0 else None,
             "formula": "Kepatuhan CP (%) = (Pasien Patuh Seluruh Aspek [Nominator] ÷ Pasien Inklusi CP [Denominator]) × 100%",
             "mutuTarget": 80.0,
-            "mutuStatus": "MEMENUHI STANDAR MUTU PARIPURNA (≥ 80%)" if real_pct >= 80.0 else "SUBSTANDAR",
+            "mutuStatus": ("MEMENUHI STANDAR MUTU PARIPURNA (≥ 80%)" if real_pct >= 80.0 else "SUBSTANDAR") if real_nom > 0 else "MENUNGGU AUDIT CHECKLIST",
             "aspects": real_aspects_agg
-        },
-        "benchmarkSummary": {
-            "denominator": bench_denom,
-            "nominator": bench_nom,
-            "nonNominator": bench_denom - bench_nom,
-            "complianceRatePct": bench_pct,
-            "mutuTarget": 80.0,
-            "mutuStatus": "MEMENUHI STANDAR MUTU PARIPURNA (≥ 80%)" if bench_pct >= 80.0 else "PERLU PENINGKATAN MUTU"
         },
         "patientAudits": patient_audits,
         "dailyMorningTrend": morning_trend
@@ -1769,28 +1557,27 @@ def build_daily_morning_audit(real_episodes, synthetic_episodes, templates, scre
 def run_engine(recent_days=None, today_data=None):
     templates = load_master_templates()
     screening = screen_spreadsheet_patients(recent_days=recent_days, today_data=today_data, templates=templates)
-    
-    # Konversi pasien riil spreadsheet yang lolos inklusi denominator menjadi episode audit
+    all_dates = sorted(list(recent_days.keys())) if recent_days else []
+    latest_date = all_dates[-1] if all_dates else None
+
+    # Konversi HANYA pasien asli spreadsheet yang lolos kriteria inklusi denominator menjadi episode audit
     real_included_pts = screening.get("historical", {}).get("includedPatients", [])
-    real_episodes = build_real_patient_episodes(real_included_pts, templates)
-    
-    # Dataset benchmark audit standar 5 CP
-    synthetic_episodes = generate_synthetic_dataset()
-    
-    # Gabungkan: pasien riil di urutan teratas diikuti kasus benchmark
-    all_episodes = real_episodes + synthetic_episodes
-    
-    daily_morning_audit = build_daily_morning_audit(real_episodes, synthetic_episodes, templates, screening, recent_days)
-    
+    real_episodes = build_real_patient_episodes(real_included_pts, templates, latest_date=latest_date)
+
+    # 100% DATA ASLI (50 kasus benchmark sintetis telah dihapus total)
+    all_episodes = real_episodes
+
+    daily_morning_audit = build_daily_morning_audit(real_episodes, [], templates, screening, recent_days)
+
     analytics = compute_cp_analytics(all_episodes, templates, screening=screening)
     analytics["dailyMorningAudit"] = daily_morning_audit
-    
+
     output_path = os.path.join(CURRENT_DIR, "clinical_pathways.json")
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(analytics, f, indent=2, ensure_ascii=False)
-    
+
     print(f"[SUCCESS] Screening Denominator: {screening['today']['denominatorIncluded']}/{screening['today']['totalInpatients']} pasien aktif lolos kriteria CP (Cakupan Bangsal: {screening['today']['wardCoveragePct']}%).")
-    print(f"[SUCCESS] {len(real_episodes)} episode riil terintegrasi ke denominator + {len(synthetic_episodes)} kasus benchmark -> {output_path}")
+    print(f"[SUCCESS] {len(real_episodes)} episode pasien ASLI Ruang Kakap (0 kasus benchmark/contoh) -> {output_path}")
     return analytics
 
 if __name__ == "__main__":

@@ -147,6 +147,14 @@
   function getKakapNursesList() {
     const set = new Set();
     const d = window.state && window.state.data;
+    // Prioritas 1: Daftar resmi dari tab 'Daftar Perawat' Google Sheets
+    if (d && d.metadata && Array.isArray(d.metadata.nurseList)) {
+      d.metadata.nurseList.forEach(n => {
+        const clean = String(n || '').trim();
+        if (clean.length > 2) set.add(clean);
+      });
+    }
+    // Prioritas 2: Nama perawat jaga yang tercatat pada tab sensus harian
     if (d && d.recentDays) {
       Object.values(d.recentDays).forEach(day => {
         const p = day && day.sensus && day.sensus.perawat;
@@ -918,12 +926,12 @@
       <div class="lb-detail-subbox"><strong>Pilih Etiologi (b.d):</strong><div style="margin-top:6px;">${etHtml}</div></div>
       <div class="lb-detail-subbox lb-subbox-siki">
         <strong>Rekomendasi SIKI Utama:</strong>
-        <div style="font-weight:700;margin-top:2px;">${it.recommendedSiki ? esc(it.recommendedSiki.code + ' - ' + it.recommendedSiki.title) : '-'}</div>
+        <div style="font-weight:700;margin-top:2px;">${it.recommendedSiki ? esc(it.recommendedSiki.code + ' - ' + it.recommendedSiki.title) : '-'}${it.recommendedSiki && it.recommendedSiki.needsVerification ? ' <span style="font-size:0.7rem;padding:1px 6px;border-radius:4px;background:#fef3c7;color:#92400e;">Perlu verifikasi buku PPNI</span>' : ''}</div>
         <div style="font-size:0.76rem;margin-top:2px;">${it.recommendedSiki ? esc(it.recommendedSiki.actionDetail) : ''}</div>
       </div>
       <div class="lb-detail-subbox lb-subbox-slki">
         <strong>Rekomendasi SLKI Utama:</strong>
-        <div style="font-weight:700;margin-top:2px;">${it.recommendedSlki ? esc(it.recommendedSlki.code + ' - ' + it.recommendedSlki.title) : '-'}</div>
+        <div style="font-weight:700;margin-top:2px;">${it.recommendedSlki ? esc(it.recommendedSlki.code + ' - ' + it.recommendedSlki.title) : '-'}${it.recommendedSlki && it.recommendedSlki.needsVerification ? ' <span style="font-size:0.7rem;padding:1px 6px;border-radius:4px;background:#fef3c7;color:#92400e;">Perlu verifikasi buku PPNI</span>' : ''}</div>
         <div style="font-size:0.76rem;margin-top:2px;">${it.recommendedSlki ? esc(it.recommendedSlki.targetDetail) : ''}</div>
       </div>
       <button type="button" class="btn btn-primary" style="width:100%;margin-top:10px;justify-content:center;" onclick="KakapELogbook.confirmCatalogSelection()">

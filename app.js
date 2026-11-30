@@ -86,8 +86,37 @@ function formatShortDate(isoStr) {
   return `${day} ${month}`;
 }
 
+// Versi rilis data bersih — otomatis membersihkan cache lama/contoh di browser pengguna
+const APP_DATA_VERSION = '2026-11-30-data-asli-v1';
+
+function cleanupLegacyDummyStorage() {
+  try {
+    const prevVer = localStorage.getItem('kakap_app_version');
+    if (prevVer === APP_DATA_VERSION) return;
+
+    // Bersihkan hanya episode CP contoh/benchmark (RM-2026 / EP-2026 / isRealPatient === false)
+    // Data asli pengguna (E-Logbook, CPPT, template pribadi, kronologi) TETAP DIPERTAHANKAN
+    const cpRaw = localStorage.getItem('kakap_cp_episodes_store');
+    if (cpRaw) {
+      const store = JSON.parse(cpRaw);
+      if (store && typeof store === 'object') {
+        Object.keys(store).forEach(k => {
+          if (String(k).startsWith('EP-2026-') || (store[k] && store[k].isRealPatient === false)) {
+            delete store[k];
+          }
+        });
+        localStorage.setItem('kakap_cp_episodes_store', JSON.stringify(store));
+      }
+    }
+    localStorage.setItem('kakap_app_version', APP_DATA_VERSION);
+  } catch (e) {
+    console.warn('Pembersihan cache versi lama dilewati:', e);
+  }
+}
+
 // Initialize Application
 document.addEventListener('DOMContentLoaded', () => {
+  cleanupLegacyDummyStorage();
   initTheme();
   initRoleManagement();
   setupEventListeners();
@@ -476,6 +505,21 @@ function updateDataFreshnessBanner() {
   const cpScopeBadge = document.getElementById('cpMorningDateScopeBadge');
   if (cpScopeBadge && state.data.allDates && state.data.allDates.length > 0) {
     cpScopeBadge.textContent = `DATA: SELURUH TAB (${formatShortDate(state.data.allDates[0])} – ${formatShortDate(latestIso)} 2026 • ${totalTabs} Hari)`;
+  }
+
+  // Perbarui Footer Sumber Data Resmi di bagian bawah halaman
+  const footerText = document.getElementById('globalDataSourceText');
+  const staleBadge = document.getElementById('globalDataStaleBadge');
+  const footerEl = document.getElementById('globalDataSourceFooter');
+  if (footerText) {
+    const uniquePts = meta.totalUniquePatients || (state.data.analytics && state.data.analytics.totalUniquePatients) || '—';
+    footerText.textContent = `Sumber: Google Sheets Laporan_Kakap Nov_2026 • ditarik: ${updatedWib} • ${totalTabs} tab tanggal • ${uniquePts} pasien unik`;
+  }
+  const isStale = diffDays > 1;
+  if (staleBadge) staleBadge.style.display = isStale ? 'inline-block' : 'none';
+  if (footerEl) {
+    footerEl.style.borderColor = isStale ? '#f59e0b' : 'var(--border-color)';
+    footerEl.style.background = isStale ? 'rgba(245, 158, 11, 0.08)' : 'var(--bg-surface)';
   }
 }
 
@@ -2596,6 +2640,34 @@ function updateSyncScheduleUI(info) {
     nextBadge.textContent = `Auto: ${info.nextSync.time} (${info.nextSync.remainingFormatted})`;
   }
 
+  // Status jujur berdasarkan waktu penarikan data nyata
+  const schedStatus = document.getElementById('metaSchedulerStatusVal');
+  if (schedStatus) {
+    const updatedIso = state.data && state.data.metadata ? state.data.metadata.lastUpdatedIso : null;
+    if (!updatedIso) {
+      schedStatus.textContent = 'Belum ada data penarikan';
+      schedStatus.className = 'meta-val';
+    } else {
+      const ageHours = (Date.now() - new Date(updatedIso).getTime()) / 3600000;
+      if (ageHours <= 24) {
+        schedStatus.textContent = `🟢 Data mutakhir (${Math.max(0, Math.round(ageHours))} jam lalu)`;
+        schedStatus.className = 'meta-val val-green';
+      } else {
+        schedStatus.textContent = `⚠️ Data lama (${Math.round(ageHours / 24)} hari lalu — cek GitHub Actions)`;
+        schedStatus.className = 'meta-val';
+      }
+    }
+  }
+
+  // Tampilkan penjelasan jujur pada situs statis GitHub Pages
+  const isLocalServer = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+  const staticNotice = document.getElementById('syncStaticNotice');
+  if (staticNotice) staticNotice.style.display = isLocalServer ? 'none' : 'block';
+  const syncBtnText = document.getElementById('modalSyncNowBtnText');
+  if (syncBtnText) {
+    syncBtnText.textContent = isLocalServer ? 'Tarik Data Spreadsheet Sekarang' : 'Muat Ulang Data Terbaru';
+  }
+
   // Update Modal elements if open
   const lastSyncEl = document.getElementById('metaLastSyncVal');
   if (lastSyncEl) {
@@ -2809,8 +2881,9 @@ function evaluateQualityIndicators(hosp) {
       ? { label: 'Terlalu Cepat', cls: 'chip-warning', pillCls: 'pill-warning', diff: `Bed kosong < 24 jam (~${Math.round(toi * 24)} jam)` }
       : { label: 'Tinggi', cls: 'chip-warning', pillCls: 'pill-warning', diff: `+${(toi - 3).toFixed(1)} hari di atas batas 3 hari` });
 
+  const insuffLabel = `Data belum cukup (${totalDays} hari, ${totalDischarges} pasien keluar)`;
   const btoEval = !sufficient
-    ? { label: `Data belum cukup (${totalDays} hari)`, cls: 'chip-warning', pillCls: 'pill-warning', diff: `Belum diproyeksikan ke setahun (<30 hari)` }
+    ? { label: insuffLabel, cls: 'chip-warning', pillCls: 'pill-warning', diff: `Belum diproyeksikan ke setahun (syarat ≥ 30 hari & ≥ 30 pasien keluar)` }
     : (btoVal >= 40 && btoVal <= 50
       ? { label: 'Optimal', cls: 'chip-success', pillCls: 'pill-success', diff: '★ Masuk standar Kemenkes (40–50 kali/th)' }
       : (btoVal < 40
@@ -2818,13 +2891,13 @@ function evaluateQualityIndicators(hosp) {
         : { label: 'Tinggi', cls: 'chip-danger', pillCls: 'pill-danger', diff: `Di atas standar 40–50 kali/th` }));
 
   const gdrEval = !sufficient
-    ? { label: `Data belum cukup (${totalDays} hari)`, cls: 'chip-warning', pillCls: 'pill-warning' }
+    ? { label: insuffLabel, cls: 'chip-warning', pillCls: 'pill-warning' }
     : (gdr <= 45
       ? { label: 'Masuk Standar', cls: 'chip-success', pillCls: 'pill-success' }
       : { label: 'Di Atas Standar', cls: 'chip-danger', pillCls: 'pill-danger' });
 
   const ndrEval = !sufficient
-    ? { label: `Data belum cukup (${totalDays} hari)`, cls: 'chip-warning', pillCls: 'pill-warning' }
+    ? { label: insuffLabel, cls: 'chip-warning', pillCls: 'pill-warning' }
     : (ndr <= 25
       ? { label: 'Masuk Standar', cls: 'chip-success', pillCls: 'pill-success' }
       : { label: 'Di Atas Standar', cls: 'chip-danger', pillCls: 'pill-danger' });
@@ -2870,16 +2943,34 @@ function renderBarberJohnsonTab() {
   setChip('bjToiChip', ev.toiEval);
 
   const elBto = document.getElementById('bjValBto');
-  if (elBto) elBto.textContent = `${ev.btoVal}x`;
+  if (elBto) elBto.textContent = ev.sufficient ? `${ev.btoVal}x` : '—';
   setChip('bjBtoChip', ev.btoEval);
+  const elBtoCap = document.getElementById('bjBtoCaption');
+  if (elBtoCap) {
+    elBtoCap.textContent = ev.sufficient
+      ? 'Proyeksi pemakaian 41 tempat tidur per tahun'
+      : `Data belum cukup (${ev.totalDays} hari, ${ev.totalDischarges} pasien keluar) — belum diproyeksikan ke setahun`;
+  }
 
   const elGdr = document.getElementById('bjValGdr');
-  if (elGdr) elGdr.textContent = `${ev.gdr}‰`;
+  if (elGdr) elGdr.textContent = (ev.sufficient && ev.gdr !== null && ev.gdr !== undefined) ? `${ev.gdr}‰` : '—';
   setChip('bjGdrChip', ev.gdrEval);
+  const elGdrCap = document.getElementById('bjGdrCaption');
+  if (elGdrCap) {
+    elGdrCap.textContent = ev.sufficient
+      ? 'Angka kematian kasar per 1.000 pasien keluar'
+      : `Data belum cukup (${ev.totalDays} hari, ${ev.totalDischarges} pasien keluar; tercatat ${bd.meninggal} meninggal)`;
+  }
 
   const elNdr = document.getElementById('bjValNdr');
-  if (elNdr) elNdr.textContent = `${ev.ndr}‰`;
+  if (elNdr) elNdr.textContent = (ev.sufficient && ev.ndr !== null && ev.ndr !== undefined) ? `${ev.ndr}‰` : '—';
   setChip('bjNdrChip', ev.ndrEval);
+  const elNdrCap = document.getElementById('bjNdrCaption');
+  if (elNdrCap) {
+    elNdrCap.textContent = ev.sufficient
+      ? 'Kematian ≥ 48 jam per 1.000 pasien keluar'
+      : `Data belum cukup (${ev.totalDays} hari, ${ev.totalDischarges} pasien keluar; tercatat ${bd.meninggalGt48} meninggal ≥48 jam)`;
+  }
 
   const elHp = document.getElementById('bjTotalHp');
   if (elHp) elHp.textContent = `${hosp.totalHP.toLocaleString('id-ID')} Hari Perawatan (${ev.totalDays} Hari)`;
@@ -6360,15 +6451,15 @@ function renderCpDenominatorScreeningPanel() {
   const todayScreening = screening ? screening.today : null;
   const isAll = CP_STATE.screeningMode === "allTabs" && allTabs;
 
-  // Nilai metrik sesuai mode aktif
-  let totalPts = 41;
-  let includedCount = 3;
-  let excludedCount = 38;
-  let coveragePct = 7.3;
-  let labelMode = "Seluruh Tab Spreadsheet (3 Nov - 6 Nov 2026)";
-  let subtextTotal = "41 Pasien Unik (100 Hari-Pasien)";
-  let subtextInc = "3 Pasien Unik (100% Cocok Dokumen CP)";
-  let subtextExc = "38 Pasien Unik (4 Kategori Alasan Medis)";
+  // Nilai metrik sesuai mode aktif (100% dinamis, tanpa angka tetap)
+  let totalPts = 0;
+  let includedCount = 0;
+  let excludedCount = 0;
+  let coveragePct = 0;
+  let labelMode = "Seluruh Tab Spreadsheet";
+  let subtextTotal = "Belum ada data";
+  let subtextInc = "Belum ada data";
+  let subtextExc = "Belum ada data";
   let subtextCov = "Cakupan Pasien Unik Bangsal Penyakit Dalam";
 
   if (!isAll && todayScreening) {
@@ -6672,7 +6763,7 @@ function renderCpPatientLedger() {
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
         <div>
           <h4 style="margin:0;font-size:0.95rem;font-weight:800;color:var(--text-main);">
-            📋 Ledger Penapisan Denominator Seluruh Pasien Spreadsheet (41 Pasien Unik)
+            📋 Ledger Penapisan Denominator Seluruh Pasien Spreadsheet (${allPts.length} Pasien Unik)
           </h4>
           <span style="font-size:0.75rem;color:var(--text-muted);">Deduplikasi per Pasien / No. Rekam Medis (3 November - 6 November 2026)</span>
         </div>
@@ -7006,18 +7097,19 @@ async function triggerDailyMorningSync() {
 function renderCpMorningAuditSubView() {
   const data = CP_STATE.data;
   const morningAudit = data ? data.dailyMorningAudit : null;
-  const isBench = (CP_STATE.morningCohort === "benchmark");
-  
-  const summary = morningAudit ? (isBench ? morningAudit.benchmarkSummary : morningAudit.realSummary) : null;
+  CP_STATE.morningCohort = "real";
+  const isBench = false;
+
+  const summary = morningAudit ? morningAudit.realSummary : null;
   const metadata = morningAudit ? morningAudit.metadata : {};
   const patientAudits = morningAudit ? (morningAudit.patientAudits || []) : [];
   const trend = morningAudit ? (morningAudit.dailyMorningTrend || []) : [];
 
-  const denom = summary ? summary.denominator : (isBench ? 50 : 3);
-  const nom = summary ? summary.nominator : (isBench ? 41 : 3);
+  const denom = summary ? summary.denominator : 0;
+  const nom = summary ? summary.nominator : 0;
   const nonNom = summary ? summary.nonNominator : 0;
-  const compPct = summary ? summary.complianceRatePct : 100.0;
-  const mutuStatus = summary ? summary.mutuStatus : "MEMENUHI STANDAR MUTU PARIPURNA (≥ 80%)";
+  const compPct = (summary && summary.complianceRatePct !== null && summary.complianceRatePct !== undefined) ? summary.complianceRatePct : '—';
+  const mutuStatus = summary ? summary.mutuStatus : "BELUM ADA DATA AUDIT";
 
   // 1. Render Formula Box
   const formulaBox = document.getElementById("cpMorningFormulaBox");
@@ -7057,7 +7149,7 @@ function renderCpMorningAuditSubView() {
         <div style="font-size:0.72rem;font-weight:800;color:#0369a1;text-transform:uppercase;">DENOMINATOR KEPATUHAN CP</div>
         <div style="font-size:1.85rem;font-weight:900;color:#0284c7;margin:2px 0;">${denom} <span style="font-size:0.95rem;font-weight:700;">Pasien</span></div>
         <div style="font-size:0.74rem;color:#0369a1;font-weight:600;">
-          ${isBench ? '50 Kasus Benchmark 5 CP' : `100% Pasien Inklusi CP (${metadata.totalUniqueInpatients || 41} Pasien Bangsal)`}
+          Pasien Inklusi CP (${metadata.totalUniqueInpatients || 0} Pasien Unik Bangsal)
         </div>
       </div>
 
@@ -7332,30 +7424,16 @@ function renderCpChecklistSubView() {
       select.appendChild(grpReal);
     }
 
-    // Group 2: Kasus Audit Standar Benchmark
-    const benchEps = allEpisodes.filter(e => !e.isRealPatient);
-    if (benchEps.length > 0) {
-      const grpBench = document.createElement("optgroup");
-      grpBench.label = `📊 Kasus Audit Standar RSUD dr. Soedarso (Benchmark Mutu 5 CP: ${benchEps.length} Kasus)`;
-      benchEps.forEach(ep => {
-        const opt = document.createElement("option");
-        opt.value = ep.episodeId;
-        const statusIcon = ep.statusEnrollment === "AKTIF" ? "🟢" : (ep.statusEnrollment === "KELUAR_CP" ? "🔴" : "🔵");
-        opt.textContent = `${statusIcon} [${ep.mrNo}] ${ep.namaPasien} - ${ep.cpNama.substring(0, 35)}... (${ep.ruangRawat})`;
-        grpBench.appendChild(opt);
-      });
-      select.appendChild(grpBench);
-    }
-
-    if (currentVal && allEpisodes.some(e => e.episodeId === currentVal)) {
+    if (currentVal && realEps.some(e => e.episodeId === currentVal)) {
       select.value = currentVal;
       CP_STATE.activeEpisodeId = currentVal;
     } else if (realEps.length > 0) {
       select.value = realEps[0].episodeId;
       CP_STATE.activeEpisodeId = realEps[0].episodeId;
     } else {
-      select.value = allEpisodes[0].episodeId;
-      CP_STATE.activeEpisodeId = allEpisodes[0].episodeId;
+      select.innerHTML = '<option value="">Belum ada pasien asli yang masuk kriteria inklusi CP</option>';
+      CP_STATE.activeEpisodeId = null;
+      return;
     }
   }
 
@@ -7776,7 +7854,7 @@ function renderCpSummarySubView() {
               <span style="font-size:0.78rem;color:var(--text-muted);">${s.ksm}</span>
               ${(s.realInpatientActive > 0 || s.realInpatientHistorical > 0)
                 ? `<span class="badge badge-success" style="font-size:0.72rem;" title="Pasien riil bangsal">${s.realInpatientActive || 0} Pasien Aktif (${s.realInpatientHistorical || 0} Riil Terpantau)</span>`
-                : `<span class="badge badge-outline" style="font-size:0.72rem;color:var(--text-muted);" title="Tidak ada pasien riil di bangsal saat ini">0 Pasien Riil (10 Kasus Benchmark)</span>`}
+                : `<span class="badge badge-outline" style="font-size:0.72rem;color:var(--text-muted);" title="Belum ada pasien asli Ruang Kakap pada CP ini">0 Pasien Asli Kakap</span>`}
             </div>
           </div>
           ${mutuBadge}
@@ -8162,11 +8240,11 @@ function duplicateCpTemplate(tmplId) {
 }
 
 function resetCpTemplatesToSeed() {
-  if (confirm("Reset seluruh template ke 5 dokumen Clinical Pathway resmi RSUD dr. Soedarso?")) {
+  if (confirm("Yakin? Ini hanya akan mengembalikan 5 template dokumen Clinical Pathway resmi RSUD dr. Soedarso (tanpa menambah pasien contoh dan tanpa mengubah data pasien asli).")) {
     CP_STATE.customTemplates = [];
     localStorage.removeItem("kakap_cp_custom_templates");
     renderCpBuilderSubView();
-    showToast("Template direset ke 5 seed resmi Soedarso.", "info");
+    showToast("5 template resmi Clinical Pathway RSUD dr. Soedarso berhasil dikembalikan.", "info");
   }
 }
 

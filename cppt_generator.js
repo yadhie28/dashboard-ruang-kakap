@@ -208,6 +208,14 @@
   function getKakapDefaultExaminers() {
     const set = new Set();
     const d = window.state && window.state.data;
+    // Prioritas 1: Daftar resmi dari tab 'Daftar Perawat' Google Sheets
+    if (d && d.metadata && Array.isArray(d.metadata.nurseList)) {
+      d.metadata.nurseList.forEach(n => {
+        const clean = String(n || '').trim();
+        if (clean.length > 2) set.add(clean);
+      });
+    }
+    // Prioritas 2: Nama perawat jaga yang tercatat pada tab sensus harian
     if (d && d.recentDays) {
       Object.values(d.recentDays).forEach(day => {
         const p = day && day.sensus && day.sensus.perawat;
@@ -234,8 +242,7 @@
       }
     } catch (_) {}
     if (saved && saved.length > 0) return saved;
-    const defaults = getKakapDefaultExaminers();
-    return defaults.length > 0 ? defaults : ['Ns. Rusmulyadi, S.Kep., M.A.R.S'];
+    return getKakapDefaultExaminers();
   }
 
   function saveExaminers(list) {

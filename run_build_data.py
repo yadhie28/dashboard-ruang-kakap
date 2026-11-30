@@ -963,13 +963,38 @@ def build_data(download=False):
 
         wb_root = ET.fromstring(z.read('xl/workbook.xml'))
         day_sheets = []
+        nurse_list = []
         for s in wb_root.findall('.//{http://schemas.openxmlformats.org/spreadsheetml/2006/main}sheet'):
             name = s.attrib.get('name')
             rid = s.attrib.get('{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id')
             target = 'xl/' + rel_map[rid].lstrip('/')
 
-            # Skip Petunjuk and Daftar Perawat
-            if any(k in name.upper() for k in ['PETUNJUK', 'DAFTAR PERAWAT', 'DROPDOWN', 'MASTER']):
+            # Ambil daftar resmi perawat Ruang Kakap dari tab 'Daftar Perawat'
+            if 'DAFTAR PERAWAT' in name.upper():
+                try:
+                    p_root = ET.fromstring(z.read(target))
+                    ns_main = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
+                    for row in p_root.findall(f'.//{ns_main}row'):
+                        r_num = int(row.attrib.get('r', 0))
+                        if r_num <= 1:
+                            continue
+                        for c in row.findall(f'{ns_main}c'):
+                            ref = c.attrib.get('r', '')
+                            if not re.match(r'^A\d+$', ref):
+                                continue
+                            v_el = c.find(f'{ns_main}v')
+                            if v_el is not None and v_el.text:
+                                val = shared_strings[int(v_el.text)] if c.attrib.get('t') == 's' else v_el.text
+                                clean_n = str(val).strip()
+                                if len(clean_n) >= 3 and 'NAMA PERAWAT' not in clean_n.upper() and clean_n not in nurse_list:
+                                    nurse_list.append(clean_n)
+                    print(f"[INFO] Loaded {len(nurse_list)} real Ruang Kakap nurse(s) from tab '{name}'.")
+                except Exception as e:
+                    print(f"[WARN] Gagal membaca tab '{name}': {e}")
+                continue
+
+            # Skip tab petunjuk/referensi lainnya
+            if any(k in name.upper() for k in ['PETUNJUK', 'DROPDOWN', 'MASTER']):
                 continue
 
             # Read row 2 for date
@@ -1294,8 +1319,8 @@ def build_data(download=False):
     bto_unit = "kali/tahun" if sufficient_data else f"kali/{total_days} hari"
 
     deaths_gt48 = total_meninggal_gt48
-    gdr = round((total_meninggal / total_discharges) * 1000, 1) if total_discharges > 0 else 0.0
-    ndr = round((deaths_gt48 / total_discharges) * 1000, 1) if total_discharges > 0 else 0.0
+    gdr = round((total_meninggal / total_discharges) * 1000, 1) if (sufficient_data and total_discharges > 0) else None
+    ndr = round((deaths_gt48 / total_discharges) * 1000, 1) if (sufficient_data and total_discharges > 0) else None
 
     month_key = all_dates[0][:7] if all_dates else "2026-11"
     monthly_entry = {
@@ -1372,8 +1397,10 @@ def build_data(download=False):
             "lastUpdatedIso": now_wib.isoformat(),
             "latestDate": latest_date,
             "totalDatesRecorded": len(all_dates),
+            "totalUniquePatients": len(unique_patients_map),
             "dateRange": f"{all_dates[0]} s/d {all_dates[-1]}" if all_dates else "-",
             "spreadsheetUrl": SPREADSHEET_URL,
+            "nurseList": nurse_list,
             "privacyEncrypted": True
         },
         "allDates": all_dates,
