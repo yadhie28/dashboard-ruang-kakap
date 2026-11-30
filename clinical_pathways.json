@@ -39,13 +39,13 @@
         "2026-11-29",
         "2026-11-30"
       ],
-      "totalObservations": 1059,
+      "totalObservations": 1060,
       "observationsIncludedCount": 113,
-      "observationsExcludedCount": 946,
-      "totalUniquePatients": 196,
+      "observationsExcludedCount": 947,
+      "totalUniquePatients": 198,
       "uniqueIncludedCount": 16,
-      "uniqueExcludedCount": 180,
-      "uniqueCoveragePct": 8.2,
+      "uniqueExcludedCount": 182,
+      "uniqueCoveragePct": 8.1,
       "perCpSummary": {
         "CP-MAMMAE-001": {
           "templateId": "CP-MAMMAE-001",
@@ -343,8 +343,7 @@
                 "2026-11-26",
                 "2026-11-27",
                 "2026-11-28",
-                "2026-11-29",
-                "2026-11-30"
+                "2026-11-29"
               ],
               "diagnosis": "anemia TB kelenjar on OAT B20 | ODHIV ACD",
               "reason": "Inklusi: Diagnosa sesuai Clinical Pathway HIV/AIDS (ICD-10 B20)"
@@ -375,7 +374,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 110,
+          "count": 112,
           "patients": [
             {
               "mrNo": "0026****",
@@ -1667,7 +1666,7 @@
                 "2026-11-29",
                 "2026-11-30"
               ],
-              "diagnosis": "SLE | SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON !"
+              "diagnosis": "SLE | SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON ! | SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON ! lupus eritematosus"
             },
             {
               "mrNo": "****",
@@ -1821,7 +1820,7 @@
                 "2026-11-29",
                 "2026-11-30"
               ],
-              "diagnosis": "Stomatitis Susp tinea capitis"
+              "diagnosis": "Stomatitis Susp tinea capitis | suspek sistemik lupus eritematosus"
             },
             {
               "mrNo": "0030****",
@@ -1850,9 +1849,27 @@
                 "2026-11-30"
               ],
               "diagnosis": "Vomitus profuse dengan dehidrasi berat Hipokalemia berat Hipoalbumin"
+            },
+            {
+              "mrNo": "2718****",
+              "name": "Tn. T*** A*** S***",
+              "bed": "7.1",
+              "datesSeen": [
+                "2026-11-30"
+              ],
+              "diagnosis": "susp sirosis hepatis obs jaundice hematemesis melena"
+            },
+            {
+              "mrNo": "0029****",
+              "name": "Tn. S***",
+              "bed": "9.1",
+              "datesSeen": [
+                "2026-11-30"
+              ],
+              "diagnosis": "Dysphagia et Hipoglikemia CNF on radioterapi (26) Stomatisis oral"
             }
           ],
-          "pct": 61.1
+          "pct": 61.5
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -2508,7 +2525,7 @@
               "diagnosis": "syok hipovolumik dd syok sepsis AKI dd CKD hiponatremia ca rectosigmoid"
             }
           ],
-          "pct": 28.3
+          "pct": 28.0
         },
         "STROKE_SEQUELE_LAMA": {
           "category": "STROKE_SEQUELE_LAMA",
@@ -2530,7 +2547,7 @@
               "diagnosis": "CKD st V Hidronefrosis kanan ringan dg Nefrolit kanan, Hidronefrosis kiri sedang ec batu ureter kiri prox 1.7 PAC, HHD Dyspepsia stroke sequele | CKD st V Hidronefrosis kanan ringan dg Nefrolit kanan, Hidronefrosis kiri sedang ec batu ureter kiri prox 1.7 PAC, HHD Dyspepsia post snh enchepalopati metabolik"
             }
           ],
-          "pct": 0.6
+          "pct": 0.5
         },
         "DM_NON_CKD": {
           "category": "DM_NON_CKD",
@@ -2773,7 +2790,7 @@
               "diagnosis": "DM tipe 2"
             }
           ],
-          "pct": 10.0
+          "pct": 9.9
         }
       },
       "dailyBreakdown": [
@@ -2968,10 +2985,10 @@
         },
         {
           "date": "2026-11-30",
-          "total": 34,
+          "total": 35,
           "included": 3,
-          "excluded": 31,
-          "coveragePct": 8.8
+          "excluded": 32,
+          "coveragePct": 8.6
         }
       ],
       "uniquePatientsList": [
@@ -8305,7 +8322,8 @@
           "daysInWard": 7,
           "diagnoses": [
             "SLE",
-            "SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON !"
+            "SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON !",
+            "SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON ! lupus eritematosus"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -8314,7 +8332,7 @@
           "losLatest": 7,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "SLE | SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON !",
+          "diagnosisSpreadsheet": "SLE | SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON ! | SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON ! lupus eritematosus",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -8454,10 +8472,9 @@
             "2026-11-26",
             "2026-11-27",
             "2026-11-28",
-            "2026-11-29",
-            "2026-11-30"
+            "2026-11-29"
           ],
-          "daysInWard": 7,
+          "daysInWard": 6,
           "diagnoses": [
             "anemia TB kelenjar on OAT B20",
             "ODHIV ACD"
@@ -8466,7 +8483,7 @@
           "cpId": "CP-HIV-003",
           "cpNama": "Human Immunodeficiency Virus (HIV / AIDS)",
           "reason": "Inklusi: Diagnosa sesuai Clinical Pathway HIV/AIDS (ICD-10 B20)",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "L",
           "age": "",
           "diagnosisSpreadsheet": "anemia TB kelenjar on OAT B20 | ODHIV ACD"
@@ -8961,7 +8978,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Stomatitis Susp tinea capitis"
+            "Stomatitis Susp tinea capitis",
+            "suspek sistemik lupus eritematosus"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -8970,7 +8988,7 @@
           "losLatest": 3,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "Stomatitis Susp tinea capitis",
+          "diagnosisSpreadsheet": "Stomatitis Susp tinea capitis | suspek sistemik lupus eritematosus",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -9074,6 +9092,58 @@
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Vomitus profuse dengan dehidrasi berat Hipokalemia berat Hipoalbumin",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "271850",
+          "mrNo": "-",
+          "name": "Tn. T*** A*** S***",
+          "bedLatest": "7.1",
+          "doctor": "dr. Harry Andhika, Sp.PD",
+          "admissionDate": "30/11/2026",
+          "datesSeen": [
+            "2026-11-30"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "susp sirosis hepatis obs jaundice hematemesis melena"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "diagnosisSpreadsheet": "susp sirosis hepatis obs jaundice hematemesis melena",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00292180",
+          "mrNo": "-",
+          "name": "Tn. S***",
+          "bedLatest": "9.1",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "30/11/2026",
+          "datesSeen": [
+            "2026-11-30"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Dysphagia et Hipoglikemia CNF on radioterapi (26) Stomatisis oral"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "diagnosisSpreadsheet": "Dysphagia et Hipoglikemia CNF on radioterapi (26) Stomatisis oral",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -9542,10 +9612,9 @@
             "2026-11-26",
             "2026-11-27",
             "2026-11-28",
-            "2026-11-29",
-            "2026-11-30"
+            "2026-11-29"
           ],
-          "daysInWard": 7,
+          "daysInWard": 6,
           "diagnoses": [
             "anemia TB kelenjar on OAT B20",
             "ODHIV ACD"
@@ -9554,7 +9623,7 @@
           "cpId": "CP-HIV-003",
           "cpNama": "Human Immunodeficiency Virus (HIV / AIDS)",
           "reason": "Inklusi: Diagnosa sesuai Clinical Pathway HIV/AIDS (ICD-10 B20)",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "L",
           "age": "",
           "diagnosisSpreadsheet": "anemia TB kelenjar on OAT B20 | ODHIV ACD"
@@ -14466,7 +14535,8 @@
           "daysInWard": 7,
           "diagnoses": [
             "SLE",
-            "SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON !"
+            "SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON !",
+            "SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON ! lupus eritematosus"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -14475,7 +14545,7 @@
           "losLatest": 7,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "SLE | SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON !",
+          "diagnosisSpreadsheet": "SLE | SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON ! | SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON ! lupus eritematosus",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -15092,7 +15162,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Stomatitis Susp tinea capitis"
+            "Stomatitis Susp tinea capitis",
+            "suspek sistemik lupus eritematosus"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -15101,7 +15172,7 @@
           "losLatest": 3,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "Stomatitis Susp tinea capitis",
+          "diagnosisSpreadsheet": "Stomatitis Susp tinea capitis | suspek sistemik lupus eritematosus",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -15184,14 +15255,66 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "271850",
+          "mrNo": "-",
+          "name": "Tn. T*** A*** S***",
+          "bedLatest": "7.1",
+          "doctor": "dr. Harry Andhika, Sp.PD",
+          "admissionDate": "30/11/2026",
+          "datesSeen": [
+            "2026-11-30"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "susp sirosis hepatis obs jaundice hematemesis melena"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "diagnosisSpreadsheet": "susp sirosis hepatis obs jaundice hematemesis melena",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00292180",
+          "mrNo": "-",
+          "name": "Tn. S***",
+          "bedLatest": "9.1",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "30/11/2026",
+          "datesSeen": [
+            "2026-11-30"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Dysphagia et Hipoglikemia CNF on radioterapi (26) Stomatisis oral"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "diagnosisSpreadsheet": "Dysphagia et Hipoglikemia CNF on radioterapi (26) Stomatisis oral",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     },
     "today": {
-      "totalInpatients": 34,
+      "totalInpatients": 35,
       "denominatorIncluded": 3,
-      "totalExcluded": 31,
-      "wardCoveragePct": 8.8,
+      "totalExcluded": 32,
+      "wardCoveragePct": 8.6,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 3,
@@ -15324,7 +15447,7 @@
           "bed": "2.3",
           "name": "Nn. K*** F*** Z***",
           "mrNo": "0026****",
-          "diagnosis": "SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON !",
+          "diagnosis": "SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON ! lupus eritematosus",
           "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
           "los": 7,
           "gender": "P",
@@ -15394,7 +15517,7 @@
           "bed": "3.4",
           "name": "Ny. A***",
           "mrNo": "0030****",
-          "diagnosis": "Stomatitis Susp tinea capitis",
+          "diagnosis": "suspek sistemik lupus eritematosus",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "los": 3,
           "gender": "P",
@@ -15517,6 +15640,20 @@
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
+          "bed": "7.1",
+          "name": "Tn. T*** A*** S***",
+          "mrNo": "2718****",
+          "diagnosis": "susp sirosis hepatis obs jaundice hematemesis melena",
+          "doctor": "dr. Harry Andhika, Sp.PD",
+          "los": 1,
+          "gender": "L",
+          "age": "",
+          "admissionDate": "30/11/2026",
+          "date": "2026-11-30",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
           "bed": "7.2",
           "name": "Tn. B*** J*** 0***",
           "mrNo": "0020****",
@@ -15588,14 +15725,14 @@
         },
         {
           "bed": "9.1",
-          "name": "Tn. M*** J***",
-          "mrNo": "0026****",
-          "diagnosis": "ODHIV ACD",
-          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
-          "los": 7,
+          "name": "Tn. S***",
+          "mrNo": "0029****",
+          "diagnosis": "Dysphagia et Hipoglikemia CNF on radioterapi (26) Stomatisis oral",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "los": 1,
           "gender": "L",
           "age": "",
-          "admissionDate": "24/11/2026",
+          "admissionDate": "30/11/2026",
           "date": "2026-11-30",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -15687,9 +15824,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 1059,
+      "totalRecords": 1060,
       "uniqueIncludedCount": 16,
-      "totalExcludedRecords": 946,
+      "totalExcludedRecords": 947,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 13,
@@ -16160,10 +16297,9 @@
             "2026-11-26",
             "2026-11-27",
             "2026-11-28",
-            "2026-11-29",
-            "2026-11-30"
+            "2026-11-29"
           ],
-          "daysInWard": 7,
+          "daysInWard": 6,
           "diagnoses": [
             "anemia TB kelenjar on OAT B20",
             "ODHIV ACD"
@@ -16172,7 +16308,7 @@
           "cpId": "CP-HIV-003",
           "cpNama": "Human Immunodeficiency Virus (HIV / AIDS)",
           "reason": "Inklusi: Diagnosa sesuai Clinical Pathway HIV/AIDS (ICD-10 B20)",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "L",
           "age": "",
           "diagnosisSpreadsheet": "anemia TB kelenjar on OAT B20 | ODHIV ACD"
@@ -21084,7 +21220,8 @@
           "daysInWard": 7,
           "diagnoses": [
             "SLE",
-            "SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON !"
+            "SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON !",
+            "SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON ! lupus eritematosus"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -21093,7 +21230,7 @@
           "losLatest": 7,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "SLE | SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON !",
+          "diagnosisSpreadsheet": "SLE | SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON ! | SLE Eksaserbasi Akut Anemia Choric Disease Leucopenia PASIEN ALERGI CEFTRIAXON ! lupus eritematosus",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -21710,7 +21847,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Stomatitis Susp tinea capitis"
+            "Stomatitis Susp tinea capitis",
+            "suspek sistemik lupus eritematosus"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -21719,7 +21857,7 @@
           "losLatest": 3,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "Stomatitis Susp tinea capitis",
+          "diagnosisSpreadsheet": "Stomatitis Susp tinea capitis | suspek sistemik lupus eritematosus",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -21799,6 +21937,58 @@
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Vomitus profuse dengan dehidrasi berat Hipokalemia berat Hipoalbumin",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "271850",
+          "mrNo": "-",
+          "name": "Tn. T*** A*** S***",
+          "bedLatest": "7.1",
+          "doctor": "dr. Harry Andhika, Sp.PD",
+          "admissionDate": "30/11/2026",
+          "datesSeen": [
+            "2026-11-30"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "susp sirosis hepatis obs jaundice hematemesis melena"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "diagnosisSpreadsheet": "susp sirosis hepatis obs jaundice hematemesis melena",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00292180",
+          "mrNo": "-",
+          "name": "Tn. S***",
+          "bedLatest": "9.1",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "30/11/2026",
+          "datesSeen": [
+            "2026-11-30"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Dysphagia et Hipoglikemia CNF on radioterapi (26) Stomatisis oral"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "diagnosisSpreadsheet": "Dysphagia et Hipoglikemia CNF on radioterapi (26) Stomatisis oral",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -24836,7 +25026,7 @@
       "nama": "Human Immunodeficiency Virus (HIV / AIDS)",
       "ksm": "Penyakit Dalam (Alergi Imunologi / Tropis)",
       "losTarget": 6,
-      "avgRealLos": 6.0,
+      "avgRealLos": 5.7,
       "totalEpisodes": 3,
       "realInpatientActive": 0,
       "realInpatientHistorical": 3,
@@ -25308,7 +25498,7 @@
           }
         },
         {
-          "episodeId": "EP-REAL-9.1-20261130",
+          "episodeId": "EP-REAL-9.1-20261129",
           "mrNo": "0026****",
           "namaPasien": "Tn. Muh Jamil",
           "gender": "L",
@@ -25318,13 +25508,13 @@
           "templateId": "CP-HIV-003",
           "cpNama": "Human Immunodeficiency Virus (HIV / AIDS)",
           "caseProfile": "PASIEN_RIIL_BANGSAL",
-          "statusEnrollment": "AKTIF",
+          "statusEnrollment": "SELESAI",
           "alasanKeluar": null,
           "hariTerakhirCp": 6,
           "targetLos": 6,
-          "realLos": 7,
+          "realLos": 6,
           "tglMasuk": "24/11/2026",
-          "tglKeluar": null,
+          "tglKeluar": "2026-11-29",
           "executions": {},
           "variances": [],
           "isRealPatient": true,
@@ -25428,18 +25618,18 @@
             "isNominator": false,
             "nominatorStatus": "NON_NOMINATOR_PARSIAL",
             "nominatorBadgeText": "NON-NOMINATOR (DEVIASI)",
-            "compliantAspectsCount": 0,
+            "compliantAspectsCount": 1,
             "totalAspects": 6,
-            "aspectsScorePct": 0.0,
+            "aspectsScorePct": 16.7,
             "aspects": {
               "los": {
                 "aspectCode": "LOS",
                 "aspectName": "Kontrol Lama Rawat (LOS)",
-                "isCompliant": false,
-                "score": 0.0,
-                "realLos": 7,
+                "isCompliant": true,
+                "score": 100.0,
+                "realLos": 6,
                 "targetLos": 6,
-                "details": "Lama rawat 7 hari melebihi Target LOS 6 hari (Deviasi LOS)"
+                "details": "Lama rawat 6 hari (selesai) ≤ Target LOS 6 hari"
               },
               "diagnostik": {
                 "aspectCode": "PEN",
@@ -25531,12 +25721,11 @@
               }
             },
             "deviations": [
-              "LOS melebihi target (7 hari > 6 hari)",
               "Asuhan keperawatan/medis belum lengkap (None%)",
               "Asuhan gizi belum terpenuhi (None%)",
               "Edukasi/discharge belum lengkap (None%)"
             ],
-            "summaryText": "Belum memenuhi seluruh aspek (4 aspek deviasi: LOS melebihi target (7 hari > 6 hari), Asuhan keperawatan/medis belum lengkap (None%), Asuhan gizi belum terpenuhi (None%), Edukasi/discharge belum lengkap (None%))"
+            "summaryText": "Belum memenuhi seluruh aspek (3 aspek deviasi: Asuhan keperawatan/medis belum lengkap (None%), Asuhan gizi belum terpenuhi (None%), Edukasi/discharge belum lengkap (None%))"
           }
         }
       ]
@@ -27188,8 +27377,8 @@
         "Sheet 2026-11-29",
         "Sheet 2026-11-30"
       ],
-      "totalUniqueInpatients": 196,
-      "totalObservations": 1059
+      "totalUniqueInpatients": 198,
+      "totalObservations": 1060
     },
     "realSummary": {
       "denominator": 16,
@@ -27206,9 +27395,9 @@
           "code": "LOS",
           "label": "Kontrol Lama Rawat (LOS Control)",
           "standard": "LOS Pasien ≤ Target LOS Dokumen CP (7 Hari)",
-          "compliantCount": 6,
+          "compliantCount": 7,
           "totalCount": 16,
-          "pct": 37.5,
+          "pct": 43.8,
           "status": "SUBSTANDAR"
         },
         "diagnostik": {
@@ -28983,31 +29172,31 @@
         "summaryText": "Belum memenuhi seluruh aspek (4 aspek deviasi: LOS melebihi target (9 hari > 7 hari), Asuhan keperawatan/medis belum lengkap (None%), Asuhan gizi belum terpenuhi (None%), Edukasi/discharge belum lengkap (None%))"
       },
       {
-        "episodeId": "EP-REAL-9.1-20261130",
+        "episodeId": "EP-REAL-9.1-20261129",
         "mrNo": "0026****",
         "name": "Tn. M*** J***",
         "bed": "Ruang Kakap (9.1)",
         "dpjp": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
         "cpId": "CP-HIV-003",
         "cpNama": "Human Immunodeficiency Virus (HIV / AIDS)",
-        "realLos": 7,
+        "realLos": 6,
         "targetLos": 6,
         "tglMasuk": "24/11/2026",
-        "statusEnrollment": "AKTIF",
+        "statusEnrollment": "SELESAI",
         "isNominator": false,
         "nominatorBadgeText": "NON-NOMINATOR (DEVIASI)",
-        "aspectsScorePct": 0.0,
-        "compliantAspectsCount": 0,
+        "aspectsScorePct": 16.7,
+        "compliantAspectsCount": 1,
         "totalAspects": 6,
         "aspects": {
           "los": {
             "aspectCode": "LOS",
             "aspectName": "Kontrol Lama Rawat (LOS)",
-            "isCompliant": false,
-            "score": 0.0,
-            "realLos": 7,
+            "isCompliant": true,
+            "score": 100.0,
+            "realLos": 6,
             "targetLos": 6,
-            "details": "Lama rawat 7 hari melebihi Target LOS 6 hari (Deviasi LOS)"
+            "details": "Lama rawat 6 hari (selesai) ≤ Target LOS 6 hari"
           },
           "diagnostik": {
             "aspectCode": "PEN",
@@ -29099,12 +29288,11 @@
           }
         },
         "deviations": [
-          "LOS melebihi target (7 hari > 6 hari)",
           "Asuhan keperawatan/medis belum lengkap (None%)",
           "Asuhan gizi belum terpenuhi (None%)",
           "Edukasi/discharge belum lengkap (None%)"
         ],
-        "summaryText": "Belum memenuhi seluruh aspek (4 aspek deviasi: LOS melebihi target (7 hari > 6 hari), Asuhan keperawatan/medis belum lengkap (None%), Asuhan gizi belum terpenuhi (None%), Edukasi/discharge belum lengkap (None%))"
+        "summaryText": "Belum memenuhi seluruh aspek (3 aspek deviasi: Asuhan keperawatan/medis belum lengkap (None%), Asuhan gizi belum terpenuhi (None%), Edukasi/discharge belum lengkap (None%))"
       },
       {
         "episodeId": "EP-REAL-6.3-20261130",
@@ -29527,7 +29715,7 @@
         "date": "2026-11-30",
         "sheetTab": "Tab 2026-11-30",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 199,
+        "totalInpatients": 201,
         "denominator": 16,
         "nominator": 0,
         "complianceRatePct": null,
