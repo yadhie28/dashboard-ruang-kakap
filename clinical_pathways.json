@@ -346,7 +346,7 @@
                 "2026-11-29",
                 "2026-11-30"
               ],
-              "diagnosis": "anemia TB kelenjar on OAT B20 | ODHIV ACD | ODHIV ACD+",
+              "diagnosis": "anemia TB kelenjar on OAT B20 | ODHIV ACD",
               "reason": "Inklusi: Diagnosa sesuai Clinical Pathway HIV/AIDS (ICD-10 B20)"
             }
           ]
@@ -1311,7 +1311,7 @@
                 "2026-11-29",
                 "2026-11-30"
               ],
-              "diagnosis": "pansitopenia ec AML dd MM | Pansitopenia ec anemia aplastik dd MDS dd Leukemia | Leukimia Akut (AML) Trombositopenia"
+              "diagnosis": "pansitopenia ec AML dd MM | Pansitopenia ec anemia aplastik dd MDS dd Leukemia | Leukimia Akut (AML) Trombositopenia | AML Trombositopenia"
             },
             {
               "mrNo": "0030****",
@@ -2758,7 +2758,7 @@
                 "2026-11-29",
                 "2026-11-30"
               ],
-              "diagnosis": "Penkes ec Hipoglikemia HT DM Type II | DM TIPE II Episode Hipoglikemia Krisis HT Leukositosis ? | DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum | DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses"
+              "diagnosis": "Penkes ec Hipoglikemia HT DM Type II | DM TIPE II Episode Hipoglikemia Krisis HT Leukositosis ? | DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum | DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses (POD 2)"
             },
             {
               "mrNo": "0030****",
@@ -6959,7 +6959,8 @@
           "diagnoses": [
             "pansitopenia ec AML dd MM",
             "Pansitopenia ec anemia aplastik dd MDS dd Leukemia",
-            "Leukimia Akut (AML) Trombositopenia"
+            "Leukimia Akut (AML) Trombositopenia",
+            "AML Trombositopenia"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -6968,7 +6969,7 @@
           "losLatest": 13,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "pansitopenia ec AML dd MM | Pansitopenia ec anemia aplastik dd MDS dd Leukemia | Leukimia Akut (AML) Trombositopenia",
+          "diagnosisSpreadsheet": "pansitopenia ec AML dd MM | Pansitopenia ec anemia aplastik dd MDS dd Leukemia | Leukimia Akut (AML) Trombositopenia | AML Trombositopenia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -8271,7 +8272,7 @@
             "Penkes ec Hipoglikemia HT DM Type II",
             "DM TIPE II Episode Hipoglikemia Krisis HT Leukositosis ?",
             "DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum",
-            "DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses"
+            "DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses (POD 2)"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -8280,7 +8281,7 @@
           "losLatest": 8,
           "gender": "L",
           "age": "",
-          "diagnosisSpreadsheet": "Penkes ec Hipoglikemia HT DM Type II | DM TIPE II Episode Hipoglikemia Krisis HT Leukositosis ? | DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum | DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses",
+          "diagnosisSpreadsheet": "Penkes ec Hipoglikemia HT DM Type II | DM TIPE II Episode Hipoglikemia Krisis HT Leukositosis ? | DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum | DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses (POD 2)",
           "exclusionCategory": "DM_NON_CKD",
           "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
           "exclusionCategoryColor": "#f59e0b"
@@ -8459,8 +8460,7 @@
           "daysInWard": 7,
           "diagnoses": [
             "anemia TB kelenjar on OAT B20",
-            "ODHIV ACD",
-            "ODHIV ACD+"
+            "ODHIV ACD"
           ],
           "status": "INCLUDED",
           "cpId": "CP-HIV-003",
@@ -8469,7 +8469,7 @@
           "losLatest": 7,
           "gender": "L",
           "age": "",
-          "diagnosisSpreadsheet": "anemia TB kelenjar on OAT B20 | ODHIV ACD | ODHIV ACD+"
+          "diagnosisSpreadsheet": "anemia TB kelenjar on OAT B20 | ODHIV ACD"
         },
         {
           "key": "00269664",
@@ -9548,8 +9548,7 @@
           "daysInWard": 7,
           "diagnoses": [
             "anemia TB kelenjar on OAT B20",
-            "ODHIV ACD",
-            "ODHIV ACD+"
+            "ODHIV ACD"
           ],
           "status": "INCLUDED",
           "cpId": "CP-HIV-003",
@@ -9558,7 +9557,7 @@
           "losLatest": 7,
           "gender": "L",
           "age": "",
-          "diagnosisSpreadsheet": "anemia TB kelenjar on OAT B20 | ODHIV ACD | ODHIV ACD+"
+          "diagnosisSpreadsheet": "anemia TB kelenjar on OAT B20 | ODHIV ACD"
         },
         {
           "key": "00309209",
@@ -13153,7 +13152,8 @@
           "diagnoses": [
             "pansitopenia ec AML dd MM",
             "Pansitopenia ec anemia aplastik dd MDS dd Leukemia",
-            "Leukimia Akut (AML) Trombositopenia"
+            "Leukimia Akut (AML) Trombositopenia",
+            "AML Trombositopenia"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -13162,7 +13162,7 @@
           "losLatest": 13,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "pansitopenia ec AML dd MM | Pansitopenia ec anemia aplastik dd MDS dd Leukemia | Leukimia Akut (AML) Trombositopenia",
+          "diagnosisSpreadsheet": "pansitopenia ec AML dd MM | Pansitopenia ec anemia aplastik dd MDS dd Leukemia | Leukimia Akut (AML) Trombositopenia | AML Trombositopenia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -14433,7 +14433,7 @@
             "Penkes ec Hipoglikemia HT DM Type II",
             "DM TIPE II Episode Hipoglikemia Krisis HT Leukositosis ?",
             "DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum",
-            "DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses"
+            "DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses (POD 2)"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -14442,7 +14442,7 @@
           "losLatest": 8,
           "gender": "L",
           "age": "",
-          "diagnosisSpreadsheet": "Penkes ec Hipoglikemia HT DM Type II | DM TIPE II Episode Hipoglikemia Krisis HT Leukositosis ? | DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum | DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses",
+          "diagnosisSpreadsheet": "Penkes ec Hipoglikemia HT DM Type II | DM TIPE II Episode Hipoglikemia Krisis HT Leukositosis ? | DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum | DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses (POD 2)",
           "exclusionCategory": "DM_NON_CKD",
           "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
           "exclusionCategoryColor": "#f59e0b"
@@ -15338,7 +15338,7 @@
           "bed": "2.4",
           "name": "Ny. A***",
           "mrNo": "0030****",
-          "diagnosis": "Leukimia Akut (AML) Trombositopenia",
+          "diagnosis": "AML Trombositopenia",
           "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
           "los": 13,
           "gender": "P",
@@ -15590,7 +15590,7 @@
           "bed": "9.1",
           "name": "Tn. M*** J***",
           "mrNo": "0026****",
-          "diagnosis": "ODHIV ACD+",
+          "diagnosis": "ODHIV ACD",
           "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
           "los": 7,
           "gender": "L",
@@ -15618,7 +15618,7 @@
           "bed": "9.4",
           "name": "Tn. Y***",
           "mrNo": "0030****",
-          "diagnosis": "DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses",
+          "diagnosis": "DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses (POD 2)",
           "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
           "los": 8,
           "gender": "L",
@@ -16166,8 +16166,7 @@
           "daysInWard": 7,
           "diagnoses": [
             "anemia TB kelenjar on OAT B20",
-            "ODHIV ACD",
-            "ODHIV ACD+"
+            "ODHIV ACD"
           ],
           "status": "INCLUDED",
           "cpId": "CP-HIV-003",
@@ -16176,7 +16175,7 @@
           "losLatest": 7,
           "gender": "L",
           "age": "",
-          "diagnosisSpreadsheet": "anemia TB kelenjar on OAT B20 | ODHIV ACD | ODHIV ACD+"
+          "diagnosisSpreadsheet": "anemia TB kelenjar on OAT B20 | ODHIV ACD"
         },
         {
           "key": "00309209",
@@ -19771,7 +19770,8 @@
           "diagnoses": [
             "pansitopenia ec AML dd MM",
             "Pansitopenia ec anemia aplastik dd MDS dd Leukemia",
-            "Leukimia Akut (AML) Trombositopenia"
+            "Leukimia Akut (AML) Trombositopenia",
+            "AML Trombositopenia"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -19780,7 +19780,7 @@
           "losLatest": 13,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "pansitopenia ec AML dd MM | Pansitopenia ec anemia aplastik dd MDS dd Leukemia | Leukimia Akut (AML) Trombositopenia",
+          "diagnosisSpreadsheet": "pansitopenia ec AML dd MM | Pansitopenia ec anemia aplastik dd MDS dd Leukemia | Leukimia Akut (AML) Trombositopenia | AML Trombositopenia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -21051,7 +21051,7 @@
             "Penkes ec Hipoglikemia HT DM Type II",
             "DM TIPE II Episode Hipoglikemia Krisis HT Leukositosis ?",
             "DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum",
-            "DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses"
+            "DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses (POD 2)"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -21060,7 +21060,7 @@
           "losLatest": 8,
           "gender": "L",
           "age": "",
-          "diagnosisSpreadsheet": "Penkes ec Hipoglikemia HT DM Type II | DM TIPE II Episode Hipoglikemia Krisis HT Leukositosis ? | DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum | DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses",
+          "diagnosisSpreadsheet": "Penkes ec Hipoglikemia HT DM Type II | DM TIPE II Episode Hipoglikemia Krisis HT Leukositosis ? | DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum | DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses (POD 2)",
           "exclusionCategory": "DM_NON_CKD",
           "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
           "exclusionCategoryColor": "#f59e0b"
@@ -25330,7 +25330,7 @@
           "isRealPatient": true,
           "denominatorStatus": "INCLUDED",
           "inclusionReason": "Inklusi: Diagnosa sesuai Clinical Pathway HIV/AIDS (ICD-10 B20)",
-          "diagnosisSpreadsheet": "anemia TB kelenjar on OAT B20 | ODHIV ACD | ODHIV ACD+",
+          "diagnosisSpreadsheet": "anemia TB kelenjar on OAT B20 | ODHIV ACD",
           "compliance": {
             "totalWajibScheduled": 47,
             "totalTerlaksana": 47,
