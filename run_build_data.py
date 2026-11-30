@@ -848,6 +848,100 @@ def parse_day_sheet(z, target_file, shared_strings, xf_to_color, iso_date):
         "antrean": antrean_dict
     }
 
+def parse_sheet_iso_date(sheet_name, combined_txt=""):
+    """
+    Parse tanggal ISO (YYYY-MM-DD) secara fleksibel dari nama tab sheet (prioritas utama)
+    dengan fallback ke teks baris 1-3 sheet.
+    Mendukung berbagai format penulisan tab oleh perawat:
+    - 8 digit: 'RABU 04112026', 'SABTU 28112026'
+    - 7 digit: 'SELASA 3112026'
+    - Berjarak/pemisah: 'JUMAT 27 112026', 'JUMAT 27 11 2026', '27-11-2026', '27/11/26'
+    - 6 digit (tahun 2 digit): 'MINGGU 291126', 'SENIN 301126'
+    - 5 digit (tahun 2 digit): 'SELASA 11226'
+    - ISO: '2026-11-30'
+    - Nama bulan Indonesia: '30 NOV 2026', '1 DESEMBER 26'
+    """
+    def _validate(y, mth, d):
+        if y < 100:
+            y += 2000
+        if not (2020 <= y <= 2035 and 1 <= mth <= 12 and 1 <= d <= 31):
+            return None
+        try:
+            datetime(y, mth, d)
+            return f"{y:04d}-{mth:02d}-{d:02d}"
+        except ValueError:
+            return None
+
+    name = str(sheet_name or "").strip()
+
+    # 1. Format ISO YYYY-MM-DD di nama tab
+    m_iso = re.search(r'\b(20\d{2})[/\-.](\d{1,2})[/\-.](\d{1,2})\b', name)
+    if m_iso:
+        res = _validate(int(m_iso.group(1)), int(m_iso.group(2)), int(m_iso.group(3)))
+        if res:
+            return res
+
+    # 2. Format nama bulan Indonesia di nama tab (mis. '30 NOV 2026', '1 DES 26')
+    month_map = {
+        'JAN': 1, 'JANUARI': 1, 'FEB': 2, 'FEBRUARI': 2, 'MAR': 3, 'MARET': 3,
+        'APR': 4, 'APRIL': 4, 'MEI': 5, 'MAY': 5, 'JUN': 6, 'JUNI': 6,
+        'JUL': 7, 'JULI': 7, 'AGU': 8, 'AGUS': 8, 'AGUSTUS': 8, 'AUG': 8,
+        'SEP': 9, 'SEPT': 9, 'SEPTEMBER': 9, 'OKT': 10, 'OKTOBER': 10, 'OCT': 10,
+        'NOV': 11, 'NOVEMBER': 11, 'DES': 12, 'DESEMBER': 12, 'DEC': 12,
+    }
+    m_mon = re.search(r'\b(\d{1,2})\s+([A-Za-z]{3,9})\s+(20\d{2}|\d{2})\b', name)
+    if m_mon and m_mon.group(2).upper() in month_map:
+        res = _validate(int(m_mon.group(3)), month_map[m_mon.group(2).upper()], int(m_mon.group(1)))
+        if res:
+            return res
+
+    # 3. Format dengan pemisah (spasi, /, -, .) & tahun 4 digit (mis. 'JUMAT 27 112026', '27 11 2026', '27/11/2026')
+    m_sep4 = re.search(r'\b(\d{1,2})[\s/\-.]+(\d{1,2})[\s/\-.]*(20\d{2})\b', name)
+    if m_sep4:
+        res = _validate(int(m_sep4.group(3)), int(m_sep4.group(2)), int(m_sep4.group(1)))
+        if res:
+            return res
+
+    # 4. Format rapat 7-8 digit dengan tahun 4 digit (mis. '3112026', '04112026', '28112026')
+    m_compact4 = re.search(r'\b(\d{1,2})(\d{2})(20\d{2})\b', name)
+    if m_compact4:
+        res = _validate(int(m_compact4.group(3)), int(m_compact4.group(2)), int(m_compact4.group(1)))
+        if res:
+            return res
+
+    # 5. Format dengan pemisah & tahun 2 digit (mis. '29 11 26', '29-11-26', '29/11/26')
+    m_sep2 = re.search(r'\b(\d{1,2})[\s/\-.]+(\d{1,2})[\s/\-.]+(\d{2})\b', name)
+    if m_sep2:
+        res = _validate(int(m_sep2.group(3)), int(m_sep2.group(2)), int(m_sep2.group(1)))
+        if res:
+            return res
+
+    # 6. Format rapat 5-6 digit dengan tahun 2 digit (mis. '291126', '301126', '11226')
+    m_compact2 = re.search(r'\b(\d{5,6})\b', name)
+    if m_compact2:
+        digits = m_compact2.group(1)
+        y = int(digits[-2:])
+        dm = digits[:-2]
+        if len(dm) == 4:
+            res = _validate(y, int(dm[2:4]), int(dm[0:2]))
+            if res:
+                return res
+        elif len(dm) == 3:
+            res = _validate(y, int(dm[1:3]), int(dm[0:1])) or _validate(y, int(dm[2:3]), int(dm[0:2]))
+            if res:
+                return res
+
+    # 7. Fallback ke teks baris 1-3 sheet (mendukung tahun 4 digit maupun 2 digit)
+    if combined_txt:
+        m_cell = re.search(r'\b(\d{1,2})[/\-.](\d{1,2})[/\-.](20\d{2}|\d{2})\b', combined_txt)
+        if m_cell:
+            res = _validate(int(m_cell.group(3)), int(m_cell.group(2)), int(m_cell.group(1)))
+            if res:
+                return res
+
+    return None
+
+
 def build_data(download=False):
     if download:
         print(f"[INFO] Downloading latest spreadsheet from Google Sheets...")
@@ -893,21 +987,19 @@ def build_data(download=False):
                         texts.append(str(val))
             combined_txt = ' '.join(texts)
             # Prioritaskan nama tab sheet karena cell A2 seringkali copy-paste dari hari sebelumnya
-            m_tab = re.search(r'(\d{1,2})(\d{2})(202\d)', name)
-            iso_d = None
-            if m_tab:
-                d, mth, y = int(m_tab.group(1)), int(m_tab.group(2)), int(m_tab.group(3))
-                iso_d = f"{y:04d}-{mth:02d}-{d:02d}"
-            else:
-                m = re.search(r'(\d{1,2})[/\-.](\d{1,2})[/\-.](\d{4})', combined_txt)
-                if m:
-                    d, mth, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
-                    iso_d = f"{y:04d}-{mth:02d}-{d:02d}"
-
+            iso_d = parse_sheet_iso_date(name, combined_txt)
             if iso_d:
                 day_sheets.append((iso_d, name, target))
+            else:
+                print(f"[WARN] Tab sheet '{name}' tidak dikenali tanggalnya, dilewati.")
 
-    day_sheets.sort(key=lambda x: x[0])
+    # Deduplikasi jika ada 2 tab bertanggal sama (ambil yang paling akhir)
+    dedup_map = {}
+    for iso_d, name, target in day_sheets:
+        if iso_d in dedup_map:
+            print(f"[WARN] Duplikasi tanggal {iso_d}: tab '{dedup_map[iso_d][1]}' ditimpa oleh '{name}'")
+        dedup_map[iso_d] = (iso_d, name, target)
+    day_sheets = sorted(dedup_map.values(), key=lambda x: x[0])
     print(f"[INFO] Found {len(day_sheets)} day sheet(s): {[s[0] for s in day_sheets]}")
 
     recent_days = {}

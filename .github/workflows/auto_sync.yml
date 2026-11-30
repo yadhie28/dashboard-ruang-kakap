@@ -1,11 +1,14 @@
 name: Auto Sync Spreadsheet & Sensus WhatsApp Kakap
 
 on:
-  # Jadwal Pengiriman Laporan Sensus WA Ruang Kakap 3x Sehari (WIB = UTC+7):
-  # - Shift Pagi  : Target 07.00 WIB (00:00 UTC) -> Cadangan cron: 23:45, 00:00, 00:15, 00:30 UTC
-  # - Shift Sore  : Target 14.00 WIB (07:00 UTC) -> Cadangan cron: 06:45, 07:00, 07:15, 07:30 UTC
-  # - Shift Malam : Target 20.00 WIB (13:00 UTC) -> Cadangan cron: 12:45, 13:00, 13:15, 13:30 UTC
+  # Jadwal Auto-Sync Data Web & Sensus WA Ruang Kakap (WIB = UTC+7):
+  # - Auto-Sync Web : Setiap jam di menit off-peak (:17) agar tidak antre di jam sibuk GitHub Actions
+  # - Shift Pagi    : Target 07.00 WIB (00:00 UTC) -> 23:45, 00:00, 00:15, 00:30 UTC
+  # - Shift Sore    : Target 14.00 WIB (07:00 UTC) -> 06:45, 07:00, 07:15, 07:30 UTC
+  # - Shift Malam   : Target 20.00 WIB (13:00 UTC) -> 12:45, 13:00, 13:15, 13:30 UTC
+  # (Pengiriman WA tetap aman 3x/hari karena dilindungi dedup guard shift_sent_wa.json)
   schedule:
+    - cron: '17 * * * *'
     - cron: '45 23,6,12 * * *'
     - cron: '0,15,30 0,7,13 * * *'
   workflow_dispatch:
@@ -94,4 +97,5 @@ jobs:
           git config --local user.name "GitHub Action Auto-Sync"
           git add dashboard_data.json hospital_indicators.json shift_sent_wa.json clinical_pathways.json cp_master_templates.json
           git commit -m "chore(auto-sync): update daily census & WA dispatch Ruang Kakap [skip ci]" || echo "No changes to commit"
+          git pull --rebase origin main || true
           git push || echo "Push skipped"
