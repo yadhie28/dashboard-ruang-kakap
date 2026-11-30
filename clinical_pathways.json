@@ -39,12 +39,12 @@
         "2026-11-29",
         "2026-11-30"
       ],
-      "totalObservations": 1058,
+      "totalObservations": 1059,
       "observationsIncludedCount": 113,
-      "observationsExcludedCount": 945,
-      "totalUniquePatients": 195,
+      "observationsExcludedCount": 946,
+      "totalUniquePatients": 196,
       "uniqueIncludedCount": 16,
-      "uniqueExcludedCount": 179,
+      "uniqueExcludedCount": 180,
       "uniqueCoveragePct": 8.2,
       "perCpSummary": {
         "CP-MAMMAE-001": {
@@ -62,7 +62,7 @@
           "kodeIcd10": "E11.22",
           "uniqueCount": 13,
           "pctOfIncluded": 81.2,
-          "pctOfTotal": 6.7,
+          "pctOfTotal": 6.6,
           "patients": [
             {
               "mrNo": "0030****",
@@ -375,7 +375,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 109,
+          "count": 110,
           "patients": [
             {
               "mrNo": "0026****",
@@ -1835,6 +1835,15 @@
             },
             {
               "mrNo": "0030****",
+              "name": "Tn. J*** S*** 0***",
+              "bed": "1.4",
+              "datesSeen": [
+                "2026-11-30"
+              ],
+              "diagnosis": "abdominal pain ec susp ISK hipokalemi"
+            },
+            {
+              "mrNo": "0030****",
               "name": "Ny. Y*** D*** G***",
               "bed": "5.4",
               "datesSeen": [
@@ -1843,7 +1852,7 @@
               "diagnosis": "Vomitus profuse dengan dehidrasi berat Hipokalemia berat Hipoalbumin"
             }
           ],
-          "pct": 60.9
+          "pct": 61.1
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -2499,7 +2508,7 @@
               "diagnosis": "syok hipovolumik dd syok sepsis AKI dd CKD hiponatremia ca rectosigmoid"
             }
           ],
-          "pct": 28.5
+          "pct": 28.3
         },
         "STROKE_SEQUELE_LAMA": {
           "category": "STROKE_SEQUELE_LAMA",
@@ -2764,7 +2773,7 @@
               "diagnosis": "DM tipe 2"
             }
           ],
-          "pct": 10.1
+          "pct": 10.0
         }
       },
       "dailyBreakdown": [
@@ -2959,10 +2968,10 @@
         },
         {
           "date": "2026-11-30",
-          "total": 33,
+          "total": 34,
           "included": 3,
-          "excluded": 30,
-          "coveragePct": 9.1
+          "excluded": 31,
+          "coveragePct": 8.8
         }
       ],
       "uniquePatientsList": [
@@ -9016,6 +9025,32 @@
           "diagnosisSpreadsheet": "susp KAD dd HHS anemia bacterial infection AKI dd CKD"
         },
         {
+          "key": "00309263",
+          "mrNo": "-",
+          "name": "Tn. J*** S*** 0***",
+          "bedLatest": "1.4",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "2026-11-30",
+          "datesSeen": [
+            "2026-11-30"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "abdominal pain ec susp ISK hipokalemi"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "45 th",
+          "diagnosisSpreadsheet": "abdominal pain ec susp ISK hipokalemi",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "00309258",
           "mrNo": "-",
           "name": "Ny. Y*** D*** G***",
@@ -15095,6 +15130,32 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "00309263",
+          "mrNo": "-",
+          "name": "Tn. J*** S*** 0***",
+          "bedLatest": "1.4",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "2026-11-30",
+          "datesSeen": [
+            "2026-11-30"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "abdominal pain ec susp ISK hipokalemi"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "45 th",
+          "diagnosisSpreadsheet": "abdominal pain ec susp ISK hipokalemi",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "00309258",
           "mrNo": "-",
           "name": "Ny. Y*** D*** G***",
@@ -15123,10 +15184,10 @@
       ]
     },
     "today": {
-      "totalInpatients": 33,
+      "totalInpatients": 34,
       "denominatorIncluded": 3,
-      "totalExcluded": 30,
-      "wardCoveragePct": 9.1,
+      "totalExcluded": 31,
+      "wardCoveragePct": 8.8,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 3,
@@ -15209,6 +15270,20 @@
           "gender": "L",
           "age": "",
           "admissionDate": "23/11/2026",
+          "date": "2026-11-30",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
+          "bed": "1.4",
+          "name": "Tn. J*** S*** 0***",
+          "mrNo": "0030****",
+          "diagnosis": "abdominal pain ec susp ISK hipokalemi",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "los": 1,
+          "gender": "L",
+          "age": "45 th",
+          "admissionDate": "2026-11-30",
           "date": "2026-11-30",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -15595,7 +15670,7 @@
           "bed": "ISOLASI",
           "name": "Ny. T*** S*** L***",
           "mrNo": "0030****",
-          "diagnosis": "Pansitopenia Kardiomegali Skoliosis Bronkitis leukopenia",
+          "diagnosis": "Pansitopenia Kardiomegali Skoliosis Bronkitis",
           "doctor": "dr. Harry Andhika, Sp.PD",
           "los": 12,
           "gender": "P",
@@ -15608,9 +15683,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 1058,
+      "totalRecords": 1059,
       "uniqueIncludedCount": 16,
-      "totalExcludedRecords": 945,
+      "totalExcludedRecords": 946,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 13,
@@ -21671,6 +21746,32 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "00309263",
+          "mrNo": "-",
+          "name": "Tn. J*** S*** 0***",
+          "bedLatest": "1.4",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "2026-11-30",
+          "datesSeen": [
+            "2026-11-30"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "abdominal pain ec susp ISK hipokalemi"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "45 th",
+          "diagnosisSpreadsheet": "abdominal pain ec susp ISK hipokalemi",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "00309258",
           "mrNo": "-",
           "name": "Ny. Y*** D*** G***",
@@ -27081,8 +27182,8 @@
         "Sheet 2026-11-29",
         "Sheet 2026-11-30"
       ],
-      "totalUniqueInpatients": 195,
-      "totalObservations": 1058
+      "totalUniqueInpatients": 196,
+      "totalObservations": 1059
     },
     "realSummary": {
       "denominator": 16,
@@ -29420,7 +29521,7 @@
         "date": "2026-11-30",
         "sheetTab": "Tab 2026-11-30",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 198,
+        "totalInpatients": 199,
         "denominator": 16,
         "nominator": 0,
         "complianceRatePct": null,
