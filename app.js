@@ -123,6 +123,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initSyncSchedule();
   initWhatsAppCensus();
   initClinicalPathwayModule();
+  if (window.KakapTasks && typeof window.KakapTasks.init === 'function') {
+    window.KakapTasks.init();
+  }
   loadData();
 });
 
@@ -291,6 +294,9 @@ function updateRoleUI() {
   }
   if (window.KakapCPPT && typeof window.KakapCPPT.renderPatientDropdown === 'function') {
     window.KakapCPPT.renderPatientDropdown();
+  }
+  if (window.KakapTasks && typeof window.KakapTasks.refreshAllViews === 'function') {
+    window.KakapTasks.refreshAllViews();
   }
 }
 
@@ -650,6 +656,12 @@ function setupEventListeners() {
         window.KakapCPPT.renderExaminerDropdown();
         window.KakapCPPT.renderTemplateDropdown();
       }
+      if (targetId === 'tabTugasPasien' && window.KakapTasks) {
+        window.KakapTasks.renderMainTasksTab();
+      }
+      if (targetId === 'tabHandover' && window.KakapTasks) {
+        window.KakapTasks.renderHandoverPanel();
+      }
     });
   });
 
@@ -942,6 +954,9 @@ function updateDashboard() {
   if (window.KakapCPPT) {
     window.KakapCPPT.renderPatientDropdown();
     window.KakapCPPT.renderExaminerDropdown();
+  }
+  if (window.KakapTasks && typeof window.KakapTasks.refreshAllViews === 'function') {
+    window.KakapTasks.refreshAllViews();
   }
 }
 
@@ -1470,6 +1485,7 @@ function createBedCard(pt, roomDef) {
         <span class="bed-number-badge">BED ${pt.bed}</span>
         ${genderBadge}
         ${pt.ews && pt.ews.score > 0 ? `<span class="ews-badge ews-${pt.ews.level}" title="Skor NEWS2/EWS: ${pt.ews.score} (${pt.ews.level.toUpperCase()})">EWS ${pt.ews.score}</span>` : ''}
+        ${window.KakapTasks ? window.KakapTasks.renderBedBadgeHtml(pt) : ''}
       </div>
       <div class="bed-header-right">
         ${pt.isDischargedToday ? '<span class="status-chip chip-success" style="font-size:0.68rem; padding:0.18rem 0.5rem; font-weight:800; letter-spacing:0.02em;">PULANG</span>' : ''}
@@ -2294,6 +2310,9 @@ function openPatientModal(pt) {
     };
   }
 
+  if (window.KakapTasks && typeof window.KakapTasks.renderPatientModalPanel === 'function') {
+    window.KakapTasks.renderPatientModalPanel(pt);
+  }
   modal.style.display = 'flex';
 }
 
@@ -2309,6 +2328,9 @@ function copyPatientSbar() {
   if (!pt) return;
 
   const currentNotes = (pt.notes && pt.notes[state.activeShift]) || pt.notes.pagi || '-';
+  const prRecText = (window.KakapTasks && typeof window.KakapTasks.getSbarRecommendationText === 'function')
+    ? window.KakapTasks.getSbarRecommendationText(pt)
+    : '';
   const text = `=== SBAR OPERAN JAGA RAWAT INAP ===
 RUANG: ${pt.room} • BED: ${pt.bed}
 TANGGAL: ${formatIndonesianDate(state.currentDate)}
@@ -2326,7 +2348,7 @@ Kategori: ${pt.category}
 
 [A - ASSESSMENT & R - RECOMMENDATION]
 Catatan Operan (${state.activeShift.toUpperCase()}):
-${currentNotes}
+${currentNotes}${prRecText}
 ===================================`;
 
   navigator.clipboard.writeText(text).then(() => {
@@ -2365,6 +2387,10 @@ TOTAL PASIEN: ${patients.length} Orang
     text += `Catatan ${shiftName}:\n${note}\n`;
     text += `-----------------------------------------------------\n\n`;
   });
+
+  if (window.KakapTasks && typeof window.KakapTasks.getHandoverSummaryText === 'function') {
+    text += window.KakapTasks.getHandoverSummaryText();
+  }
 
   navigator.clipboard.writeText(text).then(() => {
     showToast(`Seluruh catatan ${shiftName} berhasil disalin!`, 'success');
@@ -5861,9 +5887,13 @@ Semoga sehat selalu 😊`;
 function updateWhatsAppPreview(shiftKey) {
   KAKAP_WA_CONFIG.activeShift = shiftKey;
   const data = computeClientSideKakapCensus(shiftKey);
+  const prWaSummary = (window.KakapTasks && typeof window.KakapTasks.getWhatsAppSummaryLines === 'function')
+    ? window.KakapTasks.getWhatsAppSummaryLines()
+    : '';
+  const finalWaMessage = data.message + prWaSummary;
   const preview = document.getElementById('waMessagePreview');
   if (preview) {
-    preview.value = data.message;
+    preview.value = finalWaMessage;
   }
 
   const dateBadge = document.getElementById('waCurrentDateBadge');
@@ -5873,7 +5903,7 @@ function updateWhatsAppPreview(shiftKey) {
 
   const directLink = document.getElementById('btnWaOpenDirect');
   if (directLink) {
-    directLink.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(data.message)}`;
+    directLink.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(finalWaMessage)}`;
   }
 
   // Update button active state
