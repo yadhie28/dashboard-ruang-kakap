@@ -633,6 +633,18 @@ def compute_kakap_census(target_date=None, shift="auto", custom_now=None):
         except Exception:
             pr_summary_block = ""
 
+    # Fallback langsung dari ringkasan Google Sheets di dashboard_data.json (HANYA angka & bed, tanpa nama/isi)
+    if not pr_summary_block:
+        pr_meta = (db_data.get("metadata") or {}).get("prSummary")
+        if isinstance(pr_meta, dict) and pr_meta.get("totalOpen", 0) > 0:
+            b1 = ", ".join(pr_meta.get("bedsTim1") or [])
+            b2 = ", ".join(pr_meta.get("bedsTim2") or [])
+            pr_summary_block = (
+                "\n📋 Tugas belum selesai (Google Sheets):\n"
+                f"• Tim I : {pr_meta.get('tim1Count', 0)}" + (f" [Bed {b1}]" if b1 else "") + "\n"
+                f"• Tim II: {pr_meta.get('tim2Count', 0)}" + (f" [Bed {b2}]" if b2 else "") + "\n"
+            )
+
     # Susun Pesan WhatsApp Resmi Baku
     message = (
         "RUANG KAKAP\n"

@@ -529,10 +529,127 @@
     return Array.from(set).sort((a, b) => a.localeCompare(b, 'id'));
   }
 
+  // =========================================================================
+  // EKSTRAKSI OTOMATIS TUGAS & PR DARI CATATAN SHIFT GOOGLE SPREADSHEET
+  // =========================================================================
+  const SS_ACTION_RULES = [
+    { type: 'Rencana pulang', rx: /\b(ACC\s+PULANG|ACC\s+BLPL|ACC\s+KRS|RENCANA\s+PULANG|PULANG\s+HARI\s+INI|RESUME|SURAT\s+KONTROL|OBAT\s+PULANG|EDUKASI\s+PULANG)\b/i },
+    { type: 'Konsul', rx: /\b(KONSUL|RABER|RAWAT\s+BERSAMA|JAWABAN\s+KONSUL)\b/i },
+    { type: 'Pemeriksaan penunjang', rx: /\b(CEK\s+LAB|LAB\s+ULANG|CEK\s+HB|CEK\s+GDS|CEK\s+DL|CEK\s+DR|CEK\s+ELEKTROLIT|CEK\s+UR|CEK\s+CR|CEK\s+ALBUMIN|CEK\s+KULTUR|CEK\s+AGD|EKG|FOTO\s+THORAX|RO\s+THORAX|CT\s*SCAN|USG|ECHO|MRI|ENDOSKOPI)\b/i },
+    { type: 'Tindakan keperawatan', rx: /\b(JADWAL\s+HD|RENCANA\s+HD|PRO\s+HD|HD\s+BESOK|HD\s+HARI\s+INI|HD\s+CITO|PERSIAPAN\s+HD|PASANG\s+CDL|TRANSFUSI|PRC|CROSSMATCH|ORDER\s+DARAH|MINTA\s+DARAH|OPERASI|PRO\s+OP|DEBRIDEMENT|BIOPSI|PUNGSI|WSD|PASANG\s+NGT|PASANG\s+DC|AFF\s+INFUS|AFF\s+DC|RAWAT\s+LUKA|GANTI\s+BALUTAN|BALANCE\s+CAIRAN)\b/i },
+    { type: 'Instruksi DPJP', rx: /\b(PR\b|RENCANA|RENC\.?|PLAN\b|ADVIS|ADVICE|INSTRUKSI|PRO\s+|ANTRI|TUNGGU|MENUNGGU|FOLLOW\s*UP|KOREKSI\s+)\b/i },
+    { type: 'Administrasi/jaminan', rx: /\b(BPJS|SEP\b|JAMINAN|SURAT\s+RUJUKAN|KRONOLOGIS)\b/i }
+  ];
+  const SS_DONE_SKIP = /\b(SUDAH\s+SELESAI|SUDAH\s+PULANG|SUDAH\s+DILAKUKAN|SUDAH\s+KELUAR|SUDAH\s+PINDAH|MENINGGAL)\b/i;
+  const SS_URGENT_RX = /\b(CITO|SEGERA|URGENT|DARURAT|HARI\s+INI|SEKARANG)\b/i;
+
+  function simpleHash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(36).toUpperCase();
+  }
+
+  function getSpreadsheetPrSummaryMeta() {
+    const d = window.state && window.state.data;
+    return (d && d.metadata && d.metadata.prSummary) ? d.metadata.prSummary : null;
+  }
+
+  function extractSpreadsheetTasks() {
+    // Hanya diekstrak saat Mode Klinis terbuka (catatan shift sudah didekripsi dari clinicalVault)
+    if (!isClinicalUnlocked()) return [];
+    const d = window.state && window.state.data;
+    if (!d) return [];
+    const latestDate = (d.metadata && d.metadata.latestDate) || getWibDateStr();
+    const patients = getActivePatients();
+    const { dueIso, dueLabel } = computeDueFromPreset('shift_ini');
+    const createdAtIso = (d.metadata && d.metadata.lastUpdatedIso) || toWibIso(getWibNow());
+    const extracted = [];
+
+    patients.forEach(p => {
+      const normMr = normalizeMr(p.mrNo);
+      if (!normMr) return;
+      const notesObj = p.notes || {};
+      const wing = (p.wing && /2|II/i.test(p.wing)) || (p.room && /KAKAP\s*(6|7|8|9|10)\b/i.test(p.room)) ? 'Tim II' : 'Tim I';
+      const seen = new Set();
+
+      const shiftsOrder = [
+        { key: 'malam', label: 'Shift Malam' },
+        { key: 'sore', label: 'Shift Sore' },
+        { key: 'pagi', label: 'Shift Pagi' }
+      ];
+
+      shiftsOrder.forEach(sh => {
+        const raw = String(notesObj[sh.key] || '');
+        if (!raw.trim()) return;
+        raw.split(/[\n;]+/).forEach(line => {
+          const clean = line.replace(/^[\s\-\*\•\d\.\)]+/, '').trim();
+          if (clean.length < 4 || SS_DONE_SKIP.test(clean)) return;
+          for (const rule of SS_ACTION_RULES) {
+            if (rule.rx.test(clean)) {
+              const dedupKey = clean.toLowerCase().replace(/\s+/g, ' ').slice(0, 60);
+              if (!seen.has(dedupKey)) {
+                seen.add(dedupKey);
+                const title = clean.length > 140 ? clean.slice(0, 137) + '...' : clean;
+                const id = `SS-${normMr}-${latestDate.replace(/-/g, '')}-${simpleHash(dedupKey)}`;
+                extracted.push({
+                  id,
+                  mrNo: String(p.mrNo || '').trim(),
+                  bed: String(p.bed || '-').trim(),
+                  wing,
+                  title,
+                  type: rule.type,
+                  priority: SS_URGENT_RX.test(clean) ? 'Segera' : 'Hari ini',
+                  dueIso,
+                  dueLabel,
+                  assignee: 'Perawat jaga shift itu',
+                  dpjp: rule.type === 'Instruksi DPJP' ? String(p.doctorPrimary || '').trim() : '',
+                  isVerbalOrder: false,
+                  tbakConfirmed: false,
+                  repeatRule: 'none',
+                  repeatUntil: '',
+                  notes: '',
+                  status: 'Belum',
+                  cancelReason: '',
+                  createdBy: `Google Sheets (${sh.label})`,
+                  createdAt: createdAtIso,
+                  completedBy: '',
+                  completedAt: '',
+                  updatedAt: createdAtIso,
+                  source: 'spreadsheet',
+                  sourceShift: sh.label
+                });
+              }
+              break;
+            }
+          }
+        });
+      });
+    });
+
+    return extracted;
+  }
+
   // Enrich tugas dengan lokasi bed terbaru pasien (ikut pindah bed jika No. RM sama)
-  // dan deteksi pasien sudah keluar
+  // menggabungkan tugas otomatis dari Google Sheets + tugas manual/override status
   function getEnrichedTasks() {
-    const tasks = loadTasks();
+    const manualTasks = loadTasks();
+    const ssTasks = extractSpreadsheetTasks();
+
+    // Gabungkan: jika tugas spreadsheet sudah pernah di-override (Selesai/Dibatalkan/Diubah), pakai versi tersimpan
+    const byId = {};
+    ssTasks.forEach(st => { byId[st.id] = st; });
+    manualTasks.forEach(mt => {
+      if (byId[mt.id]) {
+        byId[mt.id] = { ...byId[mt.id], ...mt, source: 'spreadsheet', sourceShift: byId[mt.id].sourceShift };
+      } else {
+        byId[mt.id] = mt;
+      }
+    });
+    const tasks = Object.values(byId);
+
     const activeMap = getActivePatientByMrMap();
     const hasPatientData = Object.keys(activeMap).length > 0;
     const nowMs = getNowMs();
@@ -738,10 +855,20 @@
   function completeTask(taskId) {
     if (!requireClinicalPin('Menyelesaikan tugas memerlukan Mode Klinis (PIN).')) return;
     const tasks = loadTasks();
-    const idx = tasks.findIndex(t => t.id === taskId);
-    if (idx < 0) return;
+    let idx = tasks.findIndex(t => t.id === taskId);
+    let prevTask = null;
 
-    const prevTask = { ...tasks[idx] };
+    if (idx >= 0) {
+      prevTask = { ...tasks[idx] };
+    } else {
+      // Tugas berasal otomatis dari Google Sheets -> simpan override status ke daftar lokal/sync
+      const ssTask = extractSpreadsheetTasks().find(t => t.id === taskId);
+      if (!ssTask) return;
+      prevTask = { ...ssTask };
+      tasks.unshift(prevTask);
+      idx = 0;
+    }
+
     const nowIso = toWibIso(getWibNow());
     const actor = localStorage.getItem(KEY_LAST_CREATOR) || 'Perawat jaga';
 
@@ -805,8 +932,13 @@
     }
 
     const tasks = loadTasks();
-    const idx = tasks.findIndex(t => t.id === taskId);
-    if (idx < 0) return;
+    let idx = tasks.findIndex(t => t.id === taskId);
+    if (idx < 0) {
+      const ssTask = extractSpreadsheetTasks().find(t => t.id === taskId);
+      if (!ssTask) return;
+      tasks.unshift({ ...ssTask });
+      idx = 0;
+    }
 
     const nowIso = toWibIso(getWibNow());
     const actor = localStorage.getItem(KEY_LAST_CREATOR) || 'Perawat jaga';
@@ -912,9 +1044,11 @@
     const overdue = openTasks.filter(t => t.isOverdue);
     const dueSoon = openTasks.filter(t => t.isDueSoon);
     const due30 = openTasks.filter(t => t.isDue30Min);
+    const ssMeta = getSpreadsheetPrSummaryMeta();
+    const navOpenCount = (!isClinicalUnlocked() && ssMeta && openTasks.length === 0) ? (ssMeta.totalOpen || 0) : openTasks.length;
 
     renderGlobalReminderBanner(overdue.length, dueSoon.length);
-    updateNavBadge(openTasks.length, overdue.length);
+    updateNavBadge(navOpenCount, overdue.length);
 
     // Pemicu pengingat saat dashboard terbuka (tanpa nama pasien)
     let triggered = false;
@@ -1059,6 +1193,8 @@
     const doneTodayCount = all.filter(t => t.status === 'Selesai' && String(t.completedAt || '').startsWith(todayIso)).length;
 
     const unlocked = isClinicalUnlocked();
+    const ssMeta = getSpreadsheetPrSummaryMeta();
+    const displayOpenCount = (!unlocked && ssMeta && activeOpen.length === 0) ? (ssMeta.totalOpen || 0) : activeOpen.length;
 
     // Header + Ringkasan Angka (selalu boleh terlihat)
     let html = `
@@ -1066,7 +1202,7 @@
         <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
           <div>
             <h2 style="margin:0;font-size:1.25rem;">📋 Tugas &amp; PR Pasien Ruang Kakap</h2>
-            <p style="margin:4px 0 0 0;font-size:0.82rem;color:var(--text-muted);">Pengingat tugas, instruksi DPJP, dan PR operan jaga per No. RM (tanpa nama pasien &bull; zona waktu WIB).</p>
+            <p style="margin:4px 0 0 0;font-size:0.82rem;color:var(--text-muted);">Ditarik otomatis dari catatan shift Google Sheets <strong>Laporan_Kakap Nov_2026</strong> + tugas tambahan perawat (per No. RM, tanpa nama pasien &bull; zona waktu WIB).</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <button type="button" class="btn btn-primary" style="min-height:42px;font-weight:700;" onclick="KakapTasks.openQuickAddModal()">+ Tambah Tugas</button>
@@ -1078,7 +1214,7 @@
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:14px;">
           <div style="background:var(--bg-surface);border:1px solid var(--border-color);border-radius:10px;padding:10px 12px;">
             <div style="font-size:0.75rem;color:var(--text-muted);font-weight:600;">BELUM SELESAI</div>
-            <div style="font-size:1.6rem;font-weight:800;color:#0284c7;">${activeOpen.length}</div>
+            <div style="font-size:1.6rem;font-weight:800;color:#0284c7;">${displayOpenCount}</div>
           </div>
           <div style="background:${overdueCount > 0 ? '#fef2f2' : 'var(--bg-surface)'};border:1px solid ${overdueCount > 0 ? '#ef4444' : 'var(--border-color)'};border-radius:10px;padding:10px 12px;">
             <div style="font-size:0.75rem;color:${overdueCount > 0 ? '#991b1b' : 'var(--text-muted)'};font-weight:700;">⚠️ TERLAMBAT</div>
@@ -1257,6 +1393,7 @@
             ${t.movedBed ? `<span style="font-size:0.7rem;background:#e0e7ff;color:#3730a3;padding:2px 6px;border-radius:4px;">↪ Pindah dari Bed ${esc(t.bed)}</span>` : ''}
             ${prioBadge}
             ${statusBadge}
+            ${t.source === 'spreadsheet' ? `<span style="background:#ecfdf5;color:#047857;padding:2px 7px;border-radius:999px;font-size:0.7rem;font-weight:700;">📊 Google Sheets${t.sourceShift ? ' • ' + esc(t.sourceShift) : ''}</span>` : '<span style="background:#f1f5f9;color:#475569;padding:2px 7px;border-radius:999px;font-size:0.7rem;font-weight:600;">✏️ Manual</span>'}
             ${t.pendingSync ? '<span style="background:#fef3c7;color:#92400e;padding:2px 7px;border-radius:999px;font-size:0.7rem;font-weight:700;">⏳ Menunggu terkirim</span>' : ''}
           </div>
           <span style="font-size:0.76rem;font-weight:700;color:${t.isOverdue ? '#dc2626' : 'var(--text-muted)'};">⏰ ${esc(formatDueShort(t.dueIso))}</span>
@@ -1706,19 +1843,22 @@
 
   // Lencana kecil pada Kartu Bed (saat Mode Klinis terkunci hanya angka & TERLAMBAT!)
   function renderBedBadgeHtml(pt) {
-    if (!pt || pt.isEmpty || !pt.mrNo) return '';
-    const open = getOpenTasksForMr(pt.mrNo);
+    if (!pt || pt.isEmpty) return '';
+    const open = pt.mrNo ? getOpenTasksForMr(pt.mrNo) : [];
+    const ssMeta = getSpreadsheetPrSummaryMeta();
+    const ssBedCount = (!isClinicalUnlocked() && ssMeta && ssMeta.byBed && pt.bed) ? (ssMeta.byBed[String(pt.bed).trim()] || 0) : 0;
+    const count = open.length > 0 ? open.length : ssBedCount;
     const overdue = open.filter(t => t.isOverdue).length;
-    const mrEsc = esc(pt.mrNo);
-    const bedEsc = esc(pt.bed);
+    const mrEsc = esc(pt.mrNo || '');
+    const bedEsc = esc(pt.bed || '');
 
-    if (open.length === 0) {
+    if (count === 0) {
       if (!isClinicalUnlocked()) return '';
       return `<button type="button" class="btn btn-xs" style="padding:2px 6px;font-size:0.68rem;border:1px dashed var(--border-color);background:transparent;color:var(--text-muted);" onclick="event.stopPropagation(); KakapTasks.openQuickAddModal({ mrNo: '${mrEsc}', bed: '${bedEsc}' })" title="Tambah Tugas/PR untuk pasien ini">+ PR</button>`;
     }
 
     const bg = overdue > 0 ? '#dc2626' : '#0284c7';
-    const label = overdue > 0 ? `⚠️ ${open.length} PR (TERLAMBAT)` : `📋 ${open.length} PR`;
+    const label = overdue > 0 ? `⚠️ ${count} PR (TERLAMBAT)` : `📋 ${count} PR`;
     return `<button type="button" style="border:none;border-radius:999px;padding:2px 8px;font-size:0.68rem;font-weight:800;background:${bg};color:#fff;cursor:pointer;" onclick="event.stopPropagation(); KakapTasks.openPatientTasksFromBed('${mrEsc}')" title="${overdue > 0 ? 'Ada tugas terlambat' : 'Tugas belum selesai'}">${label}</button>`;
   }
 
@@ -1839,6 +1979,17 @@
   // Ringkasan WA 3 shift: HANYA angka & nomor bed (TANPA nama pasien & TANPA isi tugas!)
   function getWhatsAppSummaryLines() {
     const open = getEnrichedTasks().filter(t => t.status === 'Belum' && !t.isPatientDischarged);
+    const ssMeta = getSpreadsheetPrSummaryMeta();
+
+    if (!isClinicalUnlocked() && open.length === 0 && ssMeta) {
+      const b1 = (ssMeta.bedsTim1 || []).join(', ');
+      const b2 = (ssMeta.bedsTim2 || []).join(', ');
+      let txt = `\n📋 *PR / Tugas Pasien Belum Selesai (Google Sheets):*\n`;
+      txt += `• Tim I : ${ssMeta.tim1Count || 0} (terlambat: 0)${b1 ? ` [Bed ${b1}]` : ''}\n`;
+      txt += `• Tim II: ${ssMeta.tim2Count || 0} (terlambat: 0)${b2 ? ` [Bed ${b2}]` : ''}`;
+      return txt;
+    }
+
     const t1 = open.filter(t => t.currentWing === 'Tim I');
     const t2 = open.filter(t => t.currentWing === 'Tim II');
     const t1Ov = t1.filter(t => t.isOverdue).length;
@@ -2007,3 +2158,4 @@
     _computeDueFromPreset: computeDueFromPreset
   };
 })(window);
+

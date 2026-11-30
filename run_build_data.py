@@ -1379,6 +1379,66 @@ def build_data(download=False):
         "monthly": [monthly_entry]
     }
 
+    # Ekstraksi ringkasan jumlah PR/Tugas per bed dari catatan shift Google Sheets hari terbaru
+    # HANYA menyimpan angka & nomor bed (TANPA nama pasien dan TANPA isi teks tugas) untuk keamanan UU PDP
+    pr_action_rules = [
+        ('Rencana pulang', r'\b(ACC\s+PULANG|ACC\s+BLPL|ACC\s+KRS|RENCANA\s+PULANG|PULANG\s+HARI\s+INI|RESUME|SURAT\s+KONTROL|OBAT\s+PULANG|EDUKASI\s+PULANG)\b'),
+        ('Konsul', r'\b(KONSUL|RABER|RAWAT\s+BERSAMA|JAWABAN\s+KONSUL)\b'),
+        ('Pemeriksaan penunjang', r'\b(CEK\s+LAB|LAB\s+ULANG|CEK\s+HB|CEK\s+GDS|CEK\s+DL|CEK\s+DR|CEK\s+ELEKTROLIT|CEK\s+UR|CEK\s+CR|CEK\s+ALBUMIN|CEK\s+KULTUR|CEK\s+AGD|EKG|FOTO\s+THORAX|RO\s+THORAX|CT\s*SCAN|USG|ECHO|MRI|ENDOSKOPI)\b'),
+        ('Tindakan keperawatan', r'\b(JADWAL\s+HD|RENCANA\s+HD|PRO\s+HD|HD\s+BESOK|HD\s+HARI\s+INI|HD\s+CITO|PERSIAPAN\s+HD|PASANG\s+CDL|TRANSFUSI|PRC|CROSSMATCH|ORDER\s+DARAH|MINTA\s+DARAH|OPERASI|PRO\s+OP|DEBRIDEMENT|BIOPSI|PUNGSI|WSD|PASANG\s+NGT|PASANG\s+DC|AFF\s+INFUS|AFF\s+DC|RAWAT\s+LUKA|GANTI\s+BALUTAN|BALANCE\s+CAIRAN)\b'),
+        ('Instruksi DPJP', r'\b(PR\b|RENCANA|RENC\.?|PLAN\b|ADVIS|ADVICE|INSTRUKSI|PRO\s+|ANTRI|TUNGGU|MENUNGGU|FOLLOW\s*UP|KOREKSI\s+)\b'),
+        ('Administrasi/jaminan', r'\b(BPJS|SEP\b|JAMINAN|SURAT\s+RUJUKAN|KRONOLOGIS)\b'),
+    ]
+    pr_done_skip = re.compile(r'\b(SUDAH\s+SELESAI|SUDAH\s+PULANG|SUDAH\s+DILAKUKAN|SUDAH\s+KELUAR|SUDAH\s+PINDAH|MENINGGAL)\b', re.I)
+    pr_by_bed = {}
+    pr_tim1 = 0
+    pr_tim2 = 0
+    pr_beds_t1 = []
+    pr_beds_t2 = []
+    if today_data:
+        for p in today_data.get("patients", []):
+            if p.get("isEmpty"):
+                continue
+            seen_lines = set()
+            p_cnt = 0
+            notes_obj = p.get("notes") or {}
+            for sh_k in ("malam", "sore", "pagi"):
+                raw_n = str(notes_obj.get(sh_k) or "")
+                for ln in re.split(r'[\n;]+', raw_n):
+                    cln = re.sub(r'^[\s\-\*\•\d\.\)]+', '', ln).strip()
+                    if len(cln) < 4 or pr_done_skip.search(cln):
+                        continue
+                    for _, rx in pr_action_rules:
+                        if re.search(rx, cln, re.I):
+                            dedup_k = re.sub(r'\s+', ' ', cln.lower())[:60]
+                            if dedup_k not in seen_lines:
+                                seen_lines.add(dedup_k)
+                                p_cnt += 1
+                            break
+            if p_cnt > 0:
+                b_str = str(p.get("bed") or "").strip()
+                if b_str:
+                    pr_by_bed[b_str] = p_cnt
+                is_t2 = bool(re.search(r'KAKAP\s*(6|7|8|9|10)\b', str(p.get("room") or ""), re.I))
+                if is_t2:
+                    pr_tim2 += p_cnt
+                    if b_str and b_str not in pr_beds_t2:
+                        pr_beds_t2.append(b_str)
+                else:
+                    pr_tim1 += p_cnt
+                    if b_str and b_str not in pr_beds_t1:
+                        pr_beds_t1.append(b_str)
+
+    pr_summary_meta = {
+        "date": latest_date,
+        "totalOpen": pr_tim1 + pr_tim2,
+        "tim1Count": pr_tim1,
+        "tim2Count": pr_tim2,
+        "bedsTim1": pr_beds_t1,
+        "bedsTim2": pr_beds_t2,
+        "byBed": pr_by_bed
+    }
+
     now_wib = datetime.now(WIB_TZ)
     months_id = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"]
     last_updated_wib = f"{now_wib.day} {months_id[now_wib.month - 1]} {now_wib.year} pukul {now_wib.strftime('%H:%M')} WIB"
@@ -1401,6 +1461,7 @@ def build_data(download=False):
             "dateRange": f"{all_dates[0]} s/d {all_dates[-1]}" if all_dates else "-",
             "spreadsheetUrl": SPREADSHEET_URL,
             "nurseList": nurse_list,
+            "prSummary": pr_summary_meta,
             "privacyEncrypted": True
         },
         "allDates": all_dates,
