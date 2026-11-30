@@ -42,10 +42,10 @@
       "totalObservations": 1060,
       "observationsIncludedCount": 113,
       "observationsExcludedCount": 947,
-      "totalUniquePatients": 198,
+      "totalUniquePatients": 201,
       "uniqueIncludedCount": 16,
-      "uniqueExcludedCount": 182,
-      "uniqueCoveragePct": 8.1,
+      "uniqueExcludedCount": 185,
+      "uniqueCoveragePct": 8.0,
       "perCpSummary": {
         "CP-MAMMAE-001": {
           "templateId": "CP-MAMMAE-001",
@@ -62,7 +62,7 @@
           "kodeIcd10": "E11.22",
           "uniqueCount": 13,
           "pctOfIncluded": 81.2,
-          "pctOfTotal": 6.6,
+          "pctOfTotal": 6.5,
           "patients": [
             {
               "mrNo": "0030****",
@@ -374,7 +374,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 112,
+          "count": 114,
           "patients": [
             {
               "mrNo": "0026****",
@@ -1431,10 +1431,9 @@
                 "2026-11-26",
                 "2026-11-27",
                 "2026-11-28",
-                "2026-11-29",
-                "2026-11-30"
+                "2026-11-29"
               ],
-              "diagnosis": "Typhoid fever? abdominal pain | Demam tifoid (TUBEX: 4) Abd pain ec susp app konstipasi | Demam tifoid (TUBEX: 4) Abd pain ec susp app Konstipasi | Demam tifoid (TUBEX: 4) Appendicitis | Demam tifoid (TUBEX: 4) Post op apendisitis infiltrat | Demam tifoid (TUBEX: 4) Post op apendisitis infiltrat (POD 5)"
+              "diagnosis": "Typhoid fever? abdominal pain | Demam tifoid (TUBEX: 4) Abd pain ec susp app konstipasi | Demam tifoid (TUBEX: 4) Abd pain ec susp app Konstipasi | Demam tifoid (TUBEX: 4) Appendicitis | Demam tifoid (TUBEX: 4) Post op apendisitis infiltrat"
             },
             {
               "mrNo": "0030****",
@@ -1738,8 +1737,7 @@
                 "2026-11-26",
                 "2026-11-27",
                 "2026-11-28",
-                "2026-11-29",
-                "2026-11-30"
+                "2026-11-29"
               ],
               "diagnosis": "Hipokalsemia Post Op Tiroidektomi HT | Hipokalemia Post Op Tiroidektomi HT"
             },
@@ -1843,6 +1841,15 @@
             },
             {
               "mrNo": "0030****",
+              "name": "Ny. S*** D*** I*** L***",
+              "bed": "3.1",
+              "datesSeen": [
+                "2026-11-30"
+              ],
+              "diagnosis": "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia"
+            },
+            {
+              "mrNo": "0030****",
               "name": "Ny. Y*** D*** G***",
               "bed": "5.4",
               "datesSeen": [
@@ -1860,6 +1867,15 @@
               "diagnosis": "susp sirosis hepatis obs jaundice hematemesis melena"
             },
             {
+              "mrNo": "0022****",
+              "name": "Sdr. A*** F*** M***",
+              "bed": "7.2",
+              "datesSeen": [
+                "2026-11-30"
+              ],
+              "diagnosis": "Dengue fever"
+            },
+            {
               "mrNo": "0029****",
               "name": "Tn. S***",
               "bed": "9.1",
@@ -1869,13 +1885,13 @@
               "diagnosis": "Dysphagia et Hipoglikemia CNF on radioterapi (26) Stomatisis oral"
             }
           ],
-          "pct": 61.5
+          "pct": 61.6
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
           "label": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "color": "#ef4444",
-          "count": 51,
+          "count": 52,
           "patients": [
             {
               "mrNo": "0030****",
@@ -2523,9 +2539,18 @@
                 "2026-11-30"
               ],
               "diagnosis": "syok hipovolumik dd syok sepsis AKI dd CKD hiponatremia ca rectosigmoid"
+            },
+            {
+              "mrNo": "0029****",
+              "name": "Tn. J***",
+              "bed": "9.4",
+              "datesSeen": [
+                "2026-11-30"
+              ],
+              "diagnosis": "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin"
             }
           ],
-          "pct": 28.0
+          "pct": 28.1
         },
         "STROKE_SEQUELE_LAMA": {
           "category": "STROKE_SEQUELE_LAMA",
@@ -2772,10 +2797,9 @@
                 "2026-11-26",
                 "2026-11-27",
                 "2026-11-28",
-                "2026-11-29",
-                "2026-11-30"
+                "2026-11-29"
               ],
-              "diagnosis": "Penkes ec Hipoglikemia HT DM Type II | DM TIPE II Episode Hipoglikemia Krisis HT Leukositosis ? | DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum | DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses (POD 2)"
+              "diagnosis": "Penkes ec Hipoglikemia HT DM Type II | DM TIPE II Episode Hipoglikemia Krisis HT Leukositosis ? | DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum"
             },
             {
               "mrNo": "0030****",
@@ -2790,7 +2814,7 @@
               "diagnosis": "DM tipe 2"
             }
           ],
-          "pct": 9.9
+          "pct": 9.7
         }
       },
       "dailyBreakdown": [
@@ -7563,26 +7587,24 @@
             "2026-11-26",
             "2026-11-27",
             "2026-11-28",
-            "2026-11-29",
-            "2026-11-30"
+            "2026-11-29"
           ],
-          "daysInWard": 11,
+          "daysInWard": 10,
           "diagnoses": [
             "Typhoid fever? abdominal pain",
             "Demam tifoid (TUBEX: 4) Abd pain ec susp app konstipasi",
             "Demam tifoid (TUBEX: 4) Abd pain ec susp app Konstipasi",
             "Demam tifoid (TUBEX: 4) Appendicitis",
-            "Demam tifoid (TUBEX: 4) Post op apendisitis infiltrat",
-            "Demam tifoid (TUBEX: 4) Post op apendisitis infiltrat (POD 5)"
+            "Demam tifoid (TUBEX: 4) Post op apendisitis infiltrat"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 11,
+          "losLatest": 10,
           "gender": "L",
           "age": "32 th",
-          "diagnosisSpreadsheet": "Typhoid fever? abdominal pain | Demam tifoid (TUBEX: 4) Abd pain ec susp app konstipasi | Demam tifoid (TUBEX: 4) Abd pain ec susp app Konstipasi | Demam tifoid (TUBEX: 4) Appendicitis | Demam tifoid (TUBEX: 4) Post op apendisitis infiltrat | Demam tifoid (TUBEX: 4) Post op apendisitis infiltrat (POD 5)",
+          "diagnosisSpreadsheet": "Typhoid fever? abdominal pain | Demam tifoid (TUBEX: 4) Abd pain ec susp app konstipasi | Demam tifoid (TUBEX: 4) Abd pain ec susp app Konstipasi | Demam tifoid (TUBEX: 4) Appendicitis | Demam tifoid (TUBEX: 4) Post op apendisitis infiltrat",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -8281,24 +8303,22 @@
             "2026-11-26",
             "2026-11-27",
             "2026-11-28",
-            "2026-11-29",
-            "2026-11-30"
+            "2026-11-29"
           ],
-          "daysInWard": 8,
+          "daysInWard": 7,
           "diagnoses": [
             "Penkes ec Hipoglikemia HT DM Type II",
             "DM TIPE II Episode Hipoglikemia Krisis HT Leukositosis ?",
-            "DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum",
-            "DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses (POD 2)"
+            "DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 8,
+          "losLatest": 7,
           "gender": "L",
           "age": "",
-          "diagnosisSpreadsheet": "Penkes ec Hipoglikemia HT DM Type II | DM TIPE II Episode Hipoglikemia Krisis HT Leukositosis ? | DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum | DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses (POD 2)",
+          "diagnosisSpreadsheet": "Penkes ec Hipoglikemia HT DM Type II | DM TIPE II Episode Hipoglikemia Krisis HT Leukositosis ? | DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum",
           "exclusionCategory": "DM_NON_CKD",
           "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
           "exclusionCategoryColor": "#f59e0b"
@@ -8562,10 +8582,9 @@
             "2026-11-26",
             "2026-11-27",
             "2026-11-28",
-            "2026-11-29",
-            "2026-11-30"
+            "2026-11-29"
           ],
-          "daysInWard": 6,
+          "daysInWard": 5,
           "diagnoses": [
             "Hipokalsemia Post Op Tiroidektomi HT",
             "Hipokalemia Post Op Tiroidektomi HT"
@@ -8574,7 +8593,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 6,
+          "losLatest": 5,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Hipokalsemia Post Op Tiroidektomi HT | Hipokalemia Post Op Tiroidektomi HT",
@@ -9071,6 +9090,32 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "00301351",
+          "mrNo": "-",
+          "name": "Ny. S*** D*** I*** L***",
+          "bedLatest": "3.1",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "30/11/2026",
+          "datesSeen": [
+            "2026-11-30"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "00309258",
           "mrNo": "-",
           "name": "Ny. Y*** D*** G***",
@@ -9123,6 +9168,32 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "00222682",
+          "mrNo": "-",
+          "name": "Sdr. A*** F*** M***",
+          "bedLatest": "7.2",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-11-30"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Dengue fever"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "diagnosisSpreadsheet": "Dengue fever",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "00292180",
           "mrNo": "-",
           "name": "Tn. S***",
@@ -9147,6 +9218,32 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00295332",
+          "mrNo": "-",
+          "name": "Tn. J***",
+          "bedLatest": "9.4",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-11-30"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "diagnosisSpreadsheet": "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
         }
       ],
       "includedPatients": [
@@ -13808,26 +13905,24 @@
             "2026-11-26",
             "2026-11-27",
             "2026-11-28",
-            "2026-11-29",
-            "2026-11-30"
+            "2026-11-29"
           ],
-          "daysInWard": 11,
+          "daysInWard": 10,
           "diagnoses": [
             "Typhoid fever? abdominal pain",
             "Demam tifoid (TUBEX: 4) Abd pain ec susp app konstipasi",
             "Demam tifoid (TUBEX: 4) Abd pain ec susp app Konstipasi",
             "Demam tifoid (TUBEX: 4) Appendicitis",
-            "Demam tifoid (TUBEX: 4) Post op apendisitis infiltrat",
-            "Demam tifoid (TUBEX: 4) Post op apendisitis infiltrat (POD 5)"
+            "Demam tifoid (TUBEX: 4) Post op apendisitis infiltrat"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 11,
+          "losLatest": 10,
           "gender": "L",
           "age": "32 th",
-          "diagnosisSpreadsheet": "Typhoid fever? abdominal pain | Demam tifoid (TUBEX: 4) Abd pain ec susp app konstipasi | Demam tifoid (TUBEX: 4) Abd pain ec susp app Konstipasi | Demam tifoid (TUBEX: 4) Appendicitis | Demam tifoid (TUBEX: 4) Post op apendisitis infiltrat | Demam tifoid (TUBEX: 4) Post op apendisitis infiltrat (POD 5)",
+          "diagnosisSpreadsheet": "Typhoid fever? abdominal pain | Demam tifoid (TUBEX: 4) Abd pain ec susp app konstipasi | Demam tifoid (TUBEX: 4) Abd pain ec susp app Konstipasi | Demam tifoid (TUBEX: 4) Appendicitis | Demam tifoid (TUBEX: 4) Post op apendisitis infiltrat",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -14494,24 +14589,22 @@
             "2026-11-26",
             "2026-11-27",
             "2026-11-28",
-            "2026-11-29",
-            "2026-11-30"
+            "2026-11-29"
           ],
-          "daysInWard": 8,
+          "daysInWard": 7,
           "diagnoses": [
             "Penkes ec Hipoglikemia HT DM Type II",
             "DM TIPE II Episode Hipoglikemia Krisis HT Leukositosis ?",
-            "DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum",
-            "DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses (POD 2)"
+            "DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 8,
+          "losLatest": 7,
           "gender": "L",
           "age": "",
-          "diagnosisSpreadsheet": "Penkes ec Hipoglikemia HT DM Type II | DM TIPE II Episode Hipoglikemia Krisis HT Leukositosis ? | DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum | DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses (POD 2)",
+          "diagnosisSpreadsheet": "Penkes ec Hipoglikemia HT DM Type II | DM TIPE II Episode Hipoglikemia Krisis HT Leukositosis ? | DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum",
           "exclusionCategory": "DM_NON_CKD",
           "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
           "exclusionCategoryColor": "#f59e0b"
@@ -14746,10 +14839,9 @@
             "2026-11-26",
             "2026-11-27",
             "2026-11-28",
-            "2026-11-29",
-            "2026-11-30"
+            "2026-11-29"
           ],
-          "daysInWard": 6,
+          "daysInWard": 5,
           "diagnoses": [
             "Hipokalsemia Post Op Tiroidektomi HT",
             "Hipokalemia Post Op Tiroidektomi HT"
@@ -14758,7 +14850,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 6,
+          "losLatest": 5,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Hipokalsemia Post Op Tiroidektomi HT | Hipokalemia Post Op Tiroidektomi HT",
@@ -15231,6 +15323,32 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "00301351",
+          "mrNo": "-",
+          "name": "Ny. S*** D*** I*** L***",
+          "bedLatest": "3.1",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "30/11/2026",
+          "datesSeen": [
+            "2026-11-30"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "00309258",
           "mrNo": "-",
           "name": "Ny. Y*** D*** G***",
@@ -15283,6 +15401,32 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "00222682",
+          "mrNo": "-",
+          "name": "Sdr. A*** F*** M***",
+          "bedLatest": "7.2",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-11-30"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Dengue fever"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "diagnosisSpreadsheet": "Dengue fever",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "00292180",
           "mrNo": "-",
           "name": "Tn. S***",
@@ -15307,6 +15451,32 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00295332",
+          "mrNo": "-",
+          "name": "Tn. J***",
+          "bedLatest": "9.4",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-11-30"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "diagnosisSpreadsheet": "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
         }
       ]
     },
@@ -15473,14 +15643,14 @@
         },
         {
           "bed": "3.1",
-          "name": "Ny. Z***",
-          "mrNo": "0020****",
-          "diagnosis": "Hipokalemia Post Op Tiroidektomi HT",
-          "doctor": "dr. Harry Andhika, Sp.PD",
-          "los": 6,
+          "name": "Ny. S*** D*** I*** L***",
+          "mrNo": "0030****",
+          "diagnosis": "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "los": 1,
           "gender": "P",
           "age": "",
-          "admissionDate": "25/11/2026",
+          "admissionDate": "30/11/2026",
           "date": "2026-11-30",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -15655,14 +15825,14 @@
         },
         {
           "bed": "7.2",
-          "name": "Tn. B*** J*** 0***",
-          "mrNo": "0020****",
-          "diagnosis": "Demam tifoid (TUBEX: 4) Post op apendisitis infiltrat (POD 5)",
-          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
-          "los": 11,
+          "name": "Sdr. A*** F*** M***",
+          "mrNo": "0022****",
+          "diagnosis": "Dengue fever",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "los": 1,
           "gender": "L",
-          "age": "32 th",
-          "admissionDate": "20/11/2026",
+          "age": "",
+          "admissionDate": "01/12/2026",
           "date": "2026-11-30",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -15753,17 +15923,17 @@
         },
         {
           "bed": "9.4",
-          "name": "Tn. Y***",
-          "mrNo": "0030****",
-          "diagnosis": "DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses (POD 2)",
-          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
-          "los": 8,
+          "name": "Tn. J***",
+          "mrNo": "0029****",
+          "diagnosis": "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "los": 1,
           "gender": "L",
           "age": "",
-          "admissionDate": "23/11/2026",
+          "admissionDate": "01/12/2026",
           "date": "2026-11-30",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
         {
           "bed": "10.2",
@@ -20493,26 +20663,24 @@
             "2026-11-26",
             "2026-11-27",
             "2026-11-28",
-            "2026-11-29",
-            "2026-11-30"
+            "2026-11-29"
           ],
-          "daysInWard": 11,
+          "daysInWard": 10,
           "diagnoses": [
             "Typhoid fever? abdominal pain",
             "Demam tifoid (TUBEX: 4) Abd pain ec susp app konstipasi",
             "Demam tifoid (TUBEX: 4) Abd pain ec susp app Konstipasi",
             "Demam tifoid (TUBEX: 4) Appendicitis",
-            "Demam tifoid (TUBEX: 4) Post op apendisitis infiltrat",
-            "Demam tifoid (TUBEX: 4) Post op apendisitis infiltrat (POD 5)"
+            "Demam tifoid (TUBEX: 4) Post op apendisitis infiltrat"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 11,
+          "losLatest": 10,
           "gender": "L",
           "age": "32 th",
-          "diagnosisSpreadsheet": "Typhoid fever? abdominal pain | Demam tifoid (TUBEX: 4) Abd pain ec susp app konstipasi | Demam tifoid (TUBEX: 4) Abd pain ec susp app Konstipasi | Demam tifoid (TUBEX: 4) Appendicitis | Demam tifoid (TUBEX: 4) Post op apendisitis infiltrat | Demam tifoid (TUBEX: 4) Post op apendisitis infiltrat (POD 5)",
+          "diagnosisSpreadsheet": "Typhoid fever? abdominal pain | Demam tifoid (TUBEX: 4) Abd pain ec susp app konstipasi | Demam tifoid (TUBEX: 4) Abd pain ec susp app Konstipasi | Demam tifoid (TUBEX: 4) Appendicitis | Demam tifoid (TUBEX: 4) Post op apendisitis infiltrat",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -21179,24 +21347,22 @@
             "2026-11-26",
             "2026-11-27",
             "2026-11-28",
-            "2026-11-29",
-            "2026-11-30"
+            "2026-11-29"
           ],
-          "daysInWard": 8,
+          "daysInWard": 7,
           "diagnoses": [
             "Penkes ec Hipoglikemia HT DM Type II",
             "DM TIPE II Episode Hipoglikemia Krisis HT Leukositosis ?",
-            "DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum",
-            "DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses (POD 2)"
+            "DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 8,
+          "losLatest": 7,
           "gender": "L",
           "age": "",
-          "diagnosisSpreadsheet": "Penkes ec Hipoglikemia HT DM Type II | DM TIPE II Episode Hipoglikemia Krisis HT Leukositosis ? | DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum | DM TIPE II Terkontrol HHD HT Terkontrol Selulitis pedis D post op Debridement Abses (POD 2)",
+          "diagnosisSpreadsheet": "Penkes ec Hipoglikemia HT DM Type II | DM TIPE II Episode Hipoglikemia Krisis HT Leukositosis ? | DM TIPE II Terkontrol HHD HT Terkontrol Corpus Alineum",
           "exclusionCategory": "DM_NON_CKD",
           "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
           "exclusionCategoryColor": "#f59e0b"
@@ -21431,10 +21597,9 @@
             "2026-11-26",
             "2026-11-27",
             "2026-11-28",
-            "2026-11-29",
-            "2026-11-30"
+            "2026-11-29"
           ],
-          "daysInWard": 6,
+          "daysInWard": 5,
           "diagnoses": [
             "Hipokalsemia Post Op Tiroidektomi HT",
             "Hipokalemia Post Op Tiroidektomi HT"
@@ -21443,7 +21608,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 6,
+          "losLatest": 5,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Hipokalsemia Post Op Tiroidektomi HT | Hipokalemia Post Op Tiroidektomi HT",
@@ -21916,6 +22081,32 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "00301351",
+          "mrNo": "-",
+          "name": "Ny. S*** D*** I*** L***",
+          "bedLatest": "3.1",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "30/11/2026",
+          "datesSeen": [
+            "2026-11-30"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "00309258",
           "mrNo": "-",
           "name": "Ny. Y*** D*** G***",
@@ -21968,6 +22159,32 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "00222682",
+          "mrNo": "-",
+          "name": "Sdr. A*** F*** M***",
+          "bedLatest": "7.2",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-11-30"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Dengue fever"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "diagnosisSpreadsheet": "Dengue fever",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "00292180",
           "mrNo": "-",
           "name": "Tn. S***",
@@ -21992,6 +22209,32 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00295332",
+          "mrNo": "-",
+          "name": "Tn. J***",
+          "bedLatest": "9.4",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-11-30"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "diagnosisSpreadsheet": "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
         }
       ]
     }
@@ -27377,7 +27620,7 @@
         "Sheet 2026-11-29",
         "Sheet 2026-11-30"
       ],
-      "totalUniqueInpatients": 198,
+      "totalUniqueInpatients": 201,
       "totalObservations": 1060
     },
     "realSummary": {
@@ -29715,7 +29958,7 @@
         "date": "2026-11-30",
         "sheetTab": "Tab 2026-11-30",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 201,
+        "totalInpatients": 204,
         "denominator": 16,
         "nominator": 0,
         "complianceRatePct": null,
