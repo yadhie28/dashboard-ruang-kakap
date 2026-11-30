@@ -633,22 +633,31 @@
   }
 
   // Enrich tugas dengan lokasi bed terbaru pasien (ikut pindah bed jika No. RM sama)
-  // menggabungkan tugas otomatis dari Google Sheets + tugas manual/override status
+  // 100% HANYA bersumber dari Google Sheets (tidak menerima input PR manual dari web)
   function getEnrichedTasks() {
-    const manualTasks = loadTasks();
+    const statusOverrides = loadTasks();
     const ssTasks = extractSpreadsheetTasks();
 
-    // Gabungkan: jika tugas spreadsheet sudah pernah di-override (Selesai/Dibatalkan/Diubah), pakai versi tersimpan
-    const byId = {};
-    ssTasks.forEach(st => { byId[st.id] = st; });
-    manualTasks.forEach(mt => {
-      if (byId[mt.id]) {
-        byId[mt.id] = { ...byId[mt.id], ...mt, source: 'spreadsheet', sourceShift: byId[mt.id].sourceShift };
-      } else {
-        byId[mt.id] = mt;
+    // Gabungkan: hanya tugas dari Google Sheets, dengan status Selesai/Dibatalkan jika sudah dicentang perawat
+    const overrideById = {};
+    statusOverrides.forEach(ov => {
+      if (ov && ov.id && String(ov.id).startsWith('SS-')) {
+        overrideById[ov.id] = ov;
       }
     });
-    const tasks = Object.values(byId);
+
+    const tasks = ssTasks.map(st => {
+      const ov = overrideById[st.id];
+      if (!ov) return st;
+      return {
+        ...st,
+        status: ov.status || st.status,
+        cancelReason: ov.cancelReason || '',
+        completedBy: ov.completedBy || '',
+        completedAt: ov.completedAt || '',
+        updatedAt: ov.updatedAt || st.updatedAt
+      };
+    });
 
     const activeMap = getActivePatientByMrMap();
     const hasPatientData = Object.keys(activeMap).length > 0;
@@ -1202,12 +1211,10 @@
         <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
           <div>
             <h2 style="margin:0;font-size:1.25rem;">📋 Tugas &amp; PR Pasien Ruang Kakap</h2>
-            <p style="margin:4px 0 0 0;font-size:0.82rem;color:var(--text-muted);">Ditarik otomatis dari catatan shift Google Sheets <strong>Laporan_Kakap Nov_2026</strong> + tugas tambahan perawat (per No. RM, tanpa nama pasien &bull; zona waktu WIB).</p>
+            <p style="margin:4px 0 0 0;font-size:0.82rem;color:var(--text-muted);">Sumber tunggal otomatis dari catatan shift Google Sheets <strong>Laporan_Kakap Nov_2026</strong> (per No. RM, tanpa nama pasien &bull; zona waktu WIB). Penambahan PR dilakukan langsung di Google Sheets.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <button type="button" class="btn btn-primary" style="min-height:42px;font-weight:700;" onclick="KakapTasks.openQuickAddModal()">+ Tambah Tugas</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="KakapTasks.openSyncModal()">☁️ Sinkron Bersama</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="KakapTasks.openChipsManagerModal()">⚡ Atur Tombol Cepat</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="KakapTasks.openSyncModal()">☁️ Sinkron Status Selesai</button>
           </div>
         </div>
 
@@ -1354,8 +1361,7 @@
         <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:12px;padding:30px 16px;text-align:center;color:var(--text-muted);">
           <div style="font-size:1.8rem;margin-bottom:6px;">✨</div>
           <strong>Belum ada tugas</strong>
-          <p style="margin:4px 0 12px 0;font-size:0.84rem;">Belum ada tugas yang cocok dengan filter ini.</p>
-          <button type="button" class="btn btn-primary btn-sm" onclick="KakapTasks.openQuickAddModal()">+ Tambah Tugas Sekarang</button>
+          <p style="margin:4px 0 0 0;font-size:0.84rem;">Belum ada PR dari Google Sheets yang cocok dengan filter ini.</p>
         </div>
       `;
     } else {
@@ -1421,10 +1427,8 @@
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             ${isBelum ? `
               <button type="button" class="btn btn-primary btn-xs" style="min-height:36px;padding:6px 14px;font-weight:800;" onclick="KakapTasks.completeTask('${esc(t.id)}')">✓ Selesai</button>
-              <button type="button" class="btn btn-secondary btn-xs" style="min-height:36px;" onclick="KakapTasks.openQuickAddModal({ editId: '${esc(t.id)}' })">✏️ Ubah</button>
               <button type="button" class="btn btn-secondary btn-xs" style="min-height:36px;" onclick="KakapTasks.cancelTask('${esc(t.id)}')">✕ Batal</button>
             ` : ''}
-            <button type="button" class="btn btn-secondary btn-xs" style="min-height:36px;color:#dc2626;" onclick="KakapTasks.deleteTask('${esc(t.id)}')" title="Hapus permanen (PIN)">🗑️</button>
           </div>
         </div>
       </div>
@@ -1617,84 +1621,8 @@
     if (bar) bar.style.display = 'none';
   }
 
-  function openQuickAddModal(opts = {}) {
-    if (!requireClinicalPin('Menambah atau mengubah tugas memerlukan Mode Klinis (PIN).')) return;
-    ensureModalsExist();
-
-    prState.editingTaskId = opts.editId || null;
-    const editTask = prState.editingTaskId ? loadTasks().find(t => t.id === prState.editingTaskId) : null;
-
-    document.getElementById('prQuickAddTitle').textContent = editTask ? '✏️ Ubah Tugas Pasien' : '+ Tambah Tugas & PR Pasien';
-
-    // Populate pasien aktif (No. RM & Bed saja, TANPA nama pasien)
-    const ptSel = document.getElementById('prPatientSelect');
-    const activePts = getActivePatients();
-    let ptHtml = '<option value="">-- Pilih Pasien Dirawat (Bed &amp; No. RM) --</option>';
-    activePts.forEach(p => {
-      const mr = String(p.mrNo || '').trim();
-      if (!mr) return;
-      ptHtml += `<option value="${esc(mr)}">Bed ${esc(p.bed)} &bull; No. RM ${esc(mr)}</option>`;
-    });
-    if (editTask && editTask.mrNo && !activePts.some(p => normalizeMr(p.mrNo) === normalizeMr(editTask.mrNo))) {
-      ptHtml += `<option value="${esc(editTask.mrNo)}">Bed ${esc(editTask.bed)} &bull; No. RM ${esc(editTask.mrNo)} (Keluar)</option>`;
-    }
-    ptSel.innerHTML = ptHtml;
-    const targetMr = (editTask && editTask.mrNo) || opts.mrNo || '';
-    if (targetMr) {
-      const matched = Array.from(ptSel.options).find(o => normalizeMr(o.value) === normalizeMr(targetMr));
-      if (matched) ptSel.value = matched.value;
-    }
-
-    // Populate tombol cepat
-    const chipsBox = document.getElementById('prQuickChipsContainer');
-    const chips = loadQuickChips();
-    chipsBox.innerHTML = chips.map(c => `
-      <button type="button" class="btn btn-xs btn-secondary" style="padding:5px 10px;border-radius:999px;font-size:0.76rem;" onclick="KakapTasks.applyQuickChip('${esc(c.label)}','${esc(c.type)}')">${esc(c.label)}</button>
-    `).join('');
-
-    // Populate perawat asli & DPJP asli
-    const nurses = getRealNursesList();
-    const assSel = document.getElementById('prAssigneeSelect');
-    assSel.innerHTML = '<option value="Perawat jaga shift itu">Perawat jaga shift itu</option>' +
-      (nurses.length > 0
-        ? nurses.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('')
-        : '<option value="" disabled>-- Belum ada daftar perawat (Tambah nama) --</option>');
-
-    const crSel = document.getElementById('prCreatorSelect');
-    const lastCreator = localStorage.getItem(KEY_LAST_CREATOR) || '';
-    crSel.innerHTML = '<option value="">-- Pilih nama pembuat --</option>' +
-      nurses.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('') +
-      '<option value="__OTHER__">+ Tambah nama...</option>';
-    if (lastCreator && nurses.includes(lastCreator)) crSel.value = lastCreator;
-
-    const dpjpSel = document.getElementById('prDpjpSelect');
-    const dpjps = getRealDpjpList();
-    dpjpSel.innerHTML = '<option value="">-- Pilih DPJP --</option>' +
-      dpjps.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
-
-    // Isi nilai form
-    document.getElementById('prTitleInput').value = editTask ? editTask.title : '';
-    document.getElementById('prTypeSelect').value = editTask ? editTask.type : 'Tindakan keperawatan';
-    document.getElementById('prPrioritySelect').value = editTask ? editTask.priority : 'Hari ini';
-    document.getElementById('prAssigneeSelect').value = editTask ? (editTask.assignee || 'Perawat jaga shift itu') : 'Perawat jaga shift itu';
-    document.getElementById('prDpjpSelect').value = editTask ? (editTask.dpjp || '') : '';
-    document.getElementById('prVerbalCheck').checked = editTask ? Boolean(editTask.isVerbalOrder) : false;
-    document.getElementById('prTbakCheck').checked = editTask ? Boolean(editTask.tbakConfirmed) : false;
-    document.getElementById('prRepeatSelect').value = editTask ? (editTask.repeatRule || 'none') : 'none';
-    document.getElementById('prRepeatUntil').value = editTask ? (editTask.repeatUntil || '') : '';
-    document.getElementById('prNotesInput').value = editTask ? (editTask.notes || '') : '';
-    document.getElementById('prDuePreset').value = editTask ? 'custom' : 'shift_ini';
-    if (editTask && editTask.dueIso) {
-      document.getElementById('prDueCustom').value = editTask.dueIso.slice(0, 16);
-    }
-
-    onTypeChange();
-    onVerbalToggle();
-    onDuePresetChange();
-    onRepeatChange();
-    onCreatorChange();
-
-    document.getElementById('prQuickAddModal').style.display = 'flex';
+  function openQuickAddModal() {
+    toast('Sumber PR hanya dari Google Sheets Laporan_Kakap Nov_2026. Tambah/ubah PR langsung di spreadsheet.', 'info');
   }
 
   function closeQuickAddModal() {
@@ -1853,8 +1781,7 @@
     const bedEsc = esc(pt.bed || '');
 
     if (count === 0) {
-      if (!isClinicalUnlocked()) return '';
-      return `<button type="button" class="btn btn-xs" style="padding:2px 6px;font-size:0.68rem;border:1px dashed var(--border-color);background:transparent;color:var(--text-muted);" onclick="event.stopPropagation(); KakapTasks.openQuickAddModal({ mrNo: '${mrEsc}', bed: '${bedEsc}' })" title="Tambah Tugas/PR untuk pasien ini">+ PR</button>`;
+      return '';
     }
 
     const bg = overdue > 0 ? '#dc2626' : '#0284c7';
@@ -1879,7 +1806,7 @@
     panel.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
         <strong style="font-size:0.9rem;">📋 Tugas &amp; PR Pasien Ini (${open.length} belum selesai)</strong>
-        <button type="button" class="btn btn-primary btn-xs" style="font-weight:700;" onclick="KakapTasks.openQuickAddModal({ mrNo: '${esc(pt.mrNo)}', bed: '${esc(pt.bed)}' })">+ Tugas</button>
+        <span style="font-size:0.72rem;color:var(--text-muted);">📊 Sumber: Google Sheets</span>
       </div>
       ${open.length === 0
         ? '<p style="margin:0;font-size:0.8rem;color:var(--text-muted);">Belum ada tugas untuk pasien ini.</p>'
@@ -1931,7 +1858,6 @@
             <div style="font-size:0.78rem;color:var(--text-muted);">${allOpen.length} belum selesai &bull; ${overdue.length} terlambat (otomatis ikut tersalin di Ringkasan Shift &amp; SBAR)</div>
           </div>
           <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-primary btn-xs" onclick="KakapTasks.openQuickAddModal()">+ Tugas</button>
             <button type="button" class="btn btn-secondary btn-xs" onclick="KakapTasks.openTasksTab()">Lihat Semua</button>
           </div>
         </div>
