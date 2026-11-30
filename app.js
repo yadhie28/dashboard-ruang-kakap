@@ -480,20 +480,33 @@ function updateDataFreshnessBanner() {
 }
 
 // Load Dashboard Data
-async function loadData() {
+async function loadData(options = {}) {
+  const { silent = false, onlyIfUpdated = false, reason = '' } = options || {};
+  if (state._isLoadingData) return false;
+  state._isLoadingData = true;
+
   const bar = document.getElementById('dataFreshnessBar');
   const txt = document.getElementById('dataFreshnessText');
   const retryBtn = document.getElementById('btnRetryLoadData');
-  if (bar && txt) {
+  if (!silent && bar && txt) {
     bar.className = 'data-freshness-bar';
     txt.textContent = '⏳ Sedang memuat data sensus Ruang Kakap...';
   }
-  if (retryBtn) retryBtn.style.display = 'none';
+  if (!silent && retryBtn) retryBtn.style.display = 'none';
 
   try {
-    const res = await fetch('dashboard_data.json?t=' + Date.now());
+    const res = await fetch('dashboard_data.json?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error('File data sensus tidak dapat dibaca dari server');
-    state.data = await res.json();
+    const freshData = await res.json();
+
+    const prevUpdatedIso = state.data && state.data.metadata ? state.data.metadata.lastUpdatedIso : null;
+    const newUpdatedIso = freshData && freshData.metadata ? freshData.metadata.lastUpdatedIso : null;
+
+    if (onlyIfUpdated && prevUpdatedIso && newUpdatedIso && prevUpdatedIso === newUpdatedIso) {
+      return false;
+    }
+
+    state.data = freshData;
     state.maskedSnapshot = null;
     if (state.role === 'clinical' && state.clinicalVaultData) {
       hydrateClinicalVaultData(state.clinicalVaultData);
@@ -508,15 +521,26 @@ async function loadData() {
     renderBarberJohnsonTab();
     initChronologyModule();
     renderClinicalPathwayTab();
-    showToast('Data berhasil dimuat! Sensus terkini: ' + formatIndonesianDate(state.currentDate), 'success');
+
+    if (reason) {
+      showToast(`${reason} • Sensus terkini: ${formatIndonesianDate(state.currentDate)}`, 'success');
+    } else if (!silent) {
+      showToast('Data berhasil dimuat! Sensus terkini: ' + formatIndonesianDate(state.currentDate), 'success');
+    }
+    return true;
   } catch (err) {
     console.error('Error loading data:', err);
-    if (bar && txt) {
-      bar.className = 'data-freshness-bar error-state';
-      txt.textContent = '❌ Gagal memuat data sensus. Periksa koneksi internet lalu klik Coba Lagi.';
+    if (!silent) {
+      if (bar && txt) {
+        bar.className = 'data-freshness-bar error-state';
+        txt.textContent = '❌ Gagal memuat data sensus. Periksa koneksi internet lalu klik Coba Lagi.';
+      }
+      if (retryBtn) retryBtn.style.display = 'inline-flex';
+      showToast('Gagal memuat data sensus, silakan coba lagi.', 'error');
     }
-    if (retryBtn) retryBtn.style.display = 'inline-flex';
-    showToast('Gagal memuat data sensus, silakan coba lagi.', 'error');
+    return false;
+  } finally {
+    state._isLoadingData = false;
   }
 }
 
@@ -2429,8 +2453,19 @@ function computeClientSideShiftSchedule() {
 function initSyncSchedule() {
   fetchSyncSchedule();
   if (syncScheduleTimer) clearInterval(syncScheduleTimer);
-  // Interval pengecekan jadwal tiap 15 detik
+  // Interval pengecekan jadwal & auto-refresh shift tiap 15 detik
   syncScheduleTimer = setInterval(fetchSyncSchedule, 15000);
+
+  // Catch-up otomatis saat tab browser dibuka kembali / komputer bangun dari sleep
+  if (!state._visibilityRefreshBound) {
+    state._visibilityRefreshBound = true;
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        fetchSyncSchedule();
+        checkShiftAutoRefresh(true);
+      }
+    });
+  }
 
   // Setup modal triggers
   const openBtn = document.getElementById('openSyncModalBtn');
@@ -2482,22 +2517,75 @@ async function fetchSyncSchedule() {
     state.lastSyncKnown = info.lastSync;
   }
 
-  // Auto-Update Pemicu Tepat pada Jam 07.00, 14.00, dan 20.00 WIB
+  // Auto-Refresh Otomatis di Browser Tiap Shift (07.00, 14.00, 20.00 WIB)
+  await checkShiftAutoRefresh(false);
+
+  updateSyncScheduleUI(info);
+}
+
+const SHIFT_AUTO_REFRESH_HOURS = [
+  { hour: 7, label: '07.00 WIB (Shift Pagi)' },
+  { hour: 14, label: '14.00 WIB (Shift Sore)' },
+  { hour: 20, label: '20.00 WIB (Shift Malam)' }
+];
+
+async function checkShiftAutoRefresh(fromVisibilityWakeup = false) {
   const wib = getWIBTime();
-  const h = wib.getHours();
-  const m = wib.getMinutes();
-  const s = wib.getSeconds();
-  if ((h === 7 || h === 14 || h === 20) && m === 0 && s < 30) {
-    const minuteKey = `${h}:${m}`;
-    if (!state._lastShiftReloadMinute || state._lastShiftReloadMinute !== minuteKey) {
-      state._lastShiftReloadMinute = minuteKey;
-      console.log(`[AUTO-UPDATE] Jam ${h}:00 WIB tiba. Memperbarui data pasien...`);
-      showToast(`⏰ Pukul ${h}:00 WIB: Memperbarui data sensus & laporan jaga shift terbaru...`, 'info');
-      loadData();
+  const pad = (n) => String(n).padStart(2, '0');
+  const dateKey = `${wib.getFullYear()}-${pad(wib.getMonth() + 1)}-${pad(wib.getDate())}`;
+  const curMins = wib.getHours() * 60 + wib.getMinutes();
+
+  if (!state._triggeredShiftSlots) state._triggeredShiftSlots = {};
+  if (!state._lastShiftFollowupCheck) state._lastShiftFollowupCheck = {};
+
+  for (const shift of SHIFT_AUTO_REFRESH_HOURS) {
+    const shiftStartMins = shift.hour * 60;
+    const minsSinceShift = curMins - shiftStartMins;
+    const slotKey = `${dateKey}_${pad(shift.hour)}:00`;
+
+    // Jendela 0-45 menit setelah jam shift (07:00-07:45, 14:00-14:45, 20:00-20:45 WIB)
+    // Tahan terhadap throttling tab background & sleep komputer
+    if (minsSinceShift >= 0 && minsSinceShift <= 45) {
+      if (!state._triggeredShiftSlots[slotKey]) {
+        state._triggeredShiftSlots[slotKey] = Date.now();
+        state._lastShiftFollowupCheck[slotKey] = Date.now();
+        console.log(`[AUTO-REFRESH] Jadwal ${shift.label} tiba. Memperbarui data dashboard...`);
+        await loadData({
+          silent: true,
+          onlyIfUpdated: false,
+          reason: `🔄 Auto-refresh ${shift.label} selesai`
+        });
+        return;
+      }
+
+      // Cek ulang tiap 5 menit selama jendela shift untuk menangkap hasil deploy GitHub Actions terbaru
+      const lastCheck = state._lastShiftFollowupCheck[slotKey] || 0;
+      const elapsedMs = Date.now() - lastCheck;
+      if (elapsedMs >= 5 * 60 * 1000 || (fromVisibilityWakeup && elapsedMs >= 60 * 1000)) {
+        state._lastShiftFollowupCheck[slotKey] = Date.now();
+        console.log(`[AUTO-REFRESH] Pengecekan lanjutan ${shift.label} untuk data terbaru...`);
+        await loadData({
+          silent: true,
+          onlyIfUpdated: true,
+          reason: `🔄 Data terbaru ${shift.label} dimuat otomatis`
+        });
+        return;
+      }
     }
   }
 
-  updateSyncScheduleUI(info);
+  // Jika tab baru aktif kembali setelah melewati jam shift (>45 menit), cek apakah ada data lebih baru di server
+  if (fromVisibilityWakeup) {
+    const lastWakeCheck = state._lastWakeupDataCheck || 0;
+    if (Date.now() - lastWakeCheck >= 5 * 60 * 1000) {
+      state._lastWakeupDataCheck = Date.now();
+      await loadData({
+        silent: true,
+        onlyIfUpdated: true,
+        reason: '🔄 Data sensus terbaru dimuat otomatis'
+      });
+    }
+  }
 }
 
 function updateSyncScheduleUI(info) {
