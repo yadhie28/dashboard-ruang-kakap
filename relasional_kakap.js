@@ -592,12 +592,11 @@
         const pindahList = outToday.filter(e => e.Status_Rawat === 'Pindah Ruangan');
         const meninggalList = outToday.filter(e => e.Status_Rawat === 'Meninggal');
 
-        // Gunakan angka sensus resmi shift terakhir dari spreadsheet bila tersedia, dengan fallback ke episode keluar
-        const sens = (window.state && window.state.data && window.state.data.today && window.state.data.today.sensus) ? window.state.data.today.sensus : null;
+        // Hitung 100% langsung dari baris pasien relasional nyata (bukan angka rumus bawah sheet yang bisa basi/selisih)
         const cntBaru = lastShiftNew.length;
-        const cntPulang = (sens && sens.pulang && typeof sens.pulang[lastShKey] === 'number' && sens.pulang[lastShKey] > 0) ? sens.pulang[lastShKey] : pulangList.length;
-        const cntPindah = (sens && sens.pindah && typeof sens.pindah[lastShKey] === 'number' && sens.pindah[lastShKey] > 0) ? sens.pindah[lastShKey] : pindahList.length;
-        const cntMeninggal = (sens && sens.meninggal && typeof sens.meninggal[lastShKey] === 'number' && sens.meninggal[lastShKey] > 0) ? sens.meninggal[lastShKey] : meninggalList.length;
+        const cntPulang = pulangList.length;
+        const cntPindah = pindahList.length;
+        const cntMeninggal = meninggalList.length;
 
         const fmtBeds = (arr) => arr.length ? ` (${arr.map(e => 'Bed ' + e.Bed_Saat_Ini).join(', ')})` : '';
         return `
