@@ -57,16 +57,8 @@
           <button id="clearSearchBtn" class="clear-search-btn" style="display:none;">&times;</button>
         </div>
 
-        <!-- Role Mode Switcher (Role Separation) -->
-        <div class="role-selector-box">
-          <button class="btn-role-badge role-badge-management" id="roleToggleBtn" title="Mode Klinis (Dilindungi PIN) - Klik untuk Buka Akses">
-            <span class="role-icon-pill" id="roleIconPill">🔒</span>
-            <div class="role-text-col">
-              <span class="role-main-label" id="roleMainLabel">Mode Klinis</span>
-              <span class="role-sub-label" id="roleSubLabel">Terkunci (Buka PIN 🔓)</span>
-            </div>
-          </button>
-        </div>
+        <!-- Portal Akun Perawat & Menu Setting (Menggantikan Mode Klinis) -->
+        <div class="role-selector-box" id="portalUserSlot"></div>
 
         <!-- Shift Auto-Sync Widget (07.00, 14.00, 21.00) -->
         <div class="sync-widget" id="syncWidget">
@@ -2845,7 +2837,8 @@
   <script src="sdki_siki_slki_data.js?v=20261130-asli1"></script>
   <script src="elogbook_kakap.js?v=20261130-asli1"></script>
   <script src="cppt_generator.js?v=20261130-asli1"></script>
-  <script src="tugas_pasien.js?v=20261201-pr7"></script>
-  <script src="app.js?v=20261201-pr7"></script>
+  <script src="portal_auth.js?v=20261201-pr8"></script>
+  <script src="tugas_pasien.js?v=20261201-pr8"></script>
+  <script src="app.js?v=20261201-pr8"></script>
 </body>
 </html>

@@ -126,6 +126,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (window.KakapTasks && typeof window.KakapTasks.init === 'function') {
     window.KakapTasks.init();
   }
+  window.state = state;
+  if (window.KakapPortalAuth && typeof window.KakapPortalAuth.init === 'function') {
+    window.KakapPortalAuth.init();
+  }
   loadData();
 });
 
@@ -301,6 +305,10 @@ function updateRoleUI() {
 }
 
 function openPinModal() {
+  if (window.KakapPortalAuth && typeof window.KakapPortalAuth.showLoginPortal === 'function') {
+    window.KakapPortalAuth.showLoginPortal();
+    return;
+  }
   const modal = document.getElementById('pinModal');
   if (!modal) return;
   const pinInput = document.getElementById('pinCodeInput');
@@ -565,8 +573,11 @@ async function loadData(options = {}) {
     }
 
     state.data = freshData;
+    window.state = state;
     state.maskedSnapshot = null;
-    if (state.role === 'clinical' && state.clinicalVaultData) {
+    if (window.KakapPortalAuth && typeof window.KakapPortalAuth.onDataLoaded === 'function') {
+      await window.KakapPortalAuth.onDataLoaded();
+    } else if (state.role === 'clinical' && state.clinicalVaultData) {
       hydrateClinicalVaultData(state.clinicalVaultData);
     }
     state.currentDate = state.data.metadata.latestDate;
