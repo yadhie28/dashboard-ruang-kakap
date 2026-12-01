@@ -27,7 +27,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const APP_BUILD_VERSION = '20261201-pr9';
+  const APP_BUILD_VERSION = '20261201-pr10';
   const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
   const LOCAL_HIDE_STORAGE_KEY = 'kakap_pr_hidden_local_v1';
   const LOCAL_CHECKED_STORAGE_KEY = 'kakap_pr_checked_local_v1';
@@ -1261,32 +1261,10 @@
 
   function renderGlobalReminderBanner(overdueCount, dueSoonCount) {
     if (typeof document === 'undefined') return;
-    let banner = document.getElementById('prGlobalReminderBanner');
-    if (overdueCount === 0 && dueSoonCount === 0) {
-      if (banner) banner.style.display = 'none';
-      return;
-    }
-    if (!banner) {
-      banner = document.createElement('div');
-      banner.id = 'prGlobalReminderBanner';
-      banner.style.cssText = 'margin:8px auto 0 auto;max-width:1400px;padding:10px 16px;border-radius:10px;background:#fef2f2;border:2px solid #dc2626;color:#991b1b;font-weight:700;font-size:0.95rem;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;flex-wrap:wrap;';
-      banner.setAttribute('role', 'alert');
-      banner.addEventListener('click', () => {
-        uiState.filterQuick = overdueCount > 0 ? 'terlambat' : 'hari_ini';
-        openTasksTab();
-      });
-      const mainEl = document.querySelector('main');
-      if (mainEl && mainEl.parentNode) {
-        mainEl.parentNode.insertBefore(banner, mainEl);
-      } else {
-        document.body.insertBefore(banner, document.body.firstChild);
-      }
-    }
-    banner.style.display = 'flex';
-    banner.innerHTML = `
-      <span>⏰ <strong>${overdueCount} tugas terlambat</strong> / <strong>${dueSoonCount} tugas jatuh tempo dalam 1 jam</strong> — klik untuk membuka daftar</span>
-      <span style="padding:4px 10px;border-radius:6px;background:#dc2626;color:#fff;font-size:0.82rem;">Buka Daftar PR &rarr;</span>
-    `;
+    // Menu Tugas & PR Pasien telah dihapus -> jangan tampilkan spanduk pengingat global
+    const banner = document.getElementById('prGlobalReminderBanner');
+    if (banner) banner.style.display = 'none';
+    return;
   }
 
   function openTasksTab() {
