@@ -364,11 +364,31 @@ def parse_patient_block(row_cells, current_room, current_iso_date, xf_to_color):
     is_colored = bool(row_cells.get('_isColored'))
     color_hex = row_cells.get('_colorHex')
 
-    # Normalize bed identifier
+    # Normalize bed identifier (termasuk perbaikan otomatis jika Google Sheets mengubah "1.1" jadi serial tanggal Excel seperti 46023.0!)
     bed_clean = bed_raw.replace('\n', ' ').strip()
-    # E.g. KAKAP 1.1 -> 1.1
-    m_b = re.search(r'(\d{1,2}\.\d|ISOLASI)', bed_clean, re.IGNORECASE)
-    bed_id = m_b.group(1).upper() if m_b else bed_clean
+    bed_id = ""
+    try:
+        num_val = float(bed_clean)
+        if 35000 <= num_val <= 65000:
+            dt_bed = date(1899, 12, 30) + timedelta(days=int(round(num_val)))
+            m_k_room = re.search(r'KAKAP\s*(\d{1,2})', kamar_raw, re.IGNORECASE)
+            if m_k_room:
+                k_room_num = int(m_k_room.group(1))
+                if dt_bed.day == k_room_num and 1 <= dt_bed.month <= 4:
+                    bed_id = f"{k_room_num}.{dt_bed.month}"
+                elif dt_bed.month == k_room_num and 1 <= dt_bed.day <= 4:
+                    bed_id = f"{k_room_num}.{dt_bed.day}"
+                else:
+                    bed_id = f"{k_room_num}.1"
+            else:
+                bed_id = f"{dt_bed.month}.{dt_bed.day}"
+    except Exception:
+        pass
+
+    if not bed_id:
+        # E.g. KAKAP 1.1 -> 1.1, K1.2 -> 1.2
+        m_b = re.search(r'(\d{1,2}\.\d|ISOLASI)', bed_clean, re.IGNORECASE)
+        bed_id = m_b.group(1).upper() if m_b else bed_clean
 
     # Determine room name & team directly from bed identifier to prevent merged/empty Column A bleed
     m_r = re.search(r'KAKAP\s*(\d{1,2})', bed_clean, re.IGNORECASE)

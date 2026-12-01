@@ -249,7 +249,8 @@
     const dates = Object.keys(appData.recentDays).sort();
     if (!dates.length) return;
     const latestDate = dates[dates.length - 1];
-    if (!forceOverwriteEpisodes && db.episodes.length > 0 && db.seededFromDate) return;
+    const latestUpdatedIso = (appData.metadata && appData.metadata.lastUpdatedIso) ? appData.metadata.lastUpdatedIso : latestDate;
+    if (!forceOverwriteEpisodes && db.episodes.length > 0 && db.seededFromUpdatedIso === latestUpdatedIso) return;
 
     const latestDay = appData.recentDays[latestDate];
     const pts = (latestDay && Array.isArray(latestDay.patients)) ? latestDay.patients : [];
@@ -339,6 +340,7 @@
     });
 
     db.seededFromDate = latestDate;
+    db.seededFromUpdatedIso = latestUpdatedIso;
     saveDb();
   }
 

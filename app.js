@@ -2806,9 +2806,15 @@ async function triggerSync() {
     }
     await loadData();
     await fetchSyncSchedule();
+    if (window.KakapRelasional && typeof window.KakapRelasional.resyncFromSpreadsheet === 'function') {
+      await window.KakapRelasional.resyncFromSpreadsheet();
+    }
   } catch (err) {
     await loadData();
     await fetchSyncSchedule();
+    if (window.KakapRelasional && typeof window.KakapRelasional.resyncFromSpreadsheet === 'function') {
+      await window.KakapRelasional.resyncFromSpreadsheet();
+    }
   } finally {
     if (syncBtn) {
       syncBtn.disabled = false;
