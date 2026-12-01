@@ -40,12 +40,12 @@
         "2026-11-30",
         "2026-12-01"
       ],
-      "totalObservations": 1096,
+      "totalObservations": 1097,
       "observationsIncludedCount": 117,
-      "observationsExcludedCount": 979,
-      "totalUniquePatients": 209,
+      "observationsExcludedCount": 980,
+      "totalUniquePatients": 210,
       "uniqueIncludedCount": 17,
-      "uniqueExcludedCount": 192,
+      "uniqueExcludedCount": 193,
       "uniqueCoveragePct": 8.1,
       "perCpSummary": {
         "CP-MAMMAE-001": {
@@ -388,7 +388,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 118,
+          "count": 119,
           "patients": [
             {
               "mrNo": "0026****",
@@ -1949,9 +1949,18 @@
                 "2026-12-01"
               ],
               "diagnosis": "Paralisis Periodik ec Hipokalemia Berat"
+            },
+            {
+              "mrNo": "0030****",
+              "name": "Tn. A*** 0***",
+              "bed": "9.2",
+              "datesSeen": [
+                "2026-12-01"
+              ],
+              "diagnosis": "ACD CML"
             }
           ],
-          "pct": 61.5
+          "pct": 61.7
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -2651,7 +2660,7 @@
               "diagnosis": "Anemia in CKD CKD on HD senin/ kamis"
             }
           ],
-          "pct": 28.6
+          "pct": 28.5
         },
         "STROKE_SEQUELE_LAMA": {
           "category": "STROKE_SEQUELE_LAMA",
@@ -2916,7 +2925,7 @@
               "diagnosis": "DM tipe 2"
             }
           ],
-          "pct": 9.4
+          "pct": 9.3
         }
       },
       "dailyBreakdown": [
@@ -3118,10 +3127,10 @@
         },
         {
           "date": "2026-12-01",
-          "total": 36,
+          "total": 37,
           "included": 4,
-          "excluded": 32,
-          "coveragePct": 11.1
+          "excluded": 33,
+          "coveragePct": 10.8
         }
       ],
       "uniquePatientsList": [
@@ -9568,6 +9577,32 @@
           "diagnosisSpreadsheet": "HHS dd KAD AKI dd CKD Anemia ringan"
         },
         {
+          "key": "00308070",
+          "mrNo": "-",
+          "name": "Tn. A*** 0***",
+          "bedLatest": "9.2",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-12-01"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "ACD CML"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "44 th",
+          "diagnosisSpreadsheet": "ACD CML",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "00265651",
           "mrNo": "-",
           "name": "Ny. L***",
@@ -16040,6 +16075,32 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "00308070",
+          "mrNo": "-",
+          "name": "Tn. A*** 0***",
+          "bedLatest": "9.2",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-12-01"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "ACD CML"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "44 th",
+          "diagnosisSpreadsheet": "ACD CML",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "00265651",
           "mrNo": "-",
           "name": "Ny. L***",
@@ -16068,10 +16129,10 @@
       ]
     },
     "today": {
-      "totalInpatients": 36,
+      "totalInpatients": 37,
       "denominatorIncluded": 4,
-      "totalExcluded": 32,
-      "wardCoveragePct": 11.1,
+      "totalExcluded": 33,
+      "wardCoveragePct": 10.8,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 4,
@@ -16511,6 +16572,20 @@
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
+          "bed": "9.2",
+          "name": "Tn. A*** 0***",
+          "mrNo": "0030****",
+          "diagnosis": "ACD CML",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "los": 1,
+          "gender": "L",
+          "age": "44 th",
+          "admissionDate": "01/12/2026",
+          "date": "2026-12-01",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
           "bed": "9.4",
           "name": "Tn. J***",
           "mrNo": "0029****",
@@ -16597,9 +16672,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 1096,
+      "totalRecords": 1097,
       "uniqueIncludedCount": 17,
-      "totalExcludedRecords": 979,
+      "totalExcludedRecords": 980,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 14,
@@ -23053,6 +23128,32 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "00308070",
+          "mrNo": "-",
+          "name": "Tn. A*** 0***",
+          "bedLatest": "9.2",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-12-01"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "ACD CML"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "44 th",
+          "diagnosisSpreadsheet": "ACD CML",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "00265651",
           "mrNo": "-",
           "name": "Ny. L***",
@@ -28687,8 +28788,8 @@
         "Sheet 2026-11-30",
         "Sheet 2026-12-01"
       ],
-      "totalUniqueInpatients": 209,
-      "totalObservations": 1096
+      "totalUniqueInpatients": 210,
+      "totalObservations": 1097
     },
     "realSummary": {
       "denominator": 17,
@@ -31152,7 +31253,7 @@
         "date": "2026-12-01",
         "sheetTab": "Tab 2026-12-01",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 212,
+        "totalInpatients": 213,
         "denominator": 17,
         "nominator": 0,
         "complianceRatePct": null,
