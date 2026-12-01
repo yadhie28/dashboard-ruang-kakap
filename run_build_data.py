@@ -499,7 +499,7 @@ def parse_patient_block(row_cells, current_room, current_iso_date, xf_to_color):
             discharge_type = 'pindah'
             status_color = 'yellow'
             status = 'Pindah / Transfer'
-        elif (color_hex in COLOR_STATUS_MAP['blpl']) or re.search(r'\b(SUDAH\s+PULANG|SUDAH\s+BLPL|BLPL\s+JAM)\b', combined_notes_u):
+        elif (color_hex in COLOR_STATUS_MAP['blpl']) or any(t['label'] == 'Pulang Hari Ini' for t in tags) or re.search(r'\b(SUDAH\s+PULANG|SUDAH\s+BLPL|BLPL\s+JAM)\b', combined_notes_u):
             discharge_type = 'blpl'
             status_color = 'green'
             status = 'Pulang BLPL'

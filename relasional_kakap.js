@@ -249,7 +249,7 @@
     const dates = Object.keys(appData.recentDays).sort();
     if (!dates.length) return;
     const latestDate = dates[dates.length - 1];
-    const latestUpdatedIso = ((appData.metadata && appData.metadata.lastUpdatedIso) ? appData.metadata.lastUpdatedIso : latestDate) + '|v18';
+    const latestUpdatedIso = ((appData.metadata && appData.metadata.lastUpdatedIso) ? appData.metadata.lastUpdatedIso : latestDate) + '|v19';
     if (!forceOverwriteEpisodes && db.episodes.length > 0 && db.seededFromUpdatedIso === latestUpdatedIso) return;
 
     const latestDay = appData.recentDays[latestDate];
@@ -278,10 +278,12 @@
       }
 
       const gender = p.gender === 'L' ? 'Laki-laki' : (p.gender === 'P' ? 'Perempuan' : (bedObj && bedObj.Kategori_Gender !== 'Isolasi' ? bedObj.Kategori_Gender : 'Laki-laki'));
-      // Semua pasien yang masih tercatat di baris bed hari ini (!p.isEmpty) TETAP tampil di Visual Bed Map sebagai Dirawat
-      // agar tidak ada pasien nyata yang hilang (misal Bed 2.1 yg baru ACC pulang tapi masih di bed).
-      const sheetStatusNote = isOut ? String(p.status || '') : '';
-      const statusRawat = 'Dirawat';
+      // Pasien yang sudah pulang/keluar hari ini (BLPL, APS, Pindah, Meninggal) tercatat sebagai episode keluar
+      // sehingga bed langsung tampil Kosong Siap Pakai dan masuk perhitungan ALOS/TOI/BTO.
+      const statusRawat = !isOut ? 'Dirawat'
+        : (p.dischargeType === 'meninggal' ? 'Meninggal'
+          : (p.dischargeType === 'aps' ? 'Pulang APS'
+            : (p.dischargeType === 'pindah' ? 'Pindah Ruangan' : 'Pulang BLPL')));
 
       const epId = `EP-${latestDate.replace(/-/g, '')}-${String(seq++).padStart(3, '0')}`;
       db.episodes.push({
@@ -296,8 +298,8 @@
         Diagnosa_Medis: p.diagnosis || '-',
         Bed_Saat_Ini: bedId,
         Status_Rawat: statusRawat,
-        Sheet_Status_Tag: sheetStatusNote,
-        Tgl_Jam_Keluar: '',
+        Sheet_Status_Tag: '',
+        Tgl_Jam_Keluar: isOut ? ts : '',
         Catatan_Keluar: '',
         Updated_At: ts
       });
