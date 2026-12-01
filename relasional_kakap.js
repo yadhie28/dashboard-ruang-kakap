@@ -150,6 +150,19 @@
     const p = nowWibParts();
     return `${p.y}-${pad2(p.m)}-${pad2(p.day)}`;
   }
+  function toIsoDateOnly(s) {
+    const clean = String(s || '').trim();
+    const mId = clean.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    if (mId) return `${mId[3]}-${pad2(mId[2])}-${pad2(mId[1])}`;
+    const mIso = clean.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (mIso) return `${mIso[1]}-${mIso[2]}-${mIso[3]}`;
+    return '';
+  }
+  function isSameDateStr(a, b) {
+    const da = toIsoDateOnly(a);
+    const dbStr = toIsoDateOnly(b);
+    return Boolean(da && dbStr && da === dbStr);
+  }
   function currentShiftWib() {
     const h = nowWibParts().hh;
     if (h >= 7 && h < 14) return 'Pagi';
@@ -249,7 +262,7 @@
     const dates = Object.keys(appData.recentDays).sort();
     if (!dates.length) return;
     const latestDate = dates[dates.length - 1];
-    const latestUpdatedIso = ((appData.metadata && appData.metadata.lastUpdatedIso) ? appData.metadata.lastUpdatedIso : latestDate) + '|v22';
+    const latestUpdatedIso = ((appData.metadata && appData.metadata.lastUpdatedIso) ? appData.metadata.lastUpdatedIso : latestDate) + '|v23';
     if (!forceOverwriteEpisodes && db.episodes.length > 0 && db.seededFromUpdatedIso === latestUpdatedIso) return;
 
     const latestDay = appData.recentDays[latestDate];
@@ -287,13 +300,24 @@
             : (p.dischargeType === 'pindah' ? 'Pindah Ruangan' : 'Pulang BLPL')));
 
       const epId = `EP-${latestDate.replace(/-/g, '')}-${String(seq++).padStart(3, '0')}`;
+      const admStr = p.admissionDate && p.admissionDate !== '-' ? p.admissionDate : latestDate;
+      // Deteksi otomatis pasien baru masuk pada tanggal tab terbaru + shift masuknya
+      const isNewToday = isSameDateStr(admStr, latestDate);
+      let shiftMasuk = '';
+      if (isNewToday && p.notes) {
+        if (String(p.notes.pagi || '').trim()) shiftMasuk = 'Pagi';
+        else if (String(p.notes.sore || '').trim()) shiftMasuk = 'Sore';
+        else if (String(p.notes.malam || '').trim()) shiftMasuk = 'Malam';
+      }
       db.episodes.push({
         ID_Episode: epId,
         No_RM: p.mrNo || '-',
         Nama_Pasien: p.name || `Pasien Bed ${bedId}`,
         Inisial_Pasien: makeInitials(p.name || 'P'),
         Gender: gender,
-        Tgl_Jam_Masuk: p.admissionDate && p.admissionDate !== '-' ? p.admissionDate : latestDate,
+        Tgl_Jam_Masuk: admStr,
+        Is_Pasien_Baru_Hari_Ini: isNewToday,
+        Shift_Masuk: shiftMasuk,
         Penjamin: normalizePayer(p.insurance),
         DPJP_Utama: p.doctorPrimary || p.doctor || '-',
         Diagnosa_Medis: p.diagnosis || '-',
@@ -594,6 +618,7 @@
                     <div style="color:#475569;margin-top:2px;">RM: ${esc(pt.No_RM)} • <strong>${esc(pt.Penjamin)}</strong></div>
                     <div style="color:#334155;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">DPJP: ${esc(pt.DPJP_Utama)}</div>
                     <div style="color:#64748b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Dx: ${esc(pt.Diagnosa_Medis)}</div>
+                    ${(pt.Is_Pasien_Baru_Hari_Ini || isSameDateStr(pt.Tgl_Jam_Masuk, todayWibStr())) ? `<div style="display:inline-block;margin-top:5px;margin-right:4px;padding:2px 8px;border-radius:999px;background:#d1fae5;color:#065f46;border:1px solid #34d399;font-weight:800;font-size:0.72rem;">🆕 Pasien Baru${pt.Shift_Masuk ? ' • Shift ' + esc(pt.Shift_Masuk) : ' Hari Ini'}</div>` : ''}
                     ${pt.Sheet_Status_Tag ? `<div style="display:inline-block;margin-top:5px;margin-right:4px;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;border:1px solid #86efac;font-weight:700;font-size:0.72rem;">🏷️ ${esc(pt.Sheet_Status_Tag)}</div>` : ''}
                     ${pt.pendingCount > 0 ? `<div style="display:inline-block;margin-top:5px;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;font-weight:700;font-size:0.72rem;">⏳ ${pt.pendingCount} Tugas Pending</div>` : ''}
                   </div>
@@ -807,6 +832,8 @@
       Inisial_Pasien: makeInitials(nama),
       Gender: gender,
       Tgl_Jam_Masuk: ts,
+      Is_Pasien_Baru_Hari_Ini: true,
+      Shift_Masuk: currentShiftWib(),
       Penjamin: document.getElementById('relPenjamin').value,
       DPJP_Utama: document.getElementById('relDpjp').value.trim(),
       Diagnosa_Medis: document.getElementById('relDiag').value.trim(),
