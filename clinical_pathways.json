@@ -40,13 +40,13 @@
         "2026-11-30",
         "2026-12-01"
       ],
-      "totalObservations": 1113,
+      "totalObservations": 1115,
       "observationsIncludedCount": 113,
-      "observationsExcludedCount": 1000,
-      "totalUniquePatients": 217,
+      "observationsExcludedCount": 1002,
+      "totalUniquePatients": 220,
       "uniqueIncludedCount": 17,
-      "uniqueExcludedCount": 200,
-      "uniqueCoveragePct": 7.8,
+      "uniqueExcludedCount": 203,
+      "uniqueCoveragePct": 7.7,
       "perCpSummary": {
         "CP-MAMMAE-001": {
           "templateId": "CP-MAMMAE-001",
@@ -63,7 +63,7 @@
           "kodeIcd10": "E11.22",
           "uniqueCount": 14,
           "pctOfIncluded": 82.4,
-          "pctOfTotal": 6.5,
+          "pctOfTotal": 6.4,
           "patients": [
             {
               "mrNo": "0030****",
@@ -384,7 +384,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 126,
+          "count": 128,
           "patients": [
             {
               "mrNo": "0026****",
@@ -888,7 +888,7 @@
             {
               "mrNo": "0030****",
               "name": "Ny. N***",
-              "bed": "2.4",
+              "bed": "6.4",
               "datesSeen": [
                 "2026-11-09",
                 "2026-11-10",
@@ -898,9 +898,10 @@
                 "2026-11-14",
                 "2026-11-15",
                 "2026-11-16",
-                "2026-11-17"
+                "2026-11-17",
+                "2026-12-01"
               ],
-              "diagnosis": "hematemesis melena anemia hipoalbumin susp HCC obs jaundice edema anasarka | hematemesis ikterik pro evaluasi AKI hipoalbumin anemia"
+              "diagnosis": "hematemesis melena anemia hipoalbumin susp HCC obs jaundice edema anasarka | hematemesis ikterik pro evaluasi AKI hipoalbumin anemia | HCC Anemia CKD Transaminitis Hiponatremia Hipokalemia"
             },
             {
               "mrNo": "0025****",
@@ -1696,8 +1697,7 @@
                 "2026-11-27",
                 "2026-11-28",
                 "2026-11-29",
-                "2026-11-30",
-                "2026-12-01"
+                "2026-11-30"
               ],
               "diagnosis": "Anemia Kronik Disis RCC Post Nefrektomi sinistra | Ca Related Anemia Leukosistosis RCC stg 4"
             },
@@ -1895,8 +1895,7 @@
               "bed": "6.4",
               "datesSeen": [
                 "2026-11-29",
-                "2026-11-30",
-                "2026-12-01"
+                "2026-11-30"
               ],
               "diagnosis": "Paralisis Periodik ec Hipokalemia Berat"
             },
@@ -1990,6 +1989,24 @@
             },
             {
               "mrNo": "0030****",
+              "name": "Nn. R***",
+              "bed": "5.2",
+              "datesSeen": [
+                "2026-12-01"
+              ],
+              "diagnosis": "DF dd DHF"
+            },
+            {
+              "mrNo": "0018****",
+              "name": "Ny. E*** O*** R***",
+              "bed": "5.3",
+              "datesSeen": [
+                "2026-12-01"
+              ],
+              "diagnosis": "Febris 1 minggu, Anemia Hb 6.9"
+            },
+            {
+              "mrNo": "0030****",
               "name": "Ny. D*** H*** 0***",
               "bed": "6.2",
               "datesSeen": [
@@ -2025,13 +2042,13 @@
               "diagnosis": "ACD CML"
             }
           ],
-          "pct": 63.0
+          "pct": 63.1
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
           "label": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "color": "#ef4444",
-          "count": 54,
+          "count": 55,
           "patients": [
             {
               "mrNo": "0030****",
@@ -2674,7 +2691,7 @@
                 "2026-11-30",
                 "2026-12-01"
               ],
-              "diagnosis": "obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia"
+              "diagnosis": "obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia | obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia-re"
             },
             {
               "mrNo": "0030****",
@@ -2712,6 +2729,15 @@
               "diagnosis": "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin | Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin Asites permagna CKD"
             },
             {
+              "mrNo": "0021****",
+              "name": "Ny. B***",
+              "bed": "2.2",
+              "datesSeen": [
+                "2026-12-01"
+              ],
+              "diagnosis": "Susp infected AV shunt CKD on HD HEP C"
+            },
+            {
               "mrNo": "0003****",
               "name": "Ny. H*** H***",
               "bed": "2.3",
@@ -2721,7 +2747,7 @@
               "diagnosis": "anemia CKD on HD"
             }
           ],
-          "pct": 27.0
+          "pct": 27.1
         },
         "STROKE_SEQUELE_LAMA": {
           "category": "STROKE_SEQUELE_LAMA",
@@ -2997,7 +3023,7 @@
               "diagnosis": "DM tipe 2"
             }
           ],
-          "pct": 9.5
+          "pct": 9.4
         }
       },
       "dailyBreakdown": [
@@ -3199,10 +3225,10 @@
         },
         {
           "date": "2026-12-01",
-          "total": 39,
+          "total": 41,
           "included": 4,
-          "excluded": 35,
-          "coveragePct": 10.3
+          "excluded": 37,
+          "coveragePct": 9.8
         }
       ],
       "uniquePatientsList": [
@@ -5560,7 +5586,7 @@
           "key": "00307019",
           "mrNo": "-",
           "name": "Ny. N***",
-          "bedLatest": "2.4",
+          "bedLatest": "6.4",
           "doctor": "dr. Decky Andrea, Sp.PD",
           "admissionDate": "09/11/2026",
           "datesSeen": [
@@ -5572,21 +5598,23 @@
             "2026-11-14",
             "2026-11-15",
             "2026-11-16",
-            "2026-11-17"
+            "2026-11-17",
+            "2026-12-01"
           ],
-          "daysInWard": 9,
+          "daysInWard": 10,
           "diagnoses": [
             "hematemesis melena anemia hipoalbumin susp HCC obs jaundice edema anasarka",
-            "hematemesis ikterik pro evaluasi AKI hipoalbumin anemia"
+            "hematemesis ikterik pro evaluasi AKI hipoalbumin anemia",
+            "HCC Anemia CKD Transaminitis Hiponatremia Hipokalemia"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 9,
+          "losLatest": 1,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "hematemesis melena anemia hipoalbumin susp HCC obs jaundice edema anasarka | hematemesis ikterik pro evaluasi AKI hipoalbumin anemia",
+          "diagnosisSpreadsheet": "hematemesis melena anemia hipoalbumin susp HCC obs jaundice edema anasarka | hematemesis ikterik pro evaluasi AKI hipoalbumin anemia | HCC Anemia CKD Transaminitis Hiponatremia Hipokalemia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -8583,10 +8611,9 @@
             "2026-11-27",
             "2026-11-28",
             "2026-11-29",
-            "2026-11-30",
-            "2026-12-01"
+            "2026-11-30"
           ],
-          "daysInWard": 8,
+          "daysInWard": 7,
           "diagnoses": [
             "Anemia Kronik Disis RCC Post Nefrektomi sinistra",
             "Ca Related Anemia Leukosistosis RCC stg 4"
@@ -8595,7 +8622,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 8,
+          "losLatest": 7,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Anemia Kronik Disis RCC Post Nefrektomi sinistra | Ca Related Anemia Leukosistosis RCC stg 4",
@@ -9231,7 +9258,8 @@
           ],
           "daysInWard": 5,
           "diagnoses": [
-            "obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia"
+            "obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia",
+            "obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia-re"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -9240,7 +9268,7 @@
           "losLatest": 5,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia",
+          "diagnosisSpreadsheet": "obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia | obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia-re",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -9451,10 +9479,9 @@
           "admissionDate": "29/11/2026",
           "datesSeen": [
             "2026-11-29",
-            "2026-11-30",
-            "2026-12-01"
+            "2026-11-30"
           ],
-          "daysInWard": 3,
+          "daysInWard": 2,
           "diagnoses": [
             "Paralisis Periodik ec Hipokalemia Berat"
           ],
@@ -9462,7 +9489,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 3,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Paralisis Periodik ec Hipokalemia Berat",
@@ -9739,6 +9766,32 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "00219303",
+          "mrNo": "-",
+          "name": "Ny. B***",
+          "bedLatest": "2.2",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-12-01"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Susp infected AV shunt CKD on HD HEP C"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "Susp infected AV shunt CKD on HD HEP C",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
+        },
+        {
           "key": "00035412",
           "mrNo": "-",
           "name": "Ny. H*** H***",
@@ -9786,6 +9839,58 @@
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Obs. vomitus Vertigo perifer dd/ sentral CHF Efusi pleura sinistra Anemia Hipoalbuminemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00309470",
+          "mrNo": "-",
+          "name": "Nn. R***",
+          "bedLatest": "5.2",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-12-01"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "DF dd DHF"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "DF dd DHF",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00181795",
+          "mrNo": "-",
+          "name": "Ny. E*** O*** R***",
+          "bedLatest": "5.3",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-12-01"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Febris 1 minggu, Anemia Hb 6.9"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "Febris 1 minggu, Anemia Hb 6.9",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -12452,7 +12557,7 @@
           "key": "00307019",
           "mrNo": "-",
           "name": "Ny. N***",
-          "bedLatest": "2.4",
+          "bedLatest": "6.4",
           "doctor": "dr. Decky Andrea, Sp.PD",
           "admissionDate": "09/11/2026",
           "datesSeen": [
@@ -12464,21 +12569,23 @@
             "2026-11-14",
             "2026-11-15",
             "2026-11-16",
-            "2026-11-17"
+            "2026-11-17",
+            "2026-12-01"
           ],
-          "daysInWard": 9,
+          "daysInWard": 10,
           "diagnoses": [
             "hematemesis melena anemia hipoalbumin susp HCC obs jaundice edema anasarka",
-            "hematemesis ikterik pro evaluasi AKI hipoalbumin anemia"
+            "hematemesis ikterik pro evaluasi AKI hipoalbumin anemia",
+            "HCC Anemia CKD Transaminitis Hiponatremia Hipokalemia"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 9,
+          "losLatest": 1,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "hematemesis melena anemia hipoalbumin susp HCC obs jaundice edema anasarka | hematemesis ikterik pro evaluasi AKI hipoalbumin anemia",
+          "diagnosisSpreadsheet": "hematemesis melena anemia hipoalbumin susp HCC obs jaundice edema anasarka | hematemesis ikterik pro evaluasi AKI hipoalbumin anemia | HCC Anemia CKD Transaminitis Hiponatremia Hipokalemia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -15354,10 +15461,9 @@
             "2026-11-27",
             "2026-11-28",
             "2026-11-29",
-            "2026-11-30",
-            "2026-12-01"
+            "2026-11-30"
           ],
-          "daysInWard": 8,
+          "daysInWard": 7,
           "diagnoses": [
             "Anemia Kronik Disis RCC Post Nefrektomi sinistra",
             "Ca Related Anemia Leukosistosis RCC stg 4"
@@ -15366,7 +15472,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 8,
+          "losLatest": 7,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Anemia Kronik Disis RCC Post Nefrektomi sinistra | Ca Related Anemia Leukosistosis RCC stg 4",
@@ -15973,7 +16079,8 @@
           ],
           "daysInWard": 5,
           "diagnoses": [
-            "obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia"
+            "obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia",
+            "obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia-re"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -15982,7 +16089,7 @@
           "losLatest": 5,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia",
+          "diagnosisSpreadsheet": "obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia | obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia-re",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -16167,10 +16274,9 @@
           "admissionDate": "29/11/2026",
           "datesSeen": [
             "2026-11-29",
-            "2026-11-30",
-            "2026-12-01"
+            "2026-11-30"
           ],
-          "daysInWard": 3,
+          "daysInWard": 2,
           "diagnoses": [
             "Paralisis Periodik ec Hipokalemia Berat"
           ],
@@ -16178,7 +16284,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 3,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Paralisis Periodik ec Hipokalemia Berat",
@@ -16431,6 +16537,32 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "00219303",
+          "mrNo": "-",
+          "name": "Ny. B***",
+          "bedLatest": "2.2",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-12-01"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Susp infected AV shunt CKD on HD HEP C"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "Susp infected AV shunt CKD on HD HEP C",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
+        },
+        {
           "key": "00035412",
           "mrNo": "-",
           "name": "Ny. H*** H***",
@@ -16478,6 +16610,58 @@
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Obs. vomitus Vertigo perifer dd/ sentral CHF Efusi pleura sinistra Anemia Hipoalbuminemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00309470",
+          "mrNo": "-",
+          "name": "Nn. R***",
+          "bedLatest": "5.2",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-12-01"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "DF dd DHF"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "DF dd DHF",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00181795",
+          "mrNo": "-",
+          "name": "Ny. E*** O*** R***",
+          "bedLatest": "5.3",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-12-01"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Febris 1 minggu, Anemia Hb 6.9"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "Febris 1 minggu, Anemia Hb 6.9",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -16589,10 +16773,10 @@
       ]
     },
     "today": {
-      "totalInpatients": 39,
+      "totalInpatients": 41,
       "denominatorIncluded": 4,
-      "totalExcluded": 35,
-      "wardCoveragePct": 10.3,
+      "totalExcluded": 37,
+      "wardCoveragePct": 9.8,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 4,
@@ -16738,6 +16922,20 @@
           "exclusionReason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
         {
+          "bed": "2.2",
+          "name": "Ny. B***",
+          "mrNo": "0021****",
+          "diagnosis": "Susp infected AV shunt CKD on HD HEP C",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "los": 1,
+          "gender": "P",
+          "age": "",
+          "admissionDate": "01/12/2026",
+          "date": "2026-12-01",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+        },
+        {
           "bed": "2.3",
           "name": "Ny. H*** H***",
           "mrNo": "0003****",
@@ -16767,7 +16965,7 @@
         },
         {
           "bed": "3.1",
-          "name": "Ny. S*** D*** I*** L***",
+          "name": "Sdri. D*** I*** L***",
           "mrNo": "0030****",
           "diagnosis": "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia",
           "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
@@ -16839,7 +17037,7 @@
           "bed": "4.2",
           "name": "Ny. G*** K***",
           "mrNo": "0030****",
-          "diagnosis": "obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia",
+          "diagnosis": "obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia-re",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "los": 5,
           "gender": "P",
@@ -16893,14 +17091,28 @@
         },
         {
           "bed": "5.2",
-          "name": "Ny. L***",
-          "mrNo": "0029****",
-          "diagnosis": "Ca Related Anemia Leukosistosis RCC stg 4",
-          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
-          "los": 8,
+          "name": "Nn. R***",
+          "mrNo": "0030****",
+          "diagnosis": "DF dd DHF",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "los": 1,
           "gender": "P",
           "age": "",
-          "admissionDate": "24/11/2026",
+          "admissionDate": "01/12/2026",
+          "date": "2026-12-01",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
+          "bed": "5.3",
+          "name": "Ny. E*** O*** R***",
+          "mrNo": "0018****",
+          "diagnosis": "Febris 1 minggu, Anemia Hb 6.9",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "los": 1,
+          "gender": "P",
+          "age": "",
+          "admissionDate": "01/12/2026",
           "date": "2026-12-01",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -16949,17 +17161,17 @@
         },
         {
           "bed": "6.4",
-          "name": "Ny. N*** O*** P***",
-          "mrNo": "0024****",
-          "diagnosis": "Paralisis Periodik ec Hipokalemia Berat",
-          "doctor": "dr. Harry Andhika, Sp.PD",
-          "los": 3,
+          "name": "Ny. N***",
+          "mrNo": "0030****",
+          "diagnosis": "HCC Anemia CKD Transaminitis Hiponatremia Hipokalemia",
+          "doctor": "dr. Yustar Mulyadi, Sp.PD",
+          "los": 1,
           "gender": "P",
           "age": "",
-          "admissionDate": "29/11/2026",
+          "admissionDate": "02/12/2026",
           "date": "2026-12-01",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
         {
           "bed": "7.1",
@@ -17160,9 +17372,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 1113,
+      "totalRecords": 1115,
       "uniqueIncludedCount": 17,
-      "totalExcludedRecords": 1000,
+      "totalExcludedRecords": 1002,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 14,
@@ -19727,7 +19939,7 @@
           "key": "00307019",
           "mrNo": "-",
           "name": "Ny. N***",
-          "bedLatest": "2.4",
+          "bedLatest": "6.4",
           "doctor": "dr. Decky Andrea, Sp.PD",
           "admissionDate": "09/11/2026",
           "datesSeen": [
@@ -19739,21 +19951,23 @@
             "2026-11-14",
             "2026-11-15",
             "2026-11-16",
-            "2026-11-17"
+            "2026-11-17",
+            "2026-12-01"
           ],
-          "daysInWard": 9,
+          "daysInWard": 10,
           "diagnoses": [
             "hematemesis melena anemia hipoalbumin susp HCC obs jaundice edema anasarka",
-            "hematemesis ikterik pro evaluasi AKI hipoalbumin anemia"
+            "hematemesis ikterik pro evaluasi AKI hipoalbumin anemia",
+            "HCC Anemia CKD Transaminitis Hiponatremia Hipokalemia"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 9,
+          "losLatest": 1,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "hematemesis melena anemia hipoalbumin susp HCC obs jaundice edema anasarka | hematemesis ikterik pro evaluasi AKI hipoalbumin anemia",
+          "diagnosisSpreadsheet": "hematemesis melena anemia hipoalbumin susp HCC obs jaundice edema anasarka | hematemesis ikterik pro evaluasi AKI hipoalbumin anemia | HCC Anemia CKD Transaminitis Hiponatremia Hipokalemia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -22629,10 +22843,9 @@
             "2026-11-27",
             "2026-11-28",
             "2026-11-29",
-            "2026-11-30",
-            "2026-12-01"
+            "2026-11-30"
           ],
-          "daysInWard": 8,
+          "daysInWard": 7,
           "diagnoses": [
             "Anemia Kronik Disis RCC Post Nefrektomi sinistra",
             "Ca Related Anemia Leukosistosis RCC stg 4"
@@ -22641,7 +22854,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 8,
+          "losLatest": 7,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Anemia Kronik Disis RCC Post Nefrektomi sinistra | Ca Related Anemia Leukosistosis RCC stg 4",
@@ -23248,7 +23461,8 @@
           ],
           "daysInWard": 5,
           "diagnoses": [
-            "obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia"
+            "obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia",
+            "obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia-re"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -23257,7 +23471,7 @@
           "losLatest": 5,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia",
+          "diagnosisSpreadsheet": "obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia | obs. dyspneu ec susp. ALO CKD stg V Anemia gravis Hiperkalemia Hiponatremia-re",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -23442,10 +23656,9 @@
           "admissionDate": "29/11/2026",
           "datesSeen": [
             "2026-11-29",
-            "2026-11-30",
-            "2026-12-01"
+            "2026-11-30"
           ],
-          "daysInWard": 3,
+          "daysInWard": 2,
           "diagnoses": [
             "Paralisis Periodik ec Hipokalemia Berat"
           ],
@@ -23453,7 +23666,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 3,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Paralisis Periodik ec Hipokalemia Berat",
@@ -23706,6 +23919,32 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "00219303",
+          "mrNo": "-",
+          "name": "Ny. B***",
+          "bedLatest": "2.2",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-12-01"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Susp infected AV shunt CKD on HD HEP C"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "Susp infected AV shunt CKD on HD HEP C",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
+        },
+        {
           "key": "00035412",
           "mrNo": "-",
           "name": "Ny. H*** H***",
@@ -23753,6 +23992,58 @@
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Obs. vomitus Vertigo perifer dd/ sentral CHF Efusi pleura sinistra Anemia Hipoalbuminemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00309470",
+          "mrNo": "-",
+          "name": "Nn. R***",
+          "bedLatest": "5.2",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-12-01"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "DF dd DHF"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "DF dd DHF",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00181795",
+          "mrNo": "-",
+          "name": "Ny. E*** O*** R***",
+          "bedLatest": "5.3",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-12-01"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Febris 1 minggu, Anemia Hb 6.9"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "Febris 1 minggu, Anemia Hb 6.9",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -29470,8 +29761,8 @@
         "Sheet 2026-11-30",
         "Sheet 2026-12-01"
       ],
-      "totalUniqueInpatients": 217,
-      "totalObservations": 1113
+      "totalUniqueInpatients": 220,
+      "totalObservations": 1115
     },
     "realSummary": {
       "denominator": 17,
@@ -31935,7 +32226,7 @@
         "date": "2026-12-01",
         "sheetTab": "Tab 2026-12-01",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 220,
+        "totalInpatients": 223,
         "denominator": 17,
         "nominator": 0,
         "complianceRatePct": null,
