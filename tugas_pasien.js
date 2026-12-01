@@ -27,7 +27,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const APP_BUILD_VERSION = '20261201-pr4';
+  const APP_BUILD_VERSION = '20261201-pr5';
   const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
   const LOCAL_HIDE_STORAGE_KEY = 'kakap_pr_hidden_local_v1';
 
@@ -1309,8 +1309,15 @@
             📊 Berdasarkan data spreadsheet sampai <strong>${escapeHtml(fresh.updatedWib)}</strong>
             ${fresh.isStale ? '<span style="margin-left:8px;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700;font-size:0.8rem;">⚠️ Data lebih tua dari 1 hari</span>' : ''}
           </div>
-          <div style="font-size:0.8rem;color:var(--text-muted);">
-            Penarikan otomatis: 07.00, 14.00, 20.00 WIB atau klik <strong>Sinkron Data</strong>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" onclick="window.KakapTasks.copyWhatsAppSummary()"
+              title="Salin ringkasan PR ke format pesan WhatsApp siap kirim (hanya jumlah & nomor bed, tanpa nama pasien)"
+              style="display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;border:1px solid #16a34a;background:#16a34a;color:#ffffff;font-weight:700;font-size:0.82rem;cursor:pointer;box-shadow:0 1px 3px rgba(22,163,74,0.28);">
+              💬 Salin PR ke WhatsApp (Siap Kirim)
+            </button>
+            <span style="font-size:0.8rem;color:var(--text-muted);">
+              Penarikan otomatis: 07.00, 14.00, 20.00 WIB atau klik <strong>Sinkron Data</strong>
+            </span>
           </div>
         </div>
         <div style="font-size:0.83rem;padding:8px 10px;border-radius:8px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;">
@@ -1668,9 +1675,15 @@
     const history = (ext.ok ? ext.historyTasks : []).filter(t => t.patientKey === pKey);
 
     panel.innerHTML = `
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
         <h4 style="margin:0;font-size:0.98rem;">📋 Tugas Pasien Ini (${active.length} aktif${history.length ? `, ${history.length} riwayat` : ''})</h4>
-        <span style="font-size:0.75rem;color:var(--text-muted);">Otomatis dari catatan spreadsheet</span>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" onclick="window.KakapTasks.copyBedWhatsAppSummary('${escapeHtml(pt.bed)}')"
+            style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;border:1px solid #16a34a;background:#dcfce7;color:#166534;font-weight:700;font-size:0.75rem;cursor:pointer;">
+            💬 Salin PR Bed (WA)
+          </button>
+          <span style="font-size:0.75rem;color:var(--text-muted);">Otomatis dari spreadsheet</span>
+        </div>
       </div>
       ${active.length === 0 ? `<p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Belum ada tugas aktif yang terdeteksi dari catatan pasien ini.</p>` : `
         <div style="display:flex;flex-direction:column;gap:8px;">
@@ -1733,7 +1746,13 @@
     box.innerHTML = `
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
         <h3 style="margin:0;font-size:1.02rem;">📋 PR untuk Shift Ini (${curShift}) &amp; PR Belum Selesai dari Shift Sebelumnya</h3>
-        <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapTasks.openTasksTab()">Lihat Semua (${active.length}) &rarr;</button>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <button type="button" onclick="window.KakapTasks.copyWhatsAppSummary()"
+            style="display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;border:1px solid #16a34a;background:#16a34a;color:#ffffff;font-weight:700;font-size:0.8rem;cursor:pointer;">
+            💬 Salin PR ke WhatsApp
+          </button>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapTasks.openTasksTab()">Lihat Semua (${active.length}) &rarr;</button>
+        </div>
       </div>
       ${active.length === 0 ? `<p style="margin:0;font-size:0.88rem;color:var(--text-muted);">Belum ada tugas yang terdeteksi dari catatan.</p>` : `
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
@@ -1780,12 +1799,16 @@
     return lines.join('\n');
   }
 
-  // Ringkasan WhatsApp: HANYA JUMLAH & NOMOR BED, TANPA NAMA PASIEN!
+  // Ringkasan WhatsApp siap kirim: HANYA JUMLAH & NOMOR BED, TANPA NAMA PASIEN!
   function getWhatsAppSummaryLines() {
     const unlocked = isClinicalUnlocked();
+    const fresh = getFreshnessInfo();
+    const curShift = getCurrentShiftWib();
     if (unlocked) {
       const active = getVisibleActiveTasks();
-      if (!active.length) return '📋 Tugas & PR Pasien: Belum ada tugas yang terdeteksi dari catatan.';
+      if (!active.length) {
+        return `*📋 RINGKASAN PR PASIEN — RUANG KAKAP*\nShift ${curShift} • ${formatWibDateShort(getCurrentWibDateStr())}\n\nBelum ada tugas yang terdeteksi dari catatan.\n_Sumber: Dashboard Ruang Kakap (tanpa nama pasien)_`;
+      }
       const t1 = active.filter(t => t.team === 'Tim I');
       const t2 = active.filter(t => t.team === 'Tim II');
       const ov1 = t1.filter(t => t.status === 'Terlambat').length;
@@ -1793,21 +1816,29 @@
       const beds1 = Array.from(new Set(t1.map(t => t.bed))).sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
       const beds2 = Array.from(new Set(t2.map(t => t.bed))).sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
       return [
-        `📋 Ringkasan Tugas & PR Pasien Ruang Kakap (${getCurrentWibDateStr()}):`,
-        `• Total aktif: ${active.length} tugas (Terlambat: ${ov1 + ov2})`,
-        `• Tim I : ${t1.length} tugas (Terlambat: ${ov1})${beds1.length ? ` [Bed: ${beds1.join(', ')}]` : ''}`,
-        `• Tim II: ${t2.length} tugas (Terlambat: ${ov2})${beds2.length ? ` [Bed: ${beds2.join(', ')}]` : ''}`,
-        `(Tanpa nama pasien — detail lengkap di Dashboard Ruang Kakap)`
+        `*📋 RINGKASAN PR PASIEN — RUANG KAKAP*`,
+        `Shift ${curShift} • Data s/d ${fresh.updatedWib}`,
+        ``,
+        `• *Total PR Aktif:* ${active.length} tugas (⚠️ Terlambat: ${ov1 + ov2})`,
+        `• *Tim I :* ${t1.length} tugas (Terlambat: ${ov1})${beds1.length ? `\n  Bed: ${beds1.join(', ')}` : ''}`,
+        `• *Tim II:* ${t2.length} tugas (Terlambat: ${ov2})${beds2.length ? `\n  Bed: ${beds2.join(', ')}` : ''}`,
+        ``,
+        `_Tanpa nama pasien (privasi UU PDP). Detail & kutipan asli di https://yadhie28.github.io/dashboard-ruang-kakap/_`
       ].join('\n');
     }
     const meta = getPrSummaryMeta();
-    if (!meta || !meta.totalOpen) return '📋 Tugas & PR Pasien: Belum ada tugas yang terdeteksi dari catatan.';
+    if (!meta || !meta.totalOpen) {
+      return `*📋 RINGKASAN PR PASIEN — RUANG KAKAP*\nShift ${curShift}\n\nBelum ada tugas yang terdeteksi dari catatan.`;
+    }
     return [
-      `📋 Ringkasan Tugas & PR Pasien Ruang Kakap (${meta.date || getCurrentWibDateStr()}):`,
-      `• Total aktif: ${meta.totalOpen} tugas`,
-      `• Tim I : ${meta.tim1Count || 0} tugas${(meta.bedsTim1 && meta.bedsTim1.length) ? ` [Bed: ${meta.bedsTim1.join(', ')}]` : ''}`,
-      `• Tim II: ${meta.tim2Count || 0} tugas${(meta.bedsTim2 && meta.bedsTim2.length) ? ` [Bed: ${meta.bedsTim2.join(', ')}]` : ''}`,
-      `(Tanpa nama pasien — detail lengkap di Dashboard Ruang Kakap)`
+      `*📋 RINGKASAN PR PASIEN — RUANG KAKAP*`,
+      `Shift ${curShift} • Data s/d ${fresh.updatedWib}`,
+      ``,
+      `• *Total PR Terdeteksi:* ${meta.totalOpen} tugas`,
+      `• *Tim I :* ${meta.tim1Count || 0} tugas${(meta.bedsTim1 && meta.bedsTim1.length) ? `\n  Bed: ${meta.bedsTim1.join(', ')}` : ''}`,
+      `• *Tim II:* ${meta.tim2Count || 0} tugas${(meta.bedsTim2 && meta.bedsTim2.length) ? `\n  Bed: ${meta.bedsTim2.join(', ')}` : ''}`,
+      ``,
+      `_Tanpa nama pasien (privasi UU PDP). Detail & kutipan asli di https://yadhie28.github.io/dashboard-ruang-kakap/_`
     ].join('\n');
   }
 
@@ -1815,9 +1846,38 @@
     const text = getWhatsAppSummaryLines();
     try {
       await navigator.clipboard.writeText(text);
-      if (typeof showToast === 'function') showToast('Ringkasan tugas (tanpa nama pasien) berhasil disalin untuk WhatsApp!', 'success');
+      if (typeof showToast === 'function') showToast('Pesan WhatsApp PR siap kirim (tanpa nama pasien) berhasil disalin!', 'success');
     } catch (e) {
       if (typeof showToast === 'function') showToast('Gagal menyalin otomatis. Silakan salin manual.', 'error');
+    }
+  }
+
+  async function copyBedWhatsAppSummary(bedStr) {
+    const bed = String(bedStr || '').trim();
+    const curShift = getCurrentShiftWib();
+    const active = isClinicalUnlocked() ? getVisibleActiveTasks().filter(t => String(t.bed) === bed) : [];
+    const lines = [
+      `*📋 PENGINGAT PR BED ${bed} — RUANG KAKAP*`,
+      `Shift ${curShift} • ${formatWibDateShort(getCurrentWibDateStr())}`,
+      ``
+    ];
+    if (active.length) {
+      lines.push(`• *Jumlah PR aktif:* ${active.length} tugas (Terlambat: ${active.filter(t => t.status === 'Terlambat').length})`);
+      active.forEach((t, i) => {
+        lines.push(`${i + 1}. [${t.type}] ${t.dueLabel} — _${t.status}_`);
+      });
+    } else {
+      const meta = getPrSummaryMeta();
+      const cnt = (meta && meta.byBed && meta.byBed[bed]) ? meta.byBed[bed] : 0;
+      lines.push(cnt > 0 ? `• *Jumlah PR terdeteksi:* ${cnt} tugas` : `• Belum ada PR aktif terdeteksi.`);
+    }
+    lines.push(``);
+    lines.push(`_Tanpa nama pasien (privasi UU PDP). Cek kutipan asli di Dashboard Ruang Kakap._`);
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'));
+      if (typeof showToast === 'function') showToast(`Format WhatsApp PR Bed ${bed} (tanpa nama) berhasil disalin!`, 'success');
+    } catch (e) {
+      if (typeof showToast === 'function') showToast('Gagal menyalin otomatis.', 'error');
     }
   }
 
@@ -2018,6 +2078,7 @@
     getHandoverSummaryText,
     getWhatsAppSummaryLines,
     copyWhatsAppSummary,
+    copyBedWhatsAppSummary,
     printShiftTasksPdf,
     exportTasksCsv,
     setFilter,
