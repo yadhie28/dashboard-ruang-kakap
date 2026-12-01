@@ -436,8 +436,15 @@
         <span style="padding:3px 10px;border-radius:999px;background:#f3e8ff;color:#6b21a8;border:1px solid #d8b4fe;">🟣 Isolasi (Bed 41)</span>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px;">
-        ${st.beds.map(b => {
+      <style>
+        .rel-bed-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+        .rel-bed-iso-row { display: grid; grid-template-columns: minmax(260px, 420px); gap: 10px; margin-top: 10px; }
+        @media (max-width: 1024px) { .rel-bed-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 600px) { .rel-bed-grid-4, .rel-bed-iso-row { grid-template-columns: 1fr; } }
+      </style>
+
+      ${(() => {
+        const renderCard = (b) => {
           const isBroken = b.Status_Operasional !== 'Aktif';
           const pt = b.patient;
           let bg = '#f0f9ff', bd = '#7dd3fc';
@@ -457,11 +464,11 @@
                 ` : pt ? `
                   <div style="background:#ffffff;border-radius:8px;padding:8px 9px;border:1px solid #e2e8f0;font-size:0.78rem;">
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
-                      <strong style="font-size:0.85rem;color:#0f172a;">${esc(pt.Nama_Pasien)}</strong>
-                      <span style="padding:1px 6px;border-radius:6px;font-weight:800;font-size:0.7rem;background:${pt.isProlongedLos ? '#fee2e2' : '#dbeafe'};color:${pt.isProlongedLos ? '#b91c1c' : '#1d4ed8'};">LOS ${pt.los}h</span>
+                      <strong style="font-size:0.85rem;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(pt.Nama_Pasien)}</strong>
+                      <span style="flex-shrink:0;padding:1px 6px;border-radius:6px;font-weight:800;font-size:0.7rem;background:${pt.isProlongedLos ? '#fee2e2' : '#dbeafe'};color:${pt.isProlongedLos ? '#b91c1c' : '#1d4ed8'};">LOS ${pt.los}h</span>
                     </div>
                     <div style="color:#475569;margin-top:2px;">RM: ${esc(pt.No_RM)} • <strong>${esc(pt.Penjamin)}</strong></div>
-                    <div style="color:#334155;margin-top:2px;">DPJP: ${esc(pt.DPJP_Utama)}</div>
+                    <div style="color:#334155;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">DPJP: ${esc(pt.DPJP_Utama)}</div>
                     <div style="color:#64748b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Dx: ${esc(pt.Diagnosa_Medis)}</div>
                     ${pt.pendingCount > 0 ? `<div style="display:inline-block;margin-top:5px;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;font-weight:700;font-size:0.72rem;">⏳ ${pt.pendingCount} Tugas Pending</div>` : ''}
                   </div>
@@ -483,8 +490,19 @@
               </div>
             </div>
           `;
-        }).join('')}
-      </div>
+        };
+        const regularBeds = st.beds.filter(b => b.Kategori_Gender !== 'Isolasi' && b.Bed_ID !== 'ISOLASI');
+        const isoBeds = st.beds.filter(b => b.Kategori_Gender === 'Isolasi' || b.Bed_ID === 'ISOLASI');
+        return `
+          <div class="rel-bed-grid-4">${regularBeds.map(renderCard).join('')}</div>
+          ${isoBeds.length ? `
+            <div style="margin-top:16px;padding-top:12px;border-top:2px dashed var(--border-color);">
+              <div style="font-size:0.82rem;font-weight:800;color:#6b21a8;margin-bottom:6px;">🟣 Kamar Isolasi Khusus (1 Bed)</div>
+              <div class="rel-bed-iso-row">${isoBeds.map(renderCard).join('')}</div>
+            </div>
+          ` : ''}
+        `;
+      })()}
     `;
   }
 
