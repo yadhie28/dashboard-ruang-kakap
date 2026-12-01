@@ -735,8 +735,83 @@
   }
 
   function openHandoverModal(epId, bedId) {
-    openModal(`📝 Catat SBAR & Checklist — Bed ${esc(bedId)}`, `
+    loadDb();
+    const ep = db.episodes.find(e => e.ID_Episode === epId);
+    const prevLogs = db.logs.filter(l => l.ID_Episode === epId).slice().reverse();
+
+    // Fallback: ambil catatan shift terakhir dari data spreadsheet live bila belum ada di db.logs
+    let fallbackSheetNote = null;
+    if (!prevLogs.length && window.state && window.state.data && window.state.data.recentDays) {
+      const dates = Object.keys(window.state.data.recentDays).sort();
+      const latestDate = dates[dates.length - 1];
+      const latestDay = latestDate ? window.state.data.recentDays[latestDate] : null;
+      const ptRow = (latestDay && Array.isArray(latestDay.patients))
+        ? latestDay.patients.find(p => String(p.bed || '').toUpperCase() === String(bedId || '').toUpperCase() && !p.isEmpty)
+        : null;
+      if (ptRow && ptRow.notes) {
+        const order = [
+          { k: 'malam', label: 'Malam' },
+          { k: 'sore', label: 'Sore' },
+          { k: 'pagi', label: 'Pagi' }
+        ];
+        for (let i = 0; i < order.length; i++) {
+          const txt = String(ptRow.notes[order[i].k] || '').trim();
+          if (txt) {
+            fallbackSheetNote = { tanggal: latestDate, shift: order[i].label, perawat: 'Catatan Spreadsheet', sbar: txt };
+            break;
+          }
+        }
+      }
+    }
+
+    let prevNoteBoxHtml = '';
+    if (prevLogs.length > 0) {
+      const latest = prevLogs[0];
+      const pendingItems = [];
+      [
+        { key: 'Lab', label: 'Cek Lab' },
+        { key: 'Konsul', label: 'Konsul/Lapor DPJP' },
+        { key: 'Advis', label: 'Balasan/Advis DPJP' },
+        { key: 'Tindakan', label: 'Tindakan Khusus' }
+      ].forEach(it => {
+        if (latest[it.key + '_Status'] === 'Pending' && latest[it.key + '_Desc']) {
+          pendingItems.push(`[${it.label}] ${latest[it.key + '_Desc']}`);
+        }
+      });
+
+      prevNoteBoxHtml = `
+        <div style="padding:10px 12px;border-radius:10px;background:#eff6ff;border:1px solid #93c5fd;color:#0f172a;margin-bottom:4px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;flex-wrap:wrap;">
+            <strong style="font-size:0.8rem;color:#1e40af;">📌 Catatan Shift Sebelumnya (${esc(latest.Tanggal)} • Shift ${esc(latest.Shift)})</strong>
+            <span style="font-size:0.72rem;color:#475569;">${esc(latest.Perawat_Jaga || '-')}</span>
+          </div>
+          <div style="font-size:0.8rem;white-space:pre-line;line-height:1.45;background:#ffffff;padding:8px 10px;border-radius:7px;border:1px solid #dbeafe;max-height:130px;overflow-y:auto;">${esc(latest.Ringkasan_SBAR || '-')}</div>
+          ${pendingItems.length ? `<div style="margin-top:6px;font-size:0.75rem;color:#92400e;background:#fffbeb;padding:5px 8px;border-radius:6px;border:1px solid #fde68a;"><strong>⏳ Pending sebelumnya:</strong> ${esc(pendingItems.join(' • '))}</div>` : ''}
+          ${prevLogs.length > 1 ? `
+            <details style="margin-top:6px;font-size:0.75rem;">
+              <summary style="cursor:pointer;color:#1d4ed8;font-weight:600;">Lihat ${Math.min(3, prevLogs.length - 1)} catatan shift lebih lama</summary>
+              <div style="display:flex;flex-direction:column;gap:5px;margin-top:5px;">
+                ${prevLogs.slice(1, 4).map(lg => `<div style="padding:6px 8px;border-radius:6px;background:#fff;border:1px solid #e2e8f0;"><strong>${esc(lg.Tanggal)} (${esc(lg.Shift)}) — ${esc(lg.Perawat_Jaga || '-')}:</strong><div style="white-space:pre-line;margin-top:2px;">${esc(lg.Ringkasan_SBAR || '-')}</div></div>`).join('')}
+              </div>
+            </details>
+          ` : ''}
+        </div>
+      `;
+    } else if (fallbackSheetNote) {
+      prevNoteBoxHtml = `
+        <div style="padding:10px 12px;border-radius:10px;background:#eff6ff;border:1px solid #93c5fd;color:#0f172a;margin-bottom:4px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;flex-wrap:wrap;">
+            <strong style="font-size:0.8rem;color:#1e40af;">📌 Catatan Shift Sebelumnya (${esc(fallbackSheetNote.tanggal)} • Shift ${esc(fallbackSheetNote.shift)})</strong>
+            <span style="font-size:0.72rem;color:#475569;">${esc(fallbackSheetNote.perawat)}</span>
+          </div>
+          <div style="font-size:0.8rem;white-space:pre-line;line-height:1.45;background:#ffffff;padding:8px 10px;border-radius:7px;border:1px solid #dbeafe;max-height:130px;overflow-y:auto;">${esc(fallbackSheetNote.sbar)}</div>
+        </div>
+      `;
+    }
+
+    openModal(`📝 Catat SBAR & Checklist — Bed ${esc(bedId)}${ep ? ' (' + esc(ep.Nama_Pasien) + ')' : ''}`, `
       <form onsubmit="window.KakapRelasional.submitHandover(event,'${esc(epId)}','${esc(bedId)}')" style="display:flex;flex-direction:column;gap:9px;font-size:0.84rem;">
+        ${prevNoteBoxHtml}
         <div><label style="font-weight:700;">Ringkasan SBAR (Kondisi Objektif / Keluhan)</label><textarea id="relSbar" rows="3" required style="width:100%;box-sizing:border-box;padding:8px;border-radius:8px;border:1px solid var(--border-color);margin-top:3px;"></textarea></div>
         <div style="font-weight:700;color:#b45309;">Checklist Tugas Pending Baru (kosongkan jika tidak ada):</div>
         <input id="relLab" placeholder="Cek Lab (mis: Cek DR & Elektrolit besok pagi)" style="padding:8px;border-radius:8px;border:1px solid var(--border-color);">
@@ -926,3 +1001,4 @@
     exportTableCsv
   };
 })();
+
