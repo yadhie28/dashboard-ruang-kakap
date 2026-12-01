@@ -482,27 +482,33 @@ def parse_patient_block(row_cells, current_room, current_iso_date, xf_to_color):
     tags = extract_tags(notes, diag_clean, is_empty, is_colored)
     ews = calculate_ews(notes, diag_clean) if not is_empty else {"score": 0, "level": "normal", "parameters": {}}
 
-    # Deteksi 4 jenis status keluar pasien (BLPL, APS, Pindah, Meninggal) dari warna kolom status (bukan kolom kamar) & catatan klinis
+    # Deteksi status keluar pasien (BLPL, APS, Pindah, Meninggal) BERDASARKAN WARNA SEL (tidak selalu hijau — warna apa pun pada kolom D/G/H/I/J menandakan pasien pulang/keluar)
     combined_notes_u = f"{diag_clean}\n{pagi}\n{sore}\n{malam}".upper()
     discharge_type = None
     status_color = None
     if not is_empty:
-        if (color_hex in COLOR_STATUS_MAP['meninggal']) or re.search(r'\b(MENINGGAL|EXPIRED|DOA|WAFAT|TUTUP USIA)\b', combined_notes_u):
+        if is_colored and color_hex:
+            if (color_hex in COLOR_STATUS_MAP['meninggal']) or re.search(r'\b(MENINGGAL|EXPIRED|DOA|WAFAT|TUTUP USIA)\b', combined_notes_u):
+                discharge_type = 'meninggal'
+                status_color = 'red'
+                status = 'Meninggal'
+            elif (color_hex in COLOR_STATUS_MAP['aps']) or re.search(r'\b(PULANG APS|ATAS PERMINTAAN SENDIRI|PULANG PAKSA|\bAPS\b)\b', combined_notes_u):
+                discharge_type = 'aps'
+                status_color = 'orange'
+                status = 'Pulang APS'
+            elif (color_hex in COLOR_STATUS_MAP['pindah']) or re.search(r'\b(PINDAH RUANG|TRANSFER KE|PINDAH ICU|PINDAH HCU|PINDAH PJT|PINDAH KE RUANG)\b', combined_notes_u):
+                discharge_type = 'pindah'
+                status_color = 'yellow'
+                status = 'Pindah / Transfer'
+            else:
+                # Warna sel selain putih/header (hijau, biru, ungu, dll.) -> Pulang BLPL
+                discharge_type = 'blpl'
+                status_color = 'green'
+                status = 'Pulang BLPL'
+        elif re.search(r'\b(MENINGGAL|EXPIRED|DOA|WAFAT|TUTUP USIA)\b', combined_notes_u):
             discharge_type = 'meninggal'
             status_color = 'red'
             status = 'Meninggal'
-        elif (color_hex in COLOR_STATUS_MAP['aps']) or re.search(r'\b(PULANG APS|ATAS PERMINTAAN SENDIRI|PULANG PAKSA|\bAPS\b)\b', combined_notes_u):
-            discharge_type = 'aps'
-            status_color = 'orange'
-            status = 'Pulang APS'
-        elif (color_hex in COLOR_STATUS_MAP['pindah']) or re.search(r'\b(PINDAH RUANG|TRANSFER KE|PINDAH ICU|PINDAH HCU|PINDAH PJT|PINDAH KE RUANG)\b', combined_notes_u):
-            discharge_type = 'pindah'
-            status_color = 'yellow'
-            status = 'Pindah / Transfer'
-        elif (color_hex in COLOR_STATUS_MAP['blpl']) or re.search(r'\b(SUDAH\s+PULANG|SUDAH\s+BLPL|BLPL\s+JAM)\b', combined_notes_u):
-            discharge_type = 'blpl'
-            status_color = 'green'
-            status = 'Pulang BLPL'
 
     is_discharged = discharge_type is not None
     if is_discharged:
