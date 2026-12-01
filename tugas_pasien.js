@@ -27,7 +27,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const APP_BUILD_VERSION = '20261201-pr5';
+  const APP_BUILD_VERSION = '20261201-pr6';
   const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
   const LOCAL_HIDE_STORAGE_KEY = 'kakap_pr_hidden_local_v1';
 
@@ -1311,7 +1311,7 @@
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <button type="button" onclick="window.KakapTasks.copyWhatsAppSummary()"
-              title="Salin ringkasan PR ke format pesan WhatsApp siap kirim (hanya jumlah & nomor bed, tanpa nama pasien)"
+              title="Salin daftar PR ke format pesan WhatsApp siap kirim untuk grup perawat (menyertakan nama pasien saat Mode Klinis terbuka)"
               style="display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;border:1px solid #16a34a;background:#16a34a;color:#ffffff;font-weight:700;font-size:0.82rem;cursor:pointer;box-shadow:0 1px 3px rgba(22,163,74,0.28);">
               💬 Salin PR ke WhatsApp (Siap Kirim)
             </button>
@@ -1799,33 +1799,62 @@
     return lines.join('\n');
   }
 
-  // Ringkasan WhatsApp siap kirim: HANYA JUMLAH & NOMOR BED, TANPA NAMA PASIEN!
+  // Format WhatsApp siap kirim untuk grup internal perawat:
+  // - Saat Mode Klinis TERBUKA: menyertakan nomor bed, NAMA PASIEN ASLI, dan rincian PR per Tim agar tidak salah pasien.
+  // - Saat Mode Klinis TERKUNCI: hanya angka & nomor bed (buka PIN untuk menyalin beserta nama pasien).
   function getWhatsAppSummaryLines() {
     const unlocked = isClinicalUnlocked();
     const fresh = getFreshnessInfo();
     const curShift = getCurrentShiftWib();
+
     if (unlocked) {
       const active = getVisibleActiveTasks();
       if (!active.length) {
-        return `*📋 RINGKASAN PR PASIEN — RUANG KAKAP*\nShift ${curShift} • ${formatWibDateShort(getCurrentWibDateStr())}\n\nBelum ada tugas yang terdeteksi dari catatan.\n_Sumber: Dashboard Ruang Kakap (tanpa nama pasien)_`;
+        return `*📋 DAFTAR PR PASIEN — RUANG KAKAP*\nShift ${curShift} • ${formatWibDateShort(getCurrentWibDateStr())}\n\nBelum ada tugas yang terdeteksi dari catatan.\n_Khusus grup internal perawat Ruang Kakap._`;
       }
-      const t1 = active.filter(t => t.team === 'Tim I');
-      const t2 = active.filter(t => t.team === 'Tim II');
-      const ov1 = t1.filter(t => t.status === 'Terlambat').length;
-      const ov2 = t2.filter(t => t.status === 'Terlambat').length;
-      const beds1 = Array.from(new Set(t1.map(t => t.bed))).sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
-      const beds2 = Array.from(new Set(t2.map(t => t.bed))).sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
-      return [
-        `*📋 RINGKASAN PR PASIEN — RUANG KAKAP*`,
+      const totalOverdue = active.filter(t => t.status === 'Terlambat').length;
+      const lines = [
+        `*📋 DAFTAR PR PASIEN — RUANG KAKAP*`,
         `Shift ${curShift} • Data s/d ${fresh.updatedWib}`,
-        ``,
-        `• *Total PR Aktif:* ${active.length} tugas (⚠️ Terlambat: ${ov1 + ov2})`,
-        `• *Tim I :* ${t1.length} tugas (Terlambat: ${ov1})${beds1.length ? `\n  Bed: ${beds1.join(', ')}` : ''}`,
-        `• *Tim II:* ${t2.length} tugas (Terlambat: ${ov2})${beds2.length ? `\n  Bed: ${beds2.join(', ')}` : ''}`,
-        ``,
-        `_Tanpa nama pasien (privasi UU PDP). Detail & kutipan asli di https://yadhie28.github.io/dashboard-ruang-kakap/_`
-      ].join('\n');
+        `Total Aktif: *${active.length} PR* (⚠️ Terlambat: *${totalOverdue}*)`,
+        ``
+      ];
+
+      ['Tim I', 'Tim II'].forEach((teamName) => {
+        const teamTasks = active.filter(t => t.team === teamName);
+        if (!teamTasks.length) return;
+        const teamOv = teamTasks.filter(t => t.status === 'Terlambat').length;
+        lines.push(`*━━ ${teamName.toUpperCase()} (${teamTasks.length} PR${teamOv ? `, ${teamOv} terlambat` : ''}) ━━*`);
+
+        // Kelompokkan per pasien/bed agar perawat mudah membaca dan tidak salah pasien
+        const byPatient = new Map();
+        teamTasks.forEach((t) => {
+          const key = `${t.bed}|${t.patientKey}`;
+          if (!byPatient.has(key)) {
+            byPatient.set(key, { bed: t.bed, name: t.patientName, mrNo: t.mrNo, items: [] });
+          }
+          byPatient.get(key).items.push(t);
+        });
+
+        const sortedGroups = Array.from(byPatient.values()).sort((a, b) =>
+          String(a.bed || '').localeCompare(String(b.bed || ''), 'id', { numeric: true })
+        );
+
+        sortedGroups.forEach((g) => {
+          const rmPart = g.mrNo && g.mrNo !== '-' ? ` (RM: ${g.mrNo})` : '';
+          lines.push(`🛏️ *Bed ${g.bed} — ${g.name}*${rmPart}`);
+          g.items.forEach((t, idx) => {
+            const flag = t.status === 'Terlambat' ? '⚠️ ' : (t.status === 'Jatuh tempo segera' ? '⏰ ' : '• ');
+            lines.push(`   ${flag}${idx + 1}. [${t.type}] ${t.summary} _(${t.dueLabel})_`);
+          });
+        });
+        lines.push(``);
+      });
+
+      lines.push(`_Khusus grup internal perawat Ruang Kakap. Cek kutipan catatan asli & order SIMRS sebelum tindakan._`);
+      return lines.join('\n');
     }
+
     const meta = getPrSummaryMeta();
     if (!meta || !meta.totalOpen) {
       return `*📋 RINGKASAN PR PASIEN — RUANG KAKAP*\nShift ${curShift}\n\nBelum ada tugas yang terdeteksi dari catatan.`;
@@ -1838,15 +1867,23 @@
       `• *Tim I :* ${meta.tim1Count || 0} tugas${(meta.bedsTim1 && meta.bedsTim1.length) ? `\n  Bed: ${meta.bedsTim1.join(', ')}` : ''}`,
       `• *Tim II:* ${meta.tim2Count || 0} tugas${(meta.bedsTim2 && meta.bedsTim2.length) ? `\n  Bed: ${meta.bedsTim2.join(', ')}` : ''}`,
       ``,
-      `_Tanpa nama pasien (privasi UU PDP). Detail & kutipan asli di https://yadhie28.github.io/dashboard-ruang-kakap/_`
+      `_Mode Klinis sedang terkunci. Buka PIN Mode Klinis terlebih dahulu untuk menyalin daftar PR lengkap beserta nama pasien._`
     ].join('\n');
   }
 
   async function copyWhatsAppSummary() {
     const text = getWhatsAppSummaryLines();
+    const unlocked = isClinicalUnlocked();
     try {
       await navigator.clipboard.writeText(text);
-      if (typeof showToast === 'function') showToast('Pesan WhatsApp PR siap kirim (tanpa nama pasien) berhasil disalin!', 'success');
+      if (typeof showToast === 'function') {
+        showToast(
+          unlocked
+            ? 'Pesan WhatsApp daftar PR lengkap (beserta nama pasien & bed) berhasil disalin!'
+            : 'Ringkasan angka per bed disalin. Buka PIN Mode Klinis jika ingin menyalin beserta nama pasien.',
+          'success'
+        );
+      }
     } catch (e) {
       if (typeof showToast === 'function') showToast('Gagal menyalin otomatis. Silakan salin manual.', 'error');
     }
@@ -1855,27 +1892,36 @@
   async function copyBedWhatsAppSummary(bedStr) {
     const bed = String(bedStr || '').trim();
     const curShift = getCurrentShiftWib();
-    const active = isClinicalUnlocked() ? getVisibleActiveTasks().filter(t => String(t.bed) === bed) : [];
+    const unlocked = isClinicalUnlocked();
+    const active = unlocked ? getVisibleActiveTasks().filter(t => String(t.bed) === bed) : [];
+    const ptName = active.length ? active[0].patientName : '';
+    const ptMr = (active.length && active[0].mrNo && active[0].mrNo !== '-') ? ` (RM: ${active[0].mrNo})` : '';
+
     const lines = [
-      `*📋 PENGINGAT PR BED ${bed} — RUANG KAKAP*`,
-      `Shift ${curShift} • ${formatWibDateShort(getCurrentWibDateStr())}`,
+      unlocked && ptName
+        ? `*📋 PR PASIEN BED ${bed} — ${ptName}*${ptMr}`
+        : `*📋 PENGINGAT PR BED ${bed} — RUANG KAKAP*`,
+      `Ruang Kakap • Shift ${curShift} • ${formatWibDateShort(getCurrentWibDateStr())}`,
       ``
     ];
-    if (active.length) {
+    if (unlocked && active.length) {
       lines.push(`• *Jumlah PR aktif:* ${active.length} tugas (Terlambat: ${active.filter(t => t.status === 'Terlambat').length})`);
       active.forEach((t, i) => {
-        lines.push(`${i + 1}. [${t.type}] ${t.dueLabel} — _${t.status}_`);
+        const flag = t.status === 'Terlambat' ? '⚠️ ' : (t.status === 'Jatuh tempo segera' ? '⏰ ' : '');
+        lines.push(`${i + 1}. ${flag}[${t.type}] ${t.summary} — _${t.dueLabel} (${t.status})_`);
       });
+    } else if (unlocked) {
+      lines.push(`• Belum ada PR aktif terdeteksi untuk bed ini.`);
     } else {
       const meta = getPrSummaryMeta();
       const cnt = (meta && meta.byBed && meta.byBed[bed]) ? meta.byBed[bed] : 0;
-      lines.push(cnt > 0 ? `• *Jumlah PR terdeteksi:* ${cnt} tugas` : `• Belum ada PR aktif terdeteksi.`);
+      lines.push(cnt > 0 ? `• *Jumlah PR terdeteksi:* ${cnt} tugas (buka PIN Mode Klinis untuk nama & rincian)` : `• Belum ada PR aktif terdeteksi.`);
     }
     lines.push(``);
-    lines.push(`_Tanpa nama pasien (privasi UU PDP). Cek kutipan asli di Dashboard Ruang Kakap._`);
+    lines.push(`_Khusus grup internal perawat Ruang Kakap. Cek kutipan catatan asli & order SIMRS sebelum tindakan._`);
     try {
       await navigator.clipboard.writeText(lines.join('\n'));
-      if (typeof showToast === 'function') showToast(`Format WhatsApp PR Bed ${bed} (tanpa nama) berhasil disalin!`, 'success');
+      if (typeof showToast === 'function') showToast(`Format WhatsApp PR Bed ${bed}${unlocked && ptName ? ' (' + ptName + ')' : ''} berhasil disalin!`, 'success');
     } catch (e) {
       if (typeof showToast === 'function') showToast('Gagal menyalin otomatis.', 'error');
     }
