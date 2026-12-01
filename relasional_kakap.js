@@ -249,21 +249,22 @@
     const dates = Object.keys(appData.recentDays).sort();
     if (!dates.length) return;
     const latestDate = dates[dates.length - 1];
-    const latestUpdatedIso = ((appData.metadata && appData.metadata.lastUpdatedIso) ? appData.metadata.lastUpdatedIso : latestDate) + '|v21';
+    const latestUpdatedIso = ((appData.metadata && appData.metadata.lastUpdatedIso) ? appData.metadata.lastUpdatedIso : latestDate) + '|v22';
     if (!forceOverwriteEpisodes && db.episodes.length > 0 && db.seededFromUpdatedIso === latestUpdatedIso) return;
 
     const latestDay = appData.recentDays[latestDate];
     const pts = (latestDay && Array.isArray(latestDay.patients)) ? latestDay.patients : [];
     const ts = nowWibStr();
 
-    if (forceOverwriteEpisodes) {
-      db.episodes = [];
-      db.logs = [];
-    }
-
     // Pastikan tidak menarik data tersamarkan jika belum terbuka
     const isUnlocked = Boolean(window.state && window.state.role === 'clinical');
     if (!isUnlocked) return;
+
+    // Saat data sensus baru masuk (atau resync), ganti snapshot episode lama agar tidak menumpuk data basi
+    if (forceOverwriteEpisodes || db.seededFromUpdatedIso !== latestUpdatedIso) {
+      db.episodes = [];
+      db.logs = [];
+    }
 
     let seq = 1;
     pts.forEach((p) => {

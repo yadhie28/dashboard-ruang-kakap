@@ -27,7 +27,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const APP_BUILD_VERSION = '20261201-pr21';
+  const APP_BUILD_VERSION = '20261201-pr22';
   const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
   const LOCAL_HIDE_STORAGE_KEY = 'kakap_pr_hidden_local_v1';
   const LOCAL_CHECKED_STORAGE_KEY = 'kakap_pr_checked_local_v1';
