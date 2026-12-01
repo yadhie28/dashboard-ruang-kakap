@@ -262,7 +262,10 @@
     const dates = Object.keys(appData.recentDays).sort();
     if (!dates.length) return;
     const latestDate = dates[dates.length - 1];
-    const latestUpdatedIso = ((appData.metadata && appData.metadata.lastUpdatedIso) ? appData.metadata.lastUpdatedIso : latestDate) + '|v23';
+    const prevDate = dates.length >= 2 ? dates[dates.length - 2] : null;
+    const prevDay = prevDate ? appData.recentDays[prevDate] : null;
+    const prevPatients = (prevDay && Array.isArray(prevDay.patients)) ? prevDay.patients : [];
+    const latestUpdatedIso = ((appData.metadata && appData.metadata.lastUpdatedIso) ? appData.metadata.lastUpdatedIso : latestDate) + '|v24';
     if (!forceOverwriteEpisodes && db.episodes.length > 0 && db.seededFromUpdatedIso === latestUpdatedIso) return;
 
     const latestDay = appData.recentDays[latestDate];
@@ -301,13 +304,31 @@
 
       const epId = `EP-${latestDate.replace(/-/g, '')}-${String(seq++).padStart(3, '0')}`;
       const admStr = p.admissionDate && p.admissionDate !== '-' ? p.admissionDate : latestDate;
-      // Deteksi otomatis pasien baru masuk pada tanggal tab terbaru + shift masuknya
+      // Deteksi otomatis pasien baru masuk pada tanggal tab terbaru + shift masuknya (Pagi / Sore / Malam)
       const isNewToday = isSameDateStr(admStr, latestDate);
       let shiftMasuk = '';
-      if (isNewToday && p.notes) {
-        if (String(p.notes.pagi || '').trim()) shiftMasuk = 'Pagi';
-        else if (String(p.notes.sore || '').trim()) shiftMasuk = 'Sore';
-        else if (String(p.notes.malam || '').trim()) shiftMasuk = 'Malam';
+      if (isNewToday) {
+        const curMr = String(p.mrNo || '').replace(/\D/g, '');
+        const curNm = String(p.name || '').trim().toLowerCase();
+        const prevMatch = prevPatients.find(pp => {
+          if (!pp || pp.isEmpty) return false;
+          const pMr = String(pp.mrNo || '').replace(/\D/g, '');
+          if (curMr && curMr.length >= 4 && pMr === curMr) return true;
+          return String(pp.bed || '').toUpperCase().trim() === bedId && String(pp.name || '').trim().toLowerCase() === curNm;
+        });
+        if (prevMatch && prevMatch.notes) {
+          const prevPagi = String(prevMatch.notes.pagi || '').trim();
+          const prevSore = String(prevMatch.notes.sore || '').trim();
+          const prevMalam = String(prevMatch.notes.malam || '').trim();
+          if (prevMalam && !prevSore && !prevPagi) shiftMasuk = 'Malam';
+          else if (prevSore && !prevPagi) shiftMasuk = 'Sore';
+          else if (prevMalam) shiftMasuk = 'Malam';
+        }
+        if (!shiftMasuk && p.notes) {
+          if (String(p.notes.pagi || '').trim()) shiftMasuk = 'Pagi';
+          else if (String(p.notes.sore || '').trim()) shiftMasuk = 'Sore';
+          else if (String(p.notes.malam || '').trim()) shiftMasuk = 'Malam';
+        }
       }
       db.episodes.push({
         ID_Episode: epId,
@@ -618,7 +639,14 @@
                     <div style="color:#475569;margin-top:2px;">RM: ${esc(pt.No_RM)} • <strong>${esc(pt.Penjamin)}</strong></div>
                     <div style="color:#334155;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">DPJP: ${esc(pt.DPJP_Utama)}</div>
                     <div style="color:#64748b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Dx: ${esc(pt.Diagnosa_Medis)}</div>
-                    ${(pt.Is_Pasien_Baru_Hari_Ini || isSameDateStr(pt.Tgl_Jam_Masuk, todayWibStr())) ? `<div style="display:inline-block;margin-top:5px;margin-right:4px;padding:2px 8px;border-radius:999px;background:#d1fae5;color:#065f46;border:1px solid #34d399;font-weight:800;font-size:0.72rem;">🆕 Pasien Baru${pt.Shift_Masuk ? ' • Shift ' + esc(pt.Shift_Masuk) : ' Hari Ini'}</div>` : ''}
+                    ${(pt.Is_Pasien_Baru_Hari_Ini || isSameDateStr(pt.Tgl_Jam_Masuk, todayWibStr())) ? (() => {
+                      const sh = pt.Shift_Masuk || '';
+                      const stStyle = sh === 'Malam'
+                        ? 'background:#e0e7ff;color:#3730a3;border:1px solid #818cf8;'
+                        : (sh === 'Sore' ? 'background:#ffedd5;color:#9a3412;border:1px solid #fb923c;' : 'background:#d1fae5;color:#065f46;border:1px solid #34d399;');
+                      const shIcon = sh === 'Malam' ? '🌙' : (sh === 'Sore' ? '🌇' : '🆕');
+                      return `<div style="display:inline-block;margin-top:5px;margin-right:4px;padding:2px 8px;border-radius:999px;${stStyle}font-weight:800;font-size:0.72rem;">${shIcon} Pasien Baru${sh ? ' • Shift ' + esc(sh) : ' Hari Ini'}</div>`;
+                    })() : ''}
                     ${pt.Sheet_Status_Tag ? `<div style="display:inline-block;margin-top:5px;margin-right:4px;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;border:1px solid #86efac;font-weight:700;font-size:0.72rem;">🏷️ ${esc(pt.Sheet_Status_Tag)}</div>` : ''}
                     ${pt.pendingCount > 0 ? `<div style="display:inline-block;margin-top:5px;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;font-weight:700;font-size:0.72rem;">⏳ ${pt.pendingCount} Tugas Pending</div>` : ''}
                   </div>
