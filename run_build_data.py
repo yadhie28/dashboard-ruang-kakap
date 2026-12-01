@@ -665,8 +665,8 @@ def parse_day_sheet(z, target_file, shared_strings, xf_to_color, iso_date):
             "sore": {"total": 0, "pria": 0, "wanita": 0, "isolasi": 0},
             "malam": {"total": 0, "pria": 0, "wanita": 0, "isolasi": 0}
         },
-        "bedRusak": {"pagi": 4, "sore": 4, "malam": 4},
-        "bedRusakText": {"pagi": "4 (KAKAP 9)", "sore": "4 (KAKAP 9)", "malam": "4 (KAKAP 9)"},
+        "bedRusak": {"pagi": 0, "sore": 0, "malam": 0},
+        "bedRusakText": {"pagi": "", "sore": "", "malam": ""},
         "isolasi": {"pagi": "KOSONG", "sore": "KOSONG", "malam": "KOSONG"}
     }
 
@@ -712,12 +712,12 @@ def parse_day_sheet(z, target_file, shared_strings, xf_to_color, iso_date):
             sensus["total"]["sore"] = safe_int(i_val)
             sensus["total"]["malam"] = safe_int(j_val)
         elif "Bed tidak dapat dipakai" in label:
-            sensus["bedRusak"]["pagi"] = safe_int(h_val) or 4
-            sensus["bedRusak"]["sore"] = safe_int(i_val) or 4
-            sensus["bedRusak"]["malam"] = safe_int(j_val) or 4
-            sensus["bedRusakText"]["pagi"] = str(h_val or '4 (KAKAP 9)').strip()
-            sensus["bedRusakText"]["sore"] = str(i_val or '4 (KAKAP 9)').strip()
-            sensus["bedRusakText"]["malam"] = str(j_val or '4 (KAKAP 9)').strip()
+            sensus["bedRusak"]["pagi"] = safe_int(h_val)
+            sensus["bedRusak"]["sore"] = safe_int(i_val)
+            sensus["bedRusak"]["malam"] = safe_int(j_val)
+            sensus["bedRusakText"]["pagi"] = str(h_val or '').strip()
+            sensus["bedRusakText"]["sore"] = str(i_val or '').strip()
+            sensus["bedRusakText"]["malam"] = str(j_val or '').strip()
         elif "Bed kosong" in label:
             sensus["bedKosongText"]["pagi"] = str(h_val or '').strip()
             sensus["bedKosongText"]["sore"] = str(i_val or '').strip()

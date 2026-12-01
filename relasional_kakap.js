@@ -79,14 +79,13 @@
   // 1. INISIALISASI 4 TABEL RELASIONAL + SEED DARI DATA ASLI SPREADSHEET
   // =========================================================================
   function buildDefaultMasterBeds() {
-    const maleRooms = [1, 5, 6, 7];
+    const maleRooms = [1, 5, 6, 7, 9];
     const beds = [];
     let no = 1;
     const ts = nowWibStr();
     for (let k = 1; k <= 10; k++) {
       const tim = k <= 5 ? 'Tim I' : 'Tim II';
       const gender = maleRooms.includes(k) ? 'Laki-laki' : 'Perempuan';
-      const isBroken = (k === 9); // Kakap 9 non-aktif/rusak
       for (let b = 1; b <= 4; b++) {
         beds.push({
           Bed_ID: `${k}.${b}`,
@@ -94,8 +93,8 @@
           Kode_Kamar: `Kakap ${k}`,
           Tim: tim,
           Kategori_Gender: gender,
-          Status_Operasional: isBroken ? 'Rusak-Maintenance' : 'Aktif',
-          Alasan_NonAktif: isBroken ? 'Kamar Kakap 9 non-aktif / perbaikan fasilitas' : '',
+          Status_Operasional: 'Aktif',
+          Alasan_NonAktif: '',
           Tgl_Update_Status: ts
         });
       }
@@ -245,6 +244,20 @@
         census: [],
         seededFromDate: null
       };
+    }
+    if (db && Array.isArray(db.masterBeds)) {
+      let migrated = false;
+      db.masterBeds.forEach(b => {
+        if (b.Kode_Kamar === 'Kakap 9') {
+          if (b.Kategori_Gender !== 'Laki-laki') { b.Kategori_Gender = 'Laki-laki'; migrated = true; }
+          if (b.Alasan_NonAktif === 'Kamar Kakap 9 non-aktif / perbaikan fasilitas') {
+            b.Status_Operasional = 'Aktif';
+            b.Alasan_NonAktif = '';
+            migrated = true;
+          }
+        }
+      });
+      if (migrated) saveDb();
     }
     seedFromLiveDashboardData(false);
   }
@@ -418,10 +431,9 @@
       </div>
 
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding:10px 12px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border-color);font-size:0.78rem;font-weight:700;">
-        <span style="padding:3px 10px;border-radius:999px;background:#e0f2fe;color:#0369a1;border:1px solid #7dd3fc;">🔵 Laki-laki (Kakap 1,5,6,7)</span>
+        <span style="padding:3px 10px;border-radius:999px;background:#e0f2fe;color:#0369a1;border:1px solid #7dd3fc;">🔵 Laki-laki (Kakap 1,5,6,7,9)</span>
         <span style="padding:3px 10px;border-radius:999px;background:#fce7f3;color:#be185d;border:1px solid #f9a8d4;">🩷 Perempuan (Kakap 2,3,4,8,10)</span>
         <span style="padding:3px 10px;border-radius:999px;background:#f3e8ff;color:#6b21a8;border:1px solid #d8b4fe;">🟣 Isolasi (Bed 41)</span>
-        <span style="padding:3px 10px;border-radius:999px;background:#e2e8f0;color:#475569;border:1px solid #cbd5e1;">⚪ Non-Aktif / Rusak (Kakap 9)</span>
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px;">
