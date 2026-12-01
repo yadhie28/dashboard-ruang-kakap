@@ -821,13 +821,8 @@ def parse_day_sheet(z, target_file, shared_strings, xf_to_color, iso_date):
         "mediumEWS": sum(1 for p in final_patients if p.get('ews', {}).get('level') == 'medium')
     }
 
-    room_notes = {
-        "kakap-8": {"type": "warning", "text": "AC Panas (kamar 8 klg pasien setuju kondisi)"},
-        "kakap-9": {"type": "warning", "text": "AC Panas · Kamar BAU/Rusak — Tidak aktif digunakan"}
-    }
-    fasilitas_notes = [
-        "Lift luar mati, lift dalam sering error (pintu terbuka sendiri)"
-    ]
+    room_notes = {}
+    fasilitas_notes = []
     antrean_dict = {
         "pagi": [],
         "sore": [],

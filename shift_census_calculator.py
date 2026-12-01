@@ -51,7 +51,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DASHBOARD_DATA_FILE = os.path.join(BASE_DIR, "dashboard_data.json")
 
 TOTAL_BEDS = 41
-BED_RUSAK = 4  # Kamar Kakap 9 (AC panas / dalam perbaikan berkala)
+BED_RUSAK = 0  # Dihitung dinamis dari data sensus nyata (bukan angka tetap)
 USABLE_BEDS = TOTAL_BEDS  # 41 Bed aktif bangsal (Kamar 8 & 9 aktif digunakan atas persetujuan keluarga & IGD)
 
 _ENV_WA_PHONE = os.getenv("KARU_WA_PHONE", "").strip().lstrip("+")
@@ -583,19 +583,13 @@ def compute_kakap_census(target_date=None, shift="auto", custom_now=None):
             f"•  {free_isolasi} isolasi\n"
         )
     elif free_bed_count == 0:
-        free_bed_block = (
-            "Free Bed: 0  (PENUH — Tidak ada bed kosong siap pakai)\n"
-            "•  Kamar Kakap 8 & 9 AC panas (kamar 8 klg pasien setuju kondisi)\n"
-            "•  Lift luar mati, lift dalam sering error (pintu terbuka sendiri)\n"
-        )
+        free_bed_block = "Free Bed: 0  (PENUH — Tidak ada bed kosong siap pakai)\n"
     else:
         free_bed_block = (
             f"Free Bed: {free_bed_count}\n"
             f"•  {free_pria} L{male_sub}\n"
             f"•  {free_wanita} P{female_sub}\n"
             f"•  {free_isolasi} isolasi\n"
-            "•  Kamar Kakap 8 & 9 AC panas (kamar 8 klg pasien setuju kondisi)\n"
-            "•  Lift luar mati, lift dalam sering error (pintu terbuka sendiri)\n"
         )
 
     # Laporan WhatsApp otomatis 3 shift dibiarkan tanpa penghubung Apps Script eksternal (hanya sensus resmi)

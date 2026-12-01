@@ -1068,18 +1068,22 @@ const KAKAP_ROOM_DEFS = [
   { id: 'kakap-isolasi', name: 'Isolasi', gender: 'isolation', genderLabel: 'Kamar Isolasi Khusus', genderSymbol: '🛡️', team: 'Tim I', beds: ['ISOLASI'] }
 ];
 
-// Catatan Kamar (Statis + Dinamis dari data JSON)
-const ROOM_NOTICES_STATIC = {
-  'kakap-8': { type: 'warning', text: 'AC Panas (kamar 8 klg pasien setuju kondisi)' },
-  'kakap-9': { type: 'warning', text: 'AC Panas · Kamar BAU/Rusak — Tidak aktif digunakan' }
-};
+// Catatan Kamar — 100% dari data JSON asli (tanpa catatan hardcoded/dummy)
+const ROOM_NOTICES_STATIC = {};
+const LEGACY_HARDCODED_NOTICES = [
+  'AC Panas (kamar 8 klg pasien setuju kondisi)',
+  'AC Panas · Kamar BAU/Rusak — Tidak aktif digunakan',
+  'Lift luar mati, lift dalam sering error (pintu terbuka sendiri)'
+];
 
-// Ambil room notices dari data JSON atau fallback ke statis
+// Ambil room notices murni dari data JSON asli
 function getRoomNotices(dayData) {
-  const notices = Object.assign({}, ROOM_NOTICES_STATIC);
+  const notices = {};
   if (dayData && dayData.roomNotes) {
     for (const [key, val] of Object.entries(dayData.roomNotes)) {
-      notices[key] = val;
+      if (val && val.text && !LEGACY_HARDCODED_NOTICES.includes(val.text)) {
+        notices[key] = val;
+      }
     }
   }
   return notices;
@@ -1155,10 +1159,10 @@ function updateFreeBedSummaryBar(dayData) {
       extrasHTML += `<span class="free-bed-notice notice-${notice.type || 'warning'}">⚠️ ${roomLabel}: ${notice.text}</span>`;
     }
 
-    // Catatan fasilitas umum dari data atau fallback resmi
+    // Catatan fasilitas umum murni dari data asli (tanpa teks statis buatan)
     const fasNotes = (dayData.fasilitasNotes && dayData.fasilitasNotes.length > 0)
-      ? dayData.fasilitasNotes
-      : ['Lift luar mati, lift dalam sering error (pintu terbuka sendiri)'];
+      ? dayData.fasilitasNotes.filter(n => !LEGACY_HARDCODED_NOTICES.includes(n))
+      : [];
     fasNotes.forEach(note => {
       extrasHTML += `<span class="free-bed-notice notice-info">🔧 ${note}</span>`;
     });
@@ -3411,11 +3415,11 @@ function showBarberJohnsonPointDetail(m) {
       </div>
       <div style="background:var(--bg-surface); padding:0.6rem; border-radius:var(--radius-sm); border:1px solid var(--border-subtle);">
         <span style="font-size:0.68rem; color:var(--text-muted); font-weight:700;">GDR</span>
-        <p style="font-family:var(--font-heading); font-size:1.1rem; font-weight:800; color:#10b981;">${m.gdr}‰</p>
+        <p style="font-family:var(--font-heading); font-size:1.1rem; font-weight:800; color:#10b981;">${(m.gdr !== null && m.gdr !== undefined) ? m.gdr + '‰' : '— (<30 hr)'}</p>
       </div>
       <div style="background:var(--bg-surface); padding:0.6rem; border-radius:var(--radius-sm); border:1px solid var(--border-subtle);">
         <span style="font-size:0.68rem; color:var(--text-muted); font-weight:700;">NDR</span>
-        <p style="font-family:var(--font-heading); font-size:1.1rem; font-weight:800; color:#10b981;">${m.ndr}‰</p>
+        <p style="font-family:var(--font-heading); font-size:1.1rem; font-weight:800; color:#10b981;">${(m.ndr !== null && m.ndr !== undefined) ? m.ndr + '‰' : '— (<30 hr)'}</p>
       </div>
     </div>
   `;
@@ -5868,21 +5872,12 @@ function computeClientSideKakapCensus(shiftKey = 'pagi') {
   const maleSub = shownMaleBeds.length > 0 ? ` (${shownMaleBeds.join(', ')})` : '';
   const femaleSub = shownFemaleBeds.length > 0 ? ` (${shownFemaleBeds.join(', ')})` : '';
 
-  const freeBedBlock = (currentDay.date === '2026-11-10')
-    ? `Free Bed: ${activeMetrics.free_bed_count}
-•  ${activeMetrics.free_pria} L 
-•  ${activeMetrics.free_wanita} P (K8.1, K8.4)
-•  ${activeMetrics.free_isolasi} isolasi`
-    : (activeMetrics.free_bed_count === 0)
-    ? `Free Bed: 0  (PENUH — Tidak ada bed kosong siap pakai)
-•  Kamar Kakap 8 & 9 AC panas (kamar 8 klg pasien setuju kondisi)
-•  Lift luar mati, lift dalam sering error (pintu terbuka sendiri)`
+  const freeBedBlock = (activeMetrics.free_bed_count === 0)
+    ? `Free Bed: 0  (PENUH — Tidak ada bed kosong siap pakai)`
     : `Free Bed: ${activeMetrics.free_bed_count}
 •  ${activeMetrics.free_pria} L${maleSub}
 •  ${activeMetrics.free_wanita} P${femaleSub}
-•  ${activeMetrics.free_isolasi} isolasi
-•  Kamar Kakap 8 & 9 AC panas (kamar 8 klg pasien setuju kondisi)
-•  Lift luar mati, lift dalam sering error (pintu terbuka sendiri)`;
+•  ${activeMetrics.free_isolasi} isolasi`;
 
   const message = `RUANG KAKAP
 Kapasitas: 41 Bed (40 + 1 isolasi, Penyakit Dalam) 

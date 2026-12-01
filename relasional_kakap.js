@@ -324,9 +324,9 @@
     const discharged = db.episodes.filter(e => e.Status_Rawat !== 'Dirawat' && e.Status_Rawat !== 'Antrian/Titipan');
     const alos = discharged.length > 0
       ? Math.round((discharged.reduce((a, e) => a + calcLos(e.Tgl_Jam_Masuk, e.Tgl_Jam_Keluar), 0) / discharged.length) * 10) / 10
-      : (enrichedActive.length > 0 ? Math.round((enrichedActive.reduce((a, e) => a + e.los, 0) / enrichedActive.length) * 10) / 10 : 0);
-    const bto = Math.round((discharged.length / readyBeds) * 100) / 100;
-    const toi = discharged.length > 0 ? Math.max(0, Math.round(((readyBeds - occupiedCount) / discharged.length) * 10) / 10) : 0;
+      : null;
+    const bto = discharged.length > 0 ? Math.round((discharged.length / readyBeds) * 100) / 100 : null;
+    const toi = discharged.length > 0 ? Math.max(0, Math.round(((readyBeds - occupiedCount) / discharged.length) * 10) / 10) : null;
 
     const payerMix = { 'BPJS 1': 0, 'BPJS 2': 0, 'BPJS 3': 0, 'Umum': 0, 'Asuransi Lain': 0 };
     const dpjpMap = {};
@@ -528,9 +528,9 @@
     el.innerHTML = `
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:14px;">
         ${kpiCard('BOR (Bed Siap Pakai)', `${a.borReady}%`, 'Ideal Barber-Johnson: 60–85%', a.borReady > 85 ? '#dc2626' : '#15803d')}
-        ${kpiCard('ALOS (Rata-rata Rawat)', `${a.alos} hari`, 'Ideal: 6–9 hari', '#1d4ed8')}
-        ${kpiCard('TOI (Interval Kosong)', `${a.toi} hari`, 'Ideal: 1–3 hari', '#4f46e5')}
-        ${kpiCard('BTO (Perputaran Bed)', `${a.bto}x`, `Pasien keluar tercatat: ${a.totalDischarged}`, '#7c3aed')}
+        ${kpiCard('ALOS (Rata-rata Rawat)', a.alos !== null ? `${a.alos} hari` : '—', a.alos !== null ? 'Ideal: 6–9 hari' : 'Belum ada pasien keluar', '#1d4ed8')}
+        ${kpiCard('TOI (Interval Kosong)', a.toi !== null ? `${a.toi} hari` : '—', a.toi !== null ? 'Ideal: 1–3 hari' : 'Belum ada pasien keluar', '#4f46e5')}
+        ${kpiCard('BTO (Perputaran Bed)', a.bto !== null ? `${a.bto}x` : '—', `Pasien keluar tercatat: ${a.totalDischarged}`, '#7c3aed')}
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-bottom:14px;">
@@ -885,10 +885,16 @@
   function openLockCensusModal() {
     const st = getEnrichedState();
     const a = st.analytics;
+    const shiftKey = currentShiftWib().toLowerCase();
+    let actualNurseCnt = '';
+    if (window.state && window.state.data && window.state.data.today && window.state.data.today.sensus && window.state.data.today.sensus.perawat) {
+      const list = window.state.data.today.sensus.perawat[shiftKey];
+      if (Array.isArray(list) && list.length > 0) actualNurseCnt = String(list.length);
+    }
     openModal(`🔒 Kunci Sensus Shift ${currentShiftWib()}`, `
       <form onsubmit="window.KakapRelasional.submitLockCensus(event)" style="display:flex;flex-direction:column;gap:10px;font-size:0.85rem;">
         <div>Pasien aktif saat ini: <strong>${a.occupiedCount} pasien</strong> (BOR Siap Pakai: <strong>${a.borReady}%</strong>)</div>
-        <div><label style="font-weight:700;">Jumlah Perawat Jaga Aktual Shift Ini</label><input id="relNurseCnt" type="number" min="1" max="22" value="4" required style="width:100%;box-sizing:border-box;padding:8px;border-radius:8px;border:1px solid var(--border-color);margin-top:4px;"></div>
+        <div><label style="font-weight:700;">Jumlah Perawat Jaga Aktual Shift Ini</label><input id="relNurseCnt" type="number" min="1" max="22" value="${actualNurseCnt}" placeholder="Isi jumlah perawat jaga aktual" required style="width:100%;box-sizing:border-box;padding:8px;border-radius:8px;border:1px solid var(--border-color);margin-top:4px;"></div>
         <button type="submit" class="btn btn-primary" style="padding:10px;font-weight:700;">🔒 Kunci ke Sensus_Harian_Otomatis</button>
       </form>
     `);
