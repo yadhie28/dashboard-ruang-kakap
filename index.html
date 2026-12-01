@@ -134,7 +134,11 @@
     <!-- Navigation Tabs & Filter Bar -->
     <section class="navigation-controls">
       <div class="tab-pills" role="tablist">
-        <button class="tab-btn active" data-tab="tabBarberJohnson" id="btnTabBarberJohnson">
+        <button class="tab-btn active" data-tab="tabRelasional" id="btnTabRelasional">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Pencatatan Relasional</span>
+        </button>
+        <button class="tab-btn" data-tab="tabBarberJohnson" id="btnTabBarberJohnson">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M3 3v18h18" />
             <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3" />
@@ -210,23 +214,6 @@
             <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
           </svg>
           <span>CPPT Generator</span>
-        </button>
-        <button class="tab-btn" data-tab="tabTugasPasien" id="btnTabTugasPasien">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 11l3 3L22 4" />
-            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-          </svg>
-          <span>Tugas &amp; PR Pasien</span>
-          <span class="lb-tab-badge" id="navTasksBadge" style="display:none;">0</span>
-        </button>
-        <button class="tab-btn" data-tab="tabRelasional" id="btnTabRelasional">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="3" width="7" height="7" rx="1" />
-            <rect x="14" y="3" width="7" height="7" rx="1" />
-            <rect x="3" y="14" width="7" height="7" rx="1" />
-            <rect x="14" y="14" width="7" height="7" rx="1" />
-          </svg>
-          <span>Pencatatan Relasional</span>
         </button>
       </div>
 
@@ -585,7 +572,7 @@
     </section>
 
     <!-- TAB: GRAFIK BARBER JOHNSON & INDIKATOR PELAYANAN -->
-    <section id="tabBarberJohnson" class="tab-content active">
+    <section id="tabBarberJohnson" class="tab-content">
       <!-- Section Header -->
       <div class="bj-header-card">
         <div class="bj-header-content">
@@ -2513,7 +2500,7 @@
     </section>
 
     <!-- TAB 11: PENCATATAN RELASIONAL & ANALITIK UNIT -->
-    <section id="tabRelasional" class="tab-content">
+    <section id="tabRelasional" class="tab-content active">
       <div id="relasionalTabRoot"></div>
     </section>
 
@@ -3466,10 +3453,10 @@
   <script src="sdki_siki_slki_data.js?v=20261130-asli1"></script>
   <script src="elogbook_kakap.js?v=20261130-asli1"></script>
   <script src="cppt_generator.js?v=20261130-asli1"></script>
-  <script src="portal_auth.js?v=20261201-pr12"></script>
-  <script src="tugas_pasien.js?v=20261201-pr12"></script>
-  <script src="relasional_kakap.js?v=20261201-pr12"></script>
-  <script src="app.js?v=20261201-pr12"></script>
+  <script src="portal_auth.js?v=20261201-pr13"></script>
+  <script src="tugas_pasien.js?v=20261201-pr13"></script>
+  <script src="relasional_kakap.js?v=20261201-pr13"></script>
+  <script src="app.js?v=20261201-pr13"></script>
 </body>
 
 </html>

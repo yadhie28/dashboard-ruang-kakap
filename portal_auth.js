@@ -145,6 +145,9 @@
       if (window.KakapTasks && typeof window.KakapTasks.refreshAllViews === 'function') {
         window.KakapTasks.refreshAllViews();
       }
+      if (window.KakapRelasional && typeof window.KakapRelasional.renderMainTab === 'function') {
+        window.KakapRelasional.renderMainTab();
+      }
       return true;
     } catch (err) {
       console.error('Gagal membuka data klinis setelah login:', err);
@@ -455,3 +458,4 @@
     logout
   };
 })();
+
