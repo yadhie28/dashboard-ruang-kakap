@@ -565,7 +565,7 @@
       </div>
 
       <!-- Sub-Navigasi -->
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
         ${subBtns.map(b => `
           <button type="button" onclick="window.KakapRelasional.setSubTab('${b.id}')"
             style="padding:8px 14px;border-radius:9px;font-weight:700;font-size:0.86rem;cursor:pointer;border:1px solid ${subTab === b.id ? '#1d4ed8' : 'var(--border-color)'};background:${subTab === b.id ? '#1d4ed8' : 'var(--bg-card)'};color:${subTab === b.id ? '#fff' : 'var(--text-primary)'};">
@@ -573,6 +573,30 @@
           </button>
         `).join('')}
       </div>
+
+      <!-- Strip Ringkasan Pasien Baru Shift Terakhir -->
+      ${(() => {
+        const curSh = currentShiftWib();
+        const lastShift = curSh === 'Sore' ? 'Pagi' : (curSh === 'Malam' ? 'Sore' : 'Malam');
+        const newTodayList = st.activeEpisodes.filter(e => e.Is_Pasien_Baru_Hari_Ini || isSameDateStr(e.Tgl_Jam_Masuk, todayWibStr()));
+        const lastShiftNew = newTodayList.filter(e => e.Shift_Masuk === lastShift);
+        const pagiNew = newTodayList.filter(e => e.Shift_Masuk === 'Pagi');
+        const soreNew = newTodayList.filter(e => e.Shift_Masuk === 'Sore');
+        const malamNew = newTodayList.filter(e => e.Shift_Masuk === 'Malam');
+        const bedList = lastShiftNew.map(e => 'Bed ' + e.Bed_Saat_Ini).join(', ');
+        return `
+          <div style="margin-bottom:14px;padding:9px 14px;border-radius:10px;background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:0.84rem;">
+            <div>
+              🆕 <strong>Pasien Baru Shift Terakhir (Shift ${esc(lastShift)}): ${lastShiftNew.length} pasien</strong>${bedList ? ` <span style="font-weight:600;color:#047857;">(${esc(bedList)})</span>` : ''}
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:0.76rem;font-weight:700;">
+              <span style="padding:2px 8px;border-radius:999px;background:#d1fae5;color:#065f46;">Pagi: ${pagiNew.length}</span>
+              <span style="padding:2px 8px;border-radius:999px;background:#ffedd5;color:#9a3412;">Sore: ${soreNew.length}</span>
+              <span style="padding:2px 8px;border-radius:999px;background:#e0e7ff;color:#3730a3;">Malam: ${malamNew.length}</span>
+            </div>
+          </div>
+        `;
+      })()}
 
       <div id="relasionalSubContent"></div>
     `;
