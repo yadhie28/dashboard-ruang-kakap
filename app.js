@@ -547,7 +547,15 @@ async function loadData(options = {}) {
   try {
     const res = await fetch('dashboard_data.json?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error('File data sensus tidak dapat dibaca dari server');
+    const serverDateHdr = res.headers.get('Date');
+    if (serverDateHdr) {
+      const srvMs = Date.parse(serverDateHdr);
+      if (!Number.isNaN(srvMs)) {
+        window.__KAKAP_SERVER_CLOCK_OFFSET_MS = srvMs - Date.now();
+      }
+    }
     const freshData = await res.json();
+    window.__KAKAP_DATA_LOAD_ERROR = null;
 
     const prevUpdatedIso = state.data && state.data.metadata ? state.data.metadata.lastUpdatedIso : null;
     const newUpdatedIso = freshData && freshData.metadata ? freshData.metadata.lastUpdatedIso : null;
@@ -580,6 +588,10 @@ async function loadData(options = {}) {
     return true;
   } catch (err) {
     console.error('Error loading data:', err);
+    window.__KAKAP_DATA_LOAD_ERROR = (err && err.message) ? err.message : 'Gagal membaca data spreadsheet';
+    if (window.KakapTasks && typeof window.KakapTasks.refreshAllViews === 'function') {
+      window.KakapTasks.refreshAllViews();
+    }
     if (!silent) {
       if (bar && txt) {
         bar.className = 'data-freshness-bar error-state';
@@ -2563,13 +2575,19 @@ function initSyncSchedule() {
 
 async function fetchSyncSchedule() {
   let info = null;
-  try {
-    const res = await fetch('/api/sync-schedule');
-    if (res.ok) {
-      info = await res.json();
+  const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  if (isLocalHost) {
+    try {
+      const res = await fetch('/api/sync-schedule');
+      if (res.ok) {
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (ct.includes('application/json')) {
+          info = await res.json();
+        }
+      }
+    } catch (err) {
+      // Local server sync endpoint unavailable
     }
-  } catch (err) {
-    // Offline / static file mode (GitHub Pages)
   }
 
   // Gunakan kalkulasi waktu client-side jika server endpoint offline (seperti di GitHub Pages)

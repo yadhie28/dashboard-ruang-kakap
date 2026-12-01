@@ -1,79 +1,136 @@
 /**
- * Modul "Tugas & PR Pasien" — Dashboard Ruang Kakap
- * RSUD dr. Soedarso Pontianak (Rawat Inap Penyakit Dalam • 41 Bed)
- *
- * PRINSIP:
- * - Sangat sederhana: tambah tugas <= 10 detik (<= 3 ketukan), selesai 1 ketukan + Urungkan.
- * - 100% Data Asli: nol tugas/nama/angka contoh.
- * - Privasi: hanya mengikat ke No. RM & Bed (TANPA nama pasien), dilindungi Mode Klinis (PIN).
- * - Zona waktu selalu WIB (UTC+7) walau jam perangkat berbeda.
- * - Penyimpanan bersama via Google Apps Script (tab PR_Pasien) + antrean offline otomatis.
+ * ============================================================================
+ * TUGAS & PR PASIEN RUANG KAKAP — RSUD dr. Soedarso Pontianak
+ * ============================================================================
+ * Rancangan 100% BACA-SAJA (Read-Only) & Deterministik:
+ * - Menerjemahkan seluruh teks bebas di Google Spreadsheet Laporan Ruang Kakap
+ *   (kolom Diagnosa, Catatan Shift Pagi, Sore, Malam di seluruh tab tanggal)
+ *   menjadi daftar tugas/PR per pasien secara otomatis.
+ * - TIDAK menulis ke Google Sheets, TIDAK pakai Apps Script, TIDAK ada formulir
+ *   input manual, TIDAK mengirim data ke layanan AI online.
+ * - Semua PC nurse station menghasilkan daftar tugas yang IDENTIK karena
+ *   menggunakan data, aturan kamus, dan jam server yang sama.
+ * - Privasi UU PDP: mengikuti Mode Klinis (PIN). Saat terkunci hanya tampil
+ *   nomor bed dan jumlah tugas. Setelah PIN dibuka, tampil nama, tugas, dan
+ *   kutipan catatan asli.
+ * ============================================================================
  */
-(function (window) {
+
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    const api = factory();
+    root.KakapTaskEngine = api.KakapTaskEngine;
+    root.KakapTasks = api.KakapTasks;
+  }
+})(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const PR_VERSION = '2026-11-30-pr-v1';
-  const KEY_VERSION = 'kakap_pr_version';
-  const KEY_TASKS = 'kakap_pr_tasks_v1';
-  const KEY_OUTBOX = 'kakap_pr_outbox_v1';
-  const KEY_CHIPS = 'kakap_pr_quick_chips_v1';
-  const KEY_SYNC_URL = 'kakap_pr_gas_url_v1';
-  const KEY_LAST_SYNC = 'kakap_pr_last_sync_v1';
-  const KEY_LAST_CREATOR = 'kakap_pr_last_creator_v1';
-  const KEY_SOUND = 'kakap_pr_sound_v1';
+  const APP_BUILD_VERSION = '20261201-pr4';
+  const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
+  const LOCAL_HIDE_STORAGE_KEY = 'kakap_pr_hidden_local_v1';
 
   const TASK_TYPES = [
-    'Instruksi DPJP',
     'Pemeriksaan penunjang',
-    'Konsul',
-    'Tindakan keperawatan',
-    'Obat/terapi',
+    'Konsul / Rujukan',
+    'Tindakan',
+    'Persiapan',
+    'Monitoring',
+    'Terapi / Obat',
     'Edukasi',
-    'Administrasi/jaminan',
-    'Rencana pulang',
-    'Lain-lain'
+    'Administrasi / Jaminan',
+    'Rencana pulang / Pindah',
+    'Instruksi DPJP'
   ];
 
-  // Tombol cepat umum (kerangka kalimat, BUKAN data pasien; bisa diubah Kepala Ruang setelah PIN)
-  const DEFAULT_QUICK_CHIPS = [
-    { id: 'qc_lab', label: 'Cek lab ulang', type: 'Pemeriksaan penunjang' },
-    { id: 'qc_ekg', label: 'EKG', type: 'Pemeriksaan penunjang' },
-    { id: 'qc_rad', label: 'Foto/CT scan/USG', type: 'Pemeriksaan penunjang' },
-    { id: 'qc_konsul', label: 'Konsul poli/dokter lain', type: 'Konsul' },
-    { id: 'qc_edu', label: 'Edukasi pasien/keluarga', type: 'Edukasi' },
-    { id: 'qc_hd', label: 'Persiapan hemodialisa', type: 'Tindakan keperawatan' },
-    { id: 'qc_tf', label: 'Persiapan transfusi', type: 'Tindakan keperawatan' },
-    { id: 'qc_op', label: 'Persiapan operasi', type: 'Tindakan keperawatan' },
-    { id: 'qc_gds', label: 'Monitoring GDS', type: 'Tindakan keperawatan' },
-    { id: 'qc_bc', label: 'Balance cairan', type: 'Tindakan keperawatan' },
-    { id: 'qc_krs', label: 'Rencana pulang / ACC KRS', type: 'Rencana pulang' },
-    { id: 'qc_res', label: 'Resume medis & surat kontrol', type: 'Rencana pulang' },
-    { id: 'qc_bpjs', label: 'Urus jaminan (BPJS/SEP)', type: 'Administrasi/jaminan' },
-    { id: 'qc_lain', label: 'Lain-lain', type: 'Lain-lain' }
-  ];
-
-  const prState = {
-    filterStatus: 'belum',       // 'belum' | 'terlambat' | 'hari_ini' | 'shift_ini' | 'semua' | 'selesai'
-    filterWing: 'all',           // 'all' | 'Tim I' | 'Tim II'
-    filterNurse: 'all',
-    filterType: 'all',
-    searchQuery: '',
-    editingTaskId: null,
-    lastSyncError: '',
-    isSyncing: false,
-    notifiedMap: {},             // cegah spam pengingat untuk tugas yg sama
-    undoTimer: null,
-    undoSnapshot: null,
-    reminderInterval: null,
-    syncInterval: null,
-    soundEnabled: localStorage.getItem(KEY_SOUND) !== 'off'
-  };
-
   // =========================================================================
-  // UTILITAS WAKTU WIB & KEAMANAN
+  // 1. UTILITAS WAKTU WIB & JAM SERVER
   // =========================================================================
-  function esc(str) {
-    return String(str === null || str === undefined ? '' : str)
+  function getServerNowMs(overrideNowMs) {
+    if (typeof overrideNowMs === 'number' && !Number.isNaN(overrideNowMs)) {
+      return overrideNowMs;
+    }
+    const offset = (typeof window !== 'undefined' && typeof window.__KAKAP_SERVER_CLOCK_OFFSET_MS === 'number')
+      ? window.__KAKAP_SERVER_CLOCK_OFFSET_MS
+      : 0;
+    return Date.now() + offset;
+  }
+
+  function getWibParts(ms) {
+    const d = new Date(ms + WIB_OFFSET_MS);
+    return {
+      year: d.getUTCFullYear(),
+      month: d.getUTCMonth() + 1,
+      day: d.getUTCDate(),
+      hour: d.getUTCHours(),
+      minute: d.getUTCMinutes(),
+      dow: d.getUTCDay() // 0=Minggu .. 6=Sabtu
+    };
+  }
+
+  function pad2(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function makeWibIso(year, month, day, hour, minute) {
+    return `${year}-${pad2(month)}-${pad2(day)}T${pad2(hour)}:${pad2(minute)}:00+07:00`;
+  }
+
+  function makeWibDateStr(year, month, day) {
+    return `${year}-${pad2(month)}-${pad2(day)}`;
+  }
+
+  function parseIsoDateParts(isoDateStr) {
+    const m = String(isoDateStr || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return null;
+    return { year: parseInt(m[1], 10), month: parseInt(m[2], 10), day: parseInt(m[3], 10) };
+  }
+
+  function addDaysToIsoDate(isoDateStr, deltaDays) {
+    const p = parseIsoDateParts(isoDateStr);
+    if (!p) return isoDateStr;
+    const dt = new Date(Date.UTC(p.year, p.month - 1, p.day + deltaDays));
+    return makeWibDateStr(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+  }
+
+  function getIsoDow(isoDateStr) {
+    const p = parseIsoDateParts(isoDateStr);
+    if (!p) return 0;
+    return new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay();
+  }
+
+  function getCurrentWibDateStr(nowMs) {
+    const p = getWibParts(getServerNowMs(nowMs));
+    return makeWibDateStr(p.year, p.month, p.day);
+  }
+
+  function getCurrentShiftWib(nowMs) {
+    const p = getWibParts(getServerNowMs(nowMs));
+    if (p.hour >= 7 && p.hour < 14) return 'Pagi';
+    if (p.hour >= 14 && p.hour < 20) return 'Sore';
+    return 'Malam';
+  }
+
+  function formatWibDateShort(isoDateStr) {
+    const p = parseIsoDateParts(isoDateStr);
+    if (!p) return isoDateStr || '-';
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    return `${p.day} ${months[p.month - 1] || p.month}`;
+  }
+
+  function formatDueLabel(dueIso, dueBasis) {
+    if (!dueIso) return '-';
+    const ms = Date.parse(dueIso);
+    if (Number.isNaN(ms)) return dueIso;
+    const p = getWibParts(ms);
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const base = `${p.day} ${months[p.month - 1]} ${pad2(p.hour)}.${pad2(p.minute)} WIB`;
+    return dueBasis === 'tertulis' ? `${base} (tertulis)` : `${base} (diperkirakan)`;
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
@@ -81,2007 +138,1899 @@
       .replace(/'/g, '&#39;');
   }
 
-  function pad(n) { return String(n).padStart(2, '0'); }
-
-  function getWibNow() {
-    if (typeof window.getWIBTime === 'function') return window.getWIBTime();
-    const now = new Date();
-    const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-    return new Date(utc + (7 * 3600000));
+  function stableHash(str) {
+    let h = 2166136261;
+    const s = String(str || '');
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(36);
   }
 
-  function toWibIso(wibDate) {
-    return `${wibDate.getFullYear()}-${pad(wibDate.getMonth() + 1)}-${pad(wibDate.getDate())}T${pad(wibDate.getHours())}:${pad(wibDate.getMinutes())}:00+07:00`;
+  // =========================================================================
+  // 2. KAMUS & NORMALISASI BAHASA CATATAN PERAWAT RUANG KAKAP
+  // =========================================================================
+  function normalizeForMatching(raw) {
+    let s = String(raw || '').toLowerCase();
+    // Normalisasi salah ketik & singkatan nyata dari catatan Ruang Kakap
+    const replacements = [
+      [/\btr[ae]?n?sf?usi\b|\btrf\b/g, 'transfusi'],
+      [/\btranfusi\b/g, 'transfusi'],
+      [/\btf\s+(?=(prc|tc|wb|ffp|darah|\d+\s*kolf))/g, 'transfusi '],
+      [/\bkosul\b|\bkonusl\b|\bkonsult\b/g, 'konsul'],
+      [/\bco\.?\s+(?=dr|sp|bedah|ipd|paru|jantung|saraf|neuro|mata|tht|kulit|obgyn|uro|ortho|anestesi|gizi|rehab|jiwa|psikiatri|onkologi|kgh|khom|kge?h)/g, 'konsul '],
+      [/\brontgn\b|\brongen\b|\bro\s+thorak\b|\bro\s+torax\b|\bro\s+toraks\b|\bthorak\b/g, 'ro thorax'],
+      [/\brencna\b|\brncana\b|\brenc\.?\s+|\brec\.?\s+/g, 'rencana '],
+      [/(^|[\s,(:\->])r\/\s*/g, '$1rencana '],
+      [/\bpsg\.?\s+/g, 'pasang '],
+      [/\bpunksi\b/g, 'pungsi'],
+      [/\bobserfasi\b|\bobsevasi\b/g, 'observasi'],
+      [/\bcreatinin\b|\bcr\b/g, 'kreatinin'],
+      [/\bhemodalisa\b|\bhemodialisis\b/g, 'hemodialisa'],
+      [/\bpuasaa\b/g, 'puasa'],
+      [/\beduksai\b/g, 'edukasi'],
+      [/\bbalnce\b/g, 'balance'],
+      [/\btdk\b/g, 'tidak'],
+      [/\bblm\b/g, 'belum'],
+      [/\bsdh\b/g, 'sudah'],
+      [/\bcek\s+dr\b/g, 'cek darah rutin'],
+      [/\bcek\s+dl\b/g, 'cek darah lengkap'],
+      [/\bcek\s+gdt\b/g, 'cek gambaran darah tepi'],
+      [/\bobs\.?\s+/g, 'observasi '],
+      [/\bf\/u\b/g, 'follow up']
+    ];
+    for (let i = 0; i < replacements.length; i++) {
+      s = s.replace(replacements[i][0], replacements[i][1]);
+    }
+    return s.replace(/\s+/g, ' ').trim();
   }
 
-  function getWibDateStr(wibDate) {
-    const d = wibDate || getWibNow();
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-  }
+  // Pola penyangkalan (bukan tugas baru, sekaligus membatalkan tugas lama jika cocok)
+  const NEGATION_RX = /\b(tidak\s+(?:perlu|usah|jadi|ada\s+rencana|dilakukan|usah\s+cek)|batal(?:\s+|$)|belum\s+(?:ada\s+rencana|perlu|acc)|bukan\s+rencana|tidak\s+rencana|cancel|dibatalkan)\b/i;
 
-  function getWibTimeStr(wibDate) {
-    const d = wibDate || getWibNow();
-    return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
-  }
+  // Pola sudah dilakukan / hasil sudah keluar (bukan tugas baru, menjadi bukti selesai)
+  // Termasuk konvensi perawat Ruang Kakap: "(+)" = sudah dikerjakan, "SSH" = sudah selesai hasil, "terlampir di status"
+  const DONE_RX = /\b(sudah\s+(?:dilakukan|selesai|keluar|masuk|diberikan|pasang|terpasang|diambil|konsul|visit|visite|hd|transfusi|pulang|blpl|krs|pindah|cek|diperiksa|dikerjakan|dikirim|acc\s+dan\s+pulang|edukasi|diambil\s+sampel)|selesai\s+(?:transfusi|hd|tindakan|operasi|cek|pungsi|konsul|kemo|kemoterapi)|hasil\s+(?:cek|lab|darah|usg|ro|rontgen|thorax|ekg|ct\s*scan|kultur|echo|endoskopi|pa|biopsi|agd|elektrolit|gds|ur|kreatinin|hb|albumin)|post\s+(?:hd|op|operasi|transfusi|pungsi|kemo)|sedang\s+terpasang|sudah\s+terpasang|telah\s+(?:dilakukan|selesai|diberikan|terpasang)|terlampir\s+di\s+status|\bssh\b|\(nr\))\b/i;
+  const PLUS_DONE_RX = /\(\+\)(?!\s*(?:blsn|balasan|hasil|input)\s*[:=]?\s*\(-\))/i;
+  const MINUS_PENDING_RX = /\(-\)/;
 
-  function parseIsoToMs(iso) {
-    if (!iso) return null;
-    const ms = Date.parse(iso);
-    return Number.isNaN(ms) ? null : ms;
-  }
+  // Pola pemicu rencana / instruksi masa depan (bisa memisahkan klausa campuran "hasil ... -> rencana ...")
+  const FUTURE_CUE_RX = /\b(rencana|pro\s+|acc\s+(?:pulang|blpl|krs|hd|transfusi|op|operasi|pindah|rawat|tindakan)|cek\s+ulang|cek\s+(?:lab|darah|hb|gds|elektrolit|ur|kreatinin|albumin|kultur|agd|gambaran|sputum|bilirubin|sgot|sgpt|fungsi|koagulasi|pt|aptt|inr|feritin|asam\s+urat|kolesterol|hba1c|tsh|ft4)|jadwal\s+|siap\s+ok|puasa\b|persiapan\s+|order\s+|minta\s+darah|crossmatch|konsul\b|raber\b|rawat\s+bersama|rujuk\b|pasang\s+|aff\s+|rawat\s+luka|ganti\s+balutan|koreksi\s+|stop\s+|tunda\s+|extra\s+|loading\s+|edukasi\b|kie\b|lapor\s+(?:hasil|dpjp|dr|pb|jika|bila)|follow\s*up|pr\s*:|pr\b|observasi\s+|monitor\s+|monitoring\s+|pantau\s+|balance\s+cairan|ukur\s+urin|siapkan\s+|lengkapi\s+|urus\s+|buat\s+(?:resume|surat|sep))\b/i;
 
-  function getNowMs() {
-    return Date.now();
-  }
+  // Pola noise klinis (nilai lab berdiri sendiri, header visite dokter, keluhan, terapi rutin lanjut)
+  const NOISE_ONLY_RX = /^(?:dr\.?\s+[a-z.\s,-]+(?:sp\.?\s*[a-z-]+)?(?:\s*(?:visite|visit|tanggal|tgl)?\s*[\d/.-]*)?:?|visite\s+(?:tanggal|tgl)?\s*[\d/.-]*:?|kel(?:uhan)?\.?\s*:?.*|(?:td|n|nadi|rr|s|suhu|spo2|gcs|bb|tb|ku)\s*[:=]?\s*[\d/.,%°c\s-]+|(?:hb|ht|wbc|plt|leukosit|trombosit|ur|ureum|cr|kreatinin|egfr|na|k|cl|kalium|natrium|albumin|alb|sgot|sgpt|gds|gdp|gd2pp|bilirubin|crp|pct|lactat|ph|pco2|po2|hco3)\s*[:=]?\s*[\d.,<>-]+\s*(?:g\/dl|mg\/dl|mmol\/l|u\/l|%|\/ul|x10\^?\d)?|tx\s+lanjut|terapi\s+lanjut|lanjut\s+terapi|venflon|vemflon|pertahankan\s+(?:dc|infus|ngt|o2)|riw(?:ayat)?\s*:.*|rujukan\s+dari\s+.*|lain2\s+sesuai\s+.*|planning\s*:|radiologi\s*:|a\/i\s*:|di\s+simrs|di\s+status)$/i;
 
-  // Shift resmi Ruang Kakap: Pagi 07-14, Sore 14-20, Malam 20-07 WIB
-  function getCurrentShiftInfo(wib) {
-    const d = wib || getWibNow();
-    const h = d.getHours();
-    if (h >= 7 && h < 14) return { key: 'pagi', label: 'Shift Pagi', startH: 7, endH: 14 };
-    if (h >= 14 && h < 20) return { key: 'sore', label: 'Shift Sore', startH: 14, endH: 20 };
-    return { key: 'malam', label: 'Shift Malam', startH: 20, endH: 7 };
-  }
+  // Kata kunci ambigu -> tingkat keyakinan "Perlu dicek"
+  const AMBIGUOUS_RX = /\b(tunda|ditunda|menunggu|tunggu|belum\s+bisa|pertimbangkan|kalo|kalau|bila\s+perlu|jika\s+perlu|evaluasi\s+ulang|rencana\s*\?|\?)\b/i;
 
-  function computeDueFromPreset(preset, customVal) {
-    const wib = getWibNow();
-    const sh = getCurrentShiftInfo(wib);
-    const target = new Date(wib.getTime());
+  // Kata kunci prioritas SEGERA
+  const URGENT_RX = /\b(cito|segera|urgent|stat\b|emergency|darurat|secepatnya)\b/i;
 
-    if (preset === 'custom' && customVal) {
-      // customVal format: YYYY-MM-DDTHH:MM (dianggap WIB)
-      const clean = String(customVal).trim();
-      if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(clean)) {
-        const iso = `${clean.slice(0, 16)}:00+07:00`;
-        return { dueIso: iso, dueLabel: formatDueShort(iso) };
+  // Aturan klasifikasi 10 jenis tugas (urutan spesifik ke umum)
+  const TYPE_RULES = [
+    {
+      type: 'Rencana pulang / Pindah',
+      rx: /\b(rencana\s+pulang|rencana\s+blpl|rencana\s+krs|acc\s+pulang|acc\s+blpl|acc\s+krs|pulang\s+(?:hari\s+ini|besok|lusa|pagi|sore|malam)|boleh\s+pulang|siap\s+pulang|edukasi\s+pulang|obat\s+pulang|rencana\s+pindah|pindah\s+(?:ruang|icu|hcu|pjt|picu|nicu|kelas|kamar)|transfer\s+ke|siap\s+pindah)\b/i,
+      targetExtractor: (norm) => {
+        if (/pindah|transfer/.test(norm)) return 'pindah ruang';
+        if (/obat\s+pulang/.test(norm)) return 'obat pulang';
+        return 'rencana pulang';
+      }
+    },
+    {
+      type: 'Persiapan',
+      rx: /\b(puasa|informed\s+consent|\bic\b|siap\s+ok|persiapan\s+(?:hd|transfusi|op|operasi|tindakan|endoskopi|usg|ct\s*scan|kemo|pulang)|order\s+darah|minta\s+darah|crossmatch|siapkan\s+(?:darah|prc|tc|alat|berkas|ok))\b/i,
+      targetExtractor: (norm) => {
+        if (/puasa/.test(norm)) return 'puasa';
+        if (/informed\s+consent|\bic\b/.test(norm)) return 'informed consent';
+        if (/order\s+darah|minta\s+darah|crossmatch|siapkan\s+(?:darah|prc|tc)/.test(norm)) return 'order darah';
+        if (/siap\s+ok|persiapan\s+op/.test(norm)) return 'persiapan ok';
+        if (/persiapan\s+hd/.test(norm)) return 'persiapan hd';
+        return 'persiapan tindakan';
+      }
+    },
+    {
+      type: 'Konsul / Rujukan',
+      rx: /\b(konsul\b|raber\b|rawat\s+bersama|jawaban\s+konsul|rujuk\s+ke|rencana\s+rujuk|lapor\s+(?:dpjp|dr\.?|pb|dokter\s+jaga))\b/i,
+      targetExtractor: (norm) => {
+        const cleaned = norm.replace(/\b(besok|lusa|hari\s+ini|nanti\s+malam|pagi|sore|malam|cito|segera|urgent|stat|tgl\.?\s*\d+(?:\/\d+)?|tanggal\s+\d+)\b/g, '').replace(/\s+/g, ' ').trim();
+        const mSpec = cleaned.match(/(?:konsul|raber|rawat\s+bersama|rujuk\s+ke)\s+(?:dr\.?\s+)?([a-z0-9.\s-]{2,25})/);
+        if (mSpec) return 'konsul ' + mSpec[1].trim().split(/\s+/).slice(0, 2).join(' ');
+        if (/lapor/.test(cleaned)) return 'lapor dpjp';
+        return 'konsul';
+      }
+    },
+    {
+      type: 'Pemeriksaan penunjang',
+      rx: /\b(cek\s+(?:lab|darah\s+rutin|darah\s+lengkap|gambaran\s+darah\s+tepi|hb|ur|ureum|kreatinin|elektrolit|albumin|kultur|agd|sputum|bilirubin|sgot|sgpt|fungsi\s+hati|fungsi\s+ginjal|koagulasi|pt|aptt|inr|feritin|asam\s+urat|kolesterol|lipid|hba1c|tsh|ft4|ulang|urin|feses|bta|tcm|hiv|hbsag|anti\s+hcv)|lab\s+ulang|ambil\s+(?:sampel|darah|kultur|sputum|agd)|ekg\b|ro\s+thorax|rontgen|foto\s+(?:thorax|abdomen|pedis|polos|bno|genu|pelvis|wrist|cruris)|usg\b|ct\s*scan|mri\b|echo\b|ekokardiografi|endoskopi|kolonoskopi|bronkoskopi|biopsi\s+pa)\b/i,
+      targetExtractor: (norm) => {
+        const tests = [
+          [/ekg/, 'ekg'],
+          [/ro\s+thorax|foto\s+thorax|rontgen/, 'ro thorax'],
+          [/usg\s+abdomen/, 'usg abdomen'],
+          [/usg/, 'usg'],
+          [/ct\s*scan/, 'ct scan'],
+          [/mri/, 'mri'],
+          [/echo|ekokardiografi/, 'echo'],
+          [/endoskopi|kolonoskopi/, 'endoskopi'],
+          [/kultur/, 'kultur'],
+          [/agd/, 'agd'],
+          [/elektrolit/, 'cek elektrolit'],
+          [/albumin/, 'cek albumin'],
+          [/kreatinin|ureum|\bur\b/, 'cek ur/cr'],
+          [/darah\s+rutin|darah\s+lengkap|\bhb\b/, 'cek darah rutin/hb'],
+          [/gambaran\s+darah\s+tepi/, 'cek gdt'],
+          [/sputum|bta|tcm/, 'cek sputum'],
+          [/lab/, 'cek lab']
+        ];
+        for (let i = 0; i < tests.length; i++) {
+          if (tests[i][0].test(norm)) return tests[i][1];
+        }
+        return 'pemeriksaan penunjang';
+      }
+    },
+    {
+      type: 'Tindakan',
+      rx: /\b(jadwal\s+hd|rencana\s+hd|pro\s+hd|hd\s+(?:selanjutnya|besok|lusa|hari\s+ini|cito|pagi|sore|malam|senin|selasa|rabu|kamis|jumat|sabtu|minggu|tgl|tanggal)|hemodialisa|transfusi\b|prc\s+\d+\s*kolf|\btc\b\s+\d+\s*kolf|pro\s+op\b|rencana\s+op\b|jadwal\s+op\b|operasi\b|debridement|biopsi\b|pungsi\b|wsd\b|pasang\s+(?:ngt|dc|kateter|cdl|infus|cvc|wsd|oksigen|o2|tampon)|aff\s+(?:infus|dc|kateter|ngt|cdl|wsd|drain|jahitan|hecting|tampon)|rawat\s+luka|ganti\s+balutan|kemoterapi|\bkemo\b|nebulizer|nebul\b|suction|bilas\s+lambung|enema|lavement)\b/i,
+      targetExtractor: (norm) => {
+        if (/hd|hemodialisa/.test(norm)) return 'hemodialisa';
+        if (/transfusi|prc|kolf|\btc\b/.test(norm)) return 'transfusi darah';
+        if (/debridement|operasi|pro\s+op|jadwal\s+op/.test(norm)) return 'operasi';
+        if (/pungsi/.test(norm)) return 'pungsi';
+        if (/biopsi/.test(norm)) return 'biopsi';
+        if (/kemoterapi|\bkemo\b/.test(norm)) return 'kemoterapi';
+        if (/rawat\s+luka|ganti\s+balutan/.test(norm)) return 'rawat luka';
+        const mPas = norm.match(/(pasang|aff)\s+([a-z0-9]+)/);
+        if (mPas) return `${mPas[1]} ${mPas[2]}`;
+        return 'tindakan';
+      }
+    },
+    {
+      type: 'Monitoring',
+      rx: /\b(cek\s+gds|gds\s*\/|gds\s+(?:per|tiap|pagi|sore|malam|besok|ulang|\d+x)|monitoring\s+|monitor\s+|observasi\s+(?:td|ttv|tanda\s+vital|ketat|perdarahan|kesadaran|sesak|nyeri|spo2|suhu|urin|diuresis|cairan|post)|obs\s+td|balance\s+cairan|\bbc\b\s+(?:ketat|per|tiap|harian)|ukur\s+(?:urin|diuresis|lingkar|ttv)|pantau\s+(?:td|ttv|perdarahan|kesadaran|urin|gds|spo2|sesak|reaksi)|cek\s+ttv)\b/i,
+      targetExtractor: (norm) => {
+        if (/gds/.test(norm)) return 'monitoring gds';
+        if (/balance\s+cairan|\bbc\b|urin|diuresis/.test(norm)) return 'balance cairan/urin';
+        if (/perdarahan/.test(norm)) return 'observasi perdarahan';
+        if (/td|ttv|tanda\s+vital/.test(norm)) return 'observasi ttv/td';
+        return 'monitoring';
+      }
+    },
+    {
+      type: 'Terapi / Obat',
+      rx: /\b(koreksi\s+(?:kalium|kcl|natrium|nacl|ns|rl|albumin|hb|cairan|hipokalemia|hiponatremia|hipoglikemia|asidosis)|stop\s+(?:infus|cairan|obat|antibiotik|insulin|furosemid|heparin|aspilet|clopidogrel|terapi|[a-z]+)|tunda\s+(?:obat|dosis|insulin|furosemid|heparin|kemo|[a-z]+)|extra\s+|loading\s+|drip\s+|bolus\s+|ganti\s+(?:cairan|infus|antibiotik|obat)|order\s+obat|ambil\s+obat|resep\s+obat|mulai\s+(?:minum|terapi|oat|insulin|antibiotik))\b/i,
+      targetExtractor: (norm) => {
+        const mKor = norm.match(/(koreksi|stop|tunda|drip|extra|loading|ganti)\s+([a-z0-9]+)/);
+        if (mKor) return `${mKor[1]} ${mKor[2]}`;
+        return 'terapi obat';
+      }
+    },
+    {
+      type: 'Edukasi',
+      rx: /\b(edukasi\b|kie\b|penkes\b|konseling\b|ajarkan\s+(?:pasien|keluarga))\b/i,
+      targetExtractor: () => 'edukasi pasien/keluarga'
+    },
+    {
+      type: 'Administrasi / Jaminan',
+      rx: /\b(\bsep\b|kelengkapan\s+berkas|berkas\s+(?:bpjs|klaim|rujukan|pulang)|surat\s+(?:kontrol|rujukan|keterangan|istirahat)|resume\s+(?:medis|pulang)|urus\s+(?:bpjs|jaminan|sep|berkas)|kronologis\s+(?:bpjs|kecelakaan)|acc\s+admin|jaminan\s+belum)\b/i,
+      targetExtractor: (norm) => {
+        if (/surat\s+kontrol/.test(norm)) return 'surat kontrol';
+        if (/resume/.test(norm)) return 'resume medis';
+        if (/\bsep\b|bpjs|jaminan/.test(norm)) return 'administrasi bpjs/sep';
+        return 'administrasi berkas';
+      }
+    },
+    {
+      type: 'Instruksi DPJP',
+      rx: /\b(pr\s*:|\bpr\s+(?!\d)|rencana\s+|pro\s+(?!\d)|follow\s*up|advis\s+|advice\s+|instruksi\s+|plan\s*:)\b/i,
+      targetExtractor: (norm) => {
+        const clean = norm.replace(/\b(rencana|pro|pr|advis|advice|instruksi|follow\s*up|besok|lusa|hari\s+ini|pagi|sore|malam|cito|segera)\b/g, '').trim();
+        return clean.split(/\s+/).slice(0, 3).join(' ') || 'instruksi dpjp';
+      }
+    }
+  ];
+
+  // =========================================================================
+  // 3. PARSER WAKTU RELATIF TERHADAP TANGGAL TAB
+  // =========================================================================
+  const WEEKDAY_MAP = {
+    minggu: 0, ahad: 0,
+    senin: 1,
+    selasa: 2,
+    rabu: 3,
+    kamis: 4,
+    jumat: 5, "jum'at": 5,
+    sabtu: 6
+  };
+
+  function parseRelativeDue(normText, sourceDateIso, sourceShift) {
+    const srcParts = parseIsoDateParts(sourceDateIso) || getWibParts(getServerNowMs());
+    const baseDateIso = makeWibDateStr(srcParts.year, srcParts.month, srcParts.day);
+    let targetDateIso = baseDateIso;
+    let explicitDate = false;
+    let explicitTime = false;
+    let hour = null;
+    let minute = 0;
+
+    // 1. Cek tanggal eksplisit: "tgl 5/11", "tanggal 12/11", "5/11"
+    const mDateSlash = normText.match(/\b(?:tgl\.?|tanggal)?\s*(\d{1,2})\s*\/\s*(\d{1,2})(?:\s*\/\s*(\d{2,4}))?\b/);
+    // Hindari menangkap nilai TD seperti 120/80 atau dosis 1/2
+    if (mDateSlash) {
+      const dNum = parseInt(mDateSlash[1], 10);
+      const mNum = parseInt(mDateSlash[2], 10);
+      if (dNum >= 1 && dNum <= 31 && mNum >= 1 && mNum <= 12) {
+        let yNum = srcParts.year;
+        if (mDateSlash[3]) {
+          yNum = parseInt(mDateSlash[3], 10);
+          if (yNum < 100) yNum += 2000;
+          if (yNum < 2020 || yNum > 2035) yNum = srcParts.year;
+        } else if (mNum === 1 && srcParts.month === 12) {
+          yNum += 1;
+        }
+        targetDateIso = makeWibDateStr(yNum, mNum, dNum);
+        explicitDate = true;
       }
     }
 
-    if (preset === 'shift_ini') {
-      if (sh.key === 'pagi') {
-        target.setHours(14, 0, 0, 0);
-      } else if (sh.key === 'sore') {
-        target.setHours(20, 0, 0, 0);
+    // 2. Cek "tgl 5" / "tanggal 27" tanpa bulan
+    if (!explicitDate) {
+      const mTglOnly = normText.match(/\b(?:tgl\.?|tanggal)\s+(\d{1,2})\b/);
+      if (mTglOnly) {
+        const dNum = parseInt(mTglOnly[1], 10);
+        if (dNum >= 1 && dNum <= 31) {
+          let yNum = srcParts.year;
+          let mNum = srcParts.month;
+          // Jika tanggal lebih kecil banyak dari tanggal tab (misal tab 30 Nov, tgl 2 -> 2 Des)
+          if (dNum < srcParts.day - 15) {
+            mNum += 1;
+            if (mNum > 12) { mNum = 1; yNum += 1; }
+          }
+          targetDateIso = makeWibDateStr(yNum, mNum, dNum);
+          explicitDate = true;
+        }
+      }
+    }
+
+    // 3. Cek "H+2", "H+1"
+    if (!explicitDate) {
+      const mHPlus = normText.match(/\bh\s*\+\s*(\d{1,2})\b/);
+      if (mHPlus) {
+        targetDateIso = addDaysToIsoDate(baseDateIso, parseInt(mHPlus[1], 10));
+        explicitDate = true;
+      }
+    }
+
+    // 4. Cek "lusa", "besok", "hari ini", "nanti malam"
+    if (!explicitDate) {
+      if (/\blusa\b/.test(normText)) {
+        targetDateIso = addDaysToIsoDate(baseDateIso, 2);
+        explicitDate = true;
+      } else if (/\bbesok\b/.test(normText)) {
+        targetDateIso = addDaysToIsoDate(baseDateIso, 1);
+        explicitDate = true;
+      } else if (/\bhari\s+ini\b/.test(normText)) {
+        targetDateIso = baseDateIso;
+        explicitDate = true;
+      } else if (/\bnanti\s+malam\b/.test(normText)) {
+        targetDateIso = baseDateIso;
+        explicitDate = true;
+        hour = 22;
+        minute = 0;
+        explicitTime = true;
+      }
+    }
+
+    // 5. Cek nama hari ("hari Selasa", "senin depan", "rabu")
+    if (!explicitDate) {
+      const mDay = normText.match(/\b(?:hari\s+)?(senin|selasa|rabu|kamis|jumat|jum'at|sabtu|minggu|ahad)(\s+depan)?\b/);
+      if (mDay) {
+        const targetDow = WEEKDAY_MAP[mDay[1]];
+        const srcDow = getIsoDow(baseDateIso);
+        let diff = (targetDow - srcDow + 7) % 7;
+        if (diff === 0 && mDay[2]) diff = 7;
+        else if (diff === 0) diff = 0; // hari yang sama pada tab tersebut
+        targetDateIso = addDaysToIsoDate(baseDateIso, diff);
+        explicitDate = true;
+      }
+    }
+
+    // 6. Cek jam eksplisit: "jam 14", "jam 06.00", "pk 06.00", "pukul 14:30", "08.00 wib"
+    const mClock = normText.match(/\b(?:jam|pk\.?|pukul)\s*(\d{1,2})(?:[.:](\d{2}))?\b/) ||
+      normText.match(/\b(\d{1,2})[.:](\d{2})\s*wib\b/);
+    if (mClock) {
+      const hh = parseInt(mClock[1], 10);
+      const mm = mClock[2] ? parseInt(mClock[2], 10) : 0;
+      if (hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59) {
+        hour = hh;
+        minute = mm;
+        explicitTime = true;
+      }
+    }
+
+    // 7. Cek kata shift bila jam belum eksplisit
+    if (!explicitTime) {
+      if (/\bpagi\b/.test(normText)) {
+        hour = 10; minute = 0; explicitTime = true;
+      } else if (/\bsiang\b/.test(normText)) {
+        hour = 13; minute = 0; explicitTime = true;
+      } else if (/\bsore\b/.test(normText)) {
+        hour = 17; minute = 0; explicitTime = true;
+      } else if (/\bmalam\b/.test(normText)) {
+        hour = 22; minute = 0; explicitTime = true;
+      }
+    }
+
+    // 8. Jika waktu tidak disebutkan -> jatuh tempo akhir shift catatan
+    const dueBasis = (explicitDate || explicitTime) ? 'tertulis' : 'diperkirakan';
+    if (hour === null) {
+      if (explicitDate) {
+        // Tanggal disebutkan tanpa jam -> akhir shift pagi (14:00) bila bukan hari yang sama, atau akhir shift sumber
+        hour = (targetDateIso !== baseDateIso) ? 14 : (sourceShift === 'Pagi' ? 14 : sourceShift === 'Sore' ? 20 : 23);
+        minute = 0;
       } else {
-        // Malam: jika >= 20:00 maka akhir shift adalah besok 07:00; jika < 07:00 maka hari ini 07:00
-        if (wib.getHours() >= 20) target.setDate(target.getDate() + 1);
-        target.setHours(7, 0, 0, 0);
+        if (sourceShift === 'Pagi') {
+          hour = 14; minute = 0;
+        } else if (sourceShift === 'Sore') {
+          hour = 20; minute = 0;
+        } else if (sourceShift === 'Malam') {
+          targetDateIso = addDaysToIsoDate(baseDateIso, 1);
+          hour = 7; minute = 0;
+        } else {
+          hour = 20; minute = 0;
+        }
       }
-      return { dueIso: toWibIso(target), dueLabel: `Akhir ${sh.label} (${pad(target.getHours())}.00 WIB)` };
     }
 
-    if (preset === 'shift_berikutnya') {
-      if (sh.key === 'pagi') {
-        target.setHours(20, 0, 0, 0);
-        return { dueIso: toWibIso(target), dueLabel: 'Akhir Shift Sore (20.00 WIB)' };
-      } else if (sh.key === 'sore') {
-        target.setDate(target.getDate() + 1);
-        target.setHours(7, 0, 0, 0);
-        return { dueIso: toWibIso(target), dueLabel: 'Akhir Shift Malam (07.00 WIB)' };
+    const tp = parseIsoDateParts(targetDateIso) || srcParts;
+    const dueIso = makeWibIso(tp.year, tp.month, tp.day, hour, minute);
+    return { dueIso, targetDateIso, dueBasis };
+  }
+
+  // =========================================================================
+  // 4. PEMECAH KLAUSA & PENERJEMAH SATU KALIMAT CATATAN
+  // =========================================================================
+  function splitNoteIntoClauses(rawText) {
+    const out = [];
+    if (!rawText) return out;
+    const rawLines = String(rawText).split(/[\r\n;]+/);
+    for (let i = 0; i < rawLines.length; i++) {
+      let line = rawLines[i].replace(/^[\s\-\*\•\+\d\.\)]+/, '').trim();
+      if (line.length < 4) continue;
+
+      // Jika baris memuat hasil/riwayat diikuti tanda panah ke rencana ("Hb 6.5 -> r/ tranfusi PRC 2 kolf")
+      const arrowSplit = line.split(/\s*(?:->|=>|==>)\s*/);
+      for (let a = 0; a < arrowSplit.length; a++) {
+        let seg = arrowSplit[a].trim();
+        if (seg.length < 4) continue;
+
+        // Jika dalam satu segmen ada beberapa tugas dipisah koma atau " dan " atau " & "
+        const subParts = seg.split(/\s*(?:,\s+(?=(?:r\/|rencana|cek|konsul|kosul|co\s+dr|puasa|pasang|aff|koreksi|stop|tunda|edukasi|kie|pro\s+|jadwal|order|minta|observasi|obs\s+|balance|rawat\s+luka|ganti\s+balutan|acc\s+|pindah|siap|ekg|ro\s+|usg|ct\s*scan|transfusi|tranfusi|hd\b))|\s+(?:dan|&)\s+(?=(?:r\/|rencana|cek|konsul|kosul|co\s+dr|puasa|pasang|aff|koreksi|stop|tunda|edukasi|kie|pro\s+|jadwal|order|minta|observasi|obs\s+|balance|rawat\s+luka|ganti\s+balutan|acc\s+|pindah|siap|ekg|ro\s+|usg|ct\s*scan|transfusi|tranfusi|hd\b)))/i);
+        for (let s = 0; s < subParts.length; s++) {
+          const piece = subParts[s].trim();
+          if (piece.length >= 4) out.push(piece);
+        }
+      }
+    }
+    return out;
+  }
+
+  function classifyClause(rawClause, sourceDateIso, sourceShift) {
+    const original = String(rawClause || '').trim();
+    if (original.length < 4) return { kind: 'ignore' };
+    const norm = normalizeForMatching(original);
+
+    // 1. Cek noise klinis murni (nilai lab, header dokter, keluhan, TTV, fragmen 1 kata)
+    if (NOISE_ONLY_RX.test(original) || NOISE_ONLY_RX.test(norm)) {
+      return { kind: 'ignore' };
+    }
+    if (norm.replace(/[^a-z0-9\s]/g, '').trim().split(/\s+/).length < 2 && !MINUS_PENDING_RX.test(original)) {
+      return { kind: 'ignore' };
+    }
+    // Cek hasil monitoring/radiologi yang sudah terisi nilai atau kesan hasil
+    if (/^(?:cek\s+(?:gds|gdp)\s*\/\s*hari|obs(?:ervasi)?\.?\s+td)\s*[:=(]\s*.*(?:\d{2,3}|\bssh\b)/i.test(original)) {
+      return { kind: 'done_evidence', type: 'Monitoring', target: /td/i.test(original) ? 'observasi ttv/td' : 'monitoring gds', quote: original };
+    }
+    if (/^(?:ro\.?\s*thorax|ro\.?\s*thorak|ro\.?\s*pedis|usg|ekg|ct\s*scan)\b.*["“].+["”]/i.test(original)) {
+      return { kind: 'done_evidence', type: 'Pemeriksaan penunjang', target: 'pemeriksaan penunjang', quote: original };
+    }
+    if (/^ssh\b/i.test(original)) {
+      const mSsh = detectTypeAndTarget(norm);
+      return { kind: 'done_evidence', type: mSsh ? mSsh.type : null, target: mSsh ? mSsh.target : null, quote: original };
+    }
+
+    // 2. Cek apakah kalimat campuran: ada "post hd / hasil hb / (+)" TETAPI punya instruksi/rencana jelas
+    let effectiveNorm = norm;
+    let hasMixedPlan = false;
+    const isPlusDone = PLUS_DONE_RX.test(original) && !MINUS_PENDING_RX.test(original);
+    const hasDoneMarker = DONE_RX.test(norm) || isPlusDone;
+    if (hasDoneMarker) {
+      const mDone = norm.match(DONE_RX);
+      const startsWithAction = !isPlusDone && /^(?:rencana|pro\s+|cek\s+|lapor\s+|observasi\s+|obs\s+|pantau\s+|monitor\s+|monitoring\s+|konsul\s+|pasang\s+|aff\s+|koreksi\s+|stop\s+|tunda\s+|puasa\b|rawat\s+luka|ganti\s+balutan|edukasi\b|kie\b|order\s+|siapkan\s+|buat\s+|lengkapi\s+|acc\s+)/i.test(norm);
+      if (startsWithAction && mDone && mDone.index > 3) {
+        hasMixedPlan = true;
       } else {
-        if (wib.getHours() >= 20) target.setDate(target.getDate() + 1);
-        target.setHours(14, 0, 0, 0);
-        return { dueIso: toWibIso(target), dueLabel: 'Akhir Shift Pagi (14.00 WIB)' };
+        const afterIdx = isPlusDone ? (original.indexOf('(+)') + 3) : (mDone ? mDone.index + mDone[0].length : 0);
+        const afterDone = normalizeForMatching(original.slice(afterIdx));
+        const mAfterPlan = afterDone.match(/\b(hd\s+selanjutnya|rencana|pro\s+|acc\s+(?:pulang|blpl|krs|hd|transfusi|op|operasi|pindah)|cek\s+ulang|cek\s+(?:lab|darah|hb|gds|elektrolit|ur|kreatinin|albumin)|puasa\b|konsul\b|order\s+|lapor\s+|pasang\s+|aff\s+|koreksi\s+|stop\s+|tunda\s+|edukasi\b|kontrol\s+poli)\b/i);
+        if (mAfterPlan) {
+          effectiveNorm = afterDone.slice(mAfterPlan.index).trim();
+          hasMixedPlan = true;
+        }
       }
     }
 
-    if (preset === 'hari_ini') {
-      target.setHours(23, 59, 0, 0);
-      return { dueIso: toWibIso(target), dueLabel: 'Hari ini (23.59 WIB)' };
+    // 3. Cek penyangkalan ("tidak perlu HD", "batal puasa", "belum ada rencana KRS")
+    if (NEGATION_RX.test(effectiveNorm)) {
+      const matchedNegType = detectTypeAndTarget(effectiveNorm);
+      return {
+        kind: 'negation',
+        type: matchedNegType ? matchedNegType.type : null,
+        target: matchedNegType ? matchedNegType.target : null,
+        quote: original
+      };
     }
 
-    if (preset === 'besok') {
-      target.setDate(target.getDate() + 1);
-      target.setHours(14, 0, 0, 0);
-      return { dueIso: toWibIso(target), dueLabel: `Besok (${pad(target.getDate())}/${pad(target.getMonth() + 1)} 14.00 WIB)` };
+    // 4. Cek sudah selesai / hasil sudah keluar / tanda "(+)" (bukan campuran rencana)
+    if (!hasMixedPlan && hasDoneMarker) {
+      const matchedDoneType = detectTypeAndTarget(effectiveNorm);
+      return {
+        kind: 'done_evidence',
+        type: matchedDoneType ? matchedDoneType.type : null,
+        target: matchedDoneType ? matchedDoneType.target : null,
+        quote: original
+      };
     }
 
-    return computeDueFromPreset('shift_ini');
+    // 5. Hindari membaca dosis obat rutin harian biasa sebagai tugas jika tidak ada kata aksi
+    if (/^(?:inf\.?|ivfd|inj\.?|po\b|tab\.?|syr\.?|drip\s+rutin)\b/i.test(original) && !FUTURE_CUE_RX.test(effectiveNorm)) {
+      return { kind: 'ignore' };
+    }
+
+    // 6. Klasifikasi jenis tugas & sasaran
+    const detected = detectTypeAndTarget(effectiveNorm);
+    if (!detected) return { kind: 'ignore' };
+
+    // 7. Pastikan bukan sekadar nama penyakit di kolom Diagnosa tanpa kata rencana/tindakan
+    if (sourceShift === 'Diagnosa' && !/\b(rencana|pro\s+|pre\s+op|post\s+op\s+rencana|jadwal|siap|puasa|acc\s+)\b/i.test(effectiveNorm)) {
+      return { kind: 'ignore' };
+    }
+
+    // 8. Parse tenggat relatif terhadap tanggal tab
+    const dueInfo = parseRelativeDue(effectiveNorm, sourceDateIso, sourceShift);
+
+    // 9. Tingkat keyakinan
+    let confidence = 'Sedang';
+    if (AMBIGUOUS_RX.test(effectiveNorm)) {
+      confidence = 'Perlu dicek';
+    } else if (FUTURE_CUE_RX.test(effectiveNorm) && (dueInfo.dueBasis === 'tertulis' || detected.type !== 'Instruksi DPJP')) {
+      confidence = 'Tinggi';
+    } else if (detected.type === 'Instruksi DPJP' && dueInfo.dueBasis === 'diperkirakan') {
+      confidence = 'Perlu dicek';
+    }
+
+    // 10. Ringkasan singkat tugas (bersih, tidak mengarang)
+    const summary = buildShortSummary(original, detected.type);
+
+    return {
+      kind: 'task',
+      type: detected.type,
+      target: detected.target,
+      summary,
+      quote: original,
+      dueIso: dueInfo.dueIso,
+      targetDateIso: dueInfo.targetDateIso,
+      dueBasis: dueInfo.dueBasis,
+      urgent: URGENT_RX.test(effectiveNorm),
+      confidence
+    };
   }
 
-  function formatDueShort(iso) {
-    if (!iso) return '—';
-    const ms = parseIsoToMs(iso);
-    if (!ms) return iso;
-    const d = new Date(ms + 7 * 3600000);
-    const dd = pad(d.getUTCDate());
-    const mm = pad(d.getUTCMonth() + 1);
-    const hh = pad(d.getUTCHours());
-    const mi = pad(d.getUTCMinutes());
-    const todayWib = getWibDateStr();
-    const targetDay = `${d.getUTCFullYear()}-${mm}-${dd}`;
-    if (targetDay === todayWib) return `Hari ini ${hh}.${mi} WIB`;
-    return `${dd}/${mm} ${hh}.${mi} WIB`;
+  function detectTypeAndTarget(norm) {
+    // Prioritaskan Terapi / Obat bila kalimat diawali aksi obat eksplisit (tunda/stop/order obat/koreksi)
+    if (/^(?:tunda|stop|koreksi|order\s+obat|ambil\s+obat|resep\s+obat|extra|loading|ganti\s+(?:cairan|infus|obat|antibiotik))\b/i.test(norm)) {
+      const terapiRule = TYPE_RULES.find(r => r.type === 'Terapi / Obat');
+      if (terapiRule && terapiRule.rx.test(norm)) {
+        return { type: terapiRule.type, target: terapiRule.targetExtractor(norm) };
+      }
+    }
+    for (let i = 0; i < TYPE_RULES.length; i++) {
+      const rule = TYPE_RULES[i];
+      if (rule.rx.test(norm)) {
+        return {
+          type: rule.type,
+          target: rule.targetExtractor(norm)
+        };
+      }
+    }
+    return null;
   }
 
-  function formatWibTimestamp(iso) {
-    if (!iso) return '—';
-    const ms = parseIsoToMs(iso);
-    if (!ms) return iso;
-    const d = new Date(ms + 7 * 3600000);
-    return `${pad(d.getUTCDate())}/${pad(d.getUTCMonth() + 1)}/${d.getUTCFullYear()} ${pad(d.getUTCHours())}.${pad(d.getUTCMinutes())} WIB`;
+  function buildShortSummary(originalQuote, type) {
+    let s = String(originalQuote || '').replace(/\s+/g, ' ').trim();
+    if (s.length > 95) {
+      s = s.slice(0, 92).trim() + '...';
+    }
+    return s || type;
+  }
+
+  // =========================================================================
+  // 5. MESIN EKSTRAKSI LINTAS-TAB & DEDUPLIKASI & STATUS OTOMATIS
+  // =========================================================================
+  function getPatientIdentityKey(pt) {
+    const mr = String(pt && pt.mrNo || '').replace(/\D/g, '');
+    if (mr && mr.length >= 4) return 'MR:' + mr;
+    const nm = String(pt && pt.name || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    const bed = String(pt && pt.bed || '').toUpperCase().trim();
+    return `BED:${bed}|${nm}`;
+  }
+
+  function checkNotesColumnIntegrity(data) {
+    if (!data || !data.recentDays || typeof data.recentDays !== 'object') {
+      return { ok: false, reason: 'Data sensus harian tidak ditemukan.' };
+    }
+    const dates = Object.keys(data.recentDays).sort();
+    if (!dates.length) {
+      return { ok: false, reason: 'Belum ada tab tanggal yang tercatat.' };
+    }
+    const latestDay = data.recentDays[dates[dates.length - 1]];
+    const pts = (latestDay && Array.isArray(latestDay.patients)) ? latestDay.patients : [];
+    const occupied = pts.filter(p => p && !p.isEmpty);
+    if (!occupied.length) {
+      return { ok: true, hasAnyNoteCol: true };
+    }
+    const hasNotesObj = occupied.some(p => p.notes && typeof p.notes === 'object' && ('pagi' in p.notes || 'sore' in p.notes || 'malam' in p.notes));
+    if (!hasNotesObj) {
+      return { ok: false, reason: 'Kolom catatan tidak ditemukan pada data spreadsheet.' };
+    }
+    return { ok: true, hasAnyNoteCol: true };
+  }
+
+  function extractAllTasksFromDataset(data, options) {
+    const opts = options || {};
+    const nowMs = getServerNowMs(opts.nowMs);
+    const todayWib = getCurrentWibDateStr(nowMs);
+    const t0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+
+    const integrity = checkNotesColumnIntegrity(data);
+    if (!integrity.ok) {
+      return {
+        ok: false,
+        error: integrity.reason,
+        activeTasks: [],
+        historyTasks: [],
+        allTasks: [],
+        latestDate: null,
+        computeMs: 0
+      };
+    }
+
+    const dates = Object.keys(data.recentDays).sort();
+    const latestDate = dates[dates.length - 1];
+    const latestDay = data.recentDays[latestDate];
+    const latestPatients = (latestDay && Array.isArray(latestDay.patients)) ? latestDay.patients : [];
+
+    // Peta pasien aktif saat ini (berdasarkan tab terbaru, tidak kosong & tidak keluar hari ini)
+    const activePatientMap = new Map();
+    const latestPatientNotesMap = new Map();
+    for (let i = 0; i < latestPatients.length; i++) {
+      const p = latestPatients[i];
+      if (!p || p.isEmpty) continue;
+      const pKey = getPatientIdentityKey(p);
+      const isOut = Boolean(p.isDischargedToday || p.dischargeType || /pulang|meninggal|pindah|aps|blpl/i.test(String(p.status || '')));
+      if (!isOut) {
+        activePatientMap.set(pKey, p);
+        const combinedLatest = [
+          p.diagnosis || '',
+          (p.notes && p.notes.pagi) || '',
+          (p.notes && p.notes.sore) || '',
+          (p.notes && p.notes.malam) || ''
+        ].join('\n');
+        latestPatientNotesMap.set(pKey, normalizeForMatching(combinedLatest));
+      }
+    }
+
+    // Kumpulkan semua tugas & bukti selesai secara kronologis dari tab paling awal s/d terbaru
+    const taskMap = new Map(); // dedupKey -> task
+    const evidenceByPatient = new Map(); // pKey -> [{ date, shift, type, target, quote, kind }]
+
+    const shiftOrder = [
+      { key: 'diagnosis', label: 'Diagnosa', ord: 0 },
+      { key: 'pagi', label: 'Pagi', ord: 1 },
+      { key: 'sore', label: 'Sore', ord: 2 },
+      { key: 'malam', label: 'Malam', ord: 3 }
+    ];
+
+    for (let di = 0; di < dates.length; di++) {
+      const isoDate = dates[di];
+      const dayObj = data.recentDays[isoDate];
+      if (!dayObj || !Array.isArray(dayObj.patients)) continue;
+      const sensusPerawat = (dayObj.sensus && dayObj.sensus.perawat) ? dayObj.sensus.perawat : {};
+
+      for (let pi = 0; pi < dayObj.patients.length; pi++) {
+        const pt = dayObj.patients[pi];
+        if (!pt || pt.isEmpty) continue;
+        const pKey = getPatientIdentityKey(pt);
+        const notesObj = pt.notes || {};
+
+        for (let si = 0; si < shiftOrder.length; si++) {
+          const sh = shiftOrder[si];
+          const rawField = sh.key === 'diagnosis' ? (pt.diagnosis || '') : (notesObj[sh.key] || '');
+          if (!rawField || !String(rawField).trim()) continue;
+
+          const nurseArr = (sh.key !== 'diagnosis' && Array.isArray(sensusPerawat[sh.key])) ? sensusPerawat[sh.key] : [];
+          const nurseStr = nurseArr.filter(Boolean).join(', ');
+          const clauses = splitNoteIntoClauses(rawField);
+
+          for (let ci = 0; ci < clauses.length; ci++) {
+            const res = classifyClause(clauses[ci], isoDate, sh.label);
+            if (res.kind === 'ignore') continue;
+
+            if (res.kind === 'done_evidence' || res.kind === 'negation') {
+              if (!evidenceByPatient.has(pKey)) evidenceByPatient.set(pKey, []);
+              evidenceByPatient.get(pKey).push({
+                date: isoDate,
+                shiftOrd: sh.ord,
+                shift: sh.label,
+                kind: res.kind,
+                type: res.type,
+                target: res.target,
+                quote: res.quote
+              });
+              continue;
+            }
+
+            if (res.kind === 'task') {
+              const dateKeyPart = (res.dueBasis === 'tertulis') ? res.targetDateIso : 'carryover';
+              const dedupKey = `${pKey}|${res.type}|${res.target}|${dateKeyPart}`;
+              const occ = {
+                date: isoDate,
+                shift: sh.label,
+                shiftOrd: sh.ord,
+                quote: res.quote,
+                nurse: nurseStr
+              };
+
+              if (taskMap.has(dedupKey)) {
+                const existing = taskMap.get(dedupKey);
+                // Hindari duplikat kemunculan yang persis sama
+                const dupOcc = existing.occurrences.some(o => o.date === occ.date && o.shift === occ.shift && o.quote === occ.quote);
+                if (!dupOcc) existing.occurrences.push(occ);
+                // Perbarui informasi terbaru (misal pindah bed dengan No. RM sama)
+                existing.lastSeenDate = isoDate;
+                existing.lastSeenShiftOrd = sh.ord;
+                if (res.dueBasis === 'tertulis' && existing.dueBasis !== 'tertulis') {
+                  existing.dueIso = res.dueIso;
+                  existing.dueBasis = 'tertulis';
+                }
+                if (res.urgent) existing.urgent = true;
+                if (res.confidence === 'Tinggi') existing.confidence = 'Tinggi';
+              } else {
+                const latestPt = activePatientMap.get(pKey) || pt;
+                const teamStr = /II/i.test(String(latestPt.team || '')) || /KAKAP\s*(6|7|8|9|10)\b/i.test(String(latestPt.room || ''))
+                  ? 'Tim II'
+                  : 'Tim I';
+
+                taskMap.set(dedupKey, {
+                  id: 'PR-' + stableHash(dedupKey),
+                  patientKey: pKey,
+                  patientName: latestPt.name || pt.name || '-',
+                  bed: latestPt.bed || pt.bed || '-',
+                  mrNo: latestPt.mrNo || pt.mrNo || '-',
+                  team: teamStr,
+                  nurse: nurseStr || '-',
+                  type: res.type,
+                  target: res.target,
+                  summary: res.summary,
+                  quote: res.quote,
+                  sourceDate: isoDate,
+                  sourceShift: sh.label,
+                  sourceShiftOrd: sh.ord,
+                  lastSeenDate: isoDate,
+                  lastSeenShiftOrd: sh.ord,
+                  occurrences: [occ],
+                  dueIso: res.dueIso,
+                  targetDateIso: res.targetDateIso,
+                  dueBasis: res.dueBasis,
+                  dueLabel: formatDueLabel(res.dueIso, res.dueBasis),
+                  urgent: res.urgent,
+                  priority: res.urgent ? 'Segera' : (res.targetDateIso === todayWib ? 'Hari ini' : 'Biasa'),
+                  confidence: res.confidence,
+                  isActivePatient: activePatientMap.has(pKey),
+                  status: 'Baru',
+                  statusReason: '',
+                  statusEvidence: ''
+                });
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // Evaluasi status otomatis untuk setiap tugas
+    const activeTasks = [];
+    const historyTasks = [];
+    const allTasks = [];
+
+    taskMap.forEach((task) => {
+      // Update bed/name/team dari tab terbaru jika pasien pindah bed dengan No. RM sama
+      const activePt = activePatientMap.get(task.patientKey);
+      if (activePt) {
+        task.bed = activePt.bed || task.bed;
+        task.patientName = activePt.name || task.patientName;
+        task.mrNo = activePt.mrNo || task.mrNo;
+        task.team = /II/i.test(String(activePt.team || '')) ? 'Tim II' : 'Tim I';
+        task.isActivePatient = true;
+      } else {
+        task.isActivePatient = false;
+      }
+
+      // Cari bukti selesai / pembatalan yang muncul SETELAH tugas dicatat
+      const evList = evidenceByPatient.get(task.patientKey) || [];
+      let matchedEvidence = null;
+      for (let i = evList.length - 1; i >= 0; i--) {
+        const ev = evList[i];
+        const isAfter = (ev.date > task.sourceDate) || (ev.date === task.sourceDate && ev.shiftOrd >= task.sourceShiftOrd);
+        if (!isAfter) continue;
+        const sameTarget = (ev.target && ev.target === task.target) || (ev.type && ev.type === task.type);
+        if (sameTarget) {
+          matchedEvidence = ev;
+          break;
+        }
+      }
+
+      // Evaluasi status final
+      if (!task.isActivePatient) {
+        task.status = 'Tutup (pasien keluar)';
+        task.statusReason = 'Pasien sudah keluar/pindah atau tidak lagi tercatat pada tab sensus terbaru.';
+        task.statusEvidence = '';
+        historyTasks.push(task);
+      } else if (matchedEvidence) {
+        task.status = 'Selesai';
+        task.statusReason = matchedEvidence.kind === 'negation'
+          ? `Dibatalkan/tidak diperlukan lagi pada catatan ${formatWibDateShort(matchedEvidence.date)} shift ${matchedEvidence.shift}.`
+          : `Ada bukti selesai/hasil pada catatan ${formatWibDateShort(matchedEvidence.date)} shift ${matchedEvidence.shift}.`;
+        task.statusEvidence = matchedEvidence.quote;
+        historyTasks.push(task);
+      } else {
+        // Cek apakah tugas dari tab sebelumnya sudah tidak lagi disebut di tab terbaru
+        const latestNorm = latestPatientNotesMap.get(task.patientKey) || '';
+        const targetWords = String(task.target || '').split(/\s+/).filter(w => w.length >= 3);
+        const stillMentionedInLatest = task.lastSeenDate === latestDate ||
+          (targetWords.length > 0 && targetWords.every(w => latestNorm.includes(w)));
+
+        if (task.lastSeenDate < latestDate && !stillMentionedInLatest && task.targetDateIso < latestDate) {
+          task.status = 'Tampaknya selesai';
+          task.statusReason = 'Tidak lagi disebut pada catatan terbaru; perlu dicek.';
+          task.statusEvidence = `Terakhir disebut ${formatWibDateShort(task.lastSeenDate)} (${task.occurrences.length}x).`;
+          historyTasks.push(task);
+        } else {
+          applyTimeStatus(task, nowMs, latestDate, todayWib);
+          activeTasks.push(task);
+        }
+      }
+
+      allTasks.push(task);
+    });
+
+    sortTasksInPlace(activeTasks);
+    sortTasksInPlace(historyTasks);
+
+    const t1 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+    return {
+      ok: true,
+      error: null,
+      activeTasks,
+      historyTasks,
+      allTasks,
+      latestDate,
+      computeMs: Math.round((t1 - t0) * 100) / 100
+    };
+  }
+
+  function applyTimeStatus(task, nowMs, latestDate, todayWib) {
+    const dueMs = Date.parse(task.dueIso);
+    task.priority = task.urgent ? 'Segera' : (task.targetDateIso === todayWib ? 'Hari ini' : 'Biasa');
+
+    if (!Number.isNaN(dueMs) && dueMs < nowMs) {
+      task.status = 'Terlambat';
+      const diffMin = Math.max(1, Math.round((nowMs - dueMs) / 60000));
+      const diffStr = diffMin >= 60 ? `${Math.floor(diffMin / 60)} jam ${diffMin % 60} mnt` : `${diffMin} menit`;
+      task.statusReason = `Melewati tenggat sekitar ${diffStr} (${task.dueBasis}).`;
+    } else if (!Number.isNaN(dueMs) && (dueMs - nowMs) <= 3600000) {
+      task.status = 'Jatuh tempo segera';
+      const remMin = Math.max(1, Math.round((dueMs - nowMs) / 60000));
+      task.statusReason = `Jatuh tempo dalam ${remMin} menit (${task.dueBasis}).`;
+    } else if (task.sourceDate === latestDate) {
+      task.status = 'Baru';
+      task.statusReason = `Terdeteksi dari catatan tab terbaru (${formatWibDateShort(task.sourceDate)} shift ${task.sourceShift}).`;
+    } else {
+      task.status = 'Berjalan';
+      task.statusReason = `Tercatat sejak ${formatWibDateShort(task.sourceDate)} (${task.occurrences.length}x disebut) dan belum ada bukti selesai.`;
+    }
+  }
+
+  function sortTasksInPlace(list) {
+    const statusWeight = {
+      'Terlambat': 1,
+      'Jatuh tempo segera': 2,
+      'Baru': 3,
+      'Berjalan': 4,
+      'Tampaknya selesai': 5,
+      'Selesai': 6,
+      'Tutup (pasien keluar)': 7
+    };
+    const prioWeight = { 'Segera': 1, 'Hari ini': 2, 'Biasa': 3 };
+
+    list.sort((a, b) => {
+      const sa = statusWeight[a.status] || 9;
+      const sb = statusWeight[b.status] || 9;
+      if (sa !== sb) return sa - sb;
+      const pa = prioWeight[a.priority] || 9;
+      const pb = prioWeight[b.priority] || 9;
+      if (pa !== pb) return pa - pb;
+      const da = Date.parse(a.dueIso) || 0;
+      const db = Date.parse(b.dueIso) || 0;
+      if (da !== db) return da - db;
+      return String(a.bed || '').localeCompare(String(b.bed || ''), 'id', { numeric: true });
+    });
+    return list;
+  }
+
+  // =========================================================================
+  // 6. ANTARMUKA PENGGUNA (UI) & PENGINGAT BROWSER
+  // =========================================================================
+  const uiState = {
+    filterQuick: 'semua', // semua | terlambat | hari_ini | shift_ini | tim1 | tim2 | perlu_dicek | riwayat
+    filterType: 'semua',
+    search: '',
+    showHiddenLocal: false,
+    expandedTaskId: null,
+    soundEnabled: false,
+    wakeLockActive: false,
+    wakeLockSentinel: null,
+    boardModeOpen: false,
+    alertedIds: new Set(),
+    lastSignature: null,
+    cachedResult: null,
+    timerId: null
+  };
+
+  function getAppState() {
+    if (typeof window !== 'undefined' && window.state) return window.state;
+    if (typeof state !== 'undefined') return state;
+    return null;
   }
 
   function isClinicalUnlocked() {
-    return Boolean(window.state && window.state.role === 'clinical');
+    const st = getAppState();
+    return Boolean(st && st.role === 'clinical');
   }
 
-  function requireClinicalPin(onUnlockedMsg) {
-    if (isClinicalUnlocked()) return true;
-    toast(onUnlockedMsg || 'Fitur ini dilindungi Mode Klinis. Masukkan PIN terlebih dahulu.', 'warning');
-    if (typeof window.openPinModal === 'function') window.openPinModal();
-    return false;
+  function getLoadedData() {
+    const st = getAppState();
+    return st ? st.data : null;
   }
 
-  function toast(msg, type = 'info') {
-    if (typeof window.showToast === 'function') window.showToast(msg, type);
-  }
-
-  function normalizeMr(mr) {
-    return String(mr || '').replace(/\D/g, '').trim();
-  }
-
-  function generateId(prefix = 'PR') {
-    const rnd = Math.random().toString(36).slice(2, 7).toUpperCase();
-    return `${prefix}-${Date.now()}-${rnd}`;
-  }
-
-  // =========================================================================
-  // PENYIMPANAN LOKAL + PEMBERSIH VERSI + ANTREAN OFFLINE (OUTBOX)
-  // =========================================================================
-  function initStorageVersion() {
+  function getLocalHiddenMap() {
+    if (typeof localStorage === 'undefined') return {};
     try {
-      const prev = localStorage.getItem(KEY_VERSION);
-      if (prev !== PR_VERSION) {
-        // Hanya hapus cache versi lama yang kedaluwarsa, jangan hapus tugas asli
-        localStorage.setItem(KEY_VERSION, PR_VERSION);
-      }
-    } catch (_) {}
-  }
-
-  function loadTasks() {
-    try {
-      const raw = localStorage.getItem(KEY_TASKS);
-      if (!raw) return [];
-      const arr = JSON.parse(raw);
-      return Array.isArray(arr) ? arr : [];
-    } catch (_) {
-      return [];
-    }
-  }
-
-  function saveTasks(list) {
-    try {
-      localStorage.setItem(KEY_TASKS, JSON.stringify(list));
-    } catch (e) {
-      console.error('Gagal menyimpan tugas lokal:', e);
-    }
-  }
-
-  function loadOutbox() {
-    try {
-      const raw = localStorage.getItem(KEY_OUTBOX);
-      if (!raw) return [];
-      const arr = JSON.parse(raw);
-      return Array.isArray(arr) ? arr : [];
-    } catch (_) {
-      return [];
-    }
-  }
-
-  function saveOutbox(list) {
-    try {
-      localStorage.setItem(KEY_OUTBOX, JSON.stringify(list));
-    } catch (_) {}
-  }
-
-  function loadQuickChips() {
-    try {
-      const raw = localStorage.getItem(KEY_CHIPS);
-      if (raw) {
-        const arr = JSON.parse(raw);
-        if (Array.isArray(arr) && arr.length > 0) return arr;
-      }
-    } catch (_) {}
-    return DEFAULT_QUICK_CHIPS.map(c => ({ ...c }));
-  }
-
-  function saveQuickChips(list) {
-    try {
-      localStorage.setItem(KEY_CHIPS, JSON.stringify(list));
-    } catch (_) {}
-  }
-
-  function getSyncUrl() {
-    return (localStorage.getItem(KEY_SYNC_URL) || '').trim();
-  }
-
-  function setSyncUrl(url) {
-    const clean = String(url || '').trim();
-    if (!clean) localStorage.removeItem(KEY_SYNC_URL);
-    else localStorage.setItem(KEY_SYNC_URL, clean);
-  }
-
-  function getLastSyncLabel() {
-    return localStorage.getItem(KEY_LAST_SYNC) || '';
-  }
-
-  function setLastSyncNow() {
-    const hhmm = getWibTimeStr();
-    localStorage.setItem(KEY_LAST_SYNC, hhmm);
-    return hhmm;
-  }
-
-  function isPendingInOutbox(taskId) {
-    return loadOutbox().some(op => op.id === taskId || (op.task && op.task.id === taskId));
-  }
-
-  function enqueueOutbox(op) {
-    const box = loadOutbox();
-    // Ganti operasi sebelumnya untuk ID yang sama agar ringkas
-    const filtered = box.filter(item => !(item.aksi === op.aksi && item.id === op.id));
-    filtered.push({ ...op, queuedAt: Date.now() });
-    saveOutbox(filtered);
-  }
-
-  // =========================================================================
-  // SINKRONISASI BERSAMA (GOOGLE APPS SCRIPT TAB PR_PASIEN)
-  // =========================================================================
-  async function flushOutbox(showFeedback = false) {
-    const url = getSyncUrl();
-    const box = loadOutbox();
-    if (!url || box.length === 0) return true;
-    if (!navigator.onLine) {
-      prState.lastSyncError = 'Perangkat sedang offline. Tugas tersimpan sementara dan akan terkirim otomatis saat internet kembali.';
-      updateSyncStatusUI();
-      return false;
-    }
-
-    prState.isSyncing = true;
-    updateSyncStatusUI();
-
-    try {
-      const upserts = box.filter(o => o.aksi === 'upsert' && o.task).map(o => o.task);
-      const deletes = box.filter(o => o.aksi === 'delete' && o.id);
-      const chipOps = box.filter(o => o.aksi === 'save_chips' && o.quickChips);
-
-      if (upserts.length > 0) {
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ aksi: 'upsert', tasks: upserts })
-        });
-        if (!res.ok) throw new Error('Server sinkronisasi menolak pengiriman');
-      }
-
-      for (const del of deletes) {
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ aksi: 'delete', id: del.id })
-        });
-        if (!res.ok) throw new Error('Gagal menghapus tugas di server bersama');
-      }
-
-      for (const ch of chipOps) {
-        await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ aksi: 'save_chips', quickChips: ch.quickChips })
-        });
-      }
-
-      saveOutbox([]);
-      setLastSyncNow();
-      prState.lastSyncError = '';
-      if (showFeedback) toast('Semua tugas berhasil tersinkron ke penyimpanan bersama!', 'success');
-      return true;
-    } catch (err) {
-      prState.lastSyncError = 'Gagal mengirim ke penyimpanan bersama. Periksa koneksi internet lalu ketuk Coba lagi.';
-      if (showFeedback) toast(prState.lastSyncError, 'error');
-      return false;
-    } finally {
-      prState.isSyncing = false;
-      updateSyncStatusUI();
-      refreshAllViews();
-    }
-  }
-
-  async function syncFromCloud(showFeedback = false) {
-    const url = getSyncUrl();
-    if (!url) {
-      updateSyncStatusUI();
-      return false;
-    }
-    if (!navigator.onLine) {
-      prState.lastSyncError = 'Sedang offline — menampilkan data tersimpan sementara di perangkat.';
-      updateSyncStatusUI();
-      return false;
-    }
-
-    // Kirim dulu antrean lokal agar tidak hilang
-    await flushOutbox(false);
-
-    prState.isSyncing = true;
-    updateSyncStatusUI();
-    try {
-      const res = await fetch(`${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}`, { cache: 'no-store' });
-      if (!res.ok) throw new Error('Gagal membaca penyimpanan bersama');
-      const data = await res.json();
-      if (!data || !data.ok) throw new Error((data && data.message) || 'Respon server tidak valid');
-
-      const remoteTasks = Array.isArray(data.tasks) ? data.tasks : [];
-      const localTasks = loadTasks();
-      const pendingIds = new Set(loadOutbox().map(o => o.id));
-      const deletedPendingIds = new Set(loadOutbox().filter(o => o.aksi === 'delete').map(o => o.id));
-
-      // Gabungkan berdasarkan ID (data terbaru berdasarkan updatedAt menang, antrean lokal tidak ditimpa)
-      const byId = {};
-      remoteTasks.forEach(t => {
-        if (!deletedPendingIds.has(t.id)) byId[t.id] = t;
-      });
-      localTasks.forEach(lt => {
-        if (pendingIds.has(lt.id)) {
-          byId[lt.id] = lt;
-        } else if (!byId[lt.id]) {
-          // Hanya simpan lokal jika belum pernah disinkron; jika sudah dihapus di server, ikuti server
-          if (pendingIds.has(lt.id)) byId[lt.id] = lt;
+      const raw = JSON.parse(localStorage.getItem(LOCAL_HIDE_STORAGE_KEY) || '{}');
+      const today = getCurrentWibDateStr();
+      const cleaned = {};
+      let changed = false;
+      Object.keys(raw).forEach((k) => {
+        if (raw[k] && raw[k] > today) {
+          cleaned[k] = raw[k];
         } else {
-          const rMs = parseIsoToMs(byId[lt.id].updatedAt) || 0;
-          const lMs = parseIsoToMs(lt.updatedAt) || 0;
-          if (lMs > rMs) byId[lt.id] = lt;
+          changed = true;
         }
       });
+      if (changed) localStorage.setItem(LOCAL_HIDE_STORAGE_KEY, JSON.stringify(cleaned));
+      return cleaned;
+    } catch (e) {
+      return {};
+    }
+  }
 
-      saveTasks(Object.values(byId));
+  function hideTaskLocallyUntilTomorrow(taskId) {
+    if (typeof localStorage === 'undefined') return;
+    const map = getLocalHiddenMap();
+    const tomorrow = addDaysToIsoDate(getCurrentWibDateStr(), 1);
+    map[taskId] = tomorrow;
+    try {
+      localStorage.setItem(LOCAL_HIDE_STORAGE_KEY, JSON.stringify(map));
+    } catch (e) {}
+    refreshAllViews();
+  }
 
-      if (Array.isArray(data.quickChips) && data.quickChips.length > 0 && !loadOutbox().some(o => o.aksi === 'save_chips')) {
-        saveQuickChips(data.quickChips);
+  function unhideTaskLocally(taskId) {
+    if (typeof localStorage === 'undefined') return;
+    const map = getLocalHiddenMap();
+    delete map[taskId];
+    try {
+      localStorage.setItem(LOCAL_HIDE_STORAGE_KEY, JSON.stringify(map));
+    } catch (e) {}
+    refreshAllViews();
+  }
+
+  function getCachedExtraction(forceRecompute) {
+    const data = getLoadedData();
+    const unlocked = isClinicalUnlocked();
+    const updatedIso = (data && data.metadata && data.metadata.lastUpdatedIso) ? data.metadata.lastUpdatedIso : 'none';
+    const sig = `${updatedIso}|${unlocked ? 'clinical' : 'locked'}`;
+
+    if (!forceRecompute && uiState.cachedResult && uiState.lastSignature === sig) {
+      // Hanya perbarui status berbasis waktu (sangat cepat <1ms)
+      const nowMs = getServerNowMs();
+      const todayWib = getCurrentWibDateStr(nowMs);
+      if (uiState.cachedResult.ok) {
+        uiState.cachedResult.activeTasks.forEach(t => applyTimeStatus(t, nowMs, uiState.cachedResult.latestDate, todayWib));
+        sortTasksInPlace(uiState.cachedResult.activeTasks);
       }
-
-      setLastSyncNow();
-      prState.lastSyncError = '';
-      if (showFeedback) toast('Data Tugas & PR Pasien berhasil disinkronkan!', 'success');
-      refreshAllViews();
-      return true;
-    } catch (err) {
-      prState.lastSyncError = 'Gagal sinkron dengan penyimpanan bersama. Ketuk "Coba lagi".';
-      if (showFeedback) toast(prState.lastSyncError, 'error');
-      return false;
-    } finally {
-      prState.isSyncing = false;
-      updateSyncStatusUI();
+      return uiState.cachedResult;
     }
+
+    if (!data) {
+      uiState.lastSignature = sig;
+      uiState.cachedResult = { ok: false, loading: !window.__KAKAP_DATA_LOAD_ERROR, error: window.__KAKAP_DATA_LOAD_ERROR || null, activeTasks: [], historyTasks: [], allTasks: [], computeMs: 0 };
+      return uiState.cachedResult;
+    }
+
+    if (!unlocked) {
+      // Mode Klinis TERKUNCI: tidak ada ekstraksi teks klinis, hanya ringkasan angka & bed dari metadata.prSummary
+      uiState.lastSignature = sig;
+      uiState.cachedResult = { ok: true, locked: true, activeTasks: [], historyTasks: [], allTasks: [], latestDate: data.metadata && data.metadata.latestDate, computeMs: 0 };
+      return uiState.cachedResult;
+    }
+
+    const res = extractAllTasksFromDataset(data);
+    uiState.lastSignature = sig;
+    uiState.cachedResult = res;
+    return res;
+  }
+
+  function getPrSummaryMeta() {
+    const data = getLoadedData();
+    return (data && data.metadata && data.metadata.prSummary) ? data.metadata.prSummary : null;
+  }
+
+  function getVisibleActiveTasks() {
+    const ext = getCachedExtraction(false);
+    if (!ext.ok || ext.locked) return [];
+    const hiddenMap = getLocalHiddenMap();
+    return uiState.showHiddenLocal
+      ? ext.activeTasks
+      : ext.activeTasks.filter(t => !hiddenMap[t.id]);
   }
 
   // =========================================================================
-  // DATA PASIEN, PERAWAT, & DPJP ASLI DARI GOOGLE SHEETS
-  // =========================================================================
-  function getActivePatients() {
-    const d = window.state && window.state.data;
-    if (!d) return [];
-    const day = d.today || (d.recentDays && d.metadata && d.recentDays[d.metadata.latestDate]);
-    if (!day) return [];
-    const raw = (Array.isArray(day.patients) && day.patients.length > 0)
-      ? day.patients
-      : [...(day.tim1 || day.eg2a || []), ...(day.tim2 || day.eg2b || [])];
-    return raw.filter(p => p && !p.isEmpty);
-  }
-
-  function getActivePatientByMrMap() {
-    const map = {};
-    getActivePatients().forEach(p => {
-      const k = normalizeMr(p.mrNo);
-      if (k) {
-        const wing = (p.wing && /2|II/i.test(p.wing)) || (p.room && /KAKAP\s*(6|7|8|9|10)\b/i.test(p.room)) ? 'Tim II' : 'Tim I';
-        map[k] = {
-          mrNo: String(p.mrNo || '').trim(),
-          normMr: k,
-          bed: String(p.bed || '-').trim(),
-          room: String(p.room || '').replace(/\s*\(.*?\)/g, '').trim(),
-          wing: wing,
-          doctorPrimary: String(p.doctorPrimary || p.doctor || '').trim(),
-          isDischargedToday: Boolean(p.isDischargedToday)
-        };
-      }
-    });
-    return map;
-  }
-
-  function getRealNursesList() {
-    const set = new Set();
-    const d = window.state && window.state.data;
-    if (d && d.metadata && Array.isArray(d.metadata.nurseList)) {
-      d.metadata.nurseList.forEach(n => {
-        const c = String(n || '').trim();
-        if (c.length > 2) set.add(c);
-      });
-    }
-    if (d && d.recentDays) {
-      Object.values(d.recentDays).forEach(day => {
-        const p = day && day.sensus && day.sensus.perawat;
-        if (p) {
-          ['pagi', 'sore', 'malam'].forEach(sh => {
-            (p[sh] || []).forEach(n => {
-              const c = String(n || '').trim();
-              if (c.length > 2) set.add(c);
-            });
-          });
-        }
-      });
-    }
-    return Array.from(set).sort((a, b) => a.localeCompare(b, 'id'));
-  }
-
-  function getRealDpjpList() {
-    const set = new Set();
-    getActivePatients().forEach(p => {
-      const doc = String(p.doctorPrimary || '').trim();
-      if (doc && doc !== '-') set.add(doc);
-    });
-    const d = window.state && window.state.data;
-    if (d && d.analytics && Array.isArray(d.analytics.topDoctors)) {
-      d.analytics.topDoctors.forEach(item => {
-        const doc = String(item.name || '').trim();
-        if (doc && doc !== '-') set.add(doc);
-      });
-    }
-    return Array.from(set).sort((a, b) => a.localeCompare(b, 'id'));
-  }
-
-  // =========================================================================
-  // EKSTRAKSI OTOMATIS TUGAS & PR DARI CATATAN SHIFT GOOGLE SPREADSHEET
-  // =========================================================================
-  const SS_ACTION_RULES = [
-    { type: 'Rencana pulang', rx: /\b(ACC\s+PULANG|ACC\s+BLPL|ACC\s+KRS|RENCANA\s+PULANG|PULANG\s+HARI\s+INI|RESUME|SURAT\s+KONTROL|OBAT\s+PULANG|EDUKASI\s+PULANG)\b/i },
-    { type: 'Konsul', rx: /\b(KONSUL|RABER|RAWAT\s+BERSAMA|JAWABAN\s+KONSUL)\b/i },
-    { type: 'Pemeriksaan penunjang', rx: /\b(CEK\s+LAB|LAB\s+ULANG|CEK\s+HB|CEK\s+GDS|CEK\s+DL|CEK\s+DR|CEK\s+ELEKTROLIT|CEK\s+UR|CEK\s+CR|CEK\s+ALBUMIN|CEK\s+KULTUR|CEK\s+AGD|EKG|FOTO\s+THORAX|RO\s+THORAX|CT\s*SCAN|USG|ECHO|MRI|ENDOSKOPI)\b/i },
-    { type: 'Tindakan keperawatan', rx: /\b(JADWAL\s+HD|RENCANA\s+HD|PRO\s+HD|HD\s+BESOK|HD\s+HARI\s+INI|HD\s+CITO|PERSIAPAN\s+HD|PASANG\s+CDL|TRANSFUSI|PRC|CROSSMATCH|ORDER\s+DARAH|MINTA\s+DARAH|OPERASI|PRO\s+OP|DEBRIDEMENT|BIOPSI|PUNGSI|WSD|PASANG\s+NGT|PASANG\s+DC|AFF\s+INFUS|AFF\s+DC|RAWAT\s+LUKA|GANTI\s+BALUTAN|BALANCE\s+CAIRAN)\b/i },
-    { type: 'Instruksi DPJP', rx: /\b(PR\b|RENCANA|RENC\.?|PLAN\b|ADVIS|ADVICE|INSTRUKSI|PRO\s+|ANTRI|TUNGGU|MENUNGGU|FOLLOW\s*UP|KOREKSI\s+)\b/i },
-    { type: 'Administrasi/jaminan', rx: /\b(BPJS|SEP\b|JAMINAN|SURAT\s+RUJUKAN|KRONOLOGIS)\b/i }
-  ];
-  const SS_DONE_SKIP = /\b(SUDAH\s+SELESAI|SUDAH\s+PULANG|SUDAH\s+DILAKUKAN|SUDAH\s+KELUAR|SUDAH\s+PINDAH|MENINGGAL)\b/i;
-  const SS_URGENT_RX = /\b(CITO|SEGERA|URGENT|DARURAT|HARI\s+INI|SEKARANG)\b/i;
-
-  function simpleHash(str) {
-    let h = 2166136261;
-    for (let i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
-    return (h >>> 0).toString(36).toUpperCase();
-  }
-
-  function getSpreadsheetPrSummaryMeta() {
-    const d = window.state && window.state.data;
-    return (d && d.metadata && d.metadata.prSummary) ? d.metadata.prSummary : null;
-  }
-
-  function extractSpreadsheetTasks() {
-    // Hanya diekstrak saat Mode Klinis terbuka (catatan shift sudah didekripsi dari clinicalVault)
-    if (!isClinicalUnlocked()) return [];
-    const d = window.state && window.state.data;
-    if (!d) return [];
-    const latestDate = (d.metadata && d.metadata.latestDate) || getWibDateStr();
-    const patients = getActivePatients();
-    const { dueIso, dueLabel } = computeDueFromPreset('shift_ini');
-    const createdAtIso = (d.metadata && d.metadata.lastUpdatedIso) || toWibIso(getWibNow());
-    const extracted = [];
-
-    patients.forEach(p => {
-      const normMr = normalizeMr(p.mrNo);
-      if (!normMr) return;
-      const notesObj = p.notes || {};
-      const wing = (p.wing && /2|II/i.test(p.wing)) || (p.room && /KAKAP\s*(6|7|8|9|10)\b/i.test(p.room)) ? 'Tim II' : 'Tim I';
-      const seen = new Set();
-
-      const shiftsOrder = [
-        { key: 'malam', label: 'Shift Malam' },
-        { key: 'sore', label: 'Shift Sore' },
-        { key: 'pagi', label: 'Shift Pagi' }
-      ];
-
-      shiftsOrder.forEach(sh => {
-        const raw = String(notesObj[sh.key] || '');
-        if (!raw.trim()) return;
-        raw.split(/[\n;]+/).forEach(line => {
-          const clean = line.replace(/^[\s\-\*\•\d\.\)]+/, '').trim();
-          if (clean.length < 4 || SS_DONE_SKIP.test(clean)) return;
-          for (const rule of SS_ACTION_RULES) {
-            if (rule.rx.test(clean)) {
-              const dedupKey = clean.toLowerCase().replace(/\s+/g, ' ').slice(0, 60);
-              if (!seen.has(dedupKey)) {
-                seen.add(dedupKey);
-                const title = clean.length > 140 ? clean.slice(0, 137) + '...' : clean;
-                const id = `SS-${normMr}-${latestDate.replace(/-/g, '')}-${simpleHash(dedupKey)}`;
-                extracted.push({
-                  id,
-                  mrNo: String(p.mrNo || '').trim(),
-                  bed: String(p.bed || '-').trim(),
-                  wing,
-                  title,
-                  type: rule.type,
-                  priority: SS_URGENT_RX.test(clean) ? 'Segera' : 'Hari ini',
-                  dueIso,
-                  dueLabel,
-                  assignee: 'Perawat jaga shift itu',
-                  dpjp: rule.type === 'Instruksi DPJP' ? String(p.doctorPrimary || '').trim() : '',
-                  isVerbalOrder: false,
-                  tbakConfirmed: false,
-                  repeatRule: 'none',
-                  repeatUntil: '',
-                  notes: '',
-                  status: 'Belum',
-                  cancelReason: '',
-                  createdBy: `Google Sheets (${sh.label})`,
-                  createdAt: createdAtIso,
-                  completedBy: '',
-                  completedAt: '',
-                  updatedAt: createdAtIso,
-                  source: 'spreadsheet',
-                  sourceShift: sh.label
-                });
-              }
-              break;
-            }
-          }
-        });
-      });
-    });
-
-    return extracted;
-  }
-
-  // Enrich tugas dengan lokasi bed terbaru pasien (ikut pindah bed jika No. RM sama)
-  // 100% HANYA bersumber dari Google Sheets (tidak menerima input PR manual dari web)
-  function getEnrichedTasks() {
-    const statusOverrides = loadTasks();
-    const ssTasks = extractSpreadsheetTasks();
-
-    // Gabungkan: hanya tugas dari Google Sheets, dengan status Selesai/Dibatalkan jika sudah dicentang perawat
-    const overrideById = {};
-    statusOverrides.forEach(ov => {
-      if (ov && ov.id && String(ov.id).startsWith('SS-')) {
-        overrideById[ov.id] = ov;
-      }
-    });
-
-    const tasks = ssTasks.map(st => {
-      const ov = overrideById[st.id];
-      if (!ov) return st;
-      return {
-        ...st,
-        status: ov.status || st.status,
-        cancelReason: ov.cancelReason || '',
-        completedBy: ov.completedBy || '',
-        completedAt: ov.completedAt || '',
-        updatedAt: ov.updatedAt || st.updatedAt
-      };
-    });
-
-    const activeMap = getActivePatientByMrMap();
-    const hasPatientData = Object.keys(activeMap).length > 0;
-    const nowMs = getNowMs();
-
-    return tasks.map(t => {
-      const normMr = normalizeMr(t.mrNo);
-      const activePt = normMr ? activeMap[normMr] : null;
-      const dueMs = parseIsoToMs(t.dueIso);
-      const isBelum = t.status === 'Belum';
-      const isOverdue = Boolean(isBelum && dueMs && dueMs < nowMs);
-      const isDueSoon = Boolean(isBelum && dueMs && dueMs >= nowMs && (dueMs - nowMs) <= 60 * 60 * 1000);
-      const isDue30Min = Boolean(isBelum && dueMs && dueMs >= nowMs && (dueMs - nowMs) <= 30 * 60 * 1000);
-
-      // Pasien sudah keluar jika data sensus sudah dimuat dan No. RM tidak ada di pasien aktif hari ini (atau ditandai pulang)
-      const isPatientDischarged = Boolean(hasPatientData && normMr && (!activePt || activePt.isDischargedToday));
-      const currentBed = activePt ? activePt.bed : (t.bed || '-');
-      const currentWing = activePt ? activePt.wing : (t.wing || 'Tim I');
-      const movedBed = Boolean(activePt && t.bed && activePt.bed !== t.bed);
-
-      return {
-        ...t,
-        normMr,
-        currentBed,
-        currentWing,
-        movedBed,
-        isPatientDischarged,
-        isOverdue,
-        isDueSoon,
-        isDue30Min,
-        dueMs,
-        pendingSync: isPendingInOutbox(t.id)
-      };
-    });
-  }
-
-  function sortTasks(list) {
-    const prioRank = { 'Segera': 0, 'Hari ini': 1, 'Biasa': 2 };
-    return [...list].sort((a, b) => {
-      // Belum dulu sebelum Selesai/Dibatalkan
-      if ((a.status === 'Belum') !== (b.status === 'Belum')) return a.status === 'Belum' ? -1 : 1;
-      // Terlambat paling atas
-      if (a.isOverdue !== b.isOverdue) return a.isOverdue ? -1 : 1;
-      // Prioritas Segera dulu
-      const pa = prioRank[a.priority] ?? 1;
-      const pb = prioRank[b.priority] ?? 1;
-      if (pa !== pb) return pa - pb;
-      // Tenggat terdekat
-      const da = a.dueMs || Number.MAX_SAFE_INTEGER;
-      const db = b.dueMs || Number.MAX_SAFE_INTEGER;
-      return da - db;
-    });
-  }
-
-  // =========================================================================
-  // OPERASI CRUD TUGAS (TAMBAH, SELESAI + URUNGKAN, BATALKAN, HAPUS, BERULANG)
-  // =========================================================================
-  function createNextRecurringTask(task) {
-    if (!task.repeatRule || task.repeatRule === 'none') return null;
-    const baseMs = parseIsoToMs(task.dueIso) || getNowMs();
-    const baseWib = new Date(baseMs + 7 * 3600000);
-    const nextWib = new Date(baseWib.getTime());
-
-    if (task.repeatRule === 'shift') {
-      const h = nextWib.getUTCHours();
-      if (h < 14) {
-        nextWib.setUTCHours(20, 0, 0, 0);
-      } else if (h < 20) {
-        nextWib.setUTCDate(nextWib.getUTCDate() + 1);
-        nextWib.setUTCHours(7, 0, 0, 0);
-      } else {
-        nextWib.setUTCDate(nextWib.getUTCDate() + 1);
-        nextWib.setUTCHours(14, 0, 0, 0);
-      }
-    } else if (task.repeatRule === 'daily') {
-      nextWib.setUTCDate(nextWib.getUTCDate() + 1);
-    } else {
-      return null;
-    }
-
-    const nextDateStr = `${nextWib.getUTCFullYear()}-${pad(nextWib.getUTCMonth() + 1)}-${pad(nextWib.getUTCDate())}`;
-    if (task.repeatUntil && nextDateStr > task.repeatUntil) {
-      return null;
-    }
-
-    const nextIso = `${nextDateStr}T${pad(nextWib.getUTCHours())}:${pad(nextWib.getUTCMinutes())}:00+07:00`;
-    const nowIso = toWibIso(getWibNow());
-    return {
-      ...task,
-      id: generateId('PR'),
-      dueIso: nextIso,
-      dueLabel: formatDueShort(nextIso),
-      status: 'Belum',
-      cancelReason: '',
-      completedBy: '',
-      completedAt: '',
-      createdAt: nowIso,
-      updatedAt: nowIso
-    };
-  }
-
-  async function saveTaskFromForm(ev) {
-    if (ev) ev.preventDefault();
-    if (!requireClinicalPin('Menambah atau mengubah tugas memerlukan Mode Klinis (PIN).')) return;
-
-    const mrVal = (document.getElementById('prPatientSelect') || {}).value || '';
-    const title = ((document.getElementById('prTitleInput') || {}).value || '').trim();
-    const type = ((document.getElementById('prTypeSelect') || {}).value || 'Tindakan keperawatan');
-    const priority = ((document.getElementById('prPrioritySelect') || {}).value || 'Hari ini');
-    const duePreset = ((document.getElementById('prDuePreset') || {}).value || 'shift_ini');
-    const dueCustom = ((document.getElementById('prDueCustom') || {}).value || '');
-    const assignee = ((document.getElementById('prAssigneeSelect') || {}).value || 'Perawat jaga shift itu');
-    const dpjp = ((document.getElementById('prDpjpSelect') || {}).value || '');
-    const isVerbalOrder = Boolean((document.getElementById('prVerbalCheck') || {}).checked);
-    const tbakConfirmed = Boolean((document.getElementById('prTbakCheck') || {}).checked);
-    const repeatRule = ((document.getElementById('prRepeatSelect') || {}).value || 'none');
-    const repeatUntil = ((document.getElementById('prRepeatUntil') || {}).value || '');
-    const notes = ((document.getElementById('prNotesInput') || {}).value || '').trim();
-    let createdBy = ((document.getElementById('prCreatorSelect') || {}).value || '').trim();
-    if (createdBy === '__OTHER__') {
-      createdBy = ((document.getElementById('prCreatorCustom') || {}).value || '').trim();
-    }
-
-    if (!mrVal) return toast('Pilih pasien (No. RM & Bed) terlebih dahulu.', 'warning');
-    if (!title) return toast('Isi tugas pendek atau ketuk salah satu Tombol Cepat.', 'warning');
-    if (type === 'Instruksi DPJP' && isVerbalOrder && !tbakConfirmed) {
-      return toast('Untuk instruksi lisan/telepon, centang konfirmasi baca ulang (TBaK) terlebih dahulu.', 'warning');
-    }
-
-    const activeMap = getActivePatientByMrMap();
-    const ptInfo = activeMap[normalizeMr(mrVal)] || { mrNo: mrVal, bed: '-', wing: 'Tim I' };
-    const { dueIso, dueLabel } = computeDueFromPreset(duePreset, dueCustom);
-    const nowIso = toWibIso(getWibNow());
-
-    if (createdBy) localStorage.setItem(KEY_LAST_CREATOR, createdBy);
-
-    const tasks = loadTasks();
-    let savedTask;
-
-    if (prState.editingTaskId) {
-      const idx = tasks.findIndex(t => t.id === prState.editingTaskId);
-      if (idx >= 0) {
-        savedTask = {
-          ...tasks[idx],
-          mrNo: ptInfo.mrNo,
-          bed: ptInfo.bed,
-          wing: ptInfo.wing,
-          title,
-          type,
-          priority,
-          dueIso,
-          dueLabel,
-          assignee,
-          dpjp: type === 'Instruksi DPJP' ? dpjp : '',
-          isVerbalOrder: type === 'Instruksi DPJP' ? isVerbalOrder : false,
-          tbakConfirmed: (type === 'Instruksi DPJP' && isVerbalOrder) ? tbakConfirmed : false,
-          repeatRule,
-          repeatUntil: repeatRule === 'daily' ? repeatUntil : '',
-          notes,
-          updatedAt: nowIso
-        };
-        tasks[idx] = savedTask;
-      }
-      prState.editingTaskId = null;
-    }
-
-    if (!savedTask) {
-      savedTask = {
-        id: generateId('PR'),
-        mrNo: ptInfo.mrNo,
-        bed: ptInfo.bed,
-        wing: ptInfo.wing,
-        title,
-        type,
-        priority,
-        dueIso,
-        dueLabel,
-        assignee,
-        dpjp: type === 'Instruksi DPJP' ? dpjp : '',
-        isVerbalOrder: type === 'Instruksi DPJP' ? isVerbalOrder : false,
-        tbakConfirmed: (type === 'Instruksi DPJP' && isVerbalOrder) ? tbakConfirmed : false,
-        repeatRule,
-        repeatUntil: repeatRule === 'daily' ? repeatUntil : '',
-        notes,
-        status: 'Belum',
-        cancelReason: '',
-        createdBy: createdBy || 'Perawat jaga',
-        createdAt: nowIso,
-        completedBy: '',
-        completedAt: '',
-        updatedAt: nowIso
-      };
-      tasks.unshift(savedTask);
-    }
-
-    saveTasks(tasks);
-    enqueueOutbox({ aksi: 'upsert', id: savedTask.id, task: savedTask });
-    closeQuickAddModal();
-    refreshAllViews();
-    toast(`✅ Tugas disimpan untuk Bed ${savedTask.bed} (No. RM ${savedTask.mrNo}).`, 'success');
-    flushOutbox(false);
-  }
-
-  function completeTask(taskId) {
-    if (!requireClinicalPin('Menyelesaikan tugas memerlukan Mode Klinis (PIN).')) return;
-    const tasks = loadTasks();
-    let idx = tasks.findIndex(t => t.id === taskId);
-    let prevTask = null;
-
-    if (idx >= 0) {
-      prevTask = { ...tasks[idx] };
-    } else {
-      // Tugas berasal otomatis dari Google Sheets -> simpan override status ke daftar lokal/sync
-      const ssTask = extractSpreadsheetTasks().find(t => t.id === taskId);
-      if (!ssTask) return;
-      prevTask = { ...ssTask };
-      tasks.unshift(prevTask);
-      idx = 0;
-    }
-
-    const nowIso = toWibIso(getWibNow());
-    const actor = localStorage.getItem(KEY_LAST_CREATOR) || 'Perawat jaga';
-
-    tasks[idx] = {
-      ...prevTask,
-      status: 'Selesai',
-      completedBy: actor,
-      completedAt: nowIso,
-      updatedAt: nowIso
-    };
-
-    const nextRecurring = createNextRecurringTask(prevTask);
-    if (nextRecurring) {
-      tasks.unshift(nextRecurring);
-      enqueueOutbox({ aksi: 'upsert', id: nextRecurring.id, task: nextRecurring });
-    }
-
-    saveTasks(tasks);
-    enqueueOutbox({ aksi: 'upsert', id: tasks[idx].id, task: tasks[idx] });
-    refreshAllViews();
-
-    showUndoBar(
-      nextRecurring
-        ? `✅ Tugas selesai & jadwal ulang otomatis dibuat (${nextRecurring.dueLabel}).`
-        : '✅ Tugas ditandai selesai.',
-      { prevTask, spawnedId: nextRecurring ? nextRecurring.id : null }
-    );
-    flushOutbox(false);
-  }
-
-  function undoLastComplete() {
-    if (!prState.undoSnapshot) return;
-    const { prevTask, spawnedId } = prState.undoSnapshot;
-    prState.undoSnapshot = null;
-    hideUndoBar();
-
-    let tasks = loadTasks();
-    if (spawnedId) {
-      tasks = tasks.filter(t => t.id !== spawnedId);
-      enqueueOutbox({ aksi: 'delete', id: spawnedId });
-    }
-    const idx = tasks.findIndex(t => t.id === prevTask.id);
-    if (idx >= 0) {
-      tasks[idx] = { ...prevTask, updatedAt: toWibIso(getWibNow()) };
-      enqueueOutbox({ aksi: 'upsert', id: tasks[idx].id, task: tasks[idx] });
-    }
-    saveTasks(tasks);
-    refreshAllViews();
-    toast('↩️ Status tugas dikembalikan ke "Belum".', 'info');
-    flushOutbox(false);
-  }
-
-  function cancelTask(taskId) {
-    if (!requireClinicalPin('Membatalkan tugas memerlukan Mode Klinis (PIN).')) return;
-    const reason = prompt('Tulis 1 alasan singkat pembatalan (wajib):');
-    if (reason === null) return;
-    const cleanReason = reason.trim();
-    if (!cleanReason) {
-      toast('Alasan pembatalan wajib diisi.', 'warning');
-      return;
-    }
-
-    const tasks = loadTasks();
-    let idx = tasks.findIndex(t => t.id === taskId);
-    if (idx < 0) {
-      const ssTask = extractSpreadsheetTasks().find(t => t.id === taskId);
-      if (!ssTask) return;
-      tasks.unshift({ ...ssTask });
-      idx = 0;
-    }
-
-    const nowIso = toWibIso(getWibNow());
-    const actor = localStorage.getItem(KEY_LAST_CREATOR) || 'Perawat jaga';
-    tasks[idx] = {
-      ...tasks[idx],
-      status: 'Dibatalkan',
-      cancelReason: cleanReason,
-      completedBy: actor,
-      completedAt: nowIso,
-      updatedAt: nowIso
-    };
-    saveTasks(tasks);
-    enqueueOutbox({ aksi: 'upsert', id: tasks[idx].id, task: tasks[idx] });
-    refreshAllViews();
-    toast('Tugas ditandai Dibatalkan/Tidak jadi.', 'info');
-    flushOutbox(false);
-  }
-
-  function closeAllDischargedTasks() {
-    if (!requireClinicalPin('Menutup tugas pasien keluar memerlukan Mode Klinis (PIN).')) return;
-    const enriched = getEnrichedTasks().filter(t => t.status === 'Belum' && t.isPatientDischarged);
-    if (enriched.length === 0) return;
-    if (!confirm(`Yakin ingin menutup ${enriched.length} tugas milik pasien yang sudah keluar? Semua akan dicatat dengan alasan "pasien keluar".`)) return;
-
-    const nowIso = toWibIso(getWibNow());
-    const actor = localStorage.getItem(KEY_LAST_CREATOR) || 'Perawat jaga';
-    const idsToClose = new Set(enriched.map(t => t.id));
-    const tasks = loadTasks().map(t => {
-      if (!idsToClose.has(t.id)) return t;
-      const updated = {
-        ...t,
-        status: 'Dibatalkan',
-        cancelReason: 'pasien keluar',
-        completedBy: actor,
-        completedAt: nowIso,
-        updatedAt: nowIso
-      };
-      enqueueOutbox({ aksi: 'upsert', id: updated.id, task: updated });
-      return updated;
-    });
-
-    saveTasks(tasks);
-    refreshAllViews();
-    toast(`✅ ${enriched.length} tugas pasien keluar berhasil ditutup.`, 'success');
-    flushOutbox(false);
-  }
-
-  function deleteTask(taskId) {
-    if (!requireClinicalPin('Menghapus tugas memerlukan Mode Klinis (PIN).')) return;
-    if (!confirm('Yakin ingin menghapus permanen tugas ini? (Disarankan pakai "Batal/Tidak jadi" agar riwayat tetap tersimpan.)')) return;
-    const tasks = loadTasks().filter(t => t.id !== taskId);
-    saveTasks(tasks);
-    enqueueOutbox({ aksi: 'delete', id: taskId });
-    refreshAllViews();
-    toast('Tugas dihapus.', 'info');
-    flushOutbox(false);
-  }
-
-  // =========================================================================
-  // PENGINGAT, BUNYI PELAN, & NOTIFIKASI BROWSER (POIN D)
+  // 7. PENGINGAT, SUARA, WAKE LOCK, AUTO-VERSION CHECK
   // =========================================================================
   function playGentleBeep() {
-    if (!prState.soundEnabled) return;
+    if (!uiState.soundEnabled || typeof window === 'undefined') return;
     try {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      const ctx = new Ctx();
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'sine';
       osc.frequency.setValueAtTime(660, ctx.currentTime);
-      gain.gain.setValueAtTime(0.06, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start();
-      osc.stop(ctx.currentTime + 0.36);
-    } catch (_) {}
+      osc.stop(ctx.currentTime + 0.45);
+    } catch (e) {}
   }
 
   function toggleSound() {
-    prState.soundEnabled = !prState.soundEnabled;
-    localStorage.setItem(KEY_SOUND, prState.soundEnabled ? 'on' : 'off');
-    updateReminderControlsUI();
-    if (prState.soundEnabled) playGentleBeep();
-    toast(prState.soundEnabled ? '🔔 Bunyi pengingat pelan AKTIF.' : '🔕 Bunyi pengingat dimatikan.', 'info');
+    uiState.soundEnabled = !uiState.soundEnabled;
+    if (uiState.soundEnabled) playGentleBeep();
+    renderMainTasksTab();
   }
 
-  function requestBrowserNotification() {
-    if (!('Notification' in window)) {
-      toast('Peramban ini tidak mendukung notifikasi desktop.', 'warning');
+  async function toggleWakeLock() {
+    if (typeof navigator === 'undefined' || !('wakeLock' in navigator)) {
+      if (typeof showToast === 'function') showToast('Peramban ini belum mendukung fitur Jaga Layar Tetap Menyala.', 'info');
       return;
     }
-    Notification.requestPermission().then(perm => {
-      updateReminderControlsUI();
-      if (perm === 'granted') toast('Notifikasi peramban diizinkan.', 'success');
-      else toast('Notifikasi peramban tidak diizinkan.', 'info');
-    });
+    try {
+      if (uiState.wakeLockActive && uiState.wakeLockSentinel) {
+        await uiState.wakeLockSentinel.release();
+        uiState.wakeLockSentinel = null;
+        uiState.wakeLockActive = false;
+      } else {
+        uiState.wakeLockSentinel = await navigator.wakeLock.request('screen');
+        uiState.wakeLockActive = true;
+        uiState.wakeLockSentinel.addEventListener('release', () => {
+          uiState.wakeLockActive = false;
+          renderMainTasksTab();
+        });
+      }
+    } catch (e) {
+      uiState.wakeLockActive = false;
+    }
+    renderMainTasksTab();
   }
 
   function checkDueReminders() {
-    const openTasks = getEnrichedTasks().filter(t => t.status === 'Belum' && !t.isPatientDischarged);
-    const overdue = openTasks.filter(t => t.isOverdue);
-    const dueSoon = openTasks.filter(t => t.isDueSoon);
-    const due30 = openTasks.filter(t => t.isDue30Min);
-    const ssMeta = getSpreadsheetPrSummaryMeta();
-    const navOpenCount = (!isClinicalUnlocked() && ssMeta && openTasks.length === 0) ? (ssMeta.totalOpen || 0) : openTasks.length;
+    const ext = getCachedExtraction(false);
+    const unlocked = isClinicalUnlocked();
+    let overdueCount = 0;
+    let dueSoonCount = 0;
+    let totalOpen = 0;
 
-    renderGlobalReminderBanner(overdue.length, dueSoon.length);
-    updateNavBadge(navOpenCount, overdue.length);
+    if (unlocked && ext.ok) {
+      const visible = getVisibleActiveTasks();
+      totalOpen = visible.length;
+      const nowMs = getServerNowMs();
+      let shouldBeep = false;
 
-    // Pemicu pengingat saat dashboard terbuka (tanpa nama pasien)
-    let triggered = false;
-    overdue.forEach(t => {
-      const k = `ov_${t.id}`;
-      if (!prState.notifiedMap[k]) {
-        prState.notifiedMap[k] = true;
-        triggered = true;
-        if ('Notification' in window && Notification.permission === 'granted' && isClinicalUnlocked()) {
-          new Notification('⚠️ Tugas Pasien Terlambat — Ruang Kakap', {
-            body: `Bed ${t.currentBed} (No. RM ${t.mrNo}): ${t.title}`
-          });
+      visible.forEach((t) => {
+        const dueMs = Date.parse(t.dueIso);
+        if (t.status === 'Terlambat') {
+          overdueCount++;
+          const key = t.id + ':overdue';
+          if (!uiState.alertedIds.has(key)) {
+            uiState.alertedIds.add(key);
+            shouldBeep = true;
+          }
+        } else if (t.status === 'Jatuh tempo segera') {
+          dueSoonCount++;
+          if (!Number.isNaN(dueMs) && (dueMs - nowMs) <= 30 * 60 * 1000) {
+            const key = t.id + ':30m';
+            if (!uiState.alertedIds.has(key)) {
+              uiState.alertedIds.add(key);
+              shouldBeep = true;
+            }
+          }
         }
+      });
+
+      if (shouldBeep) playGentleBeep();
+    } else {
+      const meta = getPrSummaryMeta();
+      if (meta && typeof meta.totalOpen === 'number') {
+        totalOpen = meta.totalOpen;
       }
-    });
-    due30.forEach(t => {
-      const k = `soon_${t.id}`;
-      if (!prState.notifiedMap[k]) {
-        prState.notifiedMap[k] = true;
-        triggered = true;
-        if ('Notification' in window && Notification.permission === 'granted' && isClinicalUnlocked()) {
-          new Notification('⏰ Tugas Jatuh Tempo < 30 Menit — Ruang Kakap', {
-            body: `Bed ${t.currentBed} (No. RM ${t.mrNo}): ${t.title}`
-          });
-        }
-      }
-    });
-    if (triggered && (overdue.length > 0 || due30.length > 0)) {
-      playGentleBeep();
+    }
+
+    updateNavBadge(totalOpen, overdueCount);
+    renderGlobalReminderBanner(overdueCount, dueSoonCount);
+    if (uiState.boardModeOpen) renderBoardModeOverlay();
+  }
+
+  function updateNavBadge(openCount, overdueCount) {
+    if (typeof document === 'undefined') return;
+    const btn = document.getElementById('btnTabTugasPasien');
+    if (!btn) return;
+    let badge = btn.querySelector('.pr-nav-badge');
+    if (!badge) {
+      badge = document.createElement('span');
+      badge.className = 'pr-nav-badge';
+      badge.style.cssText = 'margin-left:6px;padding:1px 7px;border-radius:999px;font-size:0.72rem;font-weight:700;';
+      btn.appendChild(badge);
+    }
+    badge.textContent = String(openCount);
+    if (overdueCount > 0) {
+      badge.style.background = '#dc2626';
+      badge.style.color = '#ffffff';
+    } else if (openCount > 0) {
+      badge.style.background = '#2563eb';
+      badge.style.color = '#ffffff';
+    } else {
+      badge.style.background = '#94a3b8';
+      badge.style.color = '#ffffff';
     }
   }
 
   function renderGlobalReminderBanner(overdueCount, dueSoonCount) {
-    let banner = document.getElementById('globalTaskReminderBanner');
-    if (!banner) {
-      const mainEl = document.querySelector('main');
-      if (!mainEl) return;
-      banner = document.createElement('div');
-      banner.id = 'globalTaskReminderBanner';
-      banner.style.cssText = 'display:none;margin:0 0 12px 0;padding:10px 14px;border-radius:10px;cursor:pointer;font-size:0.86rem;font-weight:700;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;';
-      banner.onclick = () => {
-        prState.filterStatus = overdueCount > 0 ? 'terlambat' : 'hari_ini';
-        openTasksTab();
-      };
-      mainEl.insertBefore(banner, mainEl.firstChild);
-    }
-
+    if (typeof document === 'undefined') return;
+    let banner = document.getElementById('prGlobalReminderBanner');
     if (overdueCount === 0 && dueSoonCount === 0) {
-      banner.style.display = 'none';
+      if (banner) banner.style.display = 'none';
       return;
     }
-
-    const isDanger = overdueCount > 0;
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.id = 'prGlobalReminderBanner';
+      banner.style.cssText = 'margin:8px auto 0 auto;max-width:1400px;padding:10px 16px;border-radius:10px;background:#fef2f2;border:2px solid #dc2626;color:#991b1b;font-weight:700;font-size:0.95rem;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;flex-wrap:wrap;';
+      banner.setAttribute('role', 'alert');
+      banner.addEventListener('click', () => {
+        uiState.filterQuick = overdueCount > 0 ? 'terlambat' : 'hari_ini';
+        openTasksTab();
+      });
+      const mainEl = document.querySelector('main');
+      if (mainEl && mainEl.parentNode) {
+        mainEl.parentNode.insertBefore(banner, mainEl);
+      } else {
+        document.body.insertBefore(banner, document.body.firstChild);
+      }
+    }
     banner.style.display = 'flex';
-    banner.style.background = isDanger ? '#fef2f2' : '#fffbeb';
-    banner.style.border = isDanger ? '1.5px solid #ef4444' : '1.5px solid #f59e0b';
-    banner.style.color = isDanger ? '#991b1b' : '#92400e';
     banner.innerHTML = `
-      <span>${isDanger ? '🚨' : '⏰'} Pengingat Tugas &amp; PR Pasien: <strong>${overdueCount} terlambat</strong> &bull; <strong>${dueSoonCount} jatuh tempo dalam 1 jam</strong></span>
-      <span style="text-decoration:underline;font-size:0.8rem;">Ketuk untuk buka daftar ➔</span>
+      <span>⏰ <strong>${overdueCount} tugas terlambat</strong> / <strong>${dueSoonCount} tugas jatuh tempo dalam 1 jam</strong> — klik untuk membuka daftar</span>
+      <span style="padding:4px 10px;border-radius:6px;background:#dc2626;color:#fff;font-size:0.82rem;">Buka Daftar PR &rarr;</span>
     `;
   }
 
-  function updateNavBadge(openCount, overdueCount) {
-    const badge = document.getElementById('navTasksBadge');
-    if (!badge) return;
-    if (openCount <= 0) {
-      badge.style.display = 'none';
-      return;
-    }
-    badge.style.display = 'inline-flex';
-    badge.textContent = overdueCount > 0 ? `${openCount} (!${overdueCount})` : `${openCount}`;
-    badge.style.background = overdueCount > 0 ? '#dc2626' : '#0284c7';
-    badge.style.color = '#fff';
-  }
-
-  // =========================================================================
-  // TAMPILAN MENU UTAMA "TUGAS & PR PASIEN"
-  // =========================================================================
   function openTasksTab() {
+    if (typeof document === 'undefined') return;
     const btn = document.getElementById('btnTabTugasPasien');
     if (btn) btn.click();
     renderMainTasksTab();
   }
 
-  function updateSyncStatusUI() {
-    const el = document.getElementById('prSyncStatusText');
-    const retryBtn = document.getElementById('prSyncRetryBtn');
-    if (!el) return;
-    const url = getSyncUrl();
-    const outboxLen = loadOutbox().length;
-    const last = getLastSyncLabel();
-
-    if (!url) {
-      el.innerHTML = `<span style="color:var(--text-muted);">💾 Mode perangkat lokal (belum terhubung link penyimpanan bersama)</span>`;
-      if (retryBtn) retryBtn.style.display = 'none';
-      return;
-    }
-    if (prState.isSyncing) {
-      el.innerHTML = `<span>⏳ Menyinkronkan dengan penyimpanan bersama...</span>`;
-      if (retryBtn) retryBtn.style.display = 'none';
-      return;
-    }
-    if (prState.lastSyncError) {
-      el.innerHTML = `<span style="color:#dc2626;font-weight:700;">⚠️ ${esc(prState.lastSyncError)}${outboxLen > 0 ? ` (${outboxLen} menunggu terkirim)` : ''}</span>`;
-      if (retryBtn) retryBtn.style.display = 'inline-flex';
-      return;
-    }
-    if (outboxLen > 0) {
-      el.innerHTML = `<span style="color:#b45309;font-weight:700;">⏳ ${outboxLen} tugas menunggu terkirim</span>`;
-      if (retryBtn) retryBtn.style.display = 'inline-flex';
-      return;
-    }
-    el.innerHTML = `<span style="color:#059669;font-weight:600;">✅ Tersinkron pukul ${esc(last || getWibTimeStr())} WIB</span>`;
-    if (retryBtn) retryBtn.style.display = 'none';
+  async function checkAppVersionUpdate() {
+    if (typeof window === 'undefined' || typeof fetch !== 'function') return;
+    try {
+      const res = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return;
+      const v = await res.json();
+      if (v && v.version && v.version !== APP_BUILD_VERSION) {
+        window.location.reload();
+      }
+    } catch (e) {}
   }
 
-  function updateReminderControlsUI() {
-    const sndBtn = document.getElementById('prToggleSoundBtn');
-    if (sndBtn) sndBtn.textContent = prState.soundEnabled ? '🔔 Bunyi: Aktif' : '🔕 Bunyi: Mati';
-    const notifBtn = document.getElementById('prNotifBtn');
-    if (notifBtn && 'Notification' in window) {
-      if (Notification.permission === 'granted') {
-        notifBtn.textContent = '✓ Notifikasi Aktif';
-        notifBtn.disabled = true;
-      } else {
-        notifBtn.textContent = '🔔 Izinkan Notifikasi';
-        notifBtn.disabled = false;
-      }
+  // =========================================================================
+  // 8. RENDER TAB UTAMA "TUGAS & PR PASIEN"
+  // =========================================================================
+  function getFreshnessInfo() {
+    const data = getLoadedData();
+    const meta = (data && data.metadata) ? data.metadata : {};
+    const updatedWib = meta.lastUpdatedWib || meta.lastUpdated || '-';
+    let isStale = false;
+    if (meta.lastUpdatedIso) {
+      const diffMs = getServerNowMs() - Date.parse(meta.lastUpdatedIso);
+      if (!Number.isNaN(diffMs) && diffMs > 24 * 60 * 60 * 1000) isStale = true;
     }
+    return { updatedWib, isStale };
   }
 
   function renderMainTasksTab() {
+    if (typeof document === 'undefined') return;
     const root = document.getElementById('prTasksTabRoot');
     if (!root) return;
 
-    const all = getEnrichedTasks();
-    const activeOpen = all.filter(t => t.status === 'Belum' && !t.isPatientDischarged);
-    const dischargedOpen = all.filter(t => t.status === 'Belum' && t.isPatientDischarged);
-    const overdueCount = activeOpen.filter(t => t.isOverdue).length;
-    const todayIso = getWibDateStr();
-    const doneTodayCount = all.filter(t => t.status === 'Selesai' && String(t.completedAt || '').startsWith(todayIso)).length;
-
+    const ext = getCachedExtraction(false);
     const unlocked = isClinicalUnlocked();
-    const ssMeta = getSpreadsheetPrSummaryMeta();
-    const displayOpenCount = (!unlocked && ssMeta && activeOpen.length === 0) ? (ssMeta.totalOpen || 0) : activeOpen.length;
+    const fresh = getFreshnessInfo();
 
-    // Header + Ringkasan Angka (selalu boleh terlihat)
-    let html = `
-      <div class="pr-header-card" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:12px;padding:16px;margin-bottom:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
-          <div>
-            <h2 style="margin:0;font-size:1.25rem;">📋 Tugas &amp; PR Pasien Ruang Kakap</h2>
-            <p style="margin:4px 0 0 0;font-size:0.82rem;color:var(--text-muted);">Sumber tunggal otomatis dari catatan shift Google Sheets <strong>Laporan_Kakap Nov_2026</strong> (per No. RM, tanpa nama pasien &bull; zona waktu WIB). Penambahan PR dilakukan langsung di Google Sheets.</p>
+    // Header kesegaran data & catatan jujur (selalu tampil)
+    const headerBannerHtml = `
+      <div style="margin-bottom:14px;padding:12px 16px;border-radius:10px;border:1px solid var(--border-color);background:var(--bg-card);display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <div style="font-size:0.92rem;font-weight:600;">
+            📊 Berdasarkan data spreadsheet sampai <strong>${escapeHtml(fresh.updatedWib)}</strong>
+            ${fresh.isStale ? '<span style="margin-left:8px;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700;font-size:0.8rem;">⚠️ Data lebih tua dari 1 hari</span>' : ''}
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="KakapTasks.openSyncModal()">☁️ Sinkron Status Selesai</button>
+          <div style="font-size:0.8rem;color:var(--text-muted);">
+            Penarikan otomatis: 07.00, 14.00, 20.00 WIB atau klik <strong>Sinkron Data</strong>
           </div>
         </div>
-
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:14px;">
-          <div style="background:var(--bg-surface);border:1px solid var(--border-color);border-radius:10px;padding:10px 12px;">
-            <div style="font-size:0.75rem;color:var(--text-muted);font-weight:600;">BELUM SELESAI</div>
-            <div style="font-size:1.6rem;font-weight:800;color:#0284c7;">${displayOpenCount}</div>
-          </div>
-          <div style="background:${overdueCount > 0 ? '#fef2f2' : 'var(--bg-surface)'};border:1px solid ${overdueCount > 0 ? '#ef4444' : 'var(--border-color)'};border-radius:10px;padding:10px 12px;">
-            <div style="font-size:0.75rem;color:${overdueCount > 0 ? '#991b1b' : 'var(--text-muted)'};font-weight:700;">⚠️ TERLAMBAT</div>
-            <div style="font-size:1.6rem;font-weight:800;color:${overdueCount > 0 ? '#dc2626' : 'var(--text-main)'};">${overdueCount}</div>
-          </div>
-          <div style="background:var(--bg-surface);border:1px solid var(--border-color);border-radius:10px;padding:10px 12px;">
-            <div style="font-size:0.75rem;color:var(--text-muted);font-weight:600;">SELESAI HARI INI</div>
-            <div style="font-size:1.6rem;font-weight:800;color:#059669;">${doneTodayCount}</div>
-          </div>
-        </div>
-
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border-color);font-size:0.8rem;">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span id="prSyncStatusText">Memeriksa sinkronisasi...</span>
-            <button type="button" id="prSyncRetryBtn" class="btn btn-xs btn-secondary" style="display:none;" onclick="KakapTasks.syncFromCloud(true)">🔄 Coba lagi</button>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" id="prToggleSoundBtn" class="btn btn-xs btn-secondary" onclick="KakapTasks.toggleSound()"></button>
-            <button type="button" id="prNotifBtn" class="btn btn-xs btn-secondary" onclick="KakapTasks.requestBrowserNotification()"></button>
-            <button type="button" class="btn btn-xs btn-secondary" onclick="KakapTasks.printShiftTasksPdf()">🖨️ Cetak Shift (PDF)</button>
-            <button type="button" class="btn btn-xs btn-secondary" onclick="KakapTasks.exportTasksCsv()">📥 Unduh CSV</button>
-          </div>
-        </div>
-        <div style="margin-top:8px;font-size:0.76rem;color:var(--text-muted);">
-          ℹ️ <strong>Catatan jujur:</strong> Pengingat browser tidak dapat berbunyi saat halaman dashboard ditutup; pengingat saat tertutup dibantu ringkasan angka di Laporan Sensus WhatsApp 3 shift.
+        <div style="font-size:0.83rem;padding:8px 10px;border-radius:8px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;">
+          ℹ️ <strong>Catatan jujur:</strong> Pengingat otomatis dari catatan spreadsheet (hanya baca, tidak mengubah spreadsheet); <strong>bukan pengganti instruksi dokter/order SIMRS</strong>. Selalu periksa kutipan catatan asli. Pengingat berjalan selama dashboard terbuka di PC, dan tugas baru muncul setelah penarikan data.
         </div>
       </div>
     `;
 
-    // Kunci Mode Klinis: isi tugas & nama petugas tersembunyi saat terkunci!
-    if (!unlocked) {
-      html += `
-        <div style="background:var(--bg-card);border:1.5px dashed var(--border-color);border-radius:12px;padding:28px 18px;text-align:center;">
-          <div style="font-size:2rem;margin-bottom:8px;">🔒</div>
-          <h3 style="margin:0 0 6px 0;">Isi Tugas &amp; PR Pasien Dilindungi Mode Klinis</h3>
-          <p style="margin:0 0 14px 0;font-size:0.86rem;color:var(--text-muted);">Untuk menjaga privasi klinis, daftar isi tugas dan nama petugas hanya terbuka setelah memasukkan PIN Mode Klinis.</p>
-          <button type="button" class="btn btn-primary" onclick="openPinModal()">🔓 Buka Mode Klinis (PIN)</button>
+    // Kondisi error / memuat
+    if (window.__KAKAP_DATA_LOAD_ERROR) {
+      root.innerHTML = headerBannerHtml + `
+        <div style="padding:24px;border-radius:12px;border:1px solid #fca5a5;background:#fef2f2;color:#991b1b;text-align:center;">
+          <h3 style="margin:0 0 8px 0;">⚠️ Gagal Membaca Data Spreadsheet</h3>
+          <p style="margin:0;">${escapeHtml(window.__KAKAP_DATA_LOAD_ERROR)}. Daftar tugas lama tidak ditampilkan agar tidak menyesatkan.</p>
         </div>
       `;
-      root.innerHTML = html;
-      updateSyncStatusUI();
-      updateReminderControlsUI();
       return;
     }
 
-    // Panel Pasien Sudah Keluar (terpisah, tidak dihapus otomatis)
-    if (dischargedOpen.length > 0) {
-      html += `
-        <div style="background:#fffbeb;border:1.5px solid #f59e0b;border-radius:12px;padding:12px 14px;margin-bottom:14px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-            <strong style="color:#92400e;">🚪 Pasien sudah keluar, tutup tugas? (${dischargedOpen.length} tugas)</strong>
-            <button type="button" class="btn btn-xs btn-primary" style="background:#d97706;border-color:#d97706;" onclick="KakapTasks.closeAllDischargedTasks()">✓ Tutup semua</button>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:6px;">
-            ${dischargedOpen.map(t => `
-              <div style="background:#fff;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.84rem;">
-                <div>
-                  <strong>No. RM ${esc(t.mrNo)}</strong> (Bed terakhir: ${esc(t.bed)}) &mdash; ${esc(t.title)}
-                </div>
-                <div style="display:flex;gap:6px;">
-                  <button type="button" class="btn btn-xs btn-primary" onclick="KakapTasks.completeTask('${esc(t.id)}')">✓ Selesai</button>
-                  <button type="button" class="btn btn-xs btn-secondary" onclick="KakapTasks.cancelTask('${esc(t.id)}')">Tutup</button>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
+    if (ext.loading) {
+      root.innerHTML = headerBannerHtml + `<div style="padding:24px;text-align:center;color:var(--text-muted);">⏳ Memuat dan menerjemahkan catatan spreadsheet...</div>`;
+      return;
     }
 
-    // Filter Bar (mobile-friendly)
-    const nurses = getRealNursesList();
-    const filterPills = [
-      { key: 'belum', label: `Belum Selesai (${activeOpen.length})` },
-      { key: 'terlambat', label: `⚠️ Terlambat (${overdueCount})` },
-      { key: 'shift_ini', label: 'Shift Ini' },
-      { key: 'hari_ini', label: 'Hari Ini' },
-      { key: 'semua', label: 'Semua' },
-      { key: 'selesai', label: 'Riwayat Selesai' }
+    // Mode Klinis TERKUNCI -> hanya nomor bed & jumlah tugas (UU PDP)
+    if (!unlocked) {
+      const meta = getPrSummaryMeta();
+      const byBed = (meta && meta.byBed) ? meta.byBed : {};
+      const bedEntries = Object.keys(byBed).sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
+      const totalOpen = meta ? (meta.totalOpen || 0) : 0;
+
+      root.innerHTML = headerBannerHtml + `
+        <div style="padding:20px;border-radius:12px;border:1px solid var(--border-color);background:var(--bg-card);margin-bottom:16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+            <div>
+              <h2 style="margin:0 0 4px 0;font-size:1.25rem;">🔒 Mode Klinis Terkunci — Ringkasan Jumlah Tugas per Bed</h2>
+              <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">Untuk menjaga privasi pasien, saat terkunci hanya nomor bed dan jumlah tugas yang ditampilkan. Buka PIN Mode Klinis untuk melihat nama pasien, rincian tugas, dan kutipan catatan asli.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="if(typeof openPinModal==='function') openPinModal();">🔓 Buka PIN Mode Klinis</button>
+              <button type="button" class="btn btn-secondary" onclick="window.KakapTasks.copyWhatsAppSummary()">📋 Salin Ringkasan Tugas (Tanpa Nama)</button>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:16px;">
+            <div style="padding:12px;border-radius:10px;background:var(--bg-surface);border:1px solid var(--border-color);">
+              <div style="font-size:0.8rem;color:var(--text-muted);">Total Tugas Terdeteksi</div>
+              <div style="font-size:1.6rem;font-weight:800;">${totalOpen}</div>
+            </div>
+            <div style="padding:12px;border-radius:10px;background:var(--bg-surface);border:1px solid var(--border-color);">
+              <div style="font-size:0.8rem;color:var(--text-muted);">Tim I (Kakap 1–5 & Isolasi)</div>
+              <div style="font-size:1.6rem;font-weight:800;">${meta ? (meta.tim1Count || 0) : 0}</div>
+            </div>
+            <div style="padding:12px;border-radius:10px;background:var(--bg-surface);border:1px solid var(--border-color);">
+              <div style="font-size:0.8rem;color:var(--text-muted);">Tim II (Kakap 6–10)</div>
+              <div style="font-size:1.6rem;font-weight:800;">${meta ? (meta.tim2Count || 0) : 0}</div>
+            </div>
+          </div>
+
+          ${bedEntries.length ? `
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              ${bedEntries.map(b => `<span style="padding:6px 12px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--border-color);font-weight:700;font-size:0.9rem;">Bed ${escapeHtml(b)}: ${byBed[b]} tugas</span>`).join('')}
+            </div>
+          ` : `<p style="margin:0;color:var(--text-muted);">Belum ada tugas yang terdeteksi dari catatan.</p>`}
+        </div>
+      `;
+      return;
+    }
+
+    // Jika kolom catatan tidak ditemukan
+    if (!ext.ok) {
+      root.innerHTML = headerBannerHtml + `
+        <div style="padding:24px;border-radius:12px;border:1px solid #fcd34d;background:#fffbeb;color:#92400e;">
+          <h3 style="margin:0 0 6px 0;">⚠️ ${escapeHtml(ext.error || 'Kolom catatan tidak ditemukan')}</h3>
+          <p style="margin:0;">Periksa susunan kolom di Google Spreadsheet sebelum menerjemahkan tugas.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const hiddenMap = getLocalHiddenMap();
+    const hiddenCount = ext.activeTasks.filter(t => hiddenMap[t.id]).length;
+    const activeVisible = getVisibleActiveTasks();
+    const overdueCount = activeVisible.filter(t => t.status === 'Terlambat').length;
+    const dueSoonCount = activeVisible.filter(t => t.status === 'Jatuh tempo segera').length;
+    const checkCount = activeVisible.filter(t => t.confidence === 'Perlu dicek').length;
+
+    // Filter list
+    const todayWib = getCurrentWibDateStr();
+    const curShift = getCurrentShiftWib();
+    const baseList = uiState.filterQuick === 'riwayat' ? ext.historyTasks : activeVisible;
+    const q = uiState.search.trim().toLowerCase();
+
+    const filtered = baseList.filter((t) => {
+      if (uiState.filterQuick === 'terlambat' && t.status !== 'Terlambat') return false;
+      if (uiState.filterQuick === 'hari_ini' && t.targetDateIso !== todayWib) return false;
+      if (uiState.filterQuick === 'shift_ini' && !(t.sourceShift === curShift || t.status === 'Terlambat' || t.status === 'Jatuh tempo segera')) return false;
+      if (uiState.filterQuick === 'tim1' && t.team !== 'Tim I') return false;
+      if (uiState.filterQuick === 'tim2' && t.team !== 'Tim II') return false;
+      if (uiState.filterQuick === 'perlu_dicek' && t.confidence !== 'Perlu dicek') return false;
+      if (uiState.filterType !== 'semua' && t.type !== uiState.filterType) return false;
+      if (q) {
+        const hay = `${t.bed} ${t.patientName} ${t.mrNo} ${t.summary} ${t.quote} ${t.type}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const quickPills = [
+      { id: 'semua', label: `Semua Aktif (${activeVisible.length})` },
+      { id: 'terlambat', label: `⚠️ Terlambat (${overdueCount})` },
+      { id: 'hari_ini', label: 'Hari Ini' },
+      { id: 'shift_ini', label: `Shift ${curShift}` },
+      { id: 'tim1', label: 'Tim I' },
+      { id: 'tim2', label: 'Tim II' },
+      { id: 'perlu_dicek', label: `🔍 Perlu Dicek (${checkCount})` },
+      { id: 'riwayat', label: `Riwayat / Selesai (${ext.historyTasks.length})` }
     ];
 
-    html += `
-      <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:12px;padding:12px;margin-bottom:14px;">
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-          ${filterPills.map(fp => `
-            <button type="button" class="btn btn-xs ${prState.filterStatus === fp.key ? 'btn-primary' : 'btn-secondary'}" style="min-height:36px;padding:6px 12px;font-weight:700;" onclick="KakapTasks.setFilter('filterStatus','${fp.key}')">${fp.label}</button>
+    root.innerHTML = headerBannerHtml + `
+      <!-- KPI Ringkasan -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px;">
+        <div style="padding:12px 14px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border-color);">
+          <div style="font-size:0.8rem;color:var(--text-muted);">Tugas Aktif</div>
+          <div style="font-size:1.7rem;font-weight:800;color:#1d4ed8;">${activeVisible.length}</div>
+        </div>
+        <div style="padding:12px 14px;border-radius:10px;background:${overdueCount ? '#fef2f2' : 'var(--bg-card)'};border:1px solid ${overdueCount ? '#fca5a5' : 'var(--border-color)'};">
+          <div style="font-size:0.8rem;color:${overdueCount ? '#991b1b' : 'var(--text-muted)'};">⚠️ Terlambat</div>
+          <div style="font-size:1.7rem;font-weight:800;color:#dc2626;">${overdueCount}</div>
+        </div>
+        <div style="padding:12px 14px;border-radius:10px;background:${dueSoonCount ? '#fffbeb' : 'var(--bg-card)'};border:1px solid ${dueSoonCount ? '#fcd34d' : 'var(--border-color)'};">
+          <div style="font-size:0.8rem;color:${dueSoonCount ? '#92400e' : 'var(--text-muted)'};">⏰ Jatuh Tempo ≤1 Jam</div>
+          <div style="font-size:1.7rem;font-weight:800;color:#d97706;">${dueSoonCount}</div>
+        </div>
+        <div style="padding:12px 14px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border-color);">
+          <div style="font-size:0.8rem;color:var(--text-muted);">🔍 Perlu Dicek</div>
+          <div style="font-size:1.7rem;font-weight:800;color:#7c3aed;">${checkCount}</div>
+        </div>
+      </div>
+
+      <!-- Toolbar Aksi -->
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px;padding:12px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border-color);">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          ${quickPills.map(p => `
+            <button type="button" onclick="window.KakapTasks.setFilter('filterQuick','${p.id}')"
+              style="padding:6px 12px;border-radius:8px;font-size:0.85rem;font-weight:600;cursor:pointer;border:1px solid ${uiState.filterQuick === p.id ? '#2563eb' : 'var(--border-color)'};background:${uiState.filterQuick === p.id ? '#2563eb' : 'var(--bg-surface)'};color:${uiState.filterQuick === p.id ? '#fff' : 'var(--text-primary)'};">
+              ${p.label}
+            </button>
           `).join('')}
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;">
-          <select class="form-control" onchange="KakapTasks.setFilter('filterWing', this.value)" style="min-height:38px;">
-            <option value="all" ${prState.filterWing === 'all' ? 'selected' : ''}>Semua Tim (I &amp; II)</option>
-            <option value="Tim I" ${prState.filterWing === 'Tim I' ? 'selected' : ''}>Tim I (Bed 1–5 &amp; Isolasi)</option>
-            <option value="Tim II" ${prState.filterWing === 'Tim II' ? 'selected' : ''}>Tim II (Bed 6–10)</option>
-          </select>
-          <select class="form-control" onchange="KakapTasks.setFilter('filterNurse', this.value)" style="min-height:38px;">
-            <option value="all">Semua Perawat</option>
-            <option value="Perawat jaga shift itu" ${prState.filterNurse === 'Perawat jaga shift itu' ? 'selected' : ''}>Perawat jaga shift itu</option>
-            ${nurses.map(n => `<option value="${esc(n)}" ${prState.filterNurse === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}
-          </select>
-          <select class="form-control" onchange="KakapTasks.setFilter('filterType', this.value)" style="min-height:38px;">
-            <option value="all">Semua Jenis Tugas</option>
-            ${TASK_TYPES.map(tp => `<option value="${esc(tp)}" ${prState.filterType === tp ? 'selected' : ''}>${esc(tp)}</option>`).join('')}
-          </select>
-          <input type="text" class="form-control" placeholder="Cari No. RM / Bed / tugas..." value="${esc(prState.searchQuery)}" oninput="KakapTasks.setFilter('searchQuery', this.value)" style="min-height:38px;">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+          <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapTasks.toggleSound()" title="Aktifkan/matikan bunyi pengingat pelan">
+            ${uiState.soundEnabled ? '🔊 Suara Pengingat: Aktif' : '🔇 Aktifkan Suara Pengingat'}
+          </button>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapTasks.toggleWakeLock()" title="Jaga layar komputer tetap menyala selama shift">
+            ${uiState.wakeLockActive ? '☀️ Layar Tetap Menyala: Aktif' : '🌙 Jaga Layar Tetap Menyala'}
+          </button>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapTasks.openBoardMode()">📺 Mode Papan</button>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapTasks.copyWhatsAppSummary()">📋 Salin Ringkasan Tugas</button>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapTasks.printShiftTasksPdf()">🖨️ Cetak PDF</button>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapTasks.exportTasksCsv()">📥 Unduh CSV</button>
         </div>
       </div>
+
+      <!-- Filter Jenis & Pencarian -->
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">
+        <input type="text" id="prTasksSearchInput" value="${escapeHtml(uiState.search)}"
+          placeholder="Cari nama pasien, No. RM, nomor bed, atau isi tugas..."
+          oninput="window.KakapTasks.setFilter('search', this.value)"
+          style="flex:1;min-width:240px;padding:9px 12px;border-radius:8px;border:1px solid var(--border-color);background:var(--bg-card);color:var(--text-primary);font-size:0.92rem;">
+        <select onchange="window.KakapTasks.setFilter('filterType', this.value)"
+          style="padding:9px 12px;border-radius:8px;border:1px solid var(--border-color);background:var(--bg-card);color:var(--text-primary);font-size:0.9rem;">
+          <option value="semua" ${uiState.filterType === 'semua' ? 'selected' : ''}>Semua Jenis Tugas</option>
+          ${TASK_TYPES.map(tp => `<option value="${escapeHtml(tp)}" ${uiState.filterType === tp ? 'selected' : ''}>${escapeHtml(tp)}</option>`).join('')}
+        </select>
+        ${hiddenCount > 0 ? `
+          <label style="font-size:0.83rem;display:flex;align-items:center;gap:5px;cursor:pointer;">
+            <input type="checkbox" ${uiState.showHiddenLocal ? 'checked' : ''} onchange="window.KakapTasks.setFilter('showHiddenLocal', this.checked)">
+            Tampilkan ${hiddenCount} disembunyikan (hanya di PC ini)
+          </label>
+        ` : ''}
+      </div>
+
+      <!-- Tabel Tugas -->
+      <div style="overflow-x:auto;border-radius:10px;border:1px solid var(--border-color);background:var(--bg-card);">
+        ${filtered.length === 0 ? `
+          <div style="padding:32px;text-align:center;color:var(--text-muted);font-size:0.95rem;">
+            Belum ada tugas yang terdeteksi dari catatan${q || uiState.filterQuick !== 'semua' || uiState.filterType !== 'semua' ? ' untuk filter yang dipilih.' : '.'}
+          </div>
+        ` : `
+          <table style="width:100%;border-collapse:collapse;font-size:0.92rem;min-width:900px;">
+            <thead>
+              <tr style="background:var(--bg-surface);text-align:left;border-bottom:2px solid var(--border-color);">
+                <th style="padding:10px 12px;width:85px;">Bed / Tim</th>
+                <th style="padding:10px 12px;width:190px;">Pasien &amp; No. RM</th>
+                <th style="padding:10px 12px;">Tugas &amp; Ringkasan (klik baris untuk kutipan asli)</th>
+                <th style="padding:10px 12px;width:145px;">Jenis</th>
+                <th style="padding:10px 12px;width:170px;">Tenggat</th>
+                <th style="padding:10px 12px;width:140px;">Status</th>
+                <th style="padding:10px 12px;width:105px;">Keyakinan</th>
+                <th style="padding:10px 12px;width:120px;">Tampilan PC</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map(t => renderTaskTableRow(t, hiddenMap)).join('')}
+            </tbody>
+          </table>
+        `}
+      </div>
     `;
-
-    // Terapkan filter
-    const shNow = getCurrentShiftInfo();
-    const curShiftEnd = parseIsoToMs(computeDueFromPreset('shift_ini').dueIso);
-    let filtered = all.filter(t => !t.isPatientDischarged || t.status !== 'Belum');
-
-    if (prState.filterStatus === 'belum') filtered = filtered.filter(t => t.status === 'Belum');
-    else if (prState.filterStatus === 'terlambat') filtered = filtered.filter(t => t.status === 'Belum' && t.isOverdue);
-    else if (prState.filterStatus === 'hari_ini') filtered = filtered.filter(t => t.status === 'Belum' && String(t.dueIso || '').startsWith(todayIso));
-    else if (prState.filterStatus === 'shift_ini') filtered = filtered.filter(t => t.status === 'Belum' && t.dueMs && t.dueMs <= curShiftEnd);
-    else if (prState.filterStatus === 'selesai') filtered = filtered.filter(t => t.status === 'Selesai' || t.status === 'Dibatalkan');
-
-    if (prState.filterWing !== 'all') filtered = filtered.filter(t => t.currentWing === prState.filterWing);
-    if (prState.filterNurse !== 'all') filtered = filtered.filter(t => t.assignee === prState.filterNurse);
-    if (prState.filterType !== 'all') filtered = filtered.filter(t => t.type === prState.filterType);
-    if (prState.searchQuery.trim()) {
-      const q = prState.searchQuery.trim().toLowerCase();
-      filtered = filtered.filter(t =>
-        String(t.mrNo).toLowerCase().includes(q) ||
-        String(t.currentBed).toLowerCase().includes(q) ||
-        String(t.title).toLowerCase().includes(q) ||
-        String(t.notes || '').toLowerCase().includes(q)
-      );
-    }
-
-    const sorted = sortTasks(filtered);
-
-    if (sorted.length === 0) {
-      html += `
-        <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:12px;padding:30px 16px;text-align:center;color:var(--text-muted);">
-          <div style="font-size:1.8rem;margin-bottom:6px;">✨</div>
-          <strong>Belum ada tugas</strong>
-          <p style="margin:4px 0 0 0;font-size:0.84rem;">Belum ada PR dari Google Sheets yang cocok dengan filter ini.</p>
-        </div>
-      `;
-    } else {
-      html += `<div style="display:flex;flex-direction:column;gap:10px;">${sorted.map(renderTaskCardHtml).join('')}</div>`;
-    }
-
-    root.innerHTML = html;
-    updateSyncStatusUI();
-    updateReminderControlsUI();
   }
 
-  function renderTaskCardHtml(t) {
-    const isBelum = t.status === 'Belum';
-    const borderCol = t.isOverdue ? '#ef4444' : (t.priority === 'Segera' && isBelum ? '#f59e0b' : 'var(--border-color)');
-    const prioBadge = t.priority === 'Segera'
-      ? '<span style="background:#fee2e2;color:#b91c1c;padding:2px 7px;border-radius:999px;font-size:0.72rem;font-weight:800;">⚡ SEGERA</span>'
-      : (t.priority === 'Hari ini'
-        ? '<span style="background:#e0f2fe;color:#0369a1;padding:2px 7px;border-radius:999px;font-size:0.72rem;font-weight:700;">Hari ini</span>'
-        : '<span style="background:var(--bg-surface);color:var(--text-muted);padding:2px 7px;border-radius:999px;font-size:0.72rem;">Biasa</span>');
+  function renderTaskTableRow(t, hiddenMap) {
+    const isExpanded = uiState.expandedTaskId === t.id;
+    const isHidden = Boolean(hiddenMap[t.id]);
+    const statusBadge = renderStatusPill(t.status);
+    const confBadge = renderConfidencePill(t.confidence);
+    const prioTag = t.priority === 'Segera'
+      ? '<span style="margin-right:6px;padding:2px 6px;border-radius:4px;background:#dc2626;color:#fff;font-size:0.74rem;font-weight:800;">SEGERA</span>'
+      : (t.priority === 'Hari ini' ? '<span style="margin-right:6px;padding:2px 6px;border-radius:4px;background:#2563eb;color:#fff;font-size:0.74rem;font-weight:700;">HARI INI</span>' : '');
 
-    const statusBadge = t.isOverdue
-      ? '<span style="background:#dc2626;color:#fff;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:800;">⚠️ TERLAMBAT</span>'
-      : (t.status === 'Selesai'
-        ? '<span style="background:#d1fae5;color:#065f46;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;">✓ Selesai</span>'
-        : (t.status === 'Dibatalkan'
-          ? '<span style="background:#f3f4f6;color:#4b5563;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;">✕ Dibatalkan</span>'
-          : ''));
+    let detailRow = '';
+    if (isExpanded) {
+      detailRow = `
+        <tr style="background:var(--bg-surface);border-bottom:1px solid var(--border-color);">
+          <td colspan="8" style="padding:12px 16px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:0.86rem;">
+              <div>
+                <div style="font-weight:700;margin-bottom:4px;">📝 Kutipan Catatan Asli (Spreadsheet):</div>
+                <blockquote style="margin:0 0 8px 0;padding:8px 12px;border-left:4px solid #2563eb;background:var(--bg-card);border-radius:4px;font-family:inherit;">
+                  "${escapeHtml(t.quote)}"
+                </blockquote>
+                <div style="color:var(--text-muted);">
+                  Asal: Tab <strong>${escapeHtml(formatWibDateShort(t.sourceDate))}</strong> • Kolom/Shift <strong>${escapeHtml(t.sourceShift)}</strong>
+                  ${t.nurse && t.nurse !== '-' ? ` • Perawat jaga: ${escapeHtml(t.nurse)}` : ''}
+                </div>
+              </div>
+              <div>
+                <div style="font-weight:700;margin-bottom:4px;">📌 Alasan Status Otomatis:</div>
+                <div style="margin-bottom:6px;">${escapeHtml(t.statusReason)}</div>
+                ${t.statusEvidence ? `<div style="padding:6px 10px;border-radius:6px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;margin-bottom:6px;">Bukti: "${escapeHtml(t.statusEvidence)}"</div>` : ''}
+                ${t.occurrences && t.occurrences.length > 1 ? `
+                  <div style="font-weight:700;margin-top:6px;">Riwayat Kemunculan (${t.occurrences.length}x):</div>
+                  <ul style="margin:4px 0 0 18px;padding:0;">
+                    ${t.occurrences.slice(-4).map(o => `<li>${escapeHtml(formatWibDateShort(o.date))} (${escapeHtml(o.shift)}): "${escapeHtml(o.quote.slice(0, 80))}"</li>`).join('')}
+                  </ul>
+                ` : ''}
+              </div>
+            </div>
+          </td>
+        </tr>
+      `;
+    }
 
     return `
-      <div style="background:var(--bg-card);border:1.5px solid ${borderCol};border-radius:12px;padding:12px 14px;">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span style="background:#0f172a;color:#fff;padding:3px 9px;border-radius:6px;font-size:0.76rem;font-weight:800;">BED ${esc(t.currentBed)}</span>
-            <span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);">No. RM: ${esc(t.mrNo)} &bull; ${esc(t.currentWing)}</span>
-            ${t.movedBed ? `<span style="font-size:0.7rem;background:#e0e7ff;color:#3730a3;padding:2px 6px;border-radius:4px;">↪ Pindah dari Bed ${esc(t.bed)}</span>` : ''}
-            ${prioBadge}
-            ${statusBadge}
-            ${t.source === 'spreadsheet' ? `<span style="background:#ecfdf5;color:#047857;padding:2px 7px;border-radius:999px;font-size:0.7rem;font-weight:700;">📊 Google Sheets${t.sourceShift ? ' • ' + esc(t.sourceShift) : ''}</span>` : '<span style="background:#f1f5f9;color:#475569;padding:2px 7px;border-radius:999px;font-size:0.7rem;font-weight:600;">✏️ Manual</span>'}
-            ${t.pendingSync ? '<span style="background:#fef3c7;color:#92400e;padding:2px 7px;border-radius:999px;font-size:0.7rem;font-weight:700;">⏳ Menunggu terkirim</span>' : ''}
-          </div>
-          <span style="font-size:0.76rem;font-weight:700;color:${t.isOverdue ? '#dc2626' : 'var(--text-muted)'};">⏰ ${esc(formatDueShort(t.dueIso))}</span>
-        </div>
-
-        <div style="margin:8px 0 6px 0;font-size:0.98rem;font-weight:700;color:var(--text-main);${!isBelum ? 'text-decoration:line-through;opacity:0.75;' : ''}">
-          ${esc(t.title)}
-        </div>
-
-        <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:0.78rem;color:var(--text-muted);">
-          <span>🏷️ ${esc(t.type)}</span>
-          <span>👩‍⚕️ PJ: <strong>${esc(t.assignee)}</strong></span>
-          ${t.dpjp ? `<span>🩺 DPJP: <strong>${esc(t.dpjp)}</strong>${t.isVerbalOrder ? (t.tbakConfirmed ? ' (TBaK ✓)' : ' (Lisan)') : ''}</span>` : ''}
-          ${t.repeatRule && t.repeatRule !== 'none' ? `<span>🔁 Ulang: ${t.repeatRule === 'shift' ? 'Tiap shift' : `Tiap hari${t.repeatUntil ? ' s/d ' + esc(t.repeatUntil) : ''}`}</span>` : ''}
-        </div>
-
-        ${t.notes ? `<div style="margin-top:6px;padding:6px 8px;border-radius:6px;background:var(--bg-surface);font-size:0.8rem;">📝 ${esc(t.notes)}</div>` : ''}
-        ${t.cancelReason ? `<div style="margin-top:6px;font-size:0.78rem;color:#6b7280;">Alasan batal: <em>${esc(t.cancelReason)}</em></div>` : ''}
-
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid var(--border-color);">
-          <span style="font-size:0.72rem;color:var(--text-muted);">
-            Dibuat: ${esc(t.createdBy || '-')} (${esc(formatWibTimestamp(t.createdAt))})
-            ${t.completedAt ? ` &bull; ${t.status}: ${esc(t.completedBy || '-')} (${esc(formatWibTimestamp(t.completedAt))})` : ''}
-          </span>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            ${isBelum ? `
-              <button type="button" class="btn btn-primary btn-xs" style="min-height:36px;padding:6px 14px;font-weight:800;" onclick="KakapTasks.completeTask('${esc(t.id)}')">✓ Selesai</button>
-              <button type="button" class="btn btn-secondary btn-xs" style="min-height:36px;" onclick="KakapTasks.cancelTask('${esc(t.id)}')">✕ Batal</button>
-            ` : ''}
-          </div>
-        </div>
-      </div>
+      <tr onclick="window.KakapTasks.toggleExpand('${t.id}')" style="cursor:pointer;border-bottom:1px solid var(--border-color);${isHidden ? 'opacity:0.55;' : ''}">
+        <td style="padding:10px 12px;font-weight:800;">
+          <div>Bed ${escapeHtml(t.bed)}</div>
+          <div style="font-size:0.75rem;font-weight:600;color:var(--text-muted);">${escapeHtml(t.team)}</div>
+        </td>
+        <td style="padding:10px 12px;">
+          <div style="font-weight:700;">${escapeHtml(t.patientName)}</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);">RM: ${escapeHtml(t.mrNo)}</div>
+        </td>
+        <td style="padding:10px 12px;">
+          <div>${prioTag}<strong>${escapeHtml(t.summary)}</strong></div>
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">Tab ${escapeHtml(formatWibDateShort(t.sourceDate))} • ${escapeHtml(t.sourceShift)}${t.occurrences.length > 1 ? ` • ${t.occurrences.length}x disebut` : ''}</div>
+        </td>
+        <td style="padding:10px 12px;font-size:0.84rem;">${escapeHtml(t.type)}</td>
+        <td style="padding:10px 12px;font-size:0.84rem;">${escapeHtml(t.dueLabel)}</td>
+        <td style="padding:10px 12px;">${statusBadge}</td>
+        <td style="padding:10px 12px;">${confBadge}</td>
+        <td style="padding:10px 12px;" onclick="event.stopPropagation();">
+          ${isHidden
+            ? `<button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapTasks.unhideTaskLocally('${t.id}')" style="font-size:0.74rem;padding:4px 8px;">Tampilkan</button>`
+            : `<button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapTasks.hideTaskLocally('${t.id}')" title="Sembunyikan tugas ini sampai besok (hanya di PC ini, tidak mengubah spreadsheet)" style="font-size:0.74rem;padding:4px 8px;">Sembunyikan<br><span style="font-size:0.66rem;opacity:0.8;">(hanya di PC ini)</span></button>`
+          }
+        </td>
+      </tr>
+      ${detailRow}
     `;
   }
 
-  // =========================================================================
-  // MODAL TAMBAH / UBAH TUGAS CEPAT (<= 10 DETIK, <= 3 KETUKAN)
-  // =========================================================================
-  function ensureModalsExist() {
-    if (document.getElementById('prQuickAddModal')) return;
-
-    const container = document.createElement('div');
-    container.innerHTML = `
-      <!-- MODAL TAMBAH / UBAH TUGAS CEPAT -->
-      <div class="modal-overlay" id="prQuickAddModal" style="display:none;z-index:1060;" role="dialog" aria-modal="true">
-        <div class="modal-dialog modal-dialog-md" style="max-width:560px;width:95%;">
-          <div class="modal-header">
-            <h2 id="prQuickAddTitle" class="modal-title" style="font-size:1.1rem;margin:0;">+ Tambah Tugas &amp; PR Pasien</h2>
-            <button type="button" class="modal-close-btn" onclick="KakapTasks.closeQuickAddModal()">&times;</button>
-          </div>
-          <form id="prQuickAddForm" onsubmit="KakapTasks.saveTaskFromForm(event)" style="padding:14px 16px;max-height:78vh;overflow-y:auto;">
-            <div style="margin-bottom:10px;">
-              <label style="display:block;font-size:0.78rem;font-weight:700;margin-bottom:4px;">1. Pasien (No. RM &amp; Bed — tanpa nama) *</label>
-              <select id="prPatientSelect" class="form-control" required style="min-height:42px;font-weight:600;"></select>
-            </div>
-
-            <div style="margin-bottom:10px;">
-              <label style="display:block;font-size:0.78rem;font-weight:700;margin-bottom:4px;">2. Ketuk Tombol Cepat atau ketik tugas singkat *</label>
-              <div id="prQuickChipsContainer" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;"></div>
-              <input type="text" id="prTitleInput" class="form-control" required maxlength="140" placeholder="Tulis 1 baris tugas singkat..." style="min-height:42px;">
-              <div style="font-size:0.73rem;color:#b45309;margin-top:3px;font-weight:600;">⚠️ Jangan tulis nama pasien.</div>
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-              <div>
-                <label style="display:block;font-size:0.76rem;font-weight:700;margin-bottom:3px;">Jenis</label>
-                <select id="prTypeSelect" class="form-control" onchange="KakapTasks.onTypeChange()" style="min-height:40px;">
-                  ${TASK_TYPES.map(tp => `<option value="${esc(tp)}">${esc(tp)}</option>`).join('')}
-                </select>
-              </div>
-              <div>
-                <label style="display:block;font-size:0.76rem;font-weight:700;margin-bottom:3px;">Prioritas</label>
-                <select id="prPrioritySelect" class="form-control" style="min-height:40px;">
-                  <option value="Segera">⚡ Segera</option>
-                  <option value="Hari ini" selected>Hari ini</option>
-                  <option value="Biasa">Biasa</option>
-                </select>
-              </div>
-            </div>
-
-            <div id="prDpjpBox" style="display:none;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:8px;padding:10px;margin-bottom:10px;">
-              <label style="display:block;font-size:0.76rem;font-weight:700;margin-bottom:4px;">DPJP Pemberi Instruksi</label>
-              <select id="prDpjpSelect" class="form-control" style="min-height:38px;margin-bottom:8px;"></select>
-              <label style="display:flex;align-items:center;gap:8px;font-size:0.8rem;cursor:pointer;">
-                <input type="checkbox" id="prVerbalCheck" onchange="KakapTasks.onVerbalToggle()">
-                <span>Ini instruksi lisan / lewat telepon</span>
-              </label>
-              <label id="prTbakRow" style="display:none;align-items:center;gap:8px;font-size:0.8rem;margin-top:6px;padding:6px 8px;border-radius:6px;background:#fef3c7;color:#92400e;font-weight:700;cursor:pointer;">
-                <input type="checkbox" id="prTbakCheck">
-                <span>Instruksi lisan/telepon sudah dibaca ulang &amp; dikonfirmasi (TBaK)</span>
-              </label>
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-              <div>
-                <label style="display:block;font-size:0.76rem;font-weight:700;margin-bottom:3px;">Tenggat (WIB)</label>
-                <select id="prDuePreset" class="form-control" onchange="KakapTasks.onDuePresetChange()" style="min-height:40px;">
-                  <option value="shift_ini" selected>Akhir shift ini</option>
-                  <option value="shift_berikutnya">Akhir shift berikutnya</option>
-                  <option value="hari_ini">Hari ini (23.59 WIB)</option>
-                  <option value="besok">Besok (14.00 WIB)</option>
-                  <option value="custom">Pilih tanggal &amp; jam...</option>
-                </select>
-                <input type="datetime-local" id="prDueCustom" class="form-control" style="display:none;margin-top:6px;min-height:38px;">
-              </div>
-              <div>
-                <label style="display:block;font-size:0.76rem;font-weight:700;margin-bottom:3px;">Penanggung Jawab</label>
-                <select id="prAssigneeSelect" class="form-control" style="min-height:40px;"></select>
-              </div>
-            </div>
-
-            <details style="margin-bottom:12px;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:8px;padding:8px 10px;">
-              <summary style="cursor:pointer;font-size:0.8rem;font-weight:700;">Opsi tambahan (pengulangan, pembuat, catatan)</summary>
-              <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;">
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                  <div>
-                    <label style="display:block;font-size:0.74rem;font-weight:700;margin-bottom:3px;">Ulangi otomatis</label>
-                    <select id="prRepeatSelect" class="form-control" onchange="KakapTasks.onRepeatChange()" style="min-height:38px;">
-                      <option value="none" selected>Tidak berulang</option>
-                      <option value="shift">Tiap shift</option>
-                      <option value="daily">Tiap hari sampai tanggal...</option>
-                    </select>
-                  </div>
-                  <div id="prRepeatUntilWrap" style="display:none;">
-                    <label style="display:block;font-size:0.74rem;font-weight:700;margin-bottom:3px;">Sampai tanggal</label>
-                    <input type="date" id="prRepeatUntil" class="form-control" style="min-height:38px;">
-                  </div>
-                </div>
-                <div>
-                  <label style="display:block;font-size:0.74rem;font-weight:700;margin-bottom:3px;">Dibuat oleh (Perawat)</label>
-                  <select id="prCreatorSelect" class="form-control" onchange="KakapTasks.onCreatorChange()" style="min-height:38px;"></select>
-                  <input type="text" id="prCreatorCustom" class="form-control" placeholder="Ketik nama perawat..." style="display:none;margin-top:6px;min-height:38px;">
-                </div>
-                <div>
-                  <label style="display:block;font-size:0.74rem;font-weight:700;margin-bottom:3px;">Catatan singkat (opsional — jangan tulis nama pasien)</label>
-                  <textarea id="prNotesInput" class="form-control" rows="2" placeholder="Catatan tambahan singkat..."></textarea>
-                </div>
-              </div>
-            </details>
-
-            <div style="display:flex;justify-content:flex-end;gap:8px;">
-              <button type="button" class="btn btn-secondary" style="min-height:42px;" onclick="KakapTasks.closeQuickAddModal()">Batal</button>
-              <button type="submit" class="btn btn-primary" style="min-height:42px;font-weight:800;padding:0 20px;">💾 Simpan Tugas</button>
-            </div>
-          </form>
-        </div>
-      </div>
-
-      <!-- MODAL PENGATURAN SINKRONISASI BERSAMA -->
-      <div class="modal-overlay" id="prSyncModal" style="display:none;z-index:1060;" role="dialog" aria-modal="true">
-        <div class="modal-dialog modal-dialog-md" style="max-width:520px;width:95%;">
-          <div class="modal-header">
-            <h2 class="modal-title" style="font-size:1.1rem;margin:0;">☁️ Sinkronisasi Bersama (Semua HP &amp; Komputer)</h2>
-            <button type="button" class="modal-close-btn" onclick="KakapTasks.closeSyncModal()">&times;</button>
-          </div>
-          <div style="padding:14px 16px;font-size:0.84rem;">
-            <p style="margin:0 0 10px 0;color:var(--text-muted);">
-              Tempel URL <strong>Google Apps Script Web App</strong> (berakhiran <code>/exec</code>) dari skrip <code>PR_Pasien.gs</code> agar semua HP &amp; komputer perawat Ruang Kakap melihat daftar tugas yang sama. Data disimpan di tab <strong>PR_Pasien</strong> (hanya No. RM &amp; Bed, tanpa nama pasien).
-            </p>
-            <label style="display:block;font-weight:700;margin-bottom:4px;">URL Web App Penyimpanan Bersama:</label>
-            <input type="url" id="prSyncUrlInput" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" style="min-height:40px;margin-bottom:10px;">
-            <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-secondary btn-sm" onclick="KakapTasks.closeSyncModal()">Tutup</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="KakapTasks.saveSyncUrlFromModal()">💾 Simpan &amp; Sinkron Sekarang</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- MODAL ATUR TOMBOL CEPAT (KEPALA RUANG / PIN) -->
-      <div class="modal-overlay" id="prChipsModal" style="display:none;z-index:1060;" role="dialog" aria-modal="true">
-        <div class="modal-dialog modal-dialog-md" style="max-width:540px;width:95%;">
-          <div class="modal-header">
-            <h2 class="modal-title" style="font-size:1.1rem;margin:0;">⚡ Atur Tombol Cepat Tugas (Kepala Ruang)</h2>
-            <button type="button" class="modal-close-btn" onclick="KakapTasks.closeChipsManagerModal()">&times;</button>
-          </div>
-          <div style="padding:14px 16px;max-height:75vh;overflow-y:auto;">
-            <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;">
-              <input type="text" id="prNewChipLabel" class="form-control" placeholder="Nama tombol cepat baru..." style="flex:1;min-width:160px;min-height:38px;">
-              <select id="prNewChipType" class="form-control" style="width:170px;min-height:38px;">
-                ${TASK_TYPES.map(tp => `<option value="${esc(tp)}">${esc(tp)}</option>`).join('')}
-              </select>
-              <button type="button" class="btn btn-primary btn-sm" onclick="KakapTasks.addQuickChip()">+ Tambah</button>
-            </div>
-            <div id="prChipsManageList" style="display:flex;flex-direction:column;gap:6px;"></div>
-            <div style="display:flex;justify-content:space-between;margin-top:12px;">
-              <button type="button" class="btn btn-secondary btn-xs" onclick="KakapTasks.resetQuickChips()">Kembalikan Bawaan</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="KakapTasks.closeChipsManagerModal()">Selesai</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- FLOATING UNDO BAR -->
-      <div id="prUndoBar" style="display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:2000;background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.3);align-items:center;gap:12px;font-size:0.86rem;max-width:92vw;">
-        <span id="prUndoText"></span>
-        <button type="button" class="btn btn-xs btn-primary" style="font-weight:800;" onclick="KakapTasks.undoLastComplete()">↩️ Urungkan</button>
-      </div>
-    `;
-    document.body.appendChild(container);
+  function renderStatusPill(status) {
+    const styles = {
+      'Terlambat': 'background:#fee2e2;color:#991b1b;border:1px solid #f87171;',
+      'Jatuh tempo segera': 'background:#fef3c7;color:#92400e;border:1px solid #fbbf24;',
+      'Baru': 'background:#dbeafe;color:#1e40af;border:1px solid #93c5fd;',
+      'Berjalan': 'background:#e0e7ff;color:#3730a3;border:1px solid #a5b4fc;',
+      'Tampaknya selesai': 'background:#f3e8ff;color:#6b21a8;border:1px solid #d8b4fe;',
+      'Selesai': 'background:#dcfce7;color:#166534;border:1px solid #86efac;',
+      'Tutup (pasien keluar)': 'background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;'
+    };
+    const icon = status === 'Terlambat' ? '⚠️ ' : (status === 'Jatuh tempo segera' ? '⏰ ' : (status === 'Selesai' ? '✅ ' : ''));
+    return `<span style="display:inline-block;padding:3px 8px;border-radius:999px;font-size:0.76rem;font-weight:700;${styles[status] || ''}">${icon}${escapeHtml(status)}</span>`;
   }
 
-  function showUndoBar(text, snapshot) {
-    ensureModalsExist();
-    prState.undoSnapshot = snapshot;
-    const bar = document.getElementById('prUndoBar');
-    const txt = document.getElementById('prUndoText');
-    if (txt) txt.textContent = text;
-    if (bar) bar.style.display = 'flex';
-    if (prState.undoTimer) clearTimeout(prState.undoTimer);
-    prState.undoTimer = setTimeout(() => {
-      prState.undoSnapshot = null;
-      hideUndoBar();
-    }, 8000);
-  }
-
-  function hideUndoBar() {
-    const bar = document.getElementById('prUndoBar');
-    if (bar) bar.style.display = 'none';
-  }
-
-  function openQuickAddModal() {
-    toast('Sumber PR hanya dari Google Sheets Laporan_Kakap Nov_2026. Tambah/ubah PR langsung di spreadsheet.', 'info');
-  }
-
-  function closeQuickAddModal() {
-    const m = document.getElementById('prQuickAddModal');
-    if (m) m.style.display = 'none';
-    prState.editingTaskId = null;
-  }
-
-  function applyQuickChip(label, type) {
-    const inp = document.getElementById('prTitleInput');
-    const typeSel = document.getElementById('prTypeSelect');
-    if (inp) {
-      inp.value = label === 'Lain-lain' ? '' : label;
-      inp.focus();
+  function renderConfidencePill(conf) {
+    if (conf === 'Perlu dicek') {
+      return '<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.75rem;font-weight:700;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;">🔍 Perlu dicek</span>';
     }
-    if (typeSel && type) {
-      typeSel.value = type;
-      onTypeChange();
+    if (conf === 'Tinggi') {
+      return '<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.75rem;font-weight:700;background:#dcfce7;color:#166534;">Tinggi</span>';
     }
-  }
-
-  function onTypeChange() {
-    const type = (document.getElementById('prTypeSelect') || {}).value;
-    const box = document.getElementById('prDpjpBox');
-    if (box) box.style.display = type === 'Instruksi DPJP' ? 'block' : 'none';
-  }
-
-  function onVerbalToggle() {
-    const checked = Boolean((document.getElementById('prVerbalCheck') || {}).checked);
-    const row = document.getElementById('prTbakRow');
-    if (row) row.style.display = checked ? 'flex' : 'none';
-  }
-
-  function onDuePresetChange() {
-    const v = (document.getElementById('prDuePreset') || {}).value;
-    const inp = document.getElementById('prDueCustom');
-    if (inp) inp.style.display = v === 'custom' ? 'block' : 'none';
-  }
-
-  function onRepeatChange() {
-    const v = (document.getElementById('prRepeatSelect') || {}).value;
-    const wrap = document.getElementById('prRepeatUntilWrap');
-    if (wrap) wrap.style.display = v === 'daily' ? 'block' : 'none';
-  }
-
-  function onCreatorChange() {
-    const v = (document.getElementById('prCreatorSelect') || {}).value;
-    const inp = document.getElementById('prCreatorCustom');
-    if (inp) inp.style.display = v === '__OTHER__' ? 'block' : 'none';
-  }
-
-  function openSyncModal() {
-    if (!requireClinicalPin('Pengaturan sinkronisasi bersama memerlukan Mode Klinis (PIN).')) return;
-    ensureModalsExist();
-    document.getElementById('prSyncUrlInput').value = getSyncUrl();
-    document.getElementById('prSyncModal').style.display = 'flex';
-  }
-
-  function closeSyncModal() {
-    const m = document.getElementById('prSyncModal');
-    if (m) m.style.display = 'none';
-  }
-
-  async function saveSyncUrlFromModal() {
-    const val = (document.getElementById('prSyncUrlInput') || {}).value || '';
-    setSyncUrl(val);
-    closeSyncModal();
-    if (val.trim()) {
-      await syncFromCloud(true);
-    } else {
-      prState.lastSyncError = '';
-      updateSyncStatusUI();
-      toast('Link sinkronisasi dihapus (kembali ke mode perangkat lokal).', 'info');
-    }
-  }
-
-  function openChipsManagerModal() {
-    if (!requireClinicalPin('Mengubah tombol cepat memerlukan Mode Klinis (PIN).')) return;
-    ensureModalsExist();
-    renderChipsManageList();
-    document.getElementById('prChipsModal').style.display = 'flex';
-  }
-
-  function closeChipsManagerModal() {
-    const m = document.getElementById('prChipsModal');
-    if (m) m.style.display = 'none';
-  }
-
-  function renderChipsManageList() {
-    const box = document.getElementById('prChipsManageList');
-    if (!box) return;
-    const chips = loadQuickChips();
-    box.innerHTML = chips.map((c, idx) => `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--border-color);border-radius:8px;font-size:0.84rem;">
-        <div><strong>${esc(c.label)}</strong> <span style="color:var(--text-muted);font-size:0.76rem;">(${esc(c.type)})</span></div>
-        <button type="button" class="btn btn-xs btn-secondary" style="color:#dc2626;" onclick="KakapTasks.removeQuickChip(${idx})">Hapus</button>
-      </div>
-    `).join('');
-  }
-
-  function addQuickChip() {
-    const lbl = ((document.getElementById('prNewChipLabel') || {}).value || '').trim();
-    const tp = ((document.getElementById('prNewChipType') || {}).value || 'Lain-lain');
-    if (!lbl) return toast('Masukkan nama tombol cepat.', 'warning');
-    const chips = loadQuickChips();
-    chips.push({ id: generateId('QC'), label: lbl, type: tp });
-    saveQuickChips(chips);
-    enqueueOutbox({ aksi: 'save_chips', id: 'chips', quickChips: chips });
-    document.getElementById('prNewChipLabel').value = '';
-    renderChipsManageList();
-    flushOutbox(false);
-  }
-
-  function removeQuickChip(idx) {
-    const chips = loadQuickChips();
-    chips.splice(idx, 1);
-    saveQuickChips(chips);
-    enqueueOutbox({ aksi: 'save_chips', id: 'chips', quickChips: chips });
-    renderChipsManageList();
-    flushOutbox(false);
-  }
-
-  function resetQuickChips() {
-    if (!confirm('Yakin mengembalikan 14 tombol cepat bawaan?')) return;
-    const chips = DEFAULT_QUICK_CHIPS.map(c => ({ ...c }));
-    saveQuickChips(chips);
-    enqueueOutbox({ aksi: 'save_chips', id: 'chips', quickChips: chips });
-    renderChipsManageList();
-    flushOutbox(false);
+    return '<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.75rem;font-weight:600;background:#f1f5f9;color:#334155;">Sedang</span>';
   }
 
   // =========================================================================
-  // INTEGRASI: DENAH BED, MODAL DETAIL PASIEN, OPERAN JAGA, SBAR, WA, CETAK, CSV
+  // 9. INTEGRASI DENAH BED, MODAL DETAIL PASIEN, PAPAN OPERAN, SBAR, WA
   // =========================================================================
-  function getOpenTasksForMr(mrNo) {
-    const k = normalizeMr(mrNo);
-    if (!k) return [];
-    return sortTasks(getEnrichedTasks().filter(t => t.normMr === k && t.status === 'Belum'));
-  }
-
-  function getHistoryTasksForMr(mrNo) {
-    const k = normalizeMr(mrNo);
-    if (!k) return [];
-    return getEnrichedTasks().filter(t => t.normMr === k && t.status !== 'Belum');
-  }
-
-  // Lencana kecil pada Kartu Bed (saat Mode Klinis terkunci hanya angka & TERLAMBAT!)
   function renderBedBadgeHtml(pt) {
     if (!pt || pt.isEmpty) return '';
-    const open = pt.mrNo ? getOpenTasksForMr(pt.mrNo) : [];
-    const ssMeta = getSpreadsheetPrSummaryMeta();
-    const ssBedCount = (!isClinicalUnlocked() && ssMeta && ssMeta.byBed && pt.bed) ? (ssMeta.byBed[String(pt.bed).trim()] || 0) : 0;
-    const count = open.length > 0 ? open.length : ssBedCount;
-    const overdue = open.filter(t => t.isOverdue).length;
-    const mrEsc = esc(pt.mrNo || '');
-    const bedEsc = esc(pt.bed || '');
-
-    if (count === 0) {
-      return '';
+    const unlocked = isClinicalUnlocked();
+    if (!unlocked) {
+      const meta = getPrSummaryMeta();
+      const cnt = (meta && meta.byBed && meta.byBed[String(pt.bed)]) ? meta.byBed[String(pt.bed)] : 0;
+      if (!cnt) return '';
+      return `<div style="margin-top:6px;"><span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:#e0f2fe;color:#075985;border:1px solid #7dd3fc;font-size:0.74rem;font-weight:700;">📋 ${cnt}</span></div>`;
     }
 
-    const bg = overdue > 0 ? '#dc2626' : '#0284c7';
-    const label = overdue > 0 ? `⚠️ ${count} PR (TERLAMBAT)` : `📋 ${count} PR`;
-    return `<button type="button" style="border:none;border-radius:999px;padding:2px 8px;font-size:0.68rem;font-weight:800;background:${bg};color:#fff;cursor:pointer;" onclick="event.stopPropagation(); KakapTasks.openPatientTasksFromBed('${mrEsc}')" title="${overdue > 0 ? 'Ada tugas terlambat' : 'Tugas belum selesai'}">${label}</button>`;
+    const pKey = getPatientIdentityKey(pt);
+    const active = getVisibleActiveTasks().filter(t => t.patientKey === pKey || String(t.bed) === String(pt.bed));
+    if (!active.length) return '';
+    const hasOverdue = active.some(t => t.status === 'Terlambat');
+    const style = hasOverdue
+      ? 'background:#fee2e2;color:#991b1b;border:1px solid #ef4444;'
+      : 'background:#dbeafe;color:#1e40af;border:1px solid #60a5fa;';
+    return `
+      <div style="margin-top:6px;">
+        <span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:0.74rem;font-weight:800;${style}">
+          ${hasOverdue ? '⚠️' : '📋'} ${active.length} Tugas${hasOverdue ? ' • TERLAMBAT' : ''}
+        </span>
+      </div>
+    `;
   }
 
-  function openPatientTasksFromBed(mrNo) {
-    if (!requireClinicalPin('Buka Mode Klinis (PIN) untuk melihat isi tugas pasien ini.')) return;
-    prState.filterStatus = 'belum';
-    prState.searchQuery = String(mrNo || '');
-    openTasksTab();
-  }
-
-  // Panel "Tugas pasien ini" di dalam Jendela Detail Pasien
   function renderPatientModalPanel(pt) {
+    if (typeof document === 'undefined') return;
     const panel = document.getElementById('modalPatientTasksPanel');
     if (!panel || !pt) return;
-    const open = getOpenTasksForMr(pt.mrNo);
-    const hist = getHistoryTasksForMr(pt.mrNo);
+
+    if (!isClinicalUnlocked()) {
+      const meta = getPrSummaryMeta();
+      const cnt = (meta && meta.byBed && meta.byBed[String(pt.bed)]) ? meta.byBed[String(pt.bed)] : 0;
+      panel.innerHTML = `
+        <div style="font-weight:700;margin-bottom:4px;">📋 Tugas Pasien Ini (Bed ${escapeHtml(pt.bed)})</div>
+        <div style="font-size:0.85rem;color:var(--text-muted);">Terdeteksi <strong>${cnt}</strong> tugas. Buka PIN Mode Klinis untuk melihat rincian tugas dan kutipan catatan asli.</div>
+      `;
+      return;
+    }
+
+    const ext = getCachedExtraction(false);
+    const pKey = getPatientIdentityKey(pt);
+    const active = getVisibleActiveTasks().filter(t => t.patientKey === pKey);
+    const history = (ext.ok ? ext.historyTasks : []).filter(t => t.patientKey === pKey);
 
     panel.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-        <strong style="font-size:0.9rem;">📋 Tugas &amp; PR Pasien Ini (${open.length} belum selesai)</strong>
-        <span style="font-size:0.72rem;color:var(--text-muted);">📊 Sumber: Google Sheets</span>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <h4 style="margin:0;font-size:0.98rem;">📋 Tugas Pasien Ini (${active.length} aktif${history.length ? `, ${history.length} riwayat` : ''})</h4>
+        <span style="font-size:0.75rem;color:var(--text-muted);">Otomatis dari catatan spreadsheet</span>
       </div>
-      ${open.length === 0
-        ? '<p style="margin:0;font-size:0.8rem;color:var(--text-muted);">Belum ada tugas untuk pasien ini.</p>'
-        : `<div style="display:flex;flex-direction:column;gap:6px;">
-            ${open.map(t => `
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;border:1px solid ${t.isOverdue ? '#ef4444' : 'var(--border-color)'};background:var(--bg-surface);font-size:0.82rem;">
-                <div>
-                  ${t.isOverdue ? '<span style="color:#dc2626;font-weight:800;">⚠️ TERLAMBAT</span> ' : ''}
-                  <strong>${esc(t.title)}</strong>
-                  <div style="font-size:0.73rem;color:var(--text-muted);">${esc(t.type)} &bull; ⏰ ${esc(formatDueShort(t.dueIso))} &bull; PJ: ${esc(t.assignee)}</div>
-                </div>
-                <button type="button" class="btn btn-primary btn-xs" onclick="KakapTasks.completeTask('${esc(t.id)}')">✓ Selesai</button>
+      ${active.length === 0 ? `<p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Belum ada tugas aktif yang terdeteksi dari catatan pasien ini.</p>` : `
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${active.map(t => `
+            <div style="padding:8px 10px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--border-color);font-size:0.85rem;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                <strong>${escapeHtml(t.summary)}</strong>
+                <span>${renderStatusPill(t.status)} ${renderConfidencePill(t.confidence)}</span>
+              </div>
+              <div style="font-size:0.78rem;color:var(--text-muted);margin-top:3px;">
+                ${escapeHtml(t.type)} • Tenggat: ${escapeHtml(t.dueLabel)} • Tab ${escapeHtml(formatWibDateShort(t.sourceDate))} (${escapeHtml(t.sourceShift)})
+              </div>
+              <div style="font-size:0.78rem;margin-top:4px;padding:4px 8px;border-left:3px solid #2563eb;background:var(--bg-card);">
+                "${escapeHtml(t.quote)}"
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `}
+      ${history.length > 0 ? `
+        <details style="margin-top:10px;font-size:0.83rem;">
+          <summary style="cursor:pointer;font-weight:600;color:var(--text-muted);">Lihat riwayat / selesai (${history.length})</summary>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
+            ${history.slice(0, 10).map(t => `
+              <div style="padding:6px 8px;border-radius:6px;background:var(--bg-surface);border:1px solid var(--border-color);">
+                <div><strong>${escapeHtml(t.summary)}</strong> — ${renderStatusPill(t.status)}</div>
+                <div style="font-size:0.76rem;color:var(--text-muted);">${escapeHtml(t.statusReason)}</div>
               </div>
             `).join('')}
-          </div>`}
-      ${hist.length > 0 ? `
-        <details style="margin-top:8px;font-size:0.78rem;color:var(--text-muted);">
-          <summary style="cursor:pointer;font-weight:600;">Riwayat selesai / dibatalkan (${hist.length})</summary>
-          <div style="margin-top:6px;display:flex;flex-direction:column;gap:4px;">
-            ${hist.slice(0, 10).map(h => `<div>• [${esc(h.status)}] ${esc(h.title)} — ${esc(h.completedBy || '-')} (${esc(formatWibTimestamp(h.completedAt))})</div>`).join('')}
           </div>
         </details>
       ` : ''}
     `;
   }
 
-  // Panel di Papan Operan Jaga Shift
   function renderHandoverPanel() {
-    const panel = document.getElementById('handoverTasksPanel');
-    if (!panel) return;
-    const allOpen = sortTasks(getEnrichedTasks().filter(t => t.status === 'Belum' && !t.isPatientDischarged));
-    const overdue = allOpen.filter(t => t.isOverdue);
+    if (typeof document === 'undefined') return;
+    const container = document.getElementById('handoverUnlockedContent');
+    if (!container) return;
 
-    if (!isClinicalUnlocked()) {
-      panel.innerHTML = `
-        <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;padding:12px 14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <span>📋 <strong>PR Operan Jaga:</strong> ${allOpen.length} tugas belum selesai (${overdue.length} terlambat). Buka Mode Klinis (PIN) untuk melihat detail.</span>
-          <button type="button" class="btn btn-xs btn-primary" onclick="openPinModal()">🔓 Buka PIN</button>
-        </div>
-      `;
-      return;
+    let box = document.getElementById('handoverPrTasksSection');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'handoverPrTasksSection';
+      box.style.cssText = 'margin:12px 0 16px 0;padding:14px 16px;border-radius:12px;border:1px solid var(--border-color);background:var(--bg-card);';
+      container.insertBefore(box, container.firstChild);
     }
 
-    panel.innerHTML = `
-      <div style="background:var(--bg-card);border:1.5px solid ${overdue.length > 0 ? '#ef4444' : 'var(--border-color)'};border-radius:12px;padding:14px;margin-bottom:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-          <div>
-            <strong style="font-size:0.95rem;">📋 PR untuk Shift Ini &amp; PR Belum Selesai dari Shift Sebelumnya</strong>
-            <div style="font-size:0.78rem;color:var(--text-muted);">${allOpen.length} belum selesai &bull; ${overdue.length} terlambat (otomatis ikut tersalin di Ringkasan Shift &amp; SBAR)</div>
+    if (!isClinicalUnlocked()) {
+      box.style.display = 'none';
+      return;
+    }
+    box.style.display = 'block';
+
+    const active = getVisibleActiveTasks();
+    const curShift = getCurrentShiftWib();
+    const overdue = active.filter(t => t.status === 'Terlambat');
+    const dueSoonOrShift = active.filter(t => t.status !== 'Terlambat' && (t.status === 'Jatuh tempo segera' || t.sourceShift === curShift || t.priority !== 'Biasa'));
+
+    box.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <h3 style="margin:0;font-size:1.02rem;">📋 PR untuk Shift Ini (${curShift}) &amp; PR Belum Selesai dari Shift Sebelumnya</h3>
+        <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapTasks.openTasksTab()">Lihat Semua (${active.length}) &rarr;</button>
+      </div>
+      ${active.length === 0 ? `<p style="margin:0;font-size:0.88rem;color:var(--text-muted);">Belum ada tugas yang terdeteksi dari catatan.</p>` : `
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
+          <div style="padding:10px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;">
+            <div style="font-weight:700;color:#991b1b;margin-bottom:6px;">⚠️ PR Belum Selesai / Terlambat (${overdue.length})</div>
+            ${overdue.length === 0 ? '<div style="font-size:0.84rem;color:#7f1d1d;">Tidak ada tugas terlambat.</div>' : `
+              <ul style="margin:0;padding-left:18px;font-size:0.85rem;">
+                ${overdue.slice(0, 8).map(t => `<li style="margin-bottom:4px;"><strong>Bed ${escapeHtml(t.bed)} (${escapeHtml(t.patientName)})</strong>: ${escapeHtml(t.summary)} <em>[${escapeHtml(t.type)}]</em></li>`).join('')}
+              </ul>
+            `}
           </div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-secondary btn-xs" onclick="KakapTasks.openTasksTab()">Lihat Semua</button>
+          <div style="padding:10px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--border-color);">
+            <div style="font-weight:700;margin-bottom:6px;">⏰ PR Aktif Shift Ini &amp; Hari Ini (${dueSoonOrShift.length})</div>
+            ${dueSoonOrShift.length === 0 ? '<div style="font-size:0.84rem;color:var(--text-muted);">Tidak ada PR tambahan untuk shift ini.</div>' : `
+              <ul style="margin:0;padding-left:18px;font-size:0.85rem;">
+                ${dueSoonOrShift.slice(0, 8).map(t => `<li style="margin-bottom:4px;"><strong>Bed ${escapeHtml(t.bed)} (${escapeHtml(t.patientName)})</strong>: ${escapeHtml(t.summary)} <em>[${escapeHtml(t.dueLabel)}]</em></li>`).join('')}
+              </ul>
+            `}
           </div>
         </div>
-        ${allOpen.length === 0
-          ? '<p style="margin:0;font-size:0.82rem;color:var(--text-muted);">Belum ada PR yang tertunda untuk diserahterimakan.</p>'
-          : `<div style="display:flex;flex-direction:column;gap:6px;">
-              ${allOpen.slice(0, 12).map(t => `
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:var(--bg-surface);border-left:3px solid ${t.isOverdue ? '#dc2626' : '#0284c7'};font-size:0.82rem;">
-                  <div>
-                    <strong>Bed ${esc(t.currentBed)}</strong> (RM ${esc(t.mrNo)}) &mdash;
-                    ${t.isOverdue ? '<span style="color:#dc2626;font-weight:800;">[TERLAMBAT]</span> ' : ''}
-                    ${esc(t.title)}
-                    <span style="color:var(--text-muted);font-size:0.74rem;"> • ⏰ ${esc(formatDueShort(t.dueIso))} • PJ: ${esc(t.assignee)}</span>
-                  </div>
-                  <button type="button" class="btn btn-primary btn-xs" onclick="KakapTasks.completeTask('${esc(t.id)}')">✓ Selesai</button>
-                </div>
-              `).join('')}
-            </div>`}
-      </div>
+      `}
     `;
   }
 
   function getSbarRecommendationText(pt) {
-    if (!pt || !pt.mrNo) return '';
-    const open = getOpenTasksForMr(pt.mrNo);
-    if (open.length === 0) return '';
-    const lines = open.map((t, i) =>
-      `${i + 1}. ${t.isOverdue ? '[TERLAMBAT] ' : ''}${t.title} (${t.type} • Tenggat: ${formatDueShort(t.dueIso)} • PJ: ${t.assignee})`
-    );
-    return `\nPR / Tugas Belum Selesai:\n${lines.join('\n')}`;
+    if (!pt || !isClinicalUnlocked()) return '';
+    const pKey = getPatientIdentityKey(pt);
+    const active = getVisibleActiveTasks().filter(t => t.patientKey === pKey);
+    if (!active.length) return '';
+    return '\nPR / Tugas Aktif (dari catatan):\n' + active.map((t, idx) =>
+      `${idx + 1}. [${t.type}] ${t.summary} (Tenggat: ${t.dueLabel}, Status: ${t.status})`
+    ).join('\n');
   }
 
   function getHandoverSummaryText() {
-    const open = sortTasks(getEnrichedTasks().filter(t => t.status === 'Belum' && !t.isPatientDischarged));
-    if (open.length === 0) return '';
-    let out = `\n=====================================================\n`;
-    out += `DAFTAR PR / TUGAS BELUM SELESAI (${open.length} TUGAS)\n`;
-    out += `=====================================================\n`;
-    open.forEach((t, i) => {
-      out += `${i + 1}. Bed ${t.currentBed} (RM: ${t.mrNo} | ${t.currentWing}) ${t.isOverdue ? '[TERLAMBAT] ' : ''}- ${t.title} | Tenggat: ${formatDueShort(t.dueIso)} | PJ: ${t.assignee}\n`;
+    if (!isClinicalUnlocked()) return '';
+    const active = getVisibleActiveTasks();
+    if (!active.length) return '';
+    const lines = ['\n\n--- R (REKOMENDASI / TUGAS & PR PASIEN AKTIF) ---'];
+    active.slice(0, 20).forEach((t, i) => {
+      lines.push(`${i + 1}. Bed ${t.bed} (${t.patientName}): ${t.summary} [${t.status} | ${t.dueLabel}]`);
     });
-    return out;
+    if (active.length > 20) lines.push(`... dan ${active.length - 20} tugas lainnya di tab Tugas & PR Pasien.`);
+    return lines.join('\n');
   }
 
-  // Ringkasan WA 3 shift: HANYA angka & nomor bed (TANPA nama pasien & TANPA isi tugas!)
+  // Ringkasan WhatsApp: HANYA JUMLAH & NOMOR BED, TANPA NAMA PASIEN!
   function getWhatsAppSummaryLines() {
-    const open = getEnrichedTasks().filter(t => t.status === 'Belum' && !t.isPatientDischarged);
-    const ssMeta = getSpreadsheetPrSummaryMeta();
+    const unlocked = isClinicalUnlocked();
+    if (unlocked) {
+      const active = getVisibleActiveTasks();
+      if (!active.length) return '📋 Tugas & PR Pasien: Belum ada tugas yang terdeteksi dari catatan.';
+      const t1 = active.filter(t => t.team === 'Tim I');
+      const t2 = active.filter(t => t.team === 'Tim II');
+      const ov1 = t1.filter(t => t.status === 'Terlambat').length;
+      const ov2 = t2.filter(t => t.status === 'Terlambat').length;
+      const beds1 = Array.from(new Set(t1.map(t => t.bed))).sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
+      const beds2 = Array.from(new Set(t2.map(t => t.bed))).sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
+      return [
+        `📋 Ringkasan Tugas & PR Pasien Ruang Kakap (${getCurrentWibDateStr()}):`,
+        `• Total aktif: ${active.length} tugas (Terlambat: ${ov1 + ov2})`,
+        `• Tim I : ${t1.length} tugas (Terlambat: ${ov1})${beds1.length ? ` [Bed: ${beds1.join(', ')}]` : ''}`,
+        `• Tim II: ${t2.length} tugas (Terlambat: ${ov2})${beds2.length ? ` [Bed: ${beds2.join(', ')}]` : ''}`,
+        `(Tanpa nama pasien — detail lengkap di Dashboard Ruang Kakap)`
+      ].join('\n');
+    }
+    const meta = getPrSummaryMeta();
+    if (!meta || !meta.totalOpen) return '📋 Tugas & PR Pasien: Belum ada tugas yang terdeteksi dari catatan.';
+    return [
+      `📋 Ringkasan Tugas & PR Pasien Ruang Kakap (${meta.date || getCurrentWibDateStr()}):`,
+      `• Total aktif: ${meta.totalOpen} tugas`,
+      `• Tim I : ${meta.tim1Count || 0} tugas${(meta.bedsTim1 && meta.bedsTim1.length) ? ` [Bed: ${meta.bedsTim1.join(', ')}]` : ''}`,
+      `• Tim II: ${meta.tim2Count || 0} tugas${(meta.bedsTim2 && meta.bedsTim2.length) ? ` [Bed: ${meta.bedsTim2.join(', ')}]` : ''}`,
+      `(Tanpa nama pasien — detail lengkap di Dashboard Ruang Kakap)`
+    ].join('\n');
+  }
 
-    if (!isClinicalUnlocked() && open.length === 0 && ssMeta) {
-      const b1 = (ssMeta.bedsTim1 || []).join(', ');
-      const b2 = (ssMeta.bedsTim2 || []).join(', ');
-      let txt = `\n📋 *PR / Tugas Pasien Belum Selesai (Google Sheets):*\n`;
-      txt += `• Tim I : ${ssMeta.tim1Count || 0} (terlambat: 0)${b1 ? ` [Bed ${b1}]` : ''}\n`;
-      txt += `• Tim II: ${ssMeta.tim2Count || 0} (terlambat: 0)${b2 ? ` [Bed ${b2}]` : ''}`;
-      return txt;
+  async function copyWhatsAppSummary() {
+    const text = getWhatsAppSummaryLines();
+    try {
+      await navigator.clipboard.writeText(text);
+      if (typeof showToast === 'function') showToast('Ringkasan tugas (tanpa nama pasien) berhasil disalin untuk WhatsApp!', 'success');
+    } catch (e) {
+      if (typeof showToast === 'function') showToast('Gagal menyalin otomatis. Silakan salin manual.', 'error');
+    }
+  }
+
+  // =========================================================================
+  // 10. CETAK PDF, UNDUH CSV (UTF-8 BOM EXCEL-SAFE), & MODE PAPAN
+  // =========================================================================
+  function printShiftTasksPdf() {
+    const unlocked = isClinicalUnlocked();
+    const fresh = getFreshnessInfo();
+    const active = unlocked ? getVisibleActiveTasks() : [];
+    const meta = getPrSummaryMeta();
+
+    const win = window.open('', '_blank', 'width=1024,height=768');
+    if (!win) {
+      if (typeof showToast === 'function') showToast('Popup cetak diblokir peramban. Izinkan popup untuk mencetak.', 'error');
+      return;
     }
 
-    const t1 = open.filter(t => t.currentWing === 'Tim I');
-    const t2 = open.filter(t => t.currentWing === 'Tim II');
-    const t1Ov = t1.filter(t => t.isOverdue).length;
-    const t2Ov = t2.filter(t => t.isOverdue).length;
-    const beds1 = [...new Set(t1.map(t => t.currentBed))].join(', ');
-    const beds2 = [...new Set(t2.map(t => t.currentBed))].join(', ');
+    const rowsHtml = unlocked
+      ? active.map(t => `
+          <tr>
+            <td>Bed ${escapeHtml(t.bed)} (${escapeHtml(t.team)})</td>
+            <td>${escapeHtml(t.patientName)}<br><small>RM: ${escapeHtml(t.mrNo)}</small></td>
+            <td><strong>${escapeHtml(t.summary)}</strong><br><small>"${escapeHtml(t.quote)}"</small></td>
+            <td>${escapeHtml(t.type)}</td>
+            <td>${escapeHtml(t.dueLabel)}</td>
+            <td>${escapeHtml(t.status)}</td>
+          </tr>
+        `).join('')
+      : Object.keys((meta && meta.byBed) || {}).map(b => `
+          <tr><td>Bed ${escapeHtml(b)}</td><td colspan="5">${meta.byBed[b]} tugas (Mode Klinis terkunci — nama & kutipan disembunyikan)</td></tr>
+        `).join('');
 
-    let txt = `\n📋 *PR / Tugas Pasien Belum Selesai:*\n`;
-    txt += `• Tim I : ${t1.length} (terlambat: ${t1Ov})${beds1 ? ` [Bed ${beds1}]` : ''}\n`;
-    txt += `• Tim II: ${t2.length} (terlambat: ${t2Ov})${beds2 ? ` [Bed ${beds2}]` : ''}`;
-    return txt;
+    win.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Daftar Tugas Shift Ruang Kakap</title>
+      <style>
+        body{font-family:Arial,sans-serif;font-size:12px;color:#111;margin:20px;}
+        h2{margin:0 0 4px 0;} .sub{color:#555;margin-bottom:12px;font-size:11px;}
+        table{width:100%;border-collapse:collapse;} th,td{border:1px solid #cbd5e1;padding:6px 8px;vertical-align:top;text-align:left;}
+        th{background:#f1f5f9;}
+      </style></head><body>
+      <h2>Daftar Tugas &amp; PR Pasien — Ruang Kakap RSUD dr. Soedarso</h2>
+      <div class="sub">Data spreadsheet sampai ${escapeHtml(fresh.updatedWib)} • Shift ${escapeHtml(getCurrentShiftWib())} • Pengingat otomatis dari catatan, bukan pengganti order SIMRS.</div>
+      <table>
+        <thead><tr><th>Bed</th><th>Pasien</th><th>Tugas &amp; Kutipan</th><th>Jenis</th><th>Tenggat</th><th>Status</th></tr></thead>
+        <tbody>${rowsHtml || '<tr><td colspan="6">Belum ada tugas yang terdeteksi dari catatan.</td></tr>'}</tbody>
+      </table>
+      <script>window.onload=function(){window.print();};</script>
+    </body></html>`);
+    win.document.close();
   }
 
-  function printShiftTasksPdf() {
-    if (!requireClinicalPin('Mencetak daftar tugas memerlukan Mode Klinis (PIN).')) return;
-    const open = sortTasks(getEnrichedTasks().filter(t => t.status === 'Belum' && !t.isPatientDischarged));
-    const printBox = document.getElementById('printContainer');
-    if (!printBox) return;
-    const wib = getWibNow();
-    const sh = getCurrentShiftInfo(wib);
-
-    printBox.innerHTML = `
-      <div style="font-family:Arial,sans-serif;padding:12px;color:#000;">
-        <h2 style="margin:0 0 4px 0;font-size:14pt;">DAFTAR TUGAS &amp; PR PASIEN — RUANG KAKAP</h2>
-        <div style="font-size:9pt;margin-bottom:10px;">RSUD dr. Soedarso Pontianak &bull; ${sh.label} &bull; Dicetak: ${formatWibTimestamp(toWibIso(wib))} &bull; Tanpa Nama Pasien (UU PDP)</div>
-        ${open.length === 0
-          ? '<p>Belum ada tugas belum selesai.</p>'
-          : `<table style="width:100%;border-collapse:collapse;font-size:9pt;">
-              <thead>
-                <tr style="background:#f1f5f9;">
-                  <th style="border:1px solid #000;padding:5px;">No</th>
-                  <th style="border:1px solid #000;padding:5px;">Bed / Tim</th>
-                  <th style="border:1px solid #000;padding:5px;">No. RM</th>
-                  <th style="border:1px solid #000;padding:5px;">Tugas &amp; PR</th>
-                  <th style="border:1px solid #000;padding:5px;">Jenis / Prioritas</th>
-                  <th style="border:1px solid #000;padding:5px;">Tenggat (WIB)</th>
-                  <th style="border:1px solid #000;padding:5px;">PJ</th>
-                  <th style="border:1px solid #000;padding:5px;">Paraf</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${open.map((t, idx) => `
-                  <tr>
-                    <td style="border:1px solid #000;padding:5px;text-align:center;">${idx + 1}</td>
-                    <td style="border:1px solid #000;padding:5px;">Bed ${esc(t.currentBed)} (${esc(t.currentWing)})</td>
-                    <td style="border:1px solid #000;padding:5px;">${esc(t.mrNo)}</td>
-                    <td style="border:1px solid #000;padding:5px;">${t.isOverdue ? '<strong>[TERLAMBAT]</strong> ' : ''}${esc(t.title)}${t.notes ? '<br><em>' + esc(t.notes) + '</em>' : ''}</td>
-                    <td style="border:1px solid #000;padding:5px;">${esc(t.type)} (${esc(t.priority)})</td>
-                    <td style="border:1px solid #000;padding:5px;">${esc(formatDueShort(t.dueIso))}</td>
-                    <td style="border:1px solid #000;padding:5px;">${esc(t.assignee)}</td>
-                    <td style="border:1px solid #000;padding:5px;width:55px;"></td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>`}
-      </div>
-    `;
-    window.print();
+  function csvEscape(v) {
+    const s = String(v == null ? '' : v).replace(/"/g, '""');
+    return `"${s}"`;
   }
 
   function exportTasksCsv() {
-    if (!requireClinicalPin('Mengunduh CSV tugas memerlukan Mode Klinis (PIN).')) return;
-    const all = sortTasks(getEnrichedTasks());
-    const headers = ['ID', 'No_RM', 'Bed', 'Tim', 'Tugas', 'Jenis', 'Prioritas', 'Tenggat_WIB', 'PJ', 'DPJP', 'TBaK', 'Ulang', 'Status', 'Alasan_Batal', 'Dibuat_Oleh', 'Dibuat_Waktu', 'Selesai_Oleh', 'Selesai_Waktu', 'Catatan'];
-    const csvCell = v => `"${String(v === null || v === undefined ? '' : v).replace(/"/g, '""')}"`;
-    const rows = all.map(t => [
-      t.id, t.mrNo, t.currentBed, t.currentWing, t.title, t.type, t.priority,
-      formatWibTimestamp(t.dueIso), t.assignee, t.dpjp || '', t.tbakConfirmed ? 'Ya' : '',
-      t.repeatRule || 'none', t.status, t.cancelReason || '',
-      t.createdBy || '', formatWibTimestamp(t.createdAt),
-      t.completedBy || '', formatWibTimestamp(t.completedAt), t.notes || ''
-    ].map(csvCell).join(','));
+    const unlocked = isClinicalUnlocked();
+    const lines = [];
+    if (unlocked) {
+      lines.push(['Bed', 'Tim', 'Nama Pasien', 'No RM', 'Jenis', 'Ringkasan Tugas', 'Kutipan Catatan Asli', 'Asal Tab', 'Shift', 'Tenggat', 'Status', 'Keyakinan', 'Alasan Status'].map(csvEscape).join(','));
+      getVisibleActiveTasks().forEach((t) => {
+        lines.push([t.bed, t.team, t.patientName, t.mrNo, t.type, t.summary, t.quote, t.sourceDate, t.sourceShift, t.dueLabel, t.status, t.confidence, t.statusReason].map(csvEscape).join(','));
+      });
+    } else {
+      lines.push(['Bed', 'Jumlah Tugas', 'Keterangan'].map(csvEscape).join(','));
+      const byBed = (getPrSummaryMeta() && getPrSummaryMeta().byBed) || {};
+      Object.keys(byBed).forEach((b) => {
+        lines.push([b, byBed[b], 'Mode Klinis terkunci (tanpa nama/kutipan)'].map(csvEscape).join(','));
+      });
+    }
 
-    // UTF-8 BOM agar Excel membuka huruf Indonesia dengan rapi
-    const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    // UTF-8 BOM agar huruf Indonesia tidak rusak di Microsoft Excel
+    const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `Tugas_PR_Pasien_Kakap_${getWibDateStr()}.csv`;
+    a.href = url;
+    a.download = `Tugas_PR_Pasien_Kakap_${getCurrentWibDateStr()}.csv`;
+    document.body.appendChild(a);
     a.click();
-    toast('📥 File CSV Tugas & PR Pasien berhasil diunduh.', 'success');
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   }
 
+  function openBoardMode() {
+    uiState.boardModeOpen = true;
+    renderBoardModeOverlay();
+  }
+
+  function closeBoardMode() {
+    uiState.boardModeOpen = false;
+    const el = document.getElementById('prBoardModeOverlay');
+    if (el) el.remove();
+  }
+
+  function renderBoardModeOverlay() {
+    if (typeof document === 'undefined' || !uiState.boardModeOpen) return;
+    let el = document.getElementById('prBoardModeOverlay');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'prBoardModeOverlay';
+      el.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#0f172a;color:#f8fafc;padding:24px;overflow-y:auto;font-family:inherit;';
+      document.body.appendChild(el);
+    }
+    const unlocked = isClinicalUnlocked();
+    const urgentList = unlocked
+      ? getVisibleActiveTasks().filter(t => t.status === 'Terlambat' || t.status === 'Jatuh tempo segera' || t.priority === 'Segera')
+      : [];
+
+    el.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;border-bottom:2px solid #334155;padding-bottom:12px;">
+        <div>
+          <h1 style="margin:0;font-size:1.8rem;">📺 Mode Papan — Tugas Terlambat &amp; Segera (Ruang Kakap)</h1>
+          <div style="color:#94a3b8;font-size:1rem;">Shift ${escapeHtml(getCurrentShiftWib())} • Diperbarui otomatis tiap menit</div>
+        </div>
+        <button type="button" onclick="window.KakapTasks.closeBoardMode()" style="padding:10px 18px;border-radius:8px;border:none;background:#ef4444;color:#fff;font-weight:700;font-size:1rem;cursor:pointer;">✕ Tutup Mode Papan</button>
+      </div>
+      ${!unlocked ? '<p style="font-size:1.2rem;">Buka PIN Mode Klinis terlebih dahulu untuk menampilkan rincian tugas di Mode Papan.</p>' : (
+        urgentList.length === 0
+          ? '<p style="font-size:1.3rem;color:#4ade80;">✅ Tidak ada tugas terlambat atau jatuh tempo segera saat ini.</p>'
+          : `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px;">
+              ${urgentList.map(t => `
+                <div style="padding:16px;border-radius:12px;background:#1e293b;border-left:6px solid ${t.status === 'Terlambat' ? '#ef4444' : '#f59e0b'};">
+                  <div style="font-size:1.3rem;font-weight:800;margin-bottom:6px;">Bed ${escapeHtml(t.bed)} — ${escapeHtml(t.patientName)}</div>
+                  <div style="font-size:1.1rem;font-weight:700;color:#fef08a;margin-bottom:6px;">${escapeHtml(t.summary)}</div>
+                  <div style="font-size:0.95rem;color:#cbd5e1;">${escapeHtml(t.status)} • ${escapeHtml(t.dueLabel)}</div>
+                </div>
+              `).join('')}
+            </div>`
+      )}
+    `;
+  }
+
+  // =========================================================================
+  // 11. LIFECYCLE & PUBLIC API
+  // =========================================================================
   function setFilter(key, val) {
-    prState[key] = val;
+    uiState[key] = val;
+    renderMainTasksTab();
+  }
+
+  function toggleExpand(taskId) {
+    uiState.expandedTaskId = (uiState.expandedTaskId === taskId) ? null : taskId;
     renderMainTasksTab();
   }
 
   function refreshAllViews() {
+    getCachedExtraction(false);
+    checkDueReminders();
     renderMainTasksTab();
     renderHandoverPanel();
-    checkDueReminders();
-    if (window.state && window.state.selectedPatient) {
-      renderPatientModalPanel(window.state.selectedPatient);
-    }
-    if (typeof window.renderBedMap === 'function' && window.state && window.state.data) {
-      try { window.renderBedMap(); } catch (_) {}
-    }
   }
 
   function init() {
-    initStorageVersion();
-    ensureModalsExist();
-    refreshAllViews();
-
-    if (getSyncUrl()) {
-      syncFromCloud(false);
-    }
-
-    if (prState.reminderInterval) clearInterval(prState.reminderInterval);
-    prState.reminderInterval = setInterval(checkDueReminders, 60 * 1000);
-
-    if (prState.syncInterval) clearInterval(prState.syncInterval);
-    prState.syncInterval = setInterval(() => {
-      if (getSyncUrl()) syncFromCloud(false);
+    if (typeof window === 'undefined') return;
+    if (uiState.timerId) clearInterval(uiState.timerId);
+    uiState.timerId = setInterval(() => {
+      checkDueReminders();
     }, 60 * 1000);
 
-    window.addEventListener('online', () => {
-      if (getSyncUrl()) flushOutbox(true);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        checkDueReminders();
+        renderMainTasksTab();
+        checkAppVersionUpdate();
+      }
     });
+    window.addEventListener('focus', () => {
+      checkDueReminders();
+    });
+
+    checkAppVersionUpdate();
+    refreshAllViews();
   }
 
-  window.KakapTasks = {
+  const KakapTaskEngine = {
+    APP_BUILD_VERSION,
+    TASK_TYPES,
+    normalizeForMatching,
+    parseRelativeDue,
+    splitNoteIntoClauses,
+    classifyClause,
+    extractAllTasksFromDataset,
+    checkNotesColumnIntegrity,
+    getServerNowMs,
+    getCurrentWibDateStr,
+    getCurrentShiftWib
+  };
+
+  const KakapTasks = {
     init,
-    openTasksTab,
+    refreshAllViews,
     renderMainTasksTab,
+    renderHandoverPanel,
     renderBedBadgeHtml,
     renderPatientModalPanel,
-    renderHandoverPanel,
     getSbarRecommendationText,
     getHandoverSummaryText,
     getWhatsAppSummaryLines,
-    openQuickAddModal,
-    closeQuickAddModal,
-    saveTaskFromForm,
-    applyQuickChip,
-    onTypeChange,
-    onVerbalToggle,
-    onDuePresetChange,
-    onRepeatChange,
-    onCreatorChange,
-    completeTask,
-    undoLastComplete,
-    cancelTask,
-    closeAllDischargedTasks,
-    deleteTask,
-    openPatientTasksFromBed,
-    openSyncModal,
-    closeSyncModal,
-    saveSyncUrlFromModal,
-    syncFromCloud,
-    flushOutbox,
-    openChipsManagerModal,
-    closeChipsManagerModal,
-    addQuickChip,
-    removeQuickChip,
-    resetQuickChips,
-    toggleSound,
-    requestBrowserNotification,
+    copyWhatsAppSummary,
     printShiftTasksPdf,
     exportTasksCsv,
     setFilter,
-    refreshAllViews,
-    // Helper untuk pengujian otomatis (tanpa data dummy bawaan)
-    _getEnrichedTasks: getEnrichedTasks,
-    _computeDueFromPreset: computeDueFromPreset
+    toggleExpand,
+    toggleSound,
+    toggleWakeLock,
+    openBoardMode,
+    closeBoardMode,
+    openTasksTab,
+    hideTaskLocally: hideTaskLocallyUntilTomorrow,
+    unhideTaskLocally,
+    getCachedExtraction
   };
-})(window);
 
+  return { KakapTaskEngine, KakapTasks };
+});
