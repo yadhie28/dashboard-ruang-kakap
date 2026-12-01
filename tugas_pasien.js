@@ -27,9 +27,10 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const APP_BUILD_VERSION = '20261201-pr6';
+  const APP_BUILD_VERSION = '20261201-pr7';
   const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
   const LOCAL_HIDE_STORAGE_KEY = 'kakap_pr_hidden_local_v1';
+  const LOCAL_CHECKED_STORAGE_KEY = 'kakap_pr_checked_local_v1';
 
   const TASK_TYPES = [
     'Pemeriksaan penunjang',
@@ -1055,6 +1056,34 @@
     refreshAllViews();
   }
 
+  function getLocalCheckedMap() {
+    if (typeof localStorage === 'undefined') return {};
+    try {
+      const raw = JSON.parse(localStorage.getItem(LOCAL_CHECKED_STORAGE_KEY) || '{}');
+      return (raw && typeof raw === 'object') ? raw : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function toggleTaskCheckedLocally(taskId) {
+    if (typeof localStorage === 'undefined') return;
+    const map = getLocalCheckedMap();
+    if (map[taskId]) {
+      delete map[taskId];
+    } else {
+      const p = getWibParts(getServerNowMs());
+      map[taskId] = {
+        atWib: `${pad2(p.hour)}.${pad2(p.minute)} WIB`,
+        date: makeWibDateStr(p.year, p.month, p.day)
+      };
+    }
+    try {
+      localStorage.setItem(LOCAL_CHECKED_STORAGE_KEY, JSON.stringify(map));
+    } catch (e) {}
+    refreshAllViews();
+  }
+
   function getCachedExtraction(forceRecompute) {
     const data = getLoadedData();
     const unlocked = isClinicalUnlocked();
@@ -1165,12 +1194,14 @@
     let totalOpen = 0;
 
     if (unlocked && ext.ok) {
+      const checkedMap = getLocalCheckedMap();
       const visible = getVisibleActiveTasks();
-      totalOpen = visible.length;
+      const unDoneVisible = visible.filter(t => !checkedMap[t.id]);
+      totalOpen = unDoneVisible.length;
       const nowMs = getServerNowMs();
       let shouldBeep = false;
 
-      visible.forEach((t) => {
+      unDoneVisible.forEach((t) => {
         const dueMs = Date.parse(t.dueIso);
         if (t.status === 'Terlambat') {
           overdueCount++;
@@ -1399,10 +1430,12 @@
     }
 
     const hiddenMap = getLocalHiddenMap();
+    const checkedMap = getLocalCheckedMap();
     const hiddenCount = ext.activeTasks.filter(t => hiddenMap[t.id]).length;
     const activeVisible = getVisibleActiveTasks();
-    const overdueCount = activeVisible.filter(t => t.status === 'Terlambat').length;
-    const dueSoonCount = activeVisible.filter(t => t.status === 'Jatuh tempo segera').length;
+    const checkedCount = activeVisible.filter(t => checkedMap[t.id]).length;
+    const overdueCount = activeVisible.filter(t => t.status === 'Terlambat' && !checkedMap[t.id]).length;
+    const dueSoonCount = activeVisible.filter(t => t.status === 'Jatuh tempo segera' && !checkedMap[t.id]).length;
     const checkCount = activeVisible.filter(t => t.confidence === 'Perlu dicek').length;
 
     // Filter list
@@ -1512,17 +1545,18 @@
             <thead>
               <tr style="background:var(--bg-surface);text-align:left;border-bottom:2px solid var(--border-color);">
                 <th style="padding:10px 12px;width:85px;">Bed / Tim</th>
-                <th style="padding:10px 12px;width:190px;">Pasien &amp; No. RM</th>
+                <th style="padding:10px 12px;width:185px;">Pasien &amp; No. RM</th>
                 <th style="padding:10px 12px;">Tugas &amp; Ringkasan (klik baris untuk kutipan asli)</th>
-                <th style="padding:10px 12px;width:145px;">Jenis</th>
-                <th style="padding:10px 12px;width:170px;">Tenggat</th>
-                <th style="padding:10px 12px;width:140px;">Status</th>
+                <th style="padding:10px 12px;width:140px;">Jenis</th>
+                <th style="padding:10px 12px;width:165px;">Tenggat</th>
+                <th style="padding:10px 12px;width:135px;">Status</th>
+                <th style="padding:10px 12px;width:135px;text-align:center;" title="Penanda ceklis lokal di PC ini (tidak mengubah spreadsheet)">Sudah Dilakukan<br><span style="font-size:0.7rem;font-weight:500;color:var(--text-muted);">(ceklis PC ini${checkedCount ? `: ${checkedCount}` : ''})</span></th>
                 <th style="padding:10px 12px;width:105px;">Keyakinan</th>
-                <th style="padding:10px 12px;width:120px;">Tampilan PC</th>
+                <th style="padding:10px 12px;width:115px;">Tampilan PC</th>
               </tr>
             </thead>
             <tbody>
-              ${filtered.map(t => renderTaskTableRow(t, hiddenMap)).join('')}
+              ${filtered.map(t => renderTaskTableRow(t, hiddenMap, checkedMap)).join('')}
             </tbody>
           </table>
         `}
@@ -1530,10 +1564,12 @@
     `;
   }
 
-  function renderTaskTableRow(t, hiddenMap) {
+  function renderTaskTableRow(t, hiddenMap, checkedMap) {
     const isExpanded = uiState.expandedTaskId === t.id;
     const isHidden = Boolean(hiddenMap[t.id]);
-    const statusBadge = renderStatusPill(t.status);
+    const checkedInfo = (checkedMap && checkedMap[t.id]) ? checkedMap[t.id] : null;
+    const isChecked = Boolean(checkedInfo);
+    const statusBadge = isChecked ? renderStatusPill('Selesai') : renderStatusPill(t.status);
     const confBadge = renderConfidencePill(t.confidence);
     const prioTag = t.priority === 'Segera'
       ? '<span style="margin-right:6px;padding:2px 6px;border-radius:4px;background:#dc2626;color:#fff;font-size:0.74rem;font-weight:800;">SEGERA</span>'
@@ -1543,7 +1579,7 @@
     if (isExpanded) {
       detailRow = `
         <tr style="background:var(--bg-surface);border-bottom:1px solid var(--border-color);">
-          <td colspan="8" style="padding:12px 16px;">
+          <td colspan="9" style="padding:12px 16px;">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:0.86rem;">
               <div>
                 <div style="font-weight:700;margin-bottom:4px;">📝 Kutipan Catatan Asli (Spreadsheet):</div>
@@ -1573,7 +1609,7 @@
     }
 
     return `
-      <tr onclick="window.KakapTasks.toggleExpand('${t.id}')" style="cursor:pointer;border-bottom:1px solid var(--border-color);${isHidden ? 'opacity:0.55;' : ''}">
+      <tr onclick="window.KakapTasks.toggleExpand('${t.id}')" style="cursor:pointer;border-bottom:1px solid var(--border-color);${isChecked ? 'background:rgba(22,163,74,0.08);' : ''}${isHidden ? 'opacity:0.55;' : ''}">
         <td style="padding:10px 12px;font-weight:800;">
           <div>Bed ${escapeHtml(t.bed)}</div>
           <div style="font-size:0.75rem;font-weight:600;color:var(--text-muted);">${escapeHtml(t.team)}</div>
@@ -1583,12 +1619,21 @@
           <div style="font-size:0.78rem;color:var(--text-muted);">RM: ${escapeHtml(t.mrNo)}</div>
         </td>
         <td style="padding:10px 12px;">
-          <div>${prioTag}<strong>${escapeHtml(t.summary)}</strong></div>
+          <div style="${isChecked ? 'text-decoration:line-through;opacity:0.75;' : ''}">${prioTag}<strong>${escapeHtml(t.summary)}</strong></div>
           <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">Tab ${escapeHtml(formatWibDateShort(t.sourceDate))} • ${escapeHtml(t.sourceShift)}${t.occurrences.length > 1 ? ` • ${t.occurrences.length}x disebut` : ''}</div>
         </td>
         <td style="padding:10px 12px;font-size:0.84rem;">${escapeHtml(t.type)}</td>
         <td style="padding:10px 12px;font-size:0.84rem;">${escapeHtml(t.dueLabel)}</td>
         <td style="padding:10px 12px;">${statusBadge}</td>
+        <td style="padding:10px 12px;text-align:center;" onclick="event.stopPropagation();">
+          <label style="display:inline-flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;user-select:none;">
+            <span style="display:inline-flex;align-items:center;gap:6px;font-size:0.82rem;font-weight:700;color:${isChecked ? '#15803d' : 'var(--text-primary)'};">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="window.KakapTasks.toggleTaskCheckedLocally('${t.id}')" style="width:18px;height:18px;accent-color:#16a34a;cursor:pointer;">
+              ${isChecked ? 'Sudah' : 'Belum'}
+            </span>
+            ${isChecked && checkedInfo.atWib ? `<span style="font-size:0.7rem;color:#15803d;">${escapeHtml(checkedInfo.atWib)}</span>` : ''}
+          </label>
+        </td>
         <td style="padding:10px 12px;">${confBadge}</td>
         <td style="padding:10px 12px;" onclick="event.stopPropagation();">
           ${isHidden
@@ -1808,7 +1853,8 @@
     const curShift = getCurrentShiftWib();
 
     if (unlocked) {
-      const active = getVisibleActiveTasks();
+      const checkedMap = getLocalCheckedMap();
+      const active = getVisibleActiveTasks().filter(t => !checkedMap[t.id]);
       if (!active.length) {
         return `*📋 DAFTAR PR PASIEN — RUANG KAKAP*\nShift ${curShift} • ${formatWibDateShort(getCurrentWibDateStr())}\n\nBelum ada tugas yang terdeteksi dari catatan.\n_Khusus grup internal perawat Ruang Kakap._`;
       }
@@ -2136,6 +2182,7 @@
     openTasksTab,
     hideTaskLocally: hideTaskLocallyUntilTomorrow,
     unhideTaskLocally,
+    toggleTaskCheckedLocally,
     getCachedExtraction
   };
 
