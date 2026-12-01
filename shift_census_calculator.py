@@ -598,52 +598,8 @@ def compute_kakap_census(target_date=None, shift="auto", custom_now=None):
             "•  Lift luar mati, lift dalam sering error (pintu terbuka sendiri)\n"
         )
 
-    # Ringkasan singkat Tugas & PR Pasien per Tim (HANYA angka & nomor bed, TANPA nama pasien & isi tugas)
+    # Laporan WhatsApp otomatis 3 shift dibiarkan tanpa penghubung Apps Script eksternal (hanya sensus resmi)
     pr_summary_block = ""
-    pr_sync_url = os.getenv("PR_PASIEN_SYNC_URL", "").strip()
-    if pr_sync_url:
-        try:
-            import urllib.request
-            req = urllib.request.Request(pr_sync_url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                pr_json = json.loads(resp.read().decode("utf-8"))
-            if pr_json.get("ok") and isinstance(pr_json.get("tasks"), list):
-                now_utc = datetime.now(timezone.utc)
-                open_tasks = [t for t in pr_json["tasks"] if str(t.get("status", "")) == "Belum"]
-                def _is_ov(t):
-                    iso = str(t.get("dueIso") or "").strip()
-                    if not iso:
-                        return False
-                    try:
-                        dt_due = datetime.fromisoformat(iso.replace("Z", "+00:00"))
-                        return dt_due < now_utc
-                    except Exception:
-                        return False
-                t1 = [t for t in open_tasks if "II" not in str(t.get("wing", ""))]
-                t2 = [t for t in open_tasks if "II" in str(t.get("wing", ""))]
-                t1_ov = sum(1 for t in t1 if _is_ov(t))
-                t2_ov = sum(1 for t in t2 if _is_ov(t))
-                b1 = ", ".join(sorted({str(t.get("bed", "")).strip() for t in t1 if str(t.get("bed", "")).strip()}))
-                b2 = ", ".join(sorted({str(t.get("bed", "")).strip() for t in t2 if str(t.get("bed", "")).strip()}))
-                pr_summary_block = (
-                    "\n📋 Tugas belum selesai:\n"
-                    f"• Tim I : {len(t1)} (terlambat: {t1_ov})" + (f" [Bed {b1}]" if b1 else "") + "\n"
-                    f"• Tim II: {len(t2)} (terlambat: {t2_ov})" + (f" [Bed {b2}]" if b2 else "") + "\n"
-                )
-        except Exception:
-            pr_summary_block = ""
-
-    # Fallback langsung dari ringkasan Google Sheets di dashboard_data.json (HANYA angka & bed, tanpa nama/isi)
-    if not pr_summary_block:
-        pr_meta = (db_data.get("metadata") or {}).get("prSummary")
-        if isinstance(pr_meta, dict) and pr_meta.get("totalOpen", 0) > 0:
-            b1 = ", ".join(pr_meta.get("bedsTim1") or [])
-            b2 = ", ".join(pr_meta.get("bedsTim2") or [])
-            pr_summary_block = (
-                "\n📋 Tugas belum selesai (Google Sheets):\n"
-                f"• Tim I : {pr_meta.get('tim1Count', 0)}" + (f" [Bed {b1}]" if b1 else "") + "\n"
-                f"• Tim II: {pr_meta.get('tim2Count', 0)}" + (f" [Bed {b2}]" if b2 else "") + "\n"
-            )
 
     # Susun Pesan WhatsApp Resmi Baku
     message = (
