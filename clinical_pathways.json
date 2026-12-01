@@ -40,12 +40,12 @@
         "2026-11-30",
         "2026-12-01"
       ],
-      "totalObservations": 1094,
+      "totalObservations": 1095,
       "observationsIncludedCount": 117,
-      "observationsExcludedCount": 977,
-      "totalUniquePatients": 207,
+      "observationsExcludedCount": 978,
+      "totalUniquePatients": 208,
       "uniqueIncludedCount": 17,
-      "uniqueExcludedCount": 190,
+      "uniqueExcludedCount": 191,
       "uniqueCoveragePct": 8.2,
       "perCpSummary": {
         "CP-MAMMAE-001": {
@@ -63,7 +63,7 @@
           "kodeIcd10": "E11.22",
           "uniqueCount": 14,
           "pctOfIncluded": 82.4,
-          "pctOfTotal": 6.8,
+          "pctOfTotal": 6.7,
           "patients": [
             {
               "mrNo": "0030****",
@@ -388,7 +388,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 117,
+          "count": 118,
           "patients": [
             {
               "mrNo": "0026****",
@@ -1924,6 +1924,15 @@
               "diagnosis": "Dysphagia et Hipoglikemia CNF on radioterapi (26) Stomatisis oral"
             },
             {
+              "mrNo": "0030****",
+              "name": "Ny. N*** J***",
+              "bed": "3.4",
+              "datesSeen": [
+                "2026-12-01"
+              ],
+              "diagnosis": "Obs. vomitus Vertigo perifer dd/ sentral CHF Efusi pleura sinistra Anemia Hipoalbuminemia"
+            },
+            {
               "mrNo": "0011****",
               "name": "Ny. H***",
               "bed": "6.1",
@@ -1942,7 +1951,7 @@
               "diagnosis": "Paralisis Periodik ec Hipokalemia Berat"
             }
           ],
-          "pct": 61.6
+          "pct": 61.8
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -2633,7 +2642,7 @@
               "diagnosis": "Anemia in CKD CKD on HD senin/ kamis"
             }
           ],
-          "pct": 28.4
+          "pct": 28.3
         },
         "STROKE_SEQUELE_LAMA": {
           "category": "STROKE_SEQUELE_LAMA",
@@ -2898,7 +2907,7 @@
               "diagnosis": "DM tipe 2"
             }
           ],
-          "pct": 9.5
+          "pct": 9.4
         }
       },
       "dailyBreakdown": [
@@ -3100,10 +3109,10 @@
         },
         {
           "date": "2026-12-01",
-          "total": 34,
+          "total": 35,
           "included": 4,
-          "excluded": 30,
-          "coveragePct": 11.8
+          "excluded": 31,
+          "coveragePct": 11.4
         }
       ],
       "uniquePatientsList": [
@@ -9421,6 +9430,32 @@
           "exclusionCategoryColor": "#ef4444"
         },
         {
+          "key": "00304557",
+          "mrNo": "-",
+          "name": "Ny. N*** J***",
+          "bedLatest": "3.4",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-12-01"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Obs. vomitus Vertigo perifer dd/ sentral CHF Efusi pleura sinistra Anemia Hipoalbuminemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "Obs. vomitus Vertigo perifer dd/ sentral CHF Efusi pleura sinistra Anemia Hipoalbuminemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "00115562",
           "mrNo": "-",
           "name": "Ny. H***",
@@ -15862,6 +15897,32 @@
           "exclusionCategoryColor": "#ef4444"
         },
         {
+          "key": "00304557",
+          "mrNo": "-",
+          "name": "Ny. N*** J***",
+          "bedLatest": "3.4",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-12-01"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Obs. vomitus Vertigo perifer dd/ sentral CHF Efusi pleura sinistra Anemia Hipoalbuminemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "Obs. vomitus Vertigo perifer dd/ sentral CHF Efusi pleura sinistra Anemia Hipoalbuminemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "00115562",
           "mrNo": "-",
           "name": "Ny. H***",
@@ -15942,10 +16003,10 @@
       ]
     },
     "today": {
-      "totalInpatients": 34,
+      "totalInpatients": 35,
       "denominatorIncluded": 4,
-      "totalExcluded": 30,
-      "wardCoveragePct": 11.8,
+      "totalExcluded": 31,
+      "wardCoveragePct": 11.4,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 4,
@@ -16142,6 +16203,20 @@
           "gender": "P",
           "age": "",
           "admissionDate": "26/11/2026",
+          "date": "2026-12-01",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
+          "bed": "3.4",
+          "name": "Ny. N*** J***",
+          "mrNo": "0030****",
+          "diagnosis": "Obs. vomitus Vertigo perifer dd/ sentral CHF Efusi pleura sinistra Anemia Hipoalbuminemia",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "los": 1,
+          "gender": "P",
+          "age": "",
+          "admissionDate": "01/12/2026",
           "date": "2026-12-01",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -16443,9 +16518,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 1094,
+      "totalRecords": 1095,
       "uniqueIncludedCount": 17,
-      "totalExcludedRecords": 977,
+      "totalExcludedRecords": 978,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 14,
@@ -22793,6 +22868,32 @@
           "exclusionCategoryColor": "#ef4444"
         },
         {
+          "key": "00304557",
+          "mrNo": "-",
+          "name": "Ny. N*** J***",
+          "bedLatest": "3.4",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-12-01"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Obs. vomitus Vertigo perifer dd/ sentral CHF Efusi pleura sinistra Anemia Hipoalbuminemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "Obs. vomitus Vertigo perifer dd/ sentral CHF Efusi pleura sinistra Anemia Hipoalbuminemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "00115562",
           "mrNo": "-",
           "name": "Ny. H***",
@@ -28479,8 +28580,8 @@
         "Sheet 2026-11-30",
         "Sheet 2026-12-01"
       ],
-      "totalUniqueInpatients": 207,
-      "totalObservations": 1094
+      "totalUniqueInpatients": 208,
+      "totalObservations": 1095
     },
     "realSummary": {
       "denominator": 17,
@@ -30944,7 +31045,7 @@
         "date": "2026-12-01",
         "sheetTab": "Tab 2026-12-01",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 210,
+        "totalInpatients": 211,
         "denominator": 17,
         "nominator": 0,
         "complianceRatePct": null,
