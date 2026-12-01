@@ -16,10 +16,123 @@
   'use strict';
 
   const DB_STORAGE_KEY = 'kakap_relasional_db_v1';
+  const GAS_URL_STORAGE_KEY = 'kakap_relasional_gas_url_v1';
   const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
 
   let subTab = 'bedmap'; // bedmap | handover | analytics | tables
   let db = null;
+  let lastCloudSyncAt = '';
+
+  function getGasUrl() {
+    try { return String(localStorage.getItem(GAS_URL_STORAGE_KEY) || '').trim(); } catch (e) { return ''; }
+  }
+  function setGasUrl(url) {
+    try {
+      const clean = String(url || '').trim();
+      if (clean) localStorage.setItem(GAS_URL_STORAGE_KEY, clean);
+      else localStorage.removeItem(GAS_URL_STORAGE_KEY);
+    } catch (e) {}
+  }
+
+  async function pushCloudAction(action, payload) {
+    const url = getGasUrl();
+    if (!url) return null;
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, payload })
+      });
+      const json = await res.json();
+      if (json && json.ok) {
+        lastCloudSyncAt = nowWibStr();
+        const msg = json.dailyTabMirrored
+          ? `☁️ Tersimpan di 4 Tab Relasional + Tab Harian (${json.dailyTabName})!`
+          : `☁️ Tersimpan di 4 Tab Relasional Laporan_Kakap!`;
+        if (typeof showToast === 'function') showToast(msg, 'success');
+      } else if (json && json.error) {
+        if (typeof showToast === 'function') showToast('⚠️ Gagal simpan ke Sheets: ' + json.error, 'error');
+      }
+      return json;
+    } catch (err) {
+      if (typeof showToast === 'function') showToast('⚠️ Koneksi Google Sheets terganggu (data aman tersimpan lokal).', 'warning');
+      return null;
+    }
+  }
+
+  async function pullFromCloudSheets(silent) {
+    const url = getGasUrl();
+    if (!url) return false;
+    try {
+      const sep = url.includes('?') ? '&' : '?';
+      const res = await fetch(`${url}${sep}action=get_state&t=${Date.now()}`, { cache: 'no-store' });
+      const json = await res.json();
+      if (json && json.ok && Array.isArray(json.masterBeds) && json.masterBeds.length) {
+        loadDb();
+        db.masterBeds = json.masterBeds;
+        if (Array.isArray(json.episodes) && json.episodes.length > 0) {
+          db.episodes = json.episodes;
+          db.logs = Array.isArray(json.logs) ? json.logs : [];
+          db.census = Array.isArray(json.census) ? json.census : [];
+        } else if (db.episodes.length > 0) {
+          // Tab relasional baru masih kosong -> kirim data pasien aktif awal ke Sheets
+          await pushCloudAction('seed_bulk', { episodes: db.episodes });
+        }
+        saveDb();
+        lastCloudSyncAt = nowWibStr();
+        renderMainTab();
+        if (!silent && typeof showToast === 'function') {
+          showToast('☁️ Data bersama berhasil ditarik dari Google Sheets Laporan_Kakap!', 'success');
+        }
+        return true;
+      }
+    } catch (e) {
+      if (!silent && typeof showToast === 'function') showToast('Gagal menarik data dari Google Sheets.', 'error');
+    }
+    return false;
+  }
+
+  function openCloudConfigModal() {
+    const cur = getGasUrl();
+    openModal('☁️ Sambungkan ke Google Sheets (Laporan_Kakap)', `
+      <form onsubmit="window.KakapRelasional.saveCloudConfig(event)" style="display:flex;flex-direction:column;gap:10px;font-size:0.84rem;">
+        <div style="padding:10px 12px;border-radius:8px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;">
+          <strong>Mode Dual-Write (Adaptasi &amp; Keamanan):</strong><br>
+          Setiap simpan/mutasi/SBAR otomatis tercatat di <strong>4 Tab Relasional</strong> (<code>Master_Bed</code>, <code>Registrasi_Pasien</code>, <code>Log_Shift_Handover</code>, <code>Sensus_Harian_Otomatis</code>) <strong>SEKALIGUS</strong> disalin aman ke <strong>Tab Tanggal Harian lama</strong> di file <code>Laporan_Kakap</code>.
+        </div>
+        <div>
+          <label style="font-weight:700;">URL Web App Google Apps Script (berakhiran <code>/exec</code>)</label>
+          <input type="url" id="relGasUrlInput" value="${esc(cur)}" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;box-sizing:border-box;padding:9px;border-radius:8px;border:1px solid var(--border-color);margin-top:4px;">
+          <div style="font-size:0.74rem;color:var(--text-muted);margin-top:4px;">Skrip tersedia di <code>apps-script/Relasional_Bridge_Kakap.gs</code>. Kosongkan untuk kembali ke Mode Lokal PC.</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="submit" class="btn btn-primary" style="flex:1;padding:9px;font-weight:700;">💾 Simpan &amp; Sambungkan</button>
+          ${cur ? `<button type="button" onclick="window.KakapRelasional.disconnectCloud()" class="btn btn-secondary" style="color:#dc2626;">Putuskan</button>` : ''}
+        </div>
+      </form>
+    `);
+  }
+
+  async function saveCloudConfig(ev) {
+    ev.preventDefault();
+    const val = document.getElementById('relGasUrlInput').value.trim();
+    setGasUrl(val);
+    closeModal();
+    if (val) {
+      await pullFromCloudSheets(false);
+    } else {
+      renderMainTab();
+      if (typeof showToast === 'function') showToast('Kembali ke Mode Lokal PC.', 'info');
+    }
+  }
+
+  function disconnectCloud() {
+    setGasUrl('');
+    lastCloudSyncAt = '';
+    closeModal();
+    renderMainTab();
+    if (typeof showToast === 'function') showToast('Koneksi Google Sheets diputus (Mode Lokal PC).', 'info');
+  }
 
   function pad2(n) { return String(n).padStart(2, '0'); }
   function nowWibParts() {
@@ -384,12 +497,17 @@
       <div style="margin-bottom:14px;padding:14px 16px;border-radius:12px;border:1px solid var(--border-color);background:var(--bg-card);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
         <div>
           <h2 style="margin:0 0 4px 0;font-size:1.18rem;">🏥 Sistem Pencatatan Relasional &amp; Analitik Keperawatan Ruang Kakap</h2>
-          <div style="font-size:0.82rem;color:var(--text-muted);">
-            Arsitektur 4 Tabel Relasional (Zero-Duplication) • Petugas Aktif: <strong>${esc(getActiveNurseName())}</strong> • Shift <strong>${esc(currentShiftWib())}</strong>
+          <div style="font-size:0.82rem;color:var(--text-muted);display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+            <span>Petugas: <strong>${esc(getActiveNurseName())}</strong> • Shift <strong>${esc(currentShiftWib())}</strong></span>
+            ${getGasUrl()
+              ? `<span style="padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;font-size:0.74rem;">☁️ Terhubung Laporan_Kakap (Dual-Write: 4 Tab + Tab Harian${lastCloudSyncAt ? ' • ' + lastCloudSyncAt : ''})</span>`
+              : `<span style="padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700;font-size:0.74rem;">💾 Mode Lokal PC (Belum tersambung Sheets)</span>`
+            }
           </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapRelasional.resyncFromSpreadsheet()" title="Tarik ulang daftar pasien aktif dari data sensus spreadsheet terbaru">🔄 Sinkron dari Sensus</button>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapRelasional.openCloudConfigModal()">☁️ Sambungkan Sheets</button>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapRelasional.resyncFromSpreadsheet()" title="Tarik data terbaru dari Google Sheets bersama / sensus spreadsheet">🔄 ${getGasUrl() ? 'Tarik Data Bersama' : 'Sinkron dari Sensus'}</button>
           <button type="button" onclick="window.KakapRelasional.openWaModal()" style="padding:6px 12px;border-radius:8px;border:1px solid #16a34a;background:#16a34a;color:#fff;font-weight:700;font-size:0.82rem;cursor:pointer;">💬 Laporan WA / PDF</button>
           <button type="button" class="btn btn-sm btn-primary" onclick="window.KakapRelasional.openLockCensusModal()">🔒 Kunci Sensus Shift</button>
         </div>
@@ -675,7 +793,7 @@
       return alert(`Validasi Gender Gagal: Bed ${bedId} khusus ${bed.Kategori_Gender}.`);
     }
     const ts = nowWibStr();
-    db.episodes.push({
+    const newEp = {
       ID_Episode: 'EP-' + Date.now(),
       No_RM: document.getElementById('relRm').value.trim(),
       Nama_Pasien: nama,
@@ -690,11 +808,13 @@
       Tgl_Jam_Keluar: '',
       Catatan_Keluar: '',
       Updated_At: ts
-    });
+    };
+    db.episodes.push(newEp);
     saveDb();
     closeModal();
     renderMainTab();
     if (typeof showToast === 'function') showToast(`Pasien baru berhasil didaftarkan di Bed ${bedId}.`, 'success');
+    pushCloudAction('admit', newEp);
   }
 
   function openTransferModal(epId) {
@@ -720,7 +840,9 @@
     const newBed = document.getElementById('relNewBed').value;
     if (!newBed) return;
     const ep = db.episodes.find(e => e.ID_Episode === epId);
+    let oldBedId = '';
     if (ep) {
+      oldBedId = ep.Bed_Saat_Ini;
       ep.Bed_Saat_Ini = newBed;
       ep.Updated_At = nowWibStr();
       saveDb();
@@ -728,6 +850,7 @@
     closeModal();
     renderMainTab();
     if (typeof showToast === 'function') showToast(`Pasien dipindahkan ke Bed ${newBed}.`, 'success');
+    pushCloudAction('transfer', { ID_Episode: epId, oldBedId, newBedId: newBed });
   }
 
   function openDischargeModal(epId) {
@@ -758,6 +881,7 @@
       ep.Catatan_Keluar = document.getElementById('relDisNote').value.trim();
       ep.Updated_At = nowWibStr();
       saveDb();
+      pushCloudAction('discharge', { ID_Episode: epId, bedId: ep.Bed_Saat_Ini, Status_Rawat: ep.Status_Rawat, Catatan_Keluar: ep.Catatan_Keluar, shift: currentShiftWib() });
     }
     closeModal();
     renderMainTab();
@@ -859,7 +983,7 @@
     const konsul = document.getElementById('relKonsul').value.trim();
     const advis = document.getElementById('relAdvis').value.trim();
     const tind = document.getElementById('relTind').value.trim();
-    db.logs.push({
+    const newLog = {
       ID_Log: 'LOG-' + Date.now(),
       Tanggal: todayWibStr(),
       Shift: currentShiftWib(),
@@ -872,11 +996,13 @@
       Advis_Desc: advis, Advis_Status: advis ? 'Pending' : 'Tidak Ada', Advis_Done_Info: '',
       Tindakan_Desc: tind, Tindakan_Status: tind ? 'Pending' : 'Tidak Ada', Tindakan_Done_Info: '',
       Created_At: nowWibStr()
-    });
+    };
+    db.logs.push(newLog);
     saveDb();
     closeModal();
     renderMainTab();
     if (typeof showToast === 'function') showToast('Catatan SBAR & checklist berhasil disimpan.', 'success');
+    pushCloudAction('handover', newLog);
   }
 
   function completeTask(logId, field) {
@@ -887,6 +1013,7 @@
     saveDb();
     renderMainTab();
     if (typeof showToast === 'function') showToast('Tugas ditandai Selesai!', 'success');
+    pushCloudAction('complete_task', { logId, field, bedId: lg.Bed_Saat_Log, perawat: getActiveNurseName() });
   }
 
   function toggleBed(bedId, statusOp) {
@@ -898,6 +1025,7 @@
     b.Tgl_Update_Status = nowWibStr();
     saveDb();
     renderMainTab();
+    pushCloudAction('toggle_bed', b);
   }
 
   function openLockCensusModal() {
@@ -926,7 +1054,7 @@
     const ratio = `1 : ${Math.round((a.occupiedCount / nCnt) * 10) / 10}`;
     const shift = currentShiftWib();
     const today = todayWibStr();
-    db.census.push({
+    const cenRec = {
       ID_Sensus: `SEN-${today.replace(/-/g, '')}-${shift.toUpperCase()}`,
       Tanggal: today,
       Shift: shift,
@@ -946,12 +1074,14 @@
       BOR_Siap_Pakai_Pct: a.borReady,
       Dikunci_Oleh: getActiveNurseName(),
       Locked_At: nowWibStr()
-    });
+    };
+    db.census.push(cenRec);
     saveDb();
     closeModal();
     subTab = 'analytics';
     renderMainTab();
     if (typeof showToast === 'function') showToast(`Sensus Shift ${shift} berhasil dikunci!`, 'success');
+    pushCloudAction('lock_census', cenRec);
   }
 
   function openWaModal() {
@@ -1017,7 +1147,11 @@
     URL.revokeObjectURL(url);
   }
 
-  function resyncFromSpreadsheet() {
+  async function resyncFromSpreadsheet() {
+    if (getGasUrl()) {
+      await pullFromCloudSheets(false);
+      return;
+    }
     seedFromLiveDashboardData(true);
     renderMainTab();
     if (typeof showToast === 'function') showToast('Data relasional disinkronkan ulang dari sensus spreadsheet terbaru.', 'success');
@@ -1027,6 +1161,10 @@
     renderMainTab,
     setSubTab: (t) => { subTab = t; renderMainTab(); },
     resyncFromSpreadsheet,
+    openCloudConfigModal,
+    saveCloudConfig,
+    disconnectCloud,
+    pullFromCloudSheets,
     openAdmitModal, submitAdmit,
     openTransferModal, submitTransfer,
     openDischargeModal, submitDischarge,
