@@ -388,7 +388,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 118,
+          "count": 117,
           "patients": [
             {
               "mrNo": "0026****",
@@ -1933,15 +1933,6 @@
               "diagnosis": "Obs. vomitus Vertigo perifer dd/ sentral CHF Efusi pleura sinistra Anemia Hipoalbuminemia"
             },
             {
-              "mrNo": "0011****",
-              "name": "Ny. H***",
-              "bed": "6.1",
-              "datesSeen": [
-                "2026-12-01"
-              ],
-              "diagnosis": "Curiga Pneumonia dd/ Edema Pulmo HHD Hipokalemia ( K 2.94 )"
-            },
-            {
               "mrNo": "0024****",
               "name": "Ny. N*** O*** P***",
               "bed": "6.4",
@@ -1951,13 +1942,13 @@
               "diagnosis": "Paralisis Periodik ec Hipokalemia Berat"
             }
           ],
-          "pct": 61.8
+          "pct": 61.3
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
           "label": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "color": "#ef4444",
-          "count": 54,
+          "count": 55,
           "patients": [
             {
               "mrNo": "0030****",
@@ -2621,7 +2612,7 @@
                 "2026-11-30",
                 "2026-12-01"
               ],
-              "diagnosis": "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin"
+              "diagnosis": "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin | Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin Asites permagna CKD"
             },
             {
               "mrNo": "0003****",
@@ -2633,6 +2624,15 @@
               "diagnosis": "anemia CKD on HD"
             },
             {
+              "mrNo": "0011****",
+              "name": "Ny. H***",
+              "bed": "6.1",
+              "datesSeen": [
+                "2026-12-01"
+              ],
+              "diagnosis": "Hipokalemia Multiple Cholelithiasis CAP CKD"
+            },
+            {
               "mrNo": "0026****",
               "name": "Ny. L***",
               "bed": "10.1",
@@ -2642,7 +2642,7 @@
               "diagnosis": "Anemia in CKD CKD on HD senin/ kamis"
             }
           ],
-          "pct": 28.3
+          "pct": 28.8
         },
         "STROKE_SEQUELE_LAMA": {
           "category": "STROKE_SEQUELE_LAMA",
@@ -9390,7 +9390,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin"
+            "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin",
+            "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin Asites permagna CKD"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -9399,7 +9400,7 @@
           "losLatest": 1,
           "gender": "L",
           "age": "",
-          "diagnosisSpreadsheet": "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin",
+          "diagnosisSpreadsheet": "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin | Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin Asites permagna CKD",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -9468,19 +9469,19 @@
           ],
           "daysInWard": 1,
           "diagnoses": [
-            "Curiga Pneumonia dd/ Edema Pulmo HHD Hipokalemia ( K 2.94 )"
+            "Hipokalemia Multiple Cholelithiasis CAP CKD"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
-          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
           "losLatest": 7,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "Curiga Pneumonia dd/ Edema Pulmo HHD Hipokalemia ( K 2.94 )",
-          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
-          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
-          "exclusionCategoryColor": "#dc2626"
+          "diagnosisSpreadsheet": "Hipokalemia Multiple Cholelithiasis CAP CKD",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
         },
         {
           "key": "00242639",
@@ -15858,7 +15859,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin"
+            "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin",
+            "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin Asites permagna CKD"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -15867,7 +15869,7 @@
           "losLatest": 1,
           "gender": "L",
           "age": "",
-          "diagnosisSpreadsheet": "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin",
+          "diagnosisSpreadsheet": "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin | Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin Asites permagna CKD",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -15936,19 +15938,19 @@
           ],
           "daysInWard": 1,
           "diagnoses": [
-            "Curiga Pneumonia dd/ Edema Pulmo HHD Hipokalemia ( K 2.94 )"
+            "Hipokalemia Multiple Cholelithiasis CAP CKD"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
-          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
           "losLatest": 7,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "Curiga Pneumonia dd/ Edema Pulmo HHD Hipokalemia ( K 2.94 )",
-          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
-          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
-          "exclusionCategoryColor": "#dc2626"
+          "diagnosisSpreadsheet": "Hipokalemia Multiple Cholelithiasis CAP CKD",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
         },
         {
           "key": "00242639",
@@ -16325,7 +16327,7 @@
           "bed": "6.1",
           "name": "Ny. H***",
           "mrNo": "0011****",
-          "diagnosis": "Curiga Pneumonia dd/ Edema Pulmo HHD Hipokalemia ( K 2.94 )",
+          "diagnosis": "Hipokalemia Multiple Cholelithiasis CAP CKD",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "los": 7,
           "gender": "P",
@@ -16333,7 +16335,7 @@
           "admissionDate": "25/11/2026",
           "date": "2026-12-01",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
         {
           "bed": "6.4",
@@ -16437,7 +16439,7 @@
           "bed": "9.4",
           "name": "Tn. J***",
           "mrNo": "0029****",
-          "diagnosis": "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin",
+          "diagnosis": "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin Asites permagna CKD",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "los": 1,
           "gender": "L",
@@ -22830,7 +22832,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin"
+            "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin",
+            "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin Asites permagna CKD"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -22839,7 +22842,7 @@
           "losLatest": 1,
           "gender": "L",
           "age": "",
-          "diagnosisSpreadsheet": "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin",
+          "diagnosisSpreadsheet": "Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin | Sirosis Hepar Multiple Massa Hepar CKD Ascites Masif hipoalbumin Asites permagna CKD",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -22908,19 +22911,19 @@
           ],
           "daysInWard": 1,
           "diagnoses": [
-            "Curiga Pneumonia dd/ Edema Pulmo HHD Hipokalemia ( K 2.94 )"
+            "Hipokalemia Multiple Cholelithiasis CAP CKD"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
-          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
           "losLatest": 7,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "Curiga Pneumonia dd/ Edema Pulmo HHD Hipokalemia ( K 2.94 )",
-          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
-          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
-          "exclusionCategoryColor": "#dc2626"
+          "diagnosisSpreadsheet": "Hipokalemia Multiple Cholelithiasis CAP CKD",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
         },
         {
           "key": "00242639",
