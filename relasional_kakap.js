@@ -17,7 +17,26 @@
 
   const DB_STORAGE_KEY = 'kakap_relasional_db_v1';
   const GAS_URL_STORAGE_KEY = 'kakap_relasional_gas_url_v1';
+  const SHIFT_OVERRIDE_KEY = 'kakap_relasional_shift_masuk_v1';
   const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
+
+  function getShiftOverrides() {
+    try { return JSON.parse(localStorage.getItem(SHIFT_OVERRIDE_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function cycleNewPatientShift(epId) {
+    loadDb();
+    const ep = db.episodes.find(e => e.ID_Episode === epId);
+    if (!ep) return;
+    const order = ['Pagi', 'Sore', 'Malam'];
+    const nextSh = order[(order.indexOf(ep.Shift_Masuk || 'Pagi') + 1) % order.length];
+    ep.Shift_Masuk = nextSh;
+    const ov = getShiftOverrides();
+    ov[`${ep.Bed_Saat_Ini}|${toIsoDateOnly(ep.Tgl_Jam_Masuk)}`] = nextSh;
+    try { localStorage.setItem(SHIFT_OVERRIDE_KEY, JSON.stringify(ov)); } catch (e) {}
+    saveDb();
+    renderMainTab();
+    if (typeof showToast === 'function') showToast(`Shift masuk Bed ${ep.Bed_Saat_Ini} diubah ke Shift ${nextSh}.`, 'info');
+  }
 
   let subTab = 'bedmap'; // bedmap | handover | analytics | tables
   let db = null;
@@ -265,7 +284,7 @@
     const prevDate = dates.length >= 2 ? dates[dates.length - 2] : null;
     const prevDay = prevDate ? appData.recentDays[prevDate] : null;
     const prevPatients = (prevDay && Array.isArray(prevDay.patients)) ? prevDay.patients : [];
-    const latestUpdatedIso = ((appData.metadata && appData.metadata.lastUpdatedIso) ? appData.metadata.lastUpdatedIso : latestDate) + '|v24';
+    const latestUpdatedIso = ((appData.metadata && appData.metadata.lastUpdatedIso) ? appData.metadata.lastUpdatedIso : latestDate) + '|v28';
     if (!forceOverwriteEpisodes && db.episodes.length > 0 && db.seededFromUpdatedIso === latestUpdatedIso) return;
 
     const latestDay = appData.recentDays[latestDate];
@@ -316,7 +335,11 @@
           if (curMr && curMr.length >= 4 && pMr === curMr) return true;
           return String(pp.bed || '').toUpperCase().trim() === bedId && String(pp.name || '').trim().toLowerCase() === curNm;
         });
-        if (prevMatch && prevMatch.notes) {
+        const ovMap = getShiftOverrides();
+        const ovKey = `${bedId}|${toIsoDateOnly(admStr)}`;
+        if (ovMap[ovKey]) {
+          shiftMasuk = ovMap[ovKey];
+        } else if (prevMatch && prevMatch.notes) {
           const prevPagi = String(prevMatch.notes.pagi || '').trim();
           const prevSore = String(prevMatch.notes.sore || '').trim();
           const prevMalam = String(prevMatch.notes.malam || '').trim();
@@ -325,9 +348,22 @@
           else if (prevMalam) shiftMasuk = 'Malam';
         }
         if (!shiftMasuk && p.notes) {
-          if (String(p.notes.pagi || '').trim()) shiftMasuk = 'Pagi';
-          else if (String(p.notes.sore || '').trim()) shiftMasuk = 'Sore';
-          else if (String(p.notes.malam || '').trim()) shiftMasuk = 'Malam';
+          const pTxt = String(p.notes.pagi || '').trim();
+          const sTxt = String(p.notes.sore || '').trim();
+          const mTxt = String(p.notes.malam || '').trim();
+          const mJam = pTxt.match(/\b(?:jam|pk\.?|pukul)\s*(\d{1,2})(?:[.:]\d{2})?\b/i);
+          if (/\bshift\s+malam\b|\bmasuk\s+malam\b|\bsedang\s+hd\b/i.test(pTxt)) {
+            shiftMasuk = 'Malam';
+          } else if (mJam) {
+            const hh = parseInt(mJam[1], 10);
+            shiftMasuk = (hh >= 7 && hh < 14) ? 'Pagi' : ((hh >= 14 && hh < 20) ? 'Sore' : 'Malam');
+          } else if (pTxt) {
+            shiftMasuk = 'Pagi';
+          } else if (sTxt) {
+            shiftMasuk = 'Sore';
+          } else if (mTxt) {
+            shiftMasuk = 'Malam';
+          }
         }
       }
       db.episodes.push({
@@ -698,7 +734,7 @@
                         ? 'background:#e0e7ff;color:#3730a3;border:1px solid #818cf8;'
                         : (sh === 'Sore' ? 'background:#ffedd5;color:#9a3412;border:1px solid #fb923c;' : 'background:#d1fae5;color:#065f46;border:1px solid #34d399;');
                       const shIcon = sh === 'Malam' ? '🌙' : (sh === 'Sore' ? '🌇' : '🆕');
-                      return `<div style="display:inline-block;margin-top:5px;margin-right:4px;padding:2px 8px;border-radius:999px;${stStyle}font-weight:800;font-size:0.72rem;">${shIcon} Pasien Baru${sh ? ' • Shift ' + esc(sh) : ' Hari Ini'}</div>`;
+                      return `<button type="button" onclick="window.KakapRelasional.cycleNewPatientShift('${esc(pt.ID_Episode)}')" title="Klik untuk ubah shift masuk (Pagi / Sore / Malam)" style="display:inline-block;margin-top:5px;margin-right:4px;padding:2px 8px;border-radius:999px;${stStyle}font-weight:800;font-size:0.72rem;cursor:pointer;">${shIcon} Pasien Baru${sh ? ' • Shift ' + esc(sh) : ' Hari Ini'}</button>`;
                     })() : ''}
                     ${pt.Sheet_Status_Tag ? `<div style="display:inline-block;margin-top:5px;margin-right:4px;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;border:1px solid #86efac;font-weight:700;font-size:0.72rem;">🏷️ ${esc(pt.Sheet_Status_Tag)}</div>` : ''}
                     ${pt.pendingCount > 0 ? `<div style="display:inline-block;margin-top:5px;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;font-weight:700;font-size:0.72rem;">⏳ ${pt.pendingCount} Tugas Pending</div>` : ''}
@@ -1280,6 +1316,7 @@
     saveCloudConfig,
     disconnectCloud,
     pullFromCloudSheets,
+    cycleNewPatientShift,
     openAdmitModal, submitAdmit,
     openTransferModal, submitTransfer,
     openDischargeModal, submitDischarge,
