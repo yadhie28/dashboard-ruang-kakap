@@ -43,9 +43,9 @@
       "totalObservations": 1113,
       "observationsIncludedCount": 113,
       "observationsExcludedCount": 1000,
-      "totalUniquePatients": 215,
+      "totalUniquePatients": 216,
       "uniqueIncludedCount": 17,
-      "uniqueExcludedCount": 198,
+      "uniqueExcludedCount": 199,
       "uniqueCoveragePct": 7.9,
       "perCpSummary": {
         "CP-MAMMAE-001": {
@@ -384,7 +384,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 124,
+          "count": 125,
           "patients": [
             {
               "mrNo": "0026****",
@@ -1990,13 +1990,22 @@
               "diagnosis": "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145)"
             },
             {
-              "mrNo": "****",
-              "name": "B*** I*** N*** H***",
+              "mrNo": "0030****",
+              "name": "Ny. J***",
+              "bed": "8.3",
+              "datesSeen": [
+                "2026-12-01"
+              ],
+              "diagnosis": "Susp hepatoma"
+            },
+            {
+              "mrNo": "0025****",
+              "name": "Ny. H***",
               "bed": "8.4",
               "datesSeen": [
                 "2026-12-01"
               ],
-              "diagnosis": "-"
+              "diagnosis": "Kolelitiasis"
             },
             {
               "mrNo": "0030****",
@@ -2008,7 +2017,7 @@
               "diagnosis": "ACD CML"
             }
           ],
-          "pct": 62.6
+          "pct": 62.8
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -2680,8 +2689,7 @@
                 "2026-11-27",
                 "2026-11-28",
                 "2026-11-29",
-                "2026-11-30",
-                "2026-12-01"
+                "2026-11-30"
               ],
               "diagnosis": "syok hipovolumik dd syok sepsis AKI dd CKD hiponatremia ca rectosigmoid"
             },
@@ -2705,7 +2713,7 @@
               "diagnosis": "anemia CKD on HD"
             }
           ],
-          "pct": 27.3
+          "pct": 27.1
         },
         "STROKE_SEQUELE_LAMA": {
           "category": "STROKE_SEQUELE_LAMA",
@@ -2981,7 +2989,7 @@
               "diagnosis": "DM tipe 2"
             }
           ],
-          "pct": 9.6
+          "pct": 9.5
         }
       },
       "dailyBreakdown": [
@@ -9271,10 +9279,9 @@
             "2026-11-27",
             "2026-11-28",
             "2026-11-29",
-            "2026-11-30",
-            "2026-12-01"
+            "2026-11-30"
           ],
-          "daysInWard": 5,
+          "daysInWard": 4,
           "diagnoses": [
             "syok hipovolumik dd syok sepsis AKI dd CKD hiponatremia ca rectosigmoid"
           ],
@@ -9282,7 +9289,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 5,
+          "losLatest": 4,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "syok hipovolumik dd syok sepsis AKI dd CKD hiponatremia ca rectosigmoid",
@@ -9777,18 +9784,18 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
-          "key": "BOOKINGAN IGD NY. HERLINDA",
+          "key": "00308570",
           "mrNo": "-",
-          "name": "B*** I*** N*** H***",
-          "bedLatest": "8.4",
-          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "admissionDate": "2026-12-01",
+          "name": "Ny. J***",
+          "bedLatest": "8.3",
+          "doctor": "dr. Yustar Mulyadi, Sp.PD",
+          "admissionDate": "01/12/2026",
           "datesSeen": [
             "2026-12-01"
           ],
           "daysInWard": 1,
           "diagnoses": [
-            "-"
+            "Susp hepatoma"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -9797,7 +9804,33 @@
           "losLatest": 1,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "-",
+          "diagnosisSpreadsheet": "Susp hepatoma",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00257807",
+          "mrNo": "-",
+          "name": "Ny. H***",
+          "bedLatest": "8.4",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-12-01"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Kolelitiasis"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "Kolelitiasis",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -15963,10 +15996,9 @@
             "2026-11-27",
             "2026-11-28",
             "2026-11-29",
-            "2026-11-30",
-            "2026-12-01"
+            "2026-11-30"
           ],
-          "daysInWard": 5,
+          "daysInWard": 4,
           "diagnoses": [
             "syok hipovolumik dd syok sepsis AKI dd CKD hiponatremia ca rectosigmoid"
           ],
@@ -15974,7 +16006,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 5,
+          "losLatest": 4,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "syok hipovolumik dd syok sepsis AKI dd CKD hiponatremia ca rectosigmoid",
@@ -16419,18 +16451,18 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
-          "key": "BOOKINGAN IGD NY. HERLINDA",
+          "key": "00308570",
           "mrNo": "-",
-          "name": "B*** I*** N*** H***",
-          "bedLatest": "8.4",
-          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "admissionDate": "2026-12-01",
+          "name": "Ny. J***",
+          "bedLatest": "8.3",
+          "doctor": "dr. Yustar Mulyadi, Sp.PD",
+          "admissionDate": "01/12/2026",
           "datesSeen": [
             "2026-12-01"
           ],
           "daysInWard": 1,
           "diagnoses": [
-            "-"
+            "Susp hepatoma"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -16439,7 +16471,33 @@
           "losLatest": 1,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "-",
+          "diagnosisSpreadsheet": "Susp hepatoma",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00257807",
+          "mrNo": "-",
+          "name": "Ny. H***",
+          "bedLatest": "8.4",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-12-01"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Kolelitiasis"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "Kolelitiasis",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -16903,28 +16961,28 @@
         },
         {
           "bed": "8.3",
-          "name": "Ny. R*** S***",
+          "name": "Ny. J***",
           "mrNo": "0030****",
-          "diagnosis": "syok hipovolumik dd syok sepsis AKI dd CKD hiponatremia ca rectosigmoid",
-          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "los": 5,
+          "diagnosis": "Susp hepatoma",
+          "doctor": "dr. Yustar Mulyadi, Sp.PD",
+          "los": 1,
           "gender": "P",
           "age": "",
-          "admissionDate": "27/11/2026",
+          "admissionDate": "01/12/2026",
           "date": "2026-12-01",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "8.4",
-          "name": "B*** I*** N*** H***",
-          "mrNo": "****",
-          "diagnosis": "-",
+          "name": "Ny. H***",
+          "mrNo": "0025****",
+          "diagnosis": "Kolelitiasis",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "los": 1,
           "gender": "P",
           "age": "",
-          "admissionDate": "2026-12-01",
+          "admissionDate": "01/12/2026",
           "date": "2026-12-01",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -23188,10 +23246,9 @@
             "2026-11-27",
             "2026-11-28",
             "2026-11-29",
-            "2026-11-30",
-            "2026-12-01"
+            "2026-11-30"
           ],
-          "daysInWard": 5,
+          "daysInWard": 4,
           "diagnoses": [
             "syok hipovolumik dd syok sepsis AKI dd CKD hiponatremia ca rectosigmoid"
           ],
@@ -23199,7 +23256,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 5,
+          "losLatest": 4,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "syok hipovolumik dd syok sepsis AKI dd CKD hiponatremia ca rectosigmoid",
@@ -23644,18 +23701,18 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
-          "key": "BOOKINGAN IGD NY. HERLINDA",
+          "key": "00308570",
           "mrNo": "-",
-          "name": "B*** I*** N*** H***",
-          "bedLatest": "8.4",
-          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "admissionDate": "2026-12-01",
+          "name": "Ny. J***",
+          "bedLatest": "8.3",
+          "doctor": "dr. Yustar Mulyadi, Sp.PD",
+          "admissionDate": "01/12/2026",
           "datesSeen": [
             "2026-12-01"
           ],
           "daysInWard": 1,
           "diagnoses": [
-            "-"
+            "Susp hepatoma"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -23664,7 +23721,33 @@
           "losLatest": 1,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "-",
+          "diagnosisSpreadsheet": "Susp hepatoma",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00257807",
+          "mrNo": "-",
+          "name": "Ny. H***",
+          "bedLatest": "8.4",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-12-01"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Kolelitiasis"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "Kolelitiasis",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -29304,7 +29387,7 @@
         "Sheet 2026-11-30",
         "Sheet 2026-12-01"
       ],
-      "totalUniqueInpatients": 215,
+      "totalUniqueInpatients": 216,
       "totalObservations": 1113
     },
     "realSummary": {
@@ -31769,7 +31852,7 @@
         "date": "2026-12-01",
         "sheetTab": "Tab 2026-12-01",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 218,
+        "totalInpatients": 219,
         "denominator": 17,
         "nominator": 0,
         "complianceRatePct": null,
