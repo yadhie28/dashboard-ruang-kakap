@@ -40,9 +40,9 @@
         "2026-11-30",
         "2026-12-01"
       ],
-      "totalObservations": 1095,
+      "totalObservations": 1094,
       "observationsIncludedCount": 117,
-      "observationsExcludedCount": 978,
+      "observationsExcludedCount": 977,
       "totalUniquePatients": 207,
       "uniqueIncludedCount": 17,
       "uniqueExcludedCount": 190,
@@ -2617,7 +2617,7 @@
             {
               "mrNo": "0003****",
               "name": "Ny. H*** H***",
-              "bed": "3.4",
+              "bed": "2.3",
               "datesSeen": [
                 "2026-12-01"
               ],
@@ -3100,10 +3100,10 @@
         },
         {
           "date": "2026-12-01",
-          "total": 35,
+          "total": 34,
           "included": 4,
-          "excluded": 31,
-          "coveragePct": 11.4
+          "excluded": 30,
+          "coveragePct": 11.8
         }
       ],
       "uniquePatientsList": [
@@ -9398,7 +9398,7 @@
           "key": "00035412",
           "mrNo": "-",
           "name": "Ny. H*** H***",
-          "bedLatest": "3.4",
+          "bedLatest": "2.3",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "admissionDate": "01/12/2026",
           "datesSeen": [
@@ -15839,7 +15839,7 @@
           "key": "00035412",
           "mrNo": "-",
           "name": "Ny. H*** H***",
-          "bedLatest": "3.4",
+          "bedLatest": "2.3",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "admissionDate": "01/12/2026",
           "datesSeen": [
@@ -15942,10 +15942,10 @@
       ]
     },
     "today": {
-      "totalInpatients": 35,
+      "totalInpatients": 34,
       "denominatorIncluded": 4,
-      "totalExcluded": 31,
-      "wardCoveragePct": 11.4,
+      "totalExcluded": 30,
+      "wardCoveragePct": 11.8,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 4,
@@ -16145,20 +16145,6 @@
           "date": "2026-12-01",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
-        },
-        {
-          "bed": "3.4",
-          "name": "Ny. H*** H***",
-          "mrNo": "0003****",
-          "diagnosis": "anemia CKD on HD",
-          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "los": 1,
-          "gender": "P",
-          "age": "",
-          "admissionDate": "01/12/2026",
-          "date": "2026-12-01",
-          "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
         {
           "bed": "4.1",
@@ -16457,9 +16443,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 1095,
+      "totalRecords": 1094,
       "uniqueIncludedCount": 17,
-      "totalExcludedRecords": 978,
+      "totalExcludedRecords": 977,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 14,
@@ -22784,7 +22770,7 @@
           "key": "00035412",
           "mrNo": "-",
           "name": "Ny. H*** H***",
-          "bedLatest": "3.4",
+          "bedLatest": "2.3",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "admissionDate": "01/12/2026",
           "datesSeen": [
@@ -28494,7 +28480,7 @@
         "Sheet 2026-12-01"
       ],
       "totalUniqueInpatients": 207,
-      "totalObservations": 1095
+      "totalObservations": 1094
     },
     "realSummary": {
       "denominator": 17,
