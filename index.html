@@ -143,6 +143,10 @@
           <span>Tugas &amp; PR Pasien</span>
           <span class="lb-tab-badge" id="navTasksBadge" style="display:none;">0</span>
         </button>
+        <button class="tab-btn" data-tab="tabRelasional" id="btnTabRelasional">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Pencatatan Relasional</span>
+        </button>
       </div>
 
       <!-- Quick Filter Chips (Shown when Bed Map or Directory is active) -->
@@ -2084,6 +2088,11 @@
       <div id="prTasksTabRoot"></div>
     </section>
 
+    <!-- TAB 11: PENCATATAN RELASIONAL & ANALITIK UNIT -->
+    <section id="tabRelasional" class="tab-content">
+      <div id="relasionalTabRoot"></div>
+    </section>
+
     <!-- FOOTER SUMBER DATA RESMI (OTOMATIS DARI DATA NYATA) -->
     <footer id="globalDataSourceFooter" style="margin:24px 0 12px 0;padding:10px 14px;border-radius:8px;border:1px solid var(--border-color);background:var(--bg-surface);font-size:0.8rem;color:var(--text-muted);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
       <span id="globalDataSourceText">Sumber: Google Sheets Laporan_Kakap Nov_2026 &bull; Memuat data...</span>
@@ -2837,8 +2846,9 @@
   <script src="sdki_siki_slki_data.js?v=20261130-asli1"></script>
   <script src="elogbook_kakap.js?v=20261130-asli1"></script>
   <script src="cppt_generator.js?v=20261130-asli1"></script>
-  <script src="portal_auth.js?v=20261201-pr8"></script>
-  <script src="tugas_pasien.js?v=20261201-pr8"></script>
-  <script src="app.js?v=20261201-pr8"></script>
+  <script src="portal_auth.js?v=20261201-pr9"></script>
+  <script src="tugas_pasien.js?v=20261201-pr9"></script>
+  <script src="relasional_kakap.js?v=20261201-pr9"></script>
+  <script src="app.js?v=20261201-pr9"></script>
 </body>
 </html>

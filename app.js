@@ -682,6 +682,9 @@ function setupEventListeners() {
       if (targetId === 'tabTugasPasien' && window.KakapTasks) {
         window.KakapTasks.renderMainTasksTab();
       }
+      if (targetId === 'tabRelasional' && window.KakapRelasional) {
+        window.KakapRelasional.renderMainTab();
+      }
       if (targetId === 'tabHandover' && window.KakapTasks) {
         window.KakapTasks.renderHandoverPanel();
       }
