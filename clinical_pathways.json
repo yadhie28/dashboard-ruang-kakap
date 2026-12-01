@@ -40,13 +40,13 @@
         "2026-11-30",
         "2026-12-01"
       ],
-      "totalObservations": 1095,
+      "totalObservations": 1096,
       "observationsIncludedCount": 117,
-      "observationsExcludedCount": 978,
-      "totalUniquePatients": 208,
+      "observationsExcludedCount": 979,
+      "totalUniquePatients": 209,
       "uniqueIncludedCount": 17,
-      "uniqueExcludedCount": 191,
-      "uniqueCoveragePct": 8.2,
+      "uniqueExcludedCount": 192,
+      "uniqueCoveragePct": 8.1,
       "perCpSummary": {
         "CP-MAMMAE-001": {
           "templateId": "CP-MAMMAE-001",
@@ -388,7 +388,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 117,
+          "count": 118,
           "patients": [
             {
               "mrNo": "0026****",
@@ -1933,6 +1933,15 @@
               "diagnosis": "Obs. vomitus Vertigo perifer dd/ sentral CHF Efusi pleura sinistra Anemia Hipoalbuminemia"
             },
             {
+              "mrNo": "0030****",
+              "name": "Ny. D*** H*** 0***",
+              "bed": "6.2",
+              "datesSeen": [
+                "2026-12-01"
+              ],
+              "diagnosis": "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145)"
+            },
+            {
               "mrNo": "0024****",
               "name": "Ny. N*** O*** P***",
               "bed": "6.4",
@@ -1942,7 +1951,7 @@
               "diagnosis": "Paralisis Periodik ec Hipokalemia Berat"
             }
           ],
-          "pct": 61.3
+          "pct": 61.5
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -2642,7 +2651,7 @@
               "diagnosis": "Anemia in CKD CKD on HD senin/ kamis"
             }
           ],
-          "pct": 28.8
+          "pct": 28.6
         },
         "STROKE_SEQUELE_LAMA": {
           "category": "STROKE_SEQUELE_LAMA",
@@ -3109,10 +3118,10 @@
         },
         {
           "date": "2026-12-01",
-          "total": 35,
+          "total": 36,
           "included": 4,
-          "excluded": 31,
-          "coveragePct": 11.4
+          "excluded": 32,
+          "coveragePct": 11.1
         }
       ],
       "uniquePatientsList": [
@@ -9484,6 +9493,32 @@
           "exclusionCategoryColor": "#ef4444"
         },
         {
+          "key": "00301326",
+          "mrNo": "-",
+          "name": "Ny. D*** H*** 0***",
+          "bedLatest": "6.2",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-12-01"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145)"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "30 th",
+          "diagnosisSpreadsheet": "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145)",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "00242639",
           "mrNo": "-",
           "name": "Ny. N*** O*** P***",
@@ -15953,6 +15988,32 @@
           "exclusionCategoryColor": "#ef4444"
         },
         {
+          "key": "00301326",
+          "mrNo": "-",
+          "name": "Ny. D*** H*** 0***",
+          "bedLatest": "6.2",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-12-01"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145)"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "30 th",
+          "diagnosisSpreadsheet": "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145)",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "00242639",
           "mrNo": "-",
           "name": "Ny. N*** O*** P***",
@@ -16007,10 +16068,10 @@
       ]
     },
     "today": {
-      "totalInpatients": 35,
+      "totalInpatients": 36,
       "denominatorIncluded": 4,
-      "totalExcluded": 31,
-      "wardCoveragePct": 11.4,
+      "totalExcluded": 32,
+      "wardCoveragePct": 11.1,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 4,
@@ -16338,6 +16399,20 @@
           "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
         {
+          "bed": "6.2",
+          "name": "Ny. D*** H*** 0***",
+          "mrNo": "0030****",
+          "diagnosis": "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145)",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "los": 1,
+          "gender": "P",
+          "age": "30 th",
+          "admissionDate": "01/12/2026",
+          "date": "2026-12-01",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
           "bed": "6.4",
           "name": "Ny. N*** O*** P***",
           "mrNo": "0024****",
@@ -16522,9 +16597,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 1095,
+      "totalRecords": 1096,
       "uniqueIncludedCount": 17,
-      "totalExcludedRecords": 978,
+      "totalExcludedRecords": 979,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 14,
@@ -22926,6 +23001,32 @@
           "exclusionCategoryColor": "#ef4444"
         },
         {
+          "key": "00301326",
+          "mrNo": "-",
+          "name": "Ny. D*** H*** 0***",
+          "bedLatest": "6.2",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "01/12/2026",
+          "datesSeen": [
+            "2026-12-01"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145)"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "30 th",
+          "diagnosisSpreadsheet": "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145)",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "00242639",
           "mrNo": "-",
           "name": "Ny. N*** O*** P***",
@@ -28586,8 +28687,8 @@
         "Sheet 2026-11-30",
         "Sheet 2026-12-01"
       ],
-      "totalUniqueInpatients": 208,
-      "totalObservations": 1095
+      "totalUniqueInpatients": 209,
+      "totalObservations": 1096
     },
     "realSummary": {
       "denominator": 17,
@@ -31051,7 +31152,7 @@
         "date": "2026-12-01",
         "sheetTab": "Tab 2026-12-01",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 211,
+        "totalInpatients": 212,
         "denominator": 17,
         "nominator": 0,
         "complianceRatePct": null,
