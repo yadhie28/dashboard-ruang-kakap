@@ -574,25 +574,55 @@
         `).join('')}
       </div>
 
-      <!-- Strip Ringkasan Pasien Baru Shift Terakhir -->
+      <!-- Strip Ringkasan Mutasi Shift Terakhir (Baru, Pulang, Pindah, Meninggal) -->
       ${(() => {
         const curSh = currentShiftWib();
         const lastShift = curSh === 'Sore' ? 'Pagi' : (curSh === 'Malam' ? 'Sore' : 'Malam');
-        const newTodayList = st.activeEpisodes.filter(e => e.Is_Pasien_Baru_Hari_Ini || isSameDateStr(e.Tgl_Jam_Masuk, todayWibStr()));
+        const lastShKey = lastShift.toLowerCase();
+        const todayStr = todayWibStr();
+
+        const newTodayList = st.activeEpisodes.filter(e => e.Is_Pasien_Baru_Hari_Ini || isSameDateStr(e.Tgl_Jam_Masuk, todayStr));
         const lastShiftNew = newTodayList.filter(e => e.Shift_Masuk === lastShift);
         const pagiNew = newTodayList.filter(e => e.Shift_Masuk === 'Pagi');
         const soreNew = newTodayList.filter(e => e.Shift_Masuk === 'Sore');
         const malamNew = newTodayList.filter(e => e.Shift_Masuk === 'Malam');
-        const bedList = lastShiftNew.map(e => 'Bed ' + e.Bed_Saat_Ini).join(', ');
+
+        const outToday = st.allEpisodes.filter(e => e.Status_Rawat !== 'Dirawat' && e.Status_Rawat !== 'Antrian/Titipan' && isSameDateStr(e.Tgl_Jam_Keluar, todayStr));
+        const pulangList = outToday.filter(e => e.Status_Rawat === 'Pulang BLPL' || e.Status_Rawat === 'Pulang APS');
+        const pindahList = outToday.filter(e => e.Status_Rawat === 'Pindah Ruangan');
+        const meninggalList = outToday.filter(e => e.Status_Rawat === 'Meninggal');
+
+        // Gunakan angka sensus resmi shift terakhir dari spreadsheet bila tersedia, dengan fallback ke episode keluar
+        const sens = (window.state && window.state.data && window.state.data.today && window.state.data.today.sensus) ? window.state.data.today.sensus : null;
+        const cntBaru = lastShiftNew.length;
+        const cntPulang = (sens && sens.pulang && typeof sens.pulang[lastShKey] === 'number' && sens.pulang[lastShKey] > 0) ? sens.pulang[lastShKey] : pulangList.length;
+        const cntPindah = (sens && sens.pindah && typeof sens.pindah[lastShKey] === 'number' && sens.pindah[lastShKey] > 0) ? sens.pindah[lastShKey] : pindahList.length;
+        const cntMeninggal = (sens && sens.meninggal && typeof sens.meninggal[lastShKey] === 'number' && sens.meninggal[lastShKey] > 0) ? sens.meninggal[lastShKey] : meninggalList.length;
+
+        const fmtBeds = (arr) => arr.length ? ` (${arr.map(e => 'Bed ' + e.Bed_Saat_Ini).join(', ')})` : '';
         return `
-          <div style="margin-bottom:14px;padding:9px 14px;border-radius:10px;background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:0.84rem;">
-            <div>
-              🆕 <strong>Pasien Baru Shift Terakhir (Shift ${esc(lastShift)}): ${lastShiftNew.length} pasien</strong>${bedList ? ` <span style="font-weight:600;color:#047857;">(${esc(bedList)})</span>` : ''}
+          <div style="margin-bottom:14px;padding:10px 14px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border-color);display:flex;flex-direction:column;gap:8px;font-size:0.84rem;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <strong style="color:var(--text-primary);">📊 Ringkasan Mutasi Shift Terakhir (Shift ${esc(lastShift)})</strong>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:0.75rem;font-weight:700;">
+                <span style="padding:2px 8px;border-radius:999px;background:#d1fae5;color:#065f46;">Baru Pagi: ${pagiNew.length}</span>
+                <span style="padding:2px 8px;border-radius:999px;background:#ffedd5;color:#9a3412;">Baru Sore: ${soreNew.length}</span>
+                <span style="padding:2px 8px;border-radius:999px;background:#e0e7ff;color:#3730a3;">Baru Malam: ${malamNew.length}</span>
+              </div>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:0.76rem;font-weight:700;">
-              <span style="padding:2px 8px;border-radius:999px;background:#d1fae5;color:#065f46;">Pagi: ${pagiNew.length}</span>
-              <span style="padding:2px 8px;border-radius:999px;background:#ffedd5;color:#9a3412;">Sore: ${soreNew.length}</span>
-              <span style="padding:2px 8px;border-radius:999px;background:#e0e7ff;color:#3730a3;">Malam: ${malamNew.length}</span>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <span style="padding:5px 11px;border-radius:8px;background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;font-weight:700;">
+                🆕 Baru: ${cntBaru} pasien<span style="font-weight:500;">${esc(fmtBeds(lastShiftNew))}</span>
+              </span>
+              <span style="padding:5px 11px;border-radius:8px;background:#eff6ff;border:1px solid #93c5fd;color:#1e40af;font-weight:700;">
+                🏠 Pulang: ${cntPulang} pasien<span style="font-weight:500;">${esc(fmtBeds(pulangList))}</span>
+              </span>
+              <span style="padding:5px 11px;border-radius:8px;background:#fefce8;border:1px solid #fde047;color:#854d0e;font-weight:700;">
+                ⇄ Pindah: ${cntPindah} pasien<span style="font-weight:500;">${esc(fmtBeds(pindahList))}</span>
+              </span>
+              <span style="padding:5px 11px;border-radius:8px;background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;font-weight:700;">
+                🕊️ Meninggal: ${cntMeninggal} pasien<span style="font-weight:500;">${esc(fmtBeds(meninggalList))}</span>
+              </span>
             </div>
           </div>
         `;
