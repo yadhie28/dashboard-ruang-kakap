@@ -249,7 +249,7 @@
     const dates = Object.keys(appData.recentDays).sort();
     if (!dates.length) return;
     const latestDate = dates[dates.length - 1];
-    const latestUpdatedIso = (appData.metadata && appData.metadata.lastUpdatedIso) ? appData.metadata.lastUpdatedIso : latestDate;
+    const latestUpdatedIso = ((appData.metadata && appData.metadata.lastUpdatedIso) ? appData.metadata.lastUpdatedIso : latestDate) + '|v18';
     if (!forceOverwriteEpisodes && db.episodes.length > 0 && db.seededFromUpdatedIso === latestUpdatedIso) return;
 
     const latestDay = appData.recentDays[latestDate];
@@ -278,10 +278,10 @@
       }
 
       const gender = p.gender === 'L' ? 'Laki-laki' : (p.gender === 'P' ? 'Perempuan' : (bedObj && bedObj.Kategori_Gender !== 'Isolasi' ? bedObj.Kategori_Gender : 'Laki-laki'));
-      const statusRawat = !isOut ? 'Dirawat'
-        : (p.dischargeType === 'meninggal' ? 'Meninggal'
-          : (p.dischargeType === 'aps' ? 'Pulang APS'
-            : (p.dischargeType === 'pindah' ? 'Pindah Ruangan' : 'Pulang BLPL')));
+      // Semua pasien yang masih tercatat di baris bed hari ini (!p.isEmpty) TETAP tampil di Visual Bed Map sebagai Dirawat
+      // agar tidak ada pasien nyata yang hilang (misal Bed 2.1 yg baru ACC pulang tapi masih di bed).
+      const sheetStatusNote = isOut ? String(p.status || '') : '';
+      const statusRawat = 'Dirawat';
 
       const epId = `EP-${latestDate.replace(/-/g, '')}-${String(seq++).padStart(3, '0')}`;
       db.episodes.push({
@@ -296,7 +296,8 @@
         Diagnosa_Medis: p.diagnosis || '-',
         Bed_Saat_Ini: bedId,
         Status_Rawat: statusRawat,
-        Tgl_Jam_Keluar: isOut ? ts : '',
+        Sheet_Status_Tag: sheetStatusNote,
+        Tgl_Jam_Keluar: '',
         Catatan_Keluar: '',
         Updated_At: ts
       });
@@ -590,6 +591,7 @@
                     <div style="color:#475569;margin-top:2px;">RM: ${esc(pt.No_RM)} • <strong>${esc(pt.Penjamin)}</strong></div>
                     <div style="color:#334155;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">DPJP: ${esc(pt.DPJP_Utama)}</div>
                     <div style="color:#64748b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Dx: ${esc(pt.Diagnosa_Medis)}</div>
+                    ${pt.Sheet_Status_Tag ? `<div style="display:inline-block;margin-top:5px;margin-right:4px;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;border:1px solid #86efac;font-weight:700;font-size:0.72rem;">🏷️ ${esc(pt.Sheet_Status_Tag)}</div>` : ''}
                     ${pt.pendingCount > 0 ? `<div style="display:inline-block;margin-top:5px;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;font-weight:700;font-size:0.72rem;">⏳ ${pt.pendingCount} Tugas Pending</div>` : ''}
                   </div>
                 ` : `
