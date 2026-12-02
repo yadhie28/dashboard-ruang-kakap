@@ -17,7 +17,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="index.css?v=20261125e">
+  <link rel="stylesheet" href="index.css?v=20261202hallmark">
 </head>
 
 <body>
@@ -89,10 +89,13 @@
           </button>
           <button class="btn-sync-schedule-pill" id="openSyncModalBtn"
             title="Jadwal Tarik Otomatis Tiap Shift: 07:00, 14:00, 20:00 WIB. Klik untuk info detail &amp; riwayat.">
-            <span class="sync-schedule-icon">⏱️</span>
+            <svg class="sync-schedule-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
             <div class="sync-schedule-text-col">
               <span class="sync-schedule-tag">Auto-Sync Shift</span>
-              <span class="sync-schedule-next" id="syncScheduleNextBadge">Memuat jadwal...</span>
+              <span class="sync-schedule-next" id="syncScheduleNextBadge">Memuat jadwal…</span>
             </div>
             <span class="sync-live-dot pulse-emerald" title="Scheduler Aktif"></span>
           </button>
@@ -135,7 +138,12 @@
     <section class="navigation-controls">
       <div class="tab-pills" role="tablist">
         <button class="tab-btn active" data-tab="tabRelasional" id="btnTabRelasional">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+          </svg>
           <span>Pencatatan Relasional</span>
         </button>
         <button class="tab-btn" data-tab="tabBarberJohnson" id="btnTabBarberJohnson">
@@ -2483,7 +2491,8 @@
               <li>Pasang ekstensi <strong>Tampermonkey</strong> gratis dari Chrome Web Store.</li>
               <li>Klik ikon Tampermonkey → <strong>Create a new script</strong> → hapus semua teks bawaan.</li>
               <li>Klik tombol <strong>Salin Skrip Tampermonkey</strong> di bawah, tempelkan ke editor, lalu tekan
-                <code>Ctrl + S</code>.</li>
+                <code>Ctrl + S</code>.
+              </li>
             </ol>
             <button type="button" class="btn btn-primary btn-sm lb-touch-btn" onclick="KakapCPPT.copyTampermonkeyCode()"
               style="margin-bottom:8px;">📋 Salin Skrip Tampermonkey</button>

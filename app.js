@@ -1015,7 +1015,11 @@ function updateKpiMetrics(dayData) {
 
   document.getElementById('kpiBor').textContent = `${bor}%`;
   const borBar = document.getElementById('kpiBorBar');
-  if (borBar) borBar.style.width = `${Math.min(100, bor)}%`;
+  if (borBar) {
+    borBar.style.width = `${Math.min(100, bor)}%`;
+    borBar.classList.remove('bor-optimal', 'bor-warning', 'bor-danger');
+    borBar.classList.add(bor >= 85 ? 'bor-danger' : (bor >= 60 ? 'bor-optimal' : 'bor-warning'));
+  }
 
   const borStatus = document.getElementById('kpiBorStatus');
   if (borStatus) {
@@ -3464,11 +3468,11 @@ function renderBorGaugeChart(hosp, isDark) {
 
   const bor = hosp.overall.bor; // 87.79%
   const width = 320;
-  const height = 185;
+  const height = 220;
   const cx = 160;
-  const cy = 135;
-  const R = 88;
-  const rIn = 70;
+  const cy = 122;
+  const R = 86;
+  const rIn = 68;
 
   // Angles: 0% -> PI, 100% -> 0
   const getAngle = (p) => Math.PI - (Math.min(Math.max(p, 0), 100) / 100) * Math.PI;
@@ -3503,24 +3507,24 @@ function renderBorGaugeChart(hosp, isDark) {
   const s3InStart = s2InEnd;
   const arc3 = `M ${s3OutStart.x.toFixed(1)} ${s3OutStart.y.toFixed(1)} A ${R} ${R} 0 0 1 ${s3OutEnd.x.toFixed(1)} ${s3OutEnd.y.toFixed(1)} L ${s3InEnd.x.toFixed(1)} ${s3InEnd.y.toFixed(1)} A ${rIn} ${rIn} 0 0 0 ${s3InStart.x.toFixed(1)} ${s3InStart.y.toFixed(1)} Z`;
 
-  // Needle for Actual BOR (87.8%)
+  // Needle for Actual BOR
   const aNeedle = getAngle(bor);
-  const needleLen = 80;
+  const needleLen = 76;
   const nx = cx + needleLen * Math.cos(aNeedle);
   const ny = cy - needleLen * Math.sin(aNeedle);
 
   // Bottom Scale Bar (x: 45 to 275)
   const bLeft = 45, bRight = 275, bWidth = bRight - bLeft;
-  const bY = 164;
+  const bY = 196;
   const stdX1 = bLeft + 0.60 * bWidth;
   const stdX2 = bLeft + 0.85 * bWidth;
   const actX = bLeft + (bor / 100) * bWidth;
 
   container.innerHTML = `
-    <svg viewBox="0 0 ${width} ${height}" style="width:100%; max-width:${width}px; height:auto; display:block;">
+    <svg viewBox="0 0 ${width} ${height}" style="width:100%; max-width:${width}px; height:auto; display:block;" aria-label="Grafik BOR Speedometer ${bor}%">
       <defs>
         <filter id="gaugeGlow" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="3" result="blur" />
+          <feGaussianBlur stdDeviation="2.5" result="blur" />
           <feComposite in="SourceGraphic" in2="blur" operator="over" />
         </filter>
       </defs>
@@ -3537,28 +3541,28 @@ function renderBorGaugeChart(hosp, isDark) {
       <text x="${s2OutEnd.x + 3}" y="${s2OutEnd.y - 6}" fill="#f43f5e" font-family="var(--font-mono)" font-size="8.5" font-weight="700">85%</text>
 
       <!-- Target Arc Highlight Bracket -->
-      <text x="${cx}" y="32" fill="#10b981" font-family="var(--font-heading)" font-size="9" font-weight="700" text-anchor="middle">★ ZONA IDEAL DEPKES (60% - 85%)</text>
+      <text x="${cx}" y="22" fill="#10b981" font-family="var(--font-heading)" font-size="9" font-weight="700" text-anchor="middle">Zona Ideal Depkes (60% - 85%)</text>
 
       <!-- Needle Pointer -->
       <line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#0284c7" stroke-width="3" stroke-linecap="round" />
-      <polygon points="${cx - 5},${cy + 2} ${cx + 5},${cy + 2} ${nx.toFixed(1)},${ny.toFixed(1)}" fill="#0284c7" />
-      <circle cx="${cx}" cy="${cy}" r="7" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
-      <circle cx="${cx}" cy="${cy}" r="2.5" fill="#0284c7" />
+      <polygon points="${cx - 4.5},${cy + 2} ${cx + 4.5},${cy + 2} ${nx.toFixed(1)},${ny.toFixed(1)}" fill="#0284c7" />
+      <circle cx="${cx}" cy="${cy}" r="6.5" fill="var(--bg-surface)" stroke="#0284c7" stroke-width="2.5" />
+      <circle cx="${cx}" cy="${cy}" r="2.2" fill="#0284c7" />
 
-      <!-- Center Digital Readout -->
-      <text x="${cx}" y="112" fill="var(--text-primary)" font-family="var(--font-heading)" font-size="22" font-weight="800" text-anchor="middle">${bor}%</text>
-      <text x="${cx}" y="127" fill="${bor > 85 ? '#f43f5e' : (bor < 60 ? '#f59e0b' : '#10b981')}" font-family="var(--font-mono)" font-size="8.5" font-weight="700" text-anchor="middle">${bor > 85 ? `▲ Over-Capacity (+${(bor - 85).toFixed(1)}%)` : (bor < 60 ? `▼ Under-Capacity (-${(60 - bor).toFixed(1)}%)` : '★ Optimal (60% - 85%)')}</text>
+      <!-- Digital Readout positioned cleanly below needle pivot (zero overlap) -->
+      <text x="${cx}" y="156" fill="var(--text-primary)" font-family="var(--font-heading)" font-size="23" font-weight="800" text-anchor="middle">${bor}%</text>
+      <text x="${cx}" y="173" fill="${bor > 85 ? '#f43f5e' : (bor < 60 ? '#f59e0b' : '#10b981')}" font-family="var(--font-mono)" font-size="9" font-weight="700" text-anchor="middle">${bor > 85 ? `▲ Over-Capacity (+${(bor - 85).toFixed(1)}%)` : (bor < 60 ? `▼ Under-Capacity (-${(60 - bor).toFixed(1)}%)` : 'Optimal (60% - 85%)')}</text>
 
       <!-- Mini Benchmark Comparison Bar -->
-      <line x1="${bLeft}" y1="${bY}" x2="${bRight}" y2="${bY}" stroke="${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(148,163,184,0.3)'}" stroke-width="5" stroke-linecap="round" />
+      <line x1="${bLeft}" y1="${bY}" x2="${bRight}" y2="${bY}" stroke="${isDark ? 'rgba(255,255,255,0.12)' : 'rgba(148,163,184,0.3)'}" stroke-width="5" stroke-linecap="round" />
       <!-- Standar Depkes Segment -->
       <line x1="${stdX1.toFixed(1)}" y1="${bY}" x2="${stdX2.toFixed(1)}" y2="${bY}" stroke="#10b981" stroke-width="5" stroke-linecap="round" />
       <!-- Actual Dot -->
-      <circle cx="${actX.toFixed(1)}" cy="${bY}" r="5.5" fill="#f43f5e" stroke="#ffffff" stroke-width="1.8" />
+      <circle cx="${actX.toFixed(1)}" cy="${bY}" r="5.5" fill="${bor > 85 ? '#f43f5e' : (bor < 60 ? '#f59e0b' : '#10b981')}" stroke="var(--bg-surface)" stroke-width="1.8" />
 
-      <text x="${bLeft}" y="${bY + 14}" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="8">0%</text>
-      <text x="${(stdX1 + stdX2) / 2}" y="${bY + 14}" fill="#10b981" font-family="var(--font-mono)" font-size="8" font-weight="700" text-anchor="middle">Std: 60-85%</text>
-      <text x="${bRight}" y="${bY + 14}" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="8" text-anchor="end">100%</text>
+      <text x="${bLeft}" y="${bY + 15}" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="8">0%</text>
+      <text x="${(stdX1 + stdX2) / 2}" y="${bY + 15}" fill="#10b981" font-family="var(--font-mono)" font-size="8" font-weight="700" text-anchor="middle">Std: 60-85%</text>
+      <text x="${bRight}" y="${bY + 15}" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="8" text-anchor="end">100%</text>
     </svg>
   `;
 }
@@ -7196,9 +7200,9 @@ function renderCpMorningAuditSubView() {
             <span style="color:var(--text-main);font-weight:900;">× 100%</span>
           </div>
         </div>
-        <div style="background:#fff;border:1px solid #bbf7d0;border-left:4px solid #10b981;border-radius:8px;padding:10px 14px;font-size:0.78rem;color:#166534;line-height:1.45;max-width:440px;">
-          <div><strong>🟢 Denominator:</strong> Seluruh pasien di spreadsheet dengan diagnosa medis cocok dengan kriteria inklusi resmi CP (per No. RM).</div>
-          <div style="margin-top:4px;"><strong>🟢 Nominator:</strong> Pasien inklusi yang patuh penuh pada <strong>seluruh aspek</strong> pelayanan (LOS, Diagnostik, Terapi, Keperawatan, Gizi, Discharge).</div>
+        <div style="background:var(--pill-emerald-bg);border:1px solid var(--pill-emerald-border);border-left:4px solid var(--accent-emerald);border-radius:8px;padding:10px 14px;font-size:0.78rem;color:var(--pill-emerald-ink);line-height:1.45;max-width:440px;">
+          <div><strong>Denominator:</strong> Seluruh pasien di spreadsheet dengan diagnosa medis cocok dengan kriteria inklusi resmi CP (per No. RM).</div>
+          <div style="margin-top:4px;"><strong>Nominator:</strong> Pasien inklusi yang patuh penuh pada <strong>seluruh aspek</strong> pelayanan (LOS, Diagnostik, Terapi, Keperawatan, Gizi, Discharge).</div>
         </div>
       </div>
     `;
@@ -7208,38 +7212,38 @@ function renderCpMorningAuditSubView() {
   const statsGrid = document.getElementById("cpMorningStatsGrid");
   if (statsGrid) {
     statsGrid.innerHTML = `
-      <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:12px 14px;">
-        <div style="font-size:0.72rem;font-weight:800;color:#0369a1;text-transform:uppercase;">DENOMINATOR KEPATUHAN CP</div>
-        <div style="font-size:1.85rem;font-weight:900;color:#0284c7;margin:2px 0;">${denom} <span style="font-size:0.95rem;font-weight:700;">Pasien</span></div>
-        <div style="font-size:0.74rem;color:#0369a1;font-weight:600;">
+      <div style="background:var(--pill-blue-bg);border:1px solid var(--pill-blue-border);border-radius:10px;padding:12px 14px;">
+        <div style="font-size:0.72rem;font-weight:800;color:var(--pill-blue-ink);text-transform:uppercase;">DENOMINATOR KEPATUHAN CP</div>
+        <div style="font-size:1.85rem;font-weight:900;color:var(--accent-primary);margin:2px 0;">${denom} <span style="font-size:0.95rem;font-weight:700;">Pasien</span></div>
+        <div style="font-size:0.74rem;color:var(--pill-blue-ink);font-weight:600;">
           Pasien Inklusi CP (${metadata.totalUniqueInpatients || 0} Pasien Unik Bangsal)
         </div>
       </div>
 
-      <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:12px 14px;">
-        <div style="font-size:0.72rem;font-weight:800;color:#15803d;text-transform:uppercase;">NOMINATOR KEPATUHAN CP</div>
-        <div style="font-size:1.85rem;font-weight:900;color:#16a34a;margin:2px 0;">${nom} <span style="font-size:0.95rem;font-weight:700;">Pasien</span></div>
-        <div style="font-size:0.74rem;color:#15803d;font-weight:600;">
+      <div style="background:var(--pill-emerald-bg);border:1px solid var(--pill-emerald-border);border-radius:10px;padding:12px 14px;">
+        <div style="font-size:0.72rem;font-weight:800;color:var(--pill-emerald-ink);text-transform:uppercase;">NOMINATOR KEPATUHAN CP</div>
+        <div style="font-size:1.85rem;font-weight:900;color:var(--accent-emerald);margin:2px 0;">${nom} <span style="font-size:0.95rem;font-weight:700;">Pasien</span></div>
+        <div style="font-size:0.74rem;color:var(--pill-emerald-ink);font-weight:600;">
           Patuh Penuh Seluruh Aspek Pelayanan
         </div>
       </div>
 
-      <div style="background:${compPct >= 80 ? '#f0fdf4' : '#fef2f2'};border:1px solid ${compPct >= 80 ? '#86efac' : '#fca5a5'};border-radius:10px;padding:12px 14px;">
+      <div style="background:${compPct >= 80 ? 'var(--pill-emerald-bg)' : 'var(--pill-rose-bg)'};border:1px solid ${compPct >= 80 ? 'var(--pill-emerald-border)' : 'var(--pill-rose-border)'};border-radius:10px;padding:12px 14px;">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div style="font-size:0.72rem;font-weight:800;color:${compPct >= 80 ? '#15803d' : '#991b1b'};text-transform:uppercase;">ANGKA KEPATUHAN CP</div>
+          <div style="font-size:0.72rem;font-weight:800;color:${compPct >= 80 ? 'var(--pill-emerald-ink)' : 'var(--pill-rose-ink)'};text-transform:uppercase;">ANGKA KEPATUHAN CP</div>
           <span class="badge ${compPct >= 80 ? 'badge-success' : 'badge-danger'}" style="font-size:0.68rem;">TARGET ≥ 80%</span>
         </div>
-        <div style="font-size:1.85rem;font-weight:900;color:${compPct >= 80 ? '#15803d' : '#b91c1c'};margin:2px 0;">
+        <div style="font-size:1.85rem;font-weight:900;color:${compPct >= 80 ? 'var(--accent-emerald)' : 'var(--accent-rose)'};margin:2px 0;">
           ${compPct}%
         </div>
-        <div style="font-size:0.74rem;color:${compPct >= 80 ? '#15803d' : '#991b1b'};font-weight:700;">
+        <div style="font-size:0.74rem;color:${compPct >= 80 ? 'var(--pill-emerald-ink)' : 'var(--pill-rose-ink)'};font-weight:700;">
           ${mutuStatus}
         </div>
       </div>
 
       <div style="background:var(--bg-surface);border:1px solid var(--border-color);border-radius:10px;padding:12px 14px;">
         <div style="font-size:0.72rem;font-weight:800;color:var(--text-muted);text-transform:uppercase;">EVALUASI ASPEK PELAYANAN</div>
-        <div style="font-size:1.85rem;font-weight:900;color:var(--text-main);margin:2px 0;">6 / 6 <span style="font-size:0.95rem;font-weight:700;">Aspek</span></div>
+        <div style="font-size:1.85rem;font-weight:900;color:var(--text-primary);margin:2px 0;">6 / 6 <span style="font-size:0.95rem;font-weight:700;">Aspek</span></div>
         <div style="font-size:0.74rem;color:var(--text-muted);font-weight:600;">
           LOS, Lab/Rad, Obat, Asuhan, Gizi, Discharge
         </div>
@@ -7263,20 +7267,20 @@ function renderCpMorningAuditSubView() {
     Object.entries(aspData).forEach(([k, asp]) => {
       const isOk = asp.pct >= 80.0;
       aspectCardsHtml += `
-        <div style="background:#fff;border:1px solid ${isOk ? '#bbf7d0' : '#fecaca'};border-radius:8px;padding:12px;border-top:3px solid ${isOk ? '#10b981' : '#ef4444'};">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
-            <strong style="font-size:0.84rem;color:#0f172a;">${escapeHtml(asp.label)}</strong>
-            <span class="badge ${isOk ? 'badge-success' : 'badge-danger'}" style="font-size:0.7rem;">${asp.pct}% SESUAI</span>
+        <div style="background:var(--bg-surface-elevated);border:1px solid ${isOk ? 'var(--pill-emerald-border)' : 'var(--pill-rose-border)'};border-radius:8px;padding:12px;border-top:3px solid ${isOk ? 'var(--accent-emerald)' : 'var(--accent-rose)'};">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;gap:6px;">
+            <strong style="font-size:0.84rem;color:var(--text-primary);">${escapeHtml(asp.label)}</strong>
+            <span class="badge ${isOk ? 'badge-success' : 'badge-danger'}" style="font-size:0.7rem;flex-shrink:0;">${asp.pct}% SESUAI</span>
           </div>
-          <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:6px;min-height:32px;">
+          <div style="font-size:0.75rem;color:var(--text-secondary);margin-bottom:6px;min-height:32px;">
             ${escapeHtml(asp.standard)}
           </div>
-          <div style="height:6px;border-radius:3px;background:#e2e8f0;overflow:hidden;margin-bottom:6px;">
-            <div style="width:${asp.pct}%;background:${isOk ? '#10b981' : '#ef4444'};height:100%;border-radius:3px;"></div>
+          <div style="height:6px;border-radius:3px;background:var(--border-subtle);overflow:hidden;margin-bottom:6px;">
+            <div style="width:${asp.pct}%;background:${isOk ? 'var(--accent-emerald)' : 'var(--accent-rose)'};height:100%;border-radius:3px;"></div>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.72rem;color:var(--text-muted);">
-            <span>Pemenuhan: <strong>${asp.compliantCount}/${asp.totalCount} Pasien</strong></span>
-            <span style="font-weight:700;color:${isOk ? '#15803d' : '#b91c1c'};">${isOk ? '✓ PATUH' : '✗ DEVIASI'}</span>
+            <span>Pemenuhan: <strong style="color:var(--text-primary);">${asp.compliantCount}/${asp.totalCount} Pasien</strong></span>
+            <span style="font-weight:700;color:${isOk ? 'var(--pill-emerald-ink)' : 'var(--pill-rose-ink)'};">${isOk ? '✓ PATUH' : '✗ DEVIASI'}</span>
           </div>
         </div>
       `;

@@ -1658,20 +1658,18 @@
       const meta = getPrSummaryMeta();
       const cnt = (meta && meta.byBed && meta.byBed[String(pt.bed)]) ? meta.byBed[String(pt.bed)] : 0;
       if (!cnt) return '';
-      return `<div style="margin-top:6px;"><span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:#e0f2fe;color:#075985;border:1px solid #7dd3fc;font-size:0.74rem;font-weight:700;">📋 ${cnt}</span></div>`;
+      return `<div class="tp-bed-badge-wrap"><span class="tp-bed-badge tp-bed-badge--normal">${cnt} Tugas</span></div>`;
     }
 
     const pKey = getPatientIdentityKey(pt);
     const active = getVisibleActiveTasks().filter(t => t.patientKey === pKey || String(t.bed) === String(pt.bed));
     if (!active.length) return '';
     const hasOverdue = active.some(t => t.status === 'Terlambat');
-    const style = hasOverdue
-      ? 'background:#fee2e2;color:#991b1b;border:1px solid #ef4444;'
-      : 'background:#dbeafe;color:#1e40af;border:1px solid #60a5fa;';
+    const cls = hasOverdue ? 'tp-bed-badge--overdue' : 'tp-bed-badge--normal';
     return `
-      <div style="margin-top:6px;">
-        <span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:0.74rem;font-weight:800;${style}">
-          ${hasOverdue ? '⚠️' : '📋'} ${active.length} Tugas${hasOverdue ? ' • TERLAMBAT' : ''}
+      <div class="tp-bed-badge-wrap">
+        <span class="tp-bed-badge ${cls}">
+          ${active.length} Tugas${hasOverdue ? ' • Terlambat' : ''}
         </span>
       </div>
     `;
@@ -1779,10 +1777,10 @@
       </div>
       ${active.length === 0 ? `<p style="margin:0;font-size:0.88rem;color:var(--text-muted);">Belum ada tugas yang terdeteksi dari catatan.</p>` : `
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
-          <div style="padding:10px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;">
-            <div style="font-weight:700;color:#991b1b;margin-bottom:6px;">⚠️ PR Belum Selesai / Terlambat (${overdue.length})</div>
-            ${overdue.length === 0 ? '<div style="font-size:0.84rem;color:#7f1d1d;">Tidak ada tugas terlambat.</div>' : `
-              <ul style="margin:0;padding-left:18px;font-size:0.85rem;">
+          <div style="padding:10px 12px;border-radius:8px;background:var(--pill-rose-bg);border:1px solid var(--pill-rose-border);color:var(--text-primary);">
+            <div style="font-weight:700;color:var(--pill-rose-ink);margin-bottom:6px;">⚠️ PR Belum Selesai / Terlambat (${overdue.length})</div>
+            ${overdue.length === 0 ? '<div style="font-size:0.84rem;color:var(--pill-rose-ink);">Tidak ada tugas terlambat.</div>' : `
+              <ul style="margin:0;padding-left:18px;font-size:0.85rem;color:var(--text-primary);">
                 ${overdue.slice(0, 8).map(t => `<li style="margin-bottom:4px;"><strong>Bed ${escapeHtml(t.bed)} (${escapeHtml(t.patientName)})</strong>: ${escapeHtml(t.summary)} <em>[${escapeHtml(t.type)}]</em></li>`).join('')}
               </ul>
             `}

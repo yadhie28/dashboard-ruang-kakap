@@ -167,19 +167,18 @@
       return;
     }
     slot.innerHTML = `
-      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-        <div style="display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:10px;background:var(--bg-surface);border:1px solid var(--border-color);font-size:0.8rem;line-height:1.2;">
-          <span style="font-size:1rem;">👩‍⚕️</span>
+      <div class="portal-user-wrap">
+        <div class="portal-user-chip">
           <div>
-            <div style="font-weight:700;color:var(--text-primary);">${escapeHtml(currentUser.shortName)}</div>
-            <div style="font-size:0.7rem;color:var(--text-muted);">${escapeHtml(currentUser.role)}</div>
+            <div class="portal-user-name">${escapeHtml(currentUser.shortName)}</div>
+            <div class="portal-user-role">${escapeHtml(currentUser.role)}</div>
           </div>
         </div>
-        <button type="button" class="btn btn-secondary btn-sm" id="btnPortalSettings" onclick="window.KakapPortalAuth.openSettingsModal()" title="Pengaturan Akun &amp; Ganti Password" style="padding:6px 10px;font-size:0.8rem;">
-          ⚙️ Setting
+        <button type="button" class="btn btn-secondary btn-sm" id="btnPortalSettings" onclick="window.KakapPortalAuth.openSettingsModal()" title="Pengaturan Akun &amp; Ganti Password">
+          Setting
         </button>
-        <button type="button" class="btn btn-secondary btn-sm" id="btnPortalLogout" onclick="window.KakapPortalAuth.logout()" title="Keluar dari akun" style="padding:6px 10px;font-size:0.8rem;color:#dc2626;border-color:#fca5a5;">
-          🚪 Keluar
+        <button type="button" class="btn btn-secondary btn-sm portal-btn-logout" id="btnPortalLogout" onclick="window.KakapPortalAuth.logout()" title="Keluar dari akun">
+          Keluar
         </button>
       </div>
     `;

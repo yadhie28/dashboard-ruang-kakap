@@ -1,3 +1,5 @@
+/* Hallmark · v2.0.0 · built: the project · redesign: restyle · scope: app · genre: modern-minimal · theme: clinical-kakap (brand) */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: R, 41 bed cards had nested borders and saturated buttons; flattened to single-layer clinical cards with unified primary blue */
 /* ==========================================================================
    DASHBOARD RUANG RAWAT INAP KAKAP (TIM 1 & TIM 2) - FRESH CLINICAL THEME
    RSUD Dr. Soedarso Pontianak
@@ -8,21 +10,24 @@
   /* Default Bright / Fresh Theme (Light Mode Default) */
   --bg-base: #f8fafc;
   --bg-surface: #ffffff;
+  --bg-card: #ffffff;
   --bg-surface-elevated: #f1f5f9;
-  --bg-surface-card: rgba(255, 255, 255, 0.95);
-  --bg-glass: rgba(255, 255, 255, 0.88);
+  --bg-surface-card: rgba(255, 255, 255, 0.96);
+  --bg-glass: rgba(255, 255, 255, 0.92);
 
   --border-subtle: #e2e8f0;
+  --border-color: #e2e8f0;
   --border-medium: #cbd5e1;
   --border-glow: rgba(2, 132, 199, 0.35);
 
   --text-primary: #0f172a;
   --text-secondary: #334155;
-  --text-muted: #64748b;
+  --text-muted: #52627a;
   --text-inverse: #ffffff;
 
-  /* Fresh Vibrant Accents */
+  /* Unified Clinical Primary & Semantic Tokens */
   --accent-primary: #0284c7;
+  --accent-primary-hover: #0369a1;
   --accent-primary-light: #e0f2fe;
   --accent-primary-glow: rgba(2, 132, 199, 0.2);
   --accent-cyan: #0891b2;
@@ -36,11 +41,46 @@
   --accent-orange: #ea580c;
   --accent-orange-light: #fff7ed;
   --accent-orange-glow: rgba(234, 88, 12, 0.2);
-  --accent-rose: #e11d48;
-  --accent-rose-light: #fff1f2;
-  --accent-rose-glow: rgba(225, 29, 72, 0.2);
+  --accent-rose: #dc2626;
+  --accent-rose-light: #fef2f2;
+  --accent-rose-glow: rgba(220, 38, 38, 0.2);
   --accent-amber: #d97706;
   --accent-amber-light: #fffbeb;
+
+  /* Semantic Pill & Status Tokens (Light) */
+  --pill-emerald-bg: #ecfdf5;
+  --pill-emerald-ink: #065f46;
+  --pill-emerald-border: #a7f3d0;
+  --pill-blue-bg: #eff6ff;
+  --pill-blue-ink: #075985;
+  --pill-blue-border: #bae6fd;
+  --pill-amber-bg: #fffbeb;
+  --pill-amber-ink: #92400e;
+  --pill-amber-border: #fde68a;
+  --pill-rose-bg: #fef2f2;
+  --pill-rose-ink: #991b1b;
+  --pill-rose-border: #fecaca;
+  --pill-orange-bg: #fff7ed;
+  --pill-orange-ink: #9a3412;
+  --pill-orange-border: #fed7aa;
+  --pill-indigo-bg: #eef2ff;
+  --pill-indigo-ink: #3730a3;
+  --pill-indigo-border: #c7d2fe;
+  --pill-pink-bg: #fdf2f8;
+  --pill-pink-ink: #9d174d;
+  --pill-pink-border: #fbcfe8;
+  --pill-purple-bg: #faf5ff;
+  --pill-purple-ink: #6b21a8;
+  --pill-purple-border: #e9d5ff;
+
+  /* Bed Gender Accent Tokens (Light) */
+  --bed-male-accent: #0284c7;
+  --bed-female-accent: #db2777;
+  --bed-iso-accent: #7c3aed;
+  --bed-broken-accent: #64748b;
+  --danger-ink: #b91c1c;
+  --danger-border: #fca5a5;
+  --danger-bg: #fef2f2;
 
   /* Wing Branding */
   --kakapa-primary: #0284c7;
@@ -87,33 +127,73 @@
 
 /* Optional Dark Theme Switcher */
 [data-theme="dark"] {
-  --bg-base: #0b1120;
+  --bg-base: #0b1220;
   --bg-surface: #111c33;
+  --bg-card: #111c33;
   --bg-surface-elevated: #182747;
-  --bg-surface-card: rgba(17, 28, 51, 0.85);
-  --bg-glass: rgba(17, 28, 51, 0.8);
+  --bg-surface-card: rgba(17, 28, 51, 0.92);
+  --bg-glass: rgba(15, 24, 43, 0.9);
 
-  --border-subtle: rgba(255, 255, 255, 0.09);
-  --border-medium: rgba(255, 255, 255, 0.16);
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-color: rgba(148, 163, 184, 0.18);
+  --border-medium: rgba(148, 163, 184, 0.28);
   --border-glow: rgba(56, 189, 248, 0.4);
 
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
   --text-inverse: #0f172a;
 
   --accent-primary: #38bdf8;
-  --accent-primary-light: rgba(56, 189, 248, 0.15);
-  --accent-emerald: #10b981;
-  --accent-emerald-light: rgba(16, 185, 129, 0.15);
+  --accent-primary-hover: #0ea5e9;
+  --accent-primary-light: rgba(56, 189, 248, 0.16);
+  --accent-cyan: #22d3ee;
+  --accent-cyan-light: rgba(34, 211, 238, 0.16);
+  --accent-emerald: #34d399;
+  --accent-emerald-light: rgba(16, 185, 129, 0.16);
   --accent-purple: #c084fc;
-  --accent-purple-light: rgba(192, 132, 252, 0.15);
+  --accent-purple-light: rgba(192, 132, 252, 0.16);
   --accent-orange: #fb923c;
-  --accent-orange-light: rgba(251, 146, 60, 0.15);
-  --accent-rose: #f43f5e;
-  --accent-rose-light: rgba(244, 63, 94, 0.15);
-  --accent-amber: #f59e0b;
-  --accent-amber-light: rgba(245, 158, 11, 0.15);
+  --accent-orange-light: rgba(251, 146, 60, 0.16);
+  --accent-rose: #fb7185;
+  --accent-rose-light: rgba(244, 63, 94, 0.16);
+  --accent-amber: #fbbf24;
+  --accent-amber-light: rgba(245, 158, 11, 0.16);
+
+  /* Semantic Pill & Status Tokens (Dark) */
+  --pill-emerald-bg: rgba(16, 185, 129, 0.16);
+  --pill-emerald-ink: #6ee7b7;
+  --pill-emerald-border: rgba(52, 211, 153, 0.35);
+  --pill-blue-bg: rgba(56, 189, 248, 0.16);
+  --pill-blue-ink: #7dd3fc;
+  --pill-blue-border: rgba(56, 189, 248, 0.35);
+  --pill-amber-bg: rgba(245, 158, 11, 0.18);
+  --pill-amber-ink: #fcd34d;
+  --pill-amber-border: rgba(251, 191, 36, 0.35);
+  --pill-rose-bg: rgba(244, 63, 94, 0.18);
+  --pill-rose-ink: #fda4af;
+  --pill-rose-border: rgba(251, 113, 133, 0.38);
+  --pill-orange-bg: rgba(249, 115, 22, 0.18);
+  --pill-orange-ink: #fdba74;
+  --pill-orange-border: rgba(251, 146, 60, 0.38);
+  --pill-indigo-bg: rgba(129, 140, 248, 0.18);
+  --pill-indigo-ink: #c7d2fe;
+  --pill-indigo-border: rgba(129, 140, 248, 0.38);
+  --pill-pink-bg: rgba(244, 114, 182, 0.16);
+  --pill-pink-ink: #f9a8d4;
+  --pill-pink-border: rgba(244, 114, 182, 0.35);
+  --pill-purple-bg: rgba(192, 132, 252, 0.16);
+  --pill-purple-ink: #d8b4fe;
+  --pill-purple-border: rgba(192, 132, 252, 0.35);
+
+  /* Bed Gender Accent Tokens (Dark) */
+  --bed-male-accent: #38bdf8;
+  --bed-female-accent: #f472b6;
+  --bed-iso-accent: #c084fc;
+  --bed-broken-accent: #94a3b8;
+  --danger-ink: #fda4af;
+  --danger-border: rgba(248, 113, 113, 0.45);
+  --danger-bg: rgba(244, 63, 94, 0.16);
 
   --kakapa-primary: #38bdf8;
   --kakapa-bg: rgba(56, 189, 248, 0.18);
@@ -161,7 +241,7 @@ html, body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Bright Ambient Gradient Overlay */
+/* Calm Clinical Surface Overlay (Single Anchor Hue) */
 body::before {
   content: '';
   position: fixed;
@@ -169,19 +249,15 @@ body::before {
   left: 0;
   right: 0;
   bottom: 0;
-  background: 
-    radial-gradient(at 0% 0%, rgba(224, 242, 254, 0.65) 0, transparent 45%),
-    radial-gradient(at 100% 0%, rgba(236, 253, 245, 0.6) 0, transparent 45%),
-    radial-gradient(at 50% 100%, rgba(240, 249, 255, 0.5) 0, transparent 50%);
+  background: radial-gradient(at 0% 0%, var(--accent-primary-light) 0, transparent 42%);
+  opacity: 0.45;
   pointer-events: none;
   z-index: 0;
 }
 
 [data-theme="dark"] body::before {
-  background: 
-    radial-gradient(circle at 10% 10%, rgba(2, 132, 199, 0.12) 0%, transparent 40%),
-    radial-gradient(circle at 90% 10%, rgba(124, 58, 237, 0.1) 0%, transparent 40%),
-    radial-gradient(circle at 50% 90%, rgba(5, 150, 105, 0.08) 0%, transparent 50%);
+  background: radial-gradient(circle at 12% 0%, var(--accent-primary-light) 0%, transparent 45%);
+  opacity: 0.55;
 }
 
 /* ==========================================================================
@@ -195,8 +271,8 @@ body::before {
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border-subtle);
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-  transition: all var(--transition-normal);
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition-normal), border-color var(--transition-normal);
 }
 
 .nav-container {
@@ -5534,7 +5610,7 @@ body.printing-cp #printContainer * {
 /* Pengaman scroll horizontal & ukuran sentuh HP */
 html, body {
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .table-responsive {
@@ -6355,4 +6431,1017 @@ html, body {
 @media (max-width: 560px) {
   .cppt-vitals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cppt-btn-copy-all { width: 100%; }
+}
+
+
+/* ==========================================================================
+   HALLMARK CLINICAL SYSTEM REDESIGN
+   Unified tokens, dark-mode fidelity, accessibility, flattened bed cards,
+   scroll cues, and responsive mobile header/layout.
+   ========================================================================== */
+
+/* 1. Instant keyboard focus ring & disabled states (Hallmark Floor 26a / 15 / 26b) */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+  transition: none;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled,
+[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* 2. Reduced motion support (Hallmark Floor 27) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 3. Tabular numerals on clinical counts & KPIs */
+.kpi-value,
+.free-bed-count,
+.rel-kpi-val,
+.rel-los-badge,
+.bj-quick-val {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 4. Unified primary clinical blue on active tabs & buttons */
+.tab-btn.active {
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-sm);
+}
+
+.tab-btn.active svg {
+  color: var(--text-inverse);
+}
+
+[data-theme="dark"] .tab-btn.active {
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+}
+
+[data-theme="dark"] .tab-btn.active svg {
+  color: var(--text-inverse);
+}
+
+/* 5. Tab bar horizontal scroll cue (Desktop & Mobile) */
+.navigation-controls {
+  position: relative;
+}
+
+.tab-pills {
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-medium) transparent;
+  mask-image: linear-gradient(to right, var(--text-primary) 0%, var(--text-primary) 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, var(--text-primary) 0%, var(--text-primary) 94%, transparent 100%);
+  padding-right: 2.25rem;
+}
+
+.tab-pills::-webkit-scrollbar {
+  height: 5px;
+}
+
+.tab-pills::-webkit-scrollbar-thumb {
+  background: var(--border-medium);
+  border-radius: var(--radius-full);
+}
+
+/* 6. BOR progress bar status colors */
+.progress-bar-fill.bor-optimal {
+  background: var(--accent-emerald);
+}
+
+.progress-bar-fill.bor-warning {
+  background: var(--accent-amber);
+}
+
+.progress-bar-fill.bor-danger {
+  background: var(--accent-rose);
+}
+
+/* 7. Dark Mode fidelity fixes (date chevrons, Free Bed banner, KPI icons, Portal buttons) */
+.date-navigator .btn-icon {
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.date-navigator .btn-icon:hover {
+  background: var(--accent-primary-light);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+[data-theme="dark"] .free-bed-summary-bar {
+  background: var(--pill-emerald-bg);
+  border-color: var(--pill-emerald-border);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] .free-bed-summary-bar.no-free-beds {
+  background: var(--pill-rose-bg);
+  border-color: var(--pill-rose-border);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] .free-bed-title,
+[data-theme="dark"] .free-bed-count {
+  color: var(--pill-emerald-ink);
+}
+
+[data-theme="dark"] .no-free-beds .free-bed-title,
+[data-theme="dark"] .no-free-beds .free-bed-count {
+  color: var(--pill-rose-ink);
+}
+
+[data-theme="dark"] .free-bed-detail {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .fb-chip.chip-male {
+  background: var(--pill-blue-bg);
+  color: var(--pill-blue-ink);
+}
+
+[data-theme="dark"] .fb-chip.chip-female {
+  background: var(--pill-pink-bg);
+  color: var(--pill-pink-ink);
+}
+
+[data-theme="dark"] .fb-chip.chip-iso {
+  background: var(--pill-amber-bg);
+  color: var(--pill-amber-ink);
+}
+
+[data-theme="dark"] .bg-accent-soft {
+  background: var(--accent-cyan-light);
+  color: var(--accent-cyan);
+}
+
+/* Portal Auth Header Controls (Light & Dark) */
+.portal-user-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.portal-user-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+.portal-user-name {
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.portal-user-role {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.portal-btn-logout {
+  color: var(--danger-ink);
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+}
+
+.portal-btn-logout:hover {
+  background: var(--accent-rose);
+  color: var(--text-inverse);
+  border-color: var(--accent-rose);
+}
+
+/* 8. Tugas Pasien Bed Badge (Light & Dark) */
+.tp-bed-badge-wrap {
+  margin-top: 6px;
+}
+
+.tp-bed-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.tp-bed-badge--overdue {
+  background: var(--pill-rose-bg);
+  color: var(--pill-rose-ink);
+  border: 1px solid var(--pill-rose-border);
+}
+
+.tp-bed-badge--normal {
+  background: var(--pill-blue-bg);
+  color: var(--pill-blue-ink);
+  border: 1px solid var(--pill-blue-border);
+}
+
+/* 9. Pencatatan Relasional — Flattened Clinical Cards & Unified Tokens */
+.rel-header-card {
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rel-header-title {
+  margin: 0 0 4px 0;
+  font-size: 1.15rem;
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.rel-header-meta {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rel-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rel-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 0.74rem;
+}
+
+.rel-status-pill--cloud {
+  background: var(--pill-emerald-bg);
+  color: var(--pill-emerald-ink);
+  border: 1px solid var(--pill-emerald-border);
+}
+
+.rel-status-pill--local {
+  background: var(--pill-amber-bg);
+  color: var(--pill-amber-ink);
+  border: 1px solid var(--pill-amber-border);
+}
+
+.rel-btn-wa {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-emerald);
+  background: var(--accent-emerald);
+  color: var(--text-inverse);
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rel-btn-wa:hover {
+  opacity: 0.92;
+}
+
+/* Sub-navigation */
+.rel-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.rel-subtab {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.rel-subtab:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.rel-subtab.active {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+  font-weight: 700;
+}
+
+/* Shift Mutation Summary Strip */
+.rel-mutation-strip {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 0.84rem;
+}
+
+.rel-mutation-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rel-shift-chips,
+.rel-mut-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.rel-shift-chip {
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.rel-shift-chip--pagi {
+  background: var(--pill-emerald-bg);
+  color: var(--pill-emerald-ink);
+  border: 1px solid var(--pill-emerald-border);
+}
+
+.rel-shift-chip--sore {
+  background: var(--pill-orange-bg);
+  color: var(--pill-orange-ink);
+  border: 1px solid var(--pill-orange-border);
+}
+
+.rel-shift-chip--malam {
+  background: var(--pill-indigo-bg);
+  color: var(--pill-indigo-ink);
+  border: 1px solid var(--pill-indigo-border);
+}
+
+.rel-mut-pill {
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.rel-mut-pill span {
+  font-weight: 500;
+}
+
+.rel-mut-pill--baru {
+  background: var(--pill-emerald-bg);
+  border: 1px solid var(--pill-emerald-border);
+  color: var(--pill-emerald-ink);
+}
+
+.rel-mut-pill--pulang {
+  background: var(--pill-blue-bg);
+  border: 1px solid var(--pill-blue-border);
+  color: var(--pill-blue-ink);
+}
+
+.rel-mut-pill--pindah {
+  background: var(--pill-amber-bg);
+  border: 1px solid var(--pill-amber-border);
+  color: var(--pill-amber-ink);
+}
+
+.rel-mut-pill--meninggal {
+  background: var(--pill-rose-bg);
+  border: 1px solid var(--pill-rose-border);
+  color: var(--pill-rose-ink);
+}
+
+/* Framed KPI Cards (fixes floating KPIs & Dark Mode contrast) */
+.rel-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.rel-kpi-card {
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.rel-kpi-title {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.rel-kpi-val {
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-family: var(--font-heading);
+  margin: 2px 0;
+  line-height: 1.2;
+}
+
+.rel-kpi-val--primary { color: var(--accent-primary); }
+.rel-kpi-val--emerald { color: var(--accent-emerald); }
+.rel-kpi-val--amber   { color: var(--accent-amber); }
+.rel-kpi-val--danger  { color: var(--accent-rose); }
+.rel-kpi-val--purple  { color: var(--accent-purple); }
+
+.rel-kpi-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* Gender Legend Bar (clean colored dots, zero broken emojis) */
+.rel-legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.rel-legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: var(--radius-full);
+}
+
+.rel-legend-pill--male {
+  background: var(--pill-blue-bg);
+  color: var(--pill-blue-ink);
+  border: 1px solid var(--pill-blue-border);
+}
+
+.rel-legend-pill--female {
+  background: var(--pill-pink-bg);
+  color: var(--pill-pink-ink);
+  border: 1px solid var(--pill-pink-border);
+}
+
+.rel-legend-pill--iso {
+  background: var(--pill-purple-bg);
+  color: var(--pill-purple-ink);
+  border: 1px solid var(--pill-purple-border);
+}
+
+.rel-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.rel-swatch--male   { background: var(--bed-male-accent); }
+.rel-swatch--female { background: var(--bed-female-accent); }
+.rel-swatch--iso    { background: var(--bed-iso-accent); }
+
+/* Flattened Single-Layer Bed Card (No card-inside-card, full Light & Dark support) */
+.rel-bed-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--bed-male-accent);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.rel-bed-card:hover {
+  border-color: var(--border-medium);
+  box-shadow: var(--shadow-md);
+}
+
+.rel-bed-card--male   { border-top-color: var(--bed-male-accent); }
+.rel-bed-card--female { border-top-color: var(--bed-female-accent); }
+.rel-bed-card--iso    { border-top-color: var(--bed-iso-accent); }
+.rel-bed-card--broken { border-top-color: var(--bed-broken-accent); opacity: 0.8; }
+
+.rel-bed-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.rel-bed-id {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.rel-bed-room {
+  font-weight: 500;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.rel-bed-gender {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.rel-bed-gender--male   { background: var(--pill-blue-bg); color: var(--pill-blue-ink); }
+.rel-bed-gender--female { background: var(--pill-pink-bg); color: var(--pill-pink-ink); }
+.rel-bed-gender--iso    { background: var(--pill-purple-bg); color: var(--pill-purple-ink); }
+
+.rel-bed-body {
+  font-size: 0.79rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rel-pt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.rel-pt-name {
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rel-los-badge {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.71rem;
+  background: var(--pill-blue-bg);
+  color: var(--pill-blue-ink);
+}
+
+.rel-los-badge--prolonged {
+  background: var(--pill-rose-bg);
+  color: var(--pill-rose-ink);
+}
+
+.rel-pt-meta {
+  color: var(--text-secondary);
+}
+
+.rel-pt-dpjp {
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rel-pt-dx {
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rel-pt-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.rel-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 0.71rem;
+}
+
+.rel-tag--new-pagi  { background: var(--pill-emerald-bg); color: var(--pill-emerald-ink); border: 1px solid var(--pill-emerald-border); cursor: pointer; }
+.rel-tag--new-sore  { background: var(--pill-orange-bg); color: var(--pill-orange-ink); border: 1px solid var(--pill-orange-border); cursor: pointer; }
+.rel-tag--new-malam { background: var(--pill-indigo-bg); color: var(--pill-indigo-ink); border: 1px solid var(--pill-indigo-border); cursor: pointer; }
+.rel-tag--sheet     { background: var(--pill-emerald-bg); color: var(--pill-emerald-ink); border: 1px solid var(--pill-emerald-border); }
+.rel-tag--pending   { background: var(--pill-amber-bg); color: var(--pill-amber-ink); border: 1px solid var(--pill-amber-border); }
+
+.rel-bed-empty {
+  text-align: center;
+  padding: 14px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--pill-emerald-bg);
+  border: 1px dashed var(--pill-emerald-border);
+  color: var(--pill-emerald-ink);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.rel-bed-broken-msg {
+  font-size: 0.79rem;
+  color: var(--text-muted);
+  padding: 12px 4px;
+  font-weight: 600;
+}
+
+/* Refined, calmer Bed Action Buttons */
+.rel-bed-actions {
+  display: flex;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.rel-btn {
+  padding: 6px 9px;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 0.76rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.rel-btn--primary {
+  flex: 1;
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+}
+
+.rel-btn--primary:hover {
+  background: var(--accent-primary-hover);
+}
+
+.rel-btn--transfer {
+  background: var(--pill-amber-bg);
+  color: var(--pill-amber-ink);
+  border-color: var(--pill-amber-border);
+}
+
+.rel-btn--transfer:hover {
+  background: var(--accent-amber);
+  color: var(--text-inverse);
+}
+
+.rel-btn--discharge {
+  background: var(--pill-rose-bg);
+  color: var(--pill-rose-ink);
+  border-color: var(--pill-rose-border);
+}
+
+.rel-btn--discharge:hover {
+  background: var(--accent-rose);
+  color: var(--text-inverse);
+}
+
+.rel-btn--admit {
+  flex: 1;
+  background: var(--accent-emerald);
+  color: var(--text-inverse);
+}
+
+.rel-btn--muted {
+  background: var(--bg-surface-elevated);
+  color: var(--text-secondary);
+  border-color: var(--border-subtle);
+}
+
+.rel-iso-section {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-medium);
+}
+
+.rel-iso-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--pill-purple-ink);
+  margin-bottom: 8px;
+}
+
+/* 10. Responsive Mobile Redesign (Fixes broken 375px header, wrapping buttons & stacking) */
+@media (max-width: 1024px) {
+  .rel-kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .top-nav {
+    position: relative;
+  }
+
+  .nav-container {
+    padding: 0.7rem 0.85rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+
+  .brand-section {
+    width: 100%;
+    gap: 0.6rem;
+  }
+
+  .brand-title {
+    font-size: 1.05rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.72rem;
+    white-space: normal;
+  }
+
+  .date-navigator {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    padding: 0.3rem;
+  }
+
+  .date-picker-box {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .date-dropdown {
+    width: 100%;
+    min-width: 0;
+    font-size: 0.74rem;
+    padding-right: 1.5rem;
+    text-overflow: ellipsis;
+  }
+
+  #todayBtn {
+    flex-shrink: 0;
+    padding: 0.38rem 0.65rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .nav-actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .nav-actions .search-box {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .nav-actions .search-box input {
+    width: 100%;
+  }
+
+  .role-selector-box {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .portal-user-wrap {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .portal-user-chip {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .sync-widget {
+    flex: 1 1 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .btn-sync-action {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 0.45rem 0.75rem;
+  }
+
+  .sync-widget .btn-sync-action span {
+    display: inline;
+  }
+
+  .btn-sync-schedule-pill {
+    flex: 1 1 auto;
+    min-width: 140px;
+    border-radius: var(--radius-sm);
+    padding: 0.35rem 0.6rem;
+    justify-content: space-between;
+  }
+
+  .sync-schedule-text-col {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  .rel-subtabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .rel-subtabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rel-subtab {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 7px 12px;
+    font-size: 0.8rem;
+  }
+
+  .rel-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .rel-kpi-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .rel-header-card {
+    padding: 12px;
+  }
+
+  .rel-header-actions {
+    width: 100%;
+  }
+
+  .rel-header-actions > button {
+    flex: 1 1 calc(50% - 4px);
+    justify-content: center;
+  }
+}
+
+
+/* 11. Secondary Tabs Dark-Mode Polish & Mobile Directory Grid */
+[data-theme="dark"] .tag-amber {
+  background: var(--pill-amber-bg);
+  color: var(--pill-amber-ink);
+  border-color: var(--pill-amber-border);
+}
+
+[data-theme="dark"] .dir-chronology-btn,
+[data-theme="dark"] .btn-outline {
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
+}
+
+[data-theme="dark"] .dir-chronology-btn:hover,
+[data-theme="dark"] .btn-outline:hover {
+  background: var(--accent-primary-light);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+[data-theme="dark"] .cppt-disclaimer {
+  background: var(--pill-amber-bg);
+  border-color: var(--pill-amber-border);
+  color: var(--pill-amber-ink);
+}
+
+[data-theme="dark"] #cpMorningCohortToggle .btn,
+[data-theme="dark"] #btnCpCohortReal {
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
+}
+
+[data-theme="dark"] #cpMorningCohortToggle .btn.active,
+[data-theme="dark"] #btnCpCohortReal.active {
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+  border-color: var(--accent-primary);
+}
+
+[data-theme="dark"] #cpViewMorning .badge-info,
+[data-theme="dark"] #cpViewMorning .badge-primary {
+  background: var(--pill-blue-bg);
+  color: var(--pill-blue-ink);
+  border: 1px solid var(--pill-blue-border);
+}
+
+@media (max-width: 768px) {
+  .directory-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    align-items: stretch;
+  }
+
+  .directory-toolbar .filter-selects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .directory-toolbar .filter-selects select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .directory-toolbar #exportCsvBtn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .directory-toolbar #exportCsvBtn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  #directoryTable td {
+    padding: 0.55rem 0.6rem;
+    font-size: 0.78rem;
+  }
 }

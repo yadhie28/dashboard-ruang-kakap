@@ -404,7 +404,7 @@
               ID_Episode: epId,
               Bed_Saat_Log: bedId,
               Perawat_Jaga: 'Sinkron Otomatis Spreadsheet',
-              Ringkasan_SBAR: latestNote ? latestNote.slice(0, 220) : `Diagnosa: ${p.diagnosis || '-'}`,
+              Ringkasan_SBAR: latestNote ? String(latestNote).trim() : `Diagnosa: ${p.diagnosis || '-'}`,
               Lab_Desc: labT ? labT.summary : '',
               Lab_Status: labT ? 'Pending' : 'Tidak Ada',
               Lab_Done_Info: '',
@@ -499,14 +499,45 @@
             });
           }
         });
+        if (Array.isArray(lg.Extra_Tasks)) {
+          lg.Extra_Tasks.forEach((ex, idx) => {
+            if (ex && ex.status === 'Pending' && ex.desc) {
+              pendingTasks.push({
+                logId: lg.ID_Log, field: `Extra:${idx}`, label: ex.label || 'Instruksi Lain', desc: ex.desc,
+                tanggal: lg.Tanggal, shift: lg.Shift, perawat: lg.Perawat_Jaga
+              });
+            }
+          });
+        }
       });
       const latestLog = epLogs[0] || null;
+      let latestSbarFull = latestLog ? String(latestLog.Ringkasan_SBAR || '') : '';
+      // Jika log hasil sinkron lama sempat terpotong 220 karakter, ambil teks utuh dari spreadsheet
+      if (
+        latestLog &&
+        latestLog.Perawat_Jaga === 'Sinkron Otomatis Spreadsheet' &&
+        latestSbarFull.length <= 220 &&
+        window.state && window.state.data && window.state.data.recentDays
+      ) {
+        const dayObj = window.state.data.recentDays[latestLog.Tanggal];
+        if (dayObj && Array.isArray(dayObj.patients)) {
+          const normV = (v) => String(v || '').trim().toUpperCase();
+          const ptRow = dayObj.patients.find(p =>
+            p && !p.isEmpty && (
+              (ep.No_RM && ep.No_RM !== '-' && normV(p.mr) === normV(ep.No_RM)) ||
+              (ep.Bed_Saat_Ini && normV(p.bed) === normV(ep.Bed_Saat_Ini))
+            )
+          );
+          const fullNote = ptRow && ptRow.notes ? String(ptRow.notes.malam || ptRow.notes.sore || ptRow.notes.pagi || '').trim() : '';
+          if (fullNote.length > latestSbarFull.length) latestSbarFull = fullNote;
+        }
+      }
       const enriched = Object.assign({}, ep, {
         los,
         isProlongedLos: los > 7,
         pendingTasks,
         pendingCount: pendingTasks.length,
-        latestSbar: latestLog ? latestLog.Ringkasan_SBAR : '',
+        latestSbar: latestSbarFull,
         latestLogDate: latestLog ? `${latestLog.Tanggal} (${latestLog.Shift})` : '-'
       });
       if (ep.Bed_Saat_Ini) epByBed[ep.Bed_Saat_Ini] = enriched;
@@ -573,38 +604,37 @@
     const totalPending = st.activeEpisodes.reduce((s, e) => s + e.pendingCount, 0);
 
     const subBtns = [
-      { id: 'bedmap', label: '🛏️ Visual Bed Map (41 Bed)' },
-      { id: 'handover', label: `📋 Timbang Terima 1-Klik (${totalPending} Pending)` },
-      { id: 'analytics', label: '📊 Analitik Mutu & Akuntansi Unit' },
-      { id: 'tables', label: '🗄️ 4 Tabel Relasional & Ekspor' }
+      { id: 'bedmap', label: 'Visual Bed Map (41 Bed)' },
+      { id: 'handover', label: `Timbang Terima 1-Klik (${totalPending} Pending)` },
+      { id: 'analytics', label: 'Analitik Mutu & Akuntansi Unit' },
+      { id: 'tables', label: '4 Tabel Relasional & Ekspor' }
     ];
 
     root.innerHTML = `
       <!-- Header Modul -->
-      <div style="margin-bottom:14px;padding:14px 16px;border-radius:12px;border:1px solid var(--border-color);background:var(--bg-card);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+      <div class="rel-header-card">
         <div>
-          <h2 style="margin:0 0 4px 0;font-size:1.18rem;">🏥 Sistem Pencatatan Relasional &amp; Analitik Keperawatan Ruang Kakap</h2>
-          <div style="font-size:0.82rem;color:var(--text-muted);display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-            <span>Petugas: <strong>${esc(getActiveNurseName())}</strong> • Shift <strong>${esc(currentShiftWib())}</strong></span>
+          <h2 class="rel-header-title">Sistem Pencatatan Relasional &amp; Analitik Keperawatan Ruang Kakap</h2>
+          <div class="rel-header-meta">
+            <span>Petugas: <strong>${esc(getActiveNurseName())}</strong> &bull; Shift <strong>${esc(currentShiftWib())}</strong></span>
             ${getGasUrl()
-              ? `<span style="padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;font-size:0.74rem;">☁️ Terhubung Laporan_Kakap (Dual-Write: 4 Tab + Tab Harian${lastCloudSyncAt ? ' • ' + lastCloudSyncAt : ''})</span>`
-              : `<span style="padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700;font-size:0.74rem;">💾 Mode Lokal PC (Belum tersambung Sheets)</span>`
+              ? `<span class="rel-status-pill rel-status-pill--cloud">Terhubung Laporan_Kakap (Dual-Write: 4 Tab + Tab Harian${lastCloudSyncAt ? ' • ' + lastCloudSyncAt : ''})</span>`
+              : `<span class="rel-status-pill rel-status-pill--local">Mode Lokal PC (Belum tersambung Sheets)</span>`
             }
           </div>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapRelasional.openCloudConfigModal()">☁️ Sambungkan Sheets</button>
-          <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapRelasional.resyncFromSpreadsheet()" title="Tarik data terbaru dari Google Sheets bersama / sensus spreadsheet">🔄 ${getGasUrl() ? 'Tarik Data Bersama' : 'Sinkron dari Sensus'}</button>
-          <button type="button" onclick="window.KakapRelasional.openWaModal()" style="padding:6px 12px;border-radius:8px;border:1px solid #16a34a;background:#16a34a;color:#fff;font-weight:700;font-size:0.82rem;cursor:pointer;">💬 Laporan WA / PDF</button>
-          <button type="button" class="btn btn-sm btn-primary" onclick="window.KakapRelasional.openLockCensusModal()">🔒 Kunci Sensus Shift</button>
+        <div class="rel-header-actions">
+          <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapRelasional.openCloudConfigModal()">Sambungkan Sheets</button>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapRelasional.resyncFromSpreadsheet()" title="Tarik data terbaru dari Google Sheets bersama / sensus spreadsheet">${getGasUrl() ? 'Tarik Data Bersama' : 'Sinkron dari Sensus'}</button>
+          <button type="button" class="rel-btn-wa" onclick="window.KakapRelasional.openWaModal()">Laporan WA / PDF</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="window.KakapRelasional.openLockCensusModal()">Kunci Sensus Shift</button>
         </div>
       </div>
 
       <!-- Sub-Navigasi -->
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <div class="rel-subtabs">
         ${subBtns.map(b => `
-          <button type="button" onclick="window.KakapRelasional.setSubTab('${b.id}')"
-            style="padding:8px 14px;border-radius:9px;font-weight:700;font-size:0.86rem;cursor:pointer;border:1px solid ${subTab === b.id ? '#1d4ed8' : 'var(--border-color)'};background:${subTab === b.id ? '#1d4ed8' : 'var(--bg-card)'};color:${subTab === b.id ? '#fff' : 'var(--text-primary)'};">
+          <button type="button" class="rel-subtab${subTab === b.id ? ' active' : ''}" onclick="window.KakapRelasional.setSubTab('${b.id}')">
             ${b.label}
           </button>
         `).join('')}
@@ -636,27 +666,27 @@
 
         const fmtBeds = (arr) => arr.length ? ` (${arr.map(e => 'Bed ' + e.Bed_Saat_Ini).join(', ')})` : '';
         return `
-          <div style="margin-bottom:14px;padding:10px 14px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border-color);display:flex;flex-direction:column;gap:8px;font-size:0.84rem;">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-              <strong style="color:var(--text-primary);">📊 Ringkasan Mutasi Shift Terakhir (Shift ${esc(lastShift)})</strong>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:0.75rem;font-weight:700;">
-                <span style="padding:2px 8px;border-radius:999px;background:#d1fae5;color:#065f46;">Baru Pagi: ${pagiNew.length}</span>
-                <span style="padding:2px 8px;border-radius:999px;background:#ffedd5;color:#9a3412;">Baru Sore: ${soreNew.length}</span>
-                <span style="padding:2px 8px;border-radius:999px;background:#e0e7ff;color:#3730a3;">Baru Malam: ${malamNew.length}</span>
+          <div class="rel-mutation-strip">
+            <div class="rel-mutation-top">
+              <strong style="color:var(--text-primary);">Ringkasan Mutasi Shift Terakhir (Shift ${esc(lastShift)})</strong>
+              <div class="rel-shift-chips">
+                <span class="rel-shift-chip rel-shift-chip--pagi">Baru Pagi: ${pagiNew.length}</span>
+                <span class="rel-shift-chip rel-shift-chip--sore">Baru Sore: ${soreNew.length}</span>
+                <span class="rel-shift-chip rel-shift-chip--malam">Baru Malam: ${malamNew.length}</span>
               </div>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <span style="padding:5px 11px;border-radius:8px;background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;font-weight:700;">
-                🆕 Baru: ${cntBaru} pasien<span style="font-weight:500;">${esc(fmtBeds(lastShiftNew))}</span>
+            <div class="rel-mut-pills">
+              <span class="rel-mut-pill rel-mut-pill--baru">
+                Baru: ${cntBaru} pasien<span>${esc(fmtBeds(lastShiftNew))}</span>
               </span>
-              <span style="padding:5px 11px;border-radius:8px;background:#eff6ff;border:1px solid #93c5fd;color:#1e40af;font-weight:700;">
-                🏠 Pulang: ${cntPulang} pasien<span style="font-weight:500;">${esc(fmtBeds(pulangList))}</span>
+              <span class="rel-mut-pill rel-mut-pill--pulang">
+                Pulang: ${cntPulang} pasien<span>${esc(fmtBeds(pulangList))}</span>
               </span>
-              <span style="padding:5px 11px;border-radius:8px;background:#fefce8;border:1px solid #fde047;color:#854d0e;font-weight:700;">
-                ⇄ Pindah: ${cntPindah} pasien<span style="font-weight:500;">${esc(fmtBeds(pindahList))}</span>
+              <span class="rel-mut-pill rel-mut-pill--pindah">
+                Pindah: ${cntPindah} pasien<span>${esc(fmtBeds(pindahList))}</span>
               </span>
-              <span style="padding:5px 11px;border-radius:8px;background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;font-weight:700;">
-                🕊️ Meninggal: ${cntMeninggal} pasien<span style="font-weight:500;">${esc(fmtBeds(meninggalList))}</span>
+              <span class="rel-mut-pill rel-mut-pill--meninggal">
+                Meninggal: ${cntMeninggal} pasien<span>${esc(fmtBeds(meninggalList))}</span>
               </span>
             </div>
           </div>
@@ -673,25 +703,38 @@
     else renderTablesView(sub, st);
   }
 
-  function kpiCard(title, val, sub, color) {
-    return `<div style="padding:12px 14px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border-color);"><div style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">${title}</div><div style="font-size:1.5rem;font-weight:800;color:${color};">${val}</div><div style="font-size:0.73rem;color:var(--text-muted);">${sub}</div></div>`;
+  function kpiCard(title, val, sub, tone) {
+    const toneMap = {
+      '#1d4ed8': 'primary',
+      '#15803d': 'emerald',
+      '#d97706': 'amber',
+      '#dc2626': 'danger',
+      '#7c3aed': 'purple',
+      primary: 'primary',
+      emerald: 'emerald',
+      amber: 'amber',
+      danger: 'danger',
+      purple: 'purple'
+    };
+    const cls = toneMap[tone] ? `rel-kpi-val--${toneMap[tone]}` : 'rel-kpi-val--primary';
+    return `<div class="rel-kpi-card"><div class="rel-kpi-title">${title}</div><div class="rel-kpi-val ${cls}">${val}</div><div class="rel-kpi-sub">${sub}</div></div>`;
   }
 
   function renderBedMapView(el, st) {
     const a = st.analytics;
     el.innerHTML = `
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px;">
-        ${kpiCard('Terisi Aktif', `${a.occupiedCount} / ${a.readyBeds}`, 'Bed siap pakai', '#1d4ed8')}
-        ${kpiCard('BOR Siap Pakai', `${a.borReady}%`, `Total 41 bed: ${a.borTotal}%`, a.borReady > 85 ? '#dc2626' : '#15803d')}
-        ${kpiCard('Bed Kosong Siap', a.emptyReadyBeds, `Non-aktif/Rusak: ${a.brokenBeds}`, '#15803d')}
-        ${kpiCard('Tugas Pending', st.activeEpisodes.reduce((s, e) => s + e.pendingCount, 0), 'Terbawa lintas shift', '#d97706')}
-        ${kpiCard('LOS > 7 Hari', a.prolongedPatients.length, 'Peringatan INA-CBGs', '#dc2626')}
+      <div class="rel-kpi-grid">
+        ${kpiCard('Terisi Aktif', `${a.occupiedCount} / ${a.readyBeds}`, 'Bed siap pakai', 'primary')}
+        ${kpiCard('BOR Siap Pakai', `${a.borReady}%`, `Total 41 bed: ${a.borTotal}%`, a.borReady > 85 ? 'danger' : 'emerald')}
+        ${kpiCard('Bed Kosong Siap', a.emptyReadyBeds, `Non-aktif/Rusak: ${a.brokenBeds}`, 'emerald')}
+        ${kpiCard('Tugas Pending', st.activeEpisodes.reduce((s, e) => s + e.pendingCount, 0), 'Terbawa lintas shift', 'amber')}
+        ${kpiCard('LOS > 7 Hari', a.prolongedPatients.length, 'Peringatan INA-CBGs', 'danger')}
       </div>
 
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding:10px 12px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border-color);font-size:0.78rem;font-weight:700;">
-        <span style="padding:3px 10px;border-radius:999px;background:#e0f2fe;color:#0369a1;border:1px solid #7dd3fc;">🔵 Laki-laki (Kakap 1,5,6,7,9)</span>
-        <span style="padding:3px 10px;border-radius:999px;background:#fce7f3;color:#be185d;border:1px solid #f9a8d4;">🩷 Perempuan (Kakap 2,3,4,8,10)</span>
-        <span style="padding:3px 10px;border-radius:999px;background:#f3e8ff;color:#6b21a8;border:1px solid #d8b4fe;">🟣 Isolasi (Bed 41)</span>
+      <div class="rel-legend-bar">
+        <span class="rel-legend-pill rel-legend-pill--male"><span class="rel-swatch rel-swatch--male"></span> Laki-laki (Kakap 1,5,6,7,9)</span>
+        <span class="rel-legend-pill rel-legend-pill--female"><span class="rel-swatch rel-swatch--female"></span> Perempuan (Kakap 2,3,4,8,10)</span>
+        <span class="rel-legend-pill rel-legend-pill--iso"><span class="rel-swatch rel-swatch--iso"></span> Isolasi (Bed 41)</span>
       </div>
 
       <style>
@@ -705,54 +748,53 @@
         const renderCard = (b) => {
           const isBroken = b.Status_Operasional !== 'Aktif';
           const pt = b.patient;
-          let bg = '#f0f9ff', bd = '#7dd3fc';
-          if (isBroken) { bg = '#e2e8f0'; bd = '#94a3b8'; }
-          else if (b.Kategori_Gender === 'Perempuan') { bg = '#fdf2f8'; bd = '#f9a8d4'; }
-          else if (b.Kategori_Gender === 'Isolasi') { bg = '#faf5ff'; bd = '#c084fc'; }
+          let gKey = 'male';
+          if (b.Kategori_Gender === 'Perempuan') gKey = 'female';
+          else if (b.Kategori_Gender === 'Isolasi') gKey = 'iso';
+          const cardMod = isBroken ? 'rel-bed-card--broken' : `rel-bed-card--${gKey}`;
 
           return `
-            <div style="border-radius:12px;border:2px solid ${bd};background:${bg};color:#0f172a;padding:11px;display:flex;flex-direction:column;justify-content:space-between;${isBroken ? 'opacity:0.82;' : ''}">
+            <div class="rel-bed-card ${cardMod}">
               <div>
-                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-                  <strong style="font-size:0.9rem;">Bed ${esc(b.Bed_ID)} <span style="font-weight:500;font-size:0.75rem;color:#475569;">(${esc(b.Kode_Kamar)})</span></strong>
-                  <span style="font-size:0.7rem;font-weight:700;padding:2px 7px;border-radius:999px;background:#fff;border:1px solid #cbd5e1;">${esc(b.Kategori_Gender)}</span>
+                <div class="rel-bed-top">
+                  <strong class="rel-bed-id">Bed ${esc(b.Bed_ID)} <span class="rel-bed-room">(${esc(b.Kode_Kamar)})</span></strong>
+                  <span class="rel-bed-gender rel-bed-gender--${gKey}">${esc(b.Kategori_Gender)}</span>
                 </div>
                 ${isBroken ? `
-                  <div style="font-size:0.78rem;color:#475569;padding:12px 4px;font-weight:600;">🔧 ${esc(b.Alasan_NonAktif || 'Rusak-Maintenance')}</div>
+                  <div class="rel-bed-broken-msg">${esc(b.Alasan_NonAktif || 'Rusak-Maintenance')}</div>
                 ` : pt ? `
-                  <div style="background:#ffffff;border-radius:8px;padding:8px 9px;border:1px solid #e2e8f0;font-size:0.78rem;">
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
-                      <strong style="font-size:0.85rem;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(pt.Nama_Pasien)}</strong>
-                      <span style="flex-shrink:0;padding:1px 6px;border-radius:6px;font-weight:800;font-size:0.7rem;background:${pt.isProlongedLos ? '#fee2e2' : '#dbeafe'};color:${pt.isProlongedLos ? '#b91c1c' : '#1d4ed8'};">LOS ${pt.los}h</span>
+                  <div class="rel-bed-body" style="margin-top:8px;">
+                    <div class="rel-pt-row">
+                      <strong class="rel-pt-name" title="${esc(pt.Nama_Pasien)}">${esc(pt.Nama_Pasien)}</strong>
+                      <span class="rel-los-badge${pt.isProlongedLos ? ' rel-los-badge--prolonged' : ''}">LOS ${pt.los}h</span>
                     </div>
-                    <div style="color:#475569;margin-top:2px;">RM: ${esc(pt.No_RM)} • <strong>${esc(pt.Penjamin)}</strong></div>
-                    <div style="color:#334155;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">DPJP: ${esc(pt.DPJP_Utama)}</div>
-                    <div style="color:#64748b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Dx: ${esc(pt.Diagnosa_Medis)}</div>
-                    ${(pt.Is_Pasien_Baru_Hari_Ini || isSameDateStr(pt.Tgl_Jam_Masuk, todayWibStr())) ? (() => {
-                      const sh = pt.Shift_Masuk || '';
-                      const stStyle = sh === 'Malam'
-                        ? 'background:#e0e7ff;color:#3730a3;border:1px solid #818cf8;'
-                        : (sh === 'Sore' ? 'background:#ffedd5;color:#9a3412;border:1px solid #fb923c;' : 'background:#d1fae5;color:#065f46;border:1px solid #34d399;');
-                      const shIcon = sh === 'Malam' ? '🌙' : (sh === 'Sore' ? '🌇' : '🆕');
-                      return `<button type="button" onclick="window.KakapRelasional.cycleNewPatientShift('${esc(pt.ID_Episode)}')" title="Klik untuk ubah shift masuk (Pagi / Sore / Malam)" style="display:inline-block;margin-top:5px;margin-right:4px;padding:2px 8px;border-radius:999px;${stStyle}font-weight:800;font-size:0.72rem;cursor:pointer;">${shIcon} Pasien Baru${sh ? ' • Shift ' + esc(sh) : ' Hari Ini'}</button>`;
-                    })() : ''}
-                    ${pt.Sheet_Status_Tag ? `<div style="display:inline-block;margin-top:5px;margin-right:4px;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;border:1px solid #86efac;font-weight:700;font-size:0.72rem;">🏷️ ${esc(pt.Sheet_Status_Tag)}</div>` : ''}
-                    ${pt.pendingCount > 0 ? `<div style="display:inline-block;margin-top:5px;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;font-weight:700;font-size:0.72rem;">⏳ ${pt.pendingCount} Tugas Pending</div>` : ''}
+                    <div class="rel-pt-meta">RM: ${esc(pt.No_RM)} &bull; <strong>${esc(pt.Penjamin)}</strong></div>
+                    <div class="rel-pt-dpjp" title="${esc(pt.DPJP_Utama)}">DPJP: ${esc(pt.DPJP_Utama)}</div>
+                    <div class="rel-pt-dx" title="${esc(pt.Diagnosa_Medis)}">Dx: ${esc(pt.Diagnosa_Medis)}</div>
+                    <div class="rel-pt-tags">
+                      ${(pt.Is_Pasien_Baru_Hari_Ini || isSameDateStr(pt.Tgl_Jam_Masuk, todayWibStr())) ? (() => {
+                        const sh = pt.Shift_Masuk || '';
+                        const tagMod = sh === 'Malam' ? 'rel-tag--new-malam' : (sh === 'Sore' ? 'rel-tag--new-sore' : 'rel-tag--new-pagi');
+                        return `<button type="button" class="rel-tag ${tagMod}" onclick="window.KakapRelasional.cycleNewPatientShift('${esc(pt.ID_Episode)}')" title="Klik untuk ubah shift masuk (Pagi / Sore / Malam)">Pasien Baru${sh ? ' • Shift ' + esc(sh) : ' Hari Ini'}</button>`;
+                      })() : ''}
+                      ${pt.Sheet_Status_Tag ? `<span class="rel-tag rel-tag--sheet">${esc(pt.Sheet_Status_Tag)}</span>` : ''}
+                      ${pt.pendingCount > 0 ? `<span class="rel-tag rel-tag--pending">${pt.pendingCount} Tugas Pending</span>` : ''}
+                    </div>
                   </div>
                 ` : `
-                  <div style="text-align:center;padding:14px 6px;border-radius:8px;background:rgba(255,255,255,0.65);border:1px dashed #34d399;color:#047857;font-weight:700;font-size:0.8rem;">✅ Bed Kosong Siap Pakai</div>
+                  <div class="rel-bed-empty" style="margin-top:8px;">Bed Kosong Siap Pakai</div>
                 `}
               </div>
-              <div style="display:flex;gap:5px;margin-top:8px;">
+              <div class="rel-bed-actions">
                 ${isBroken ? `
-                  <button type="button" onclick="window.KakapRelasional.toggleBed('${esc(b.Bed_ID)}','Aktif')" style="flex:1;padding:5px;border-radius:7px;border:none;background:#334155;color:#fff;font-weight:700;font-size:0.75rem;cursor:pointer;">Aktifkan Kembali</button>
+                  <button type="button" class="rel-btn rel-btn--muted" style="flex:1;" onclick="window.KakapRelasional.toggleBed('${esc(b.Bed_ID)}','Aktif')">Aktifkan Kembali</button>
                 ` : pt ? `
-                  <button type="button" onclick="window.KakapRelasional.openHandoverModal('${esc(pt.ID_Episode)}','${esc(b.Bed_ID)}')" style="flex:1;padding:5px;border-radius:7px;border:none;background:#1d4ed8;color:#fff;font-weight:700;font-size:0.75rem;cursor:pointer;">📝 SBAR</button>
-                  <button type="button" onclick="window.KakapRelasional.openTransferModal('${esc(pt.ID_Episode)}')" style="padding:5px 8px;border-radius:7px;border:none;background:#d97706;color:#fff;font-weight:700;font-size:0.75rem;cursor:pointer;">⇄ Pindah</button>
-                  <button type="button" onclick="window.KakapRelasional.openDischargeModal('${esc(pt.ID_Episode)}')" style="padding:5px 8px;border-radius:7px;border:none;background:#dc2626;color:#fff;font-weight:700;font-size:0.75rem;cursor:pointer;">Pulang</button>
+                  <button type="button" class="rel-btn rel-btn--primary" onclick="window.KakapRelasional.openHandoverModal('${esc(pt.ID_Episode)}','${esc(b.Bed_ID)}')">SBAR</button>
+                  <button type="button" class="rel-btn rel-btn--transfer" onclick="window.KakapRelasional.openTransferModal('${esc(pt.ID_Episode)}')">Pindah</button>
+                  <button type="button" class="rel-btn rel-btn--discharge" onclick="window.KakapRelasional.openDischargeModal('${esc(pt.ID_Episode)}')">Pulang</button>
                 ` : `
-                  <button type="button" onclick="window.KakapRelasional.openAdmitModal('${esc(b.Bed_ID)}','${esc(b.Kategori_Gender)}')" style="flex:1;padding:5px;border-radius:7px;border:none;background:#059669;color:#fff;font-weight:700;font-size:0.75rem;cursor:pointer;">+ Pasien Baru</button>
-                  <button type="button" onclick="window.KakapRelasional.toggleBed('${esc(b.Bed_ID)}','Rusak-Maintenance')" title="Tandai Bed Rusak / Maintenance" style="padding:5px 8px;border-radius:7px;border:none;background:#64748b;color:#fff;font-weight:700;font-size:0.75rem;cursor:pointer;">🔧</button>
+                  <button type="button" class="rel-btn rel-btn--admit" onclick="window.KakapRelasional.openAdmitModal('${esc(b.Bed_ID)}','${esc(b.Kategori_Gender)}')">+ Pasien Baru</button>
+                  <button type="button" class="rel-btn rel-btn--muted" onclick="window.KakapRelasional.toggleBed('${esc(b.Bed_ID)}','Rusak-Maintenance')" title="Tandai Bed Rusak / Maintenance">Non-aktif</button>
                 `}
               </div>
             </div>
@@ -763,8 +805,8 @@
         return `
           <div class="rel-bed-grid-4">${regularBeds.map(renderCard).join('')}</div>
           ${isoBeds.length ? `
-            <div style="margin-top:16px;padding-top:12px;border-top:2px dashed var(--border-color);">
-              <div style="font-size:0.82rem;font-weight:800;color:#6b21a8;margin-bottom:6px;">🟣 Kamar Isolasi Khusus (1 Bed)</div>
+            <div class="rel-iso-section">
+              <div class="rel-iso-heading"><span class="rel-swatch rel-swatch--iso"></span> Kamar Isolasi Khusus (1 Bed)</div>
               <div class="rel-bed-iso-row">${isoBeds.map(renderCard).join('')}</div>
             </div>
           ` : ''}
@@ -778,30 +820,48 @@
       el.innerHTML = `<div style="padding:28px;text-align:center;border-radius:12px;background:var(--bg-card);border:1px solid var(--border-color);color:var(--text-muted);">Belum ada pasien aktif dirawat. Klik <strong>Sinkron dari Sensus</strong> atau tambahkan di Visual Bed Map.</div>`;
       return;
     }
-    el.innerHTML = `<div style="display:flex;flex-direction:column;gap:10px;">
+    el.innerHTML = `<div style="display:flex;flex-direction:column;gap:12px;">
       ${st.activeEpisodes.map(pt => `
-        <div style="padding:14px;border-radius:12px;background:var(--bg-card);border:1px solid var(--border-color);">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border-color);padding-bottom:8px;margin-bottom:8px;">
+        <div style="padding:16px;border-radius:12px;background:var(--bg-card);border:1px solid var(--border-color);box-shadow:var(--shadow-sm);">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border-color);padding-bottom:10px;margin-bottom:10px;">
             <div>
-              <strong style="color:#1d4ed8;">Bed ${esc(pt.Bed_Saat_Ini)}</strong> —
+              <strong style="color:var(--accent-primary);">Bed ${esc(pt.Bed_Saat_Ini)}</strong> —
               <strong>${esc(pt.Nama_Pasien)}</strong>
-              <span style="font-size:0.8rem;color:var(--text-muted);">(RM: ${esc(pt.No_RM)} • ${esc(pt.Penjamin)} • LOS ${pt.los}h)</span>
+              <span style="font-size:0.8rem;color:var(--text-muted);">(RM: ${esc(pt.No_RM)} &bull; ${esc(pt.Penjamin)} &bull; LOS ${pt.los}h)</span>
             </div>
             <button type="button" class="btn btn-sm btn-primary" onclick="window.KakapRelasional.openHandoverModal('${esc(pt.ID_Episode)}','${esc(pt.Bed_Saat_Ini)}')">+ Catat SBAR Shift ${esc(currentShiftWib())}</button>
           </div>
-          <div style="font-size:0.82rem;margin-bottom:6px;"><strong>DPJP:</strong> ${esc(pt.DPJP_Utama)} | <strong>Diagnosa:</strong> ${esc(pt.Diagnosa_Medis)}</div>
-          ${pt.latestSbar ? `<div style="font-size:0.8rem;padding:8px 10px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--border-color);margin-bottom:8px;"><strong>SBAR Terakhir (${esc(pt.latestLogDate)}):</strong> ${esc(pt.latestSbar)}</div>` : ''}
-          <div style="font-size:0.8rem;font-weight:700;color:#b45309;margin-bottom:5px;">Checklist Tugas Pending (${pt.pendingCount}):</div>
-          ${pt.pendingCount === 0 ? `<div style="font-size:0.8rem;color:#15803d;">✅ Tidak ada tugas pending.</div>` : `
-            <div style="display:flex;flex-direction:column;gap:6px;">
-              ${pt.pendingTasks.map(tk => `
-                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;background:#fffbeb;border:1px solid #fcd34d;color:#0f172a;font-size:0.82rem;">
-                  <div><strong>[${esc(tk.label)}]</strong> ${esc(tk.desc)} <span style="color:#64748b;font-size:0.75rem;">(${esc(tk.tanggal)} ${esc(tk.shift)})</span></div>
-                  <button type="button" onclick="window.KakapRelasional.completeTask('${esc(tk.logId)}','${esc(tk.field)}')" style="padding:5px 10px;border-radius:7px;border:none;background:#16a34a;color:#fff;font-weight:700;font-size:0.76rem;cursor:pointer;">✓ Tandai Selesai</button>
-                </div>
-              `).join('')}
+          <div style="font-size:0.83rem;margin-bottom:10px;color:var(--text-secondary);"><strong>DPJP:</strong> ${esc(pt.DPJP_Utama)} | <strong>Diagnosa:</strong> ${esc(pt.Diagnosa_Medis)}</div>
+          ${pt.latestSbar ? `
+            <div style="margin-bottom:12px;border-radius:10px;background:var(--pill-blue-bg);border:1px solid var(--pill-blue-border);overflow:hidden;">
+              <div style="padding:7px 12px;border-bottom:1px solid var(--pill-blue-border);font-size:0.78rem;font-weight:700;color:var(--pill-blue-ink);">
+                SBAR Terakhir &bull; ${esc(pt.latestLogDate)}
+              </div>
+              <div style="padding:12px 14px;background:var(--bg-surface);color:var(--text-primary);font-size:0.85rem;line-height:1.6;white-space:pre-line;word-break:break-word;overflow-wrap:anywhere;">${esc(pt.latestSbar)}</div>
             </div>
-          `}
+          ` : ''}
+          <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border-subtle);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+              <strong style="font-size:0.86rem;color:var(--pill-amber-ink);">Checklist Tugas Pending (${pt.pendingCount})</strong>
+              ${pt.pendingCount > 0 ? `<span style="font-size:0.74rem;color:var(--text-muted);">Baca seluruh instruksi sebelum menandai selesai</span>` : ''}
+            </div>
+            ${pt.pendingCount === 0 ? `<div style="padding:10px 12px;border-radius:8px;background:var(--pill-emerald-bg);border:1px solid var(--pill-emerald-border);font-size:0.82rem;color:var(--pill-emerald-ink);font-weight:600;">Tidak ada tugas pending.</div>` : `
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                ${pt.pendingTasks.map((tk, idx) => `
+                  <div style="border-radius:10px;background:var(--pill-amber-bg);border:1px solid var(--pill-amber-border);border-left:4px solid var(--accent-amber);padding:12px 14px;display:flex;flex-direction:column;gap:8px;">
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                        <span style="padding:2px 9px;border-radius:999px;background:var(--bg-surface);border:1px solid var(--pill-amber-border);color:var(--pill-amber-ink);font-size:0.74rem;font-weight:700;">${idx + 1}. ${esc(tk.label)}</span>
+                        <span style="color:var(--text-secondary);font-size:0.75rem;font-weight:500;">${esc(tk.tanggal)} &bull; Shift ${esc(tk.shift)}${tk.perawat ? ' &bull; ' + esc(tk.perawat) : ''}</span>
+                      </div>
+                      <button type="button" onclick="window.KakapRelasional.completeTask('${esc(tk.logId)}','${esc(tk.field)}')" style="flex-shrink:0;padding:6px 12px;border-radius:7px;border:none;background:var(--accent-emerald);color:var(--text-inverse);font-weight:700;font-size:0.77rem;cursor:pointer;">Tandai Selesai</button>
+                    </div>
+                    <div style="padding:10px 12px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--border-subtle);color:var(--text-primary);font-size:0.88rem;line-height:1.6;white-space:pre-line;word-break:break-word;overflow-wrap:anywhere;">${esc(tk.desc)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
         </div>
       `).join('')}
     </div>`;
@@ -885,7 +945,7 @@
   // =========================================================================
   // 4. MODAL AKSI CEPAT (MUTASI, SBAR, KUNCI SENSUS, WA/PDF)
   // =========================================================================
-  function openModal(title, bodyHtml) {
+  function openModal(title, bodyHtml, maxWidth) {
     let m = document.getElementById('relasionalActionModal');
     if (!m) {
       m = document.createElement('div');
@@ -894,10 +954,11 @@
       m.addEventListener('click', (e) => { if (e.target === m) closeModal(); });
       document.body.appendChild(m);
     }
+    const mw = maxWidth || '520px';
     m.style.display = 'flex';
     m.innerHTML = `
-      <div style="width:100%;max-width:500px;max-height:90vh;overflow-y:auto;background:var(--bg-card,#fff);color:var(--text-primary,#0f172a);border-radius:14px;border:1px solid var(--border-color);padding:20px;box-shadow:0 20px 50px rgba(0,0,0,0.3);">
-        <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border-color);padding-bottom:10px;margin-bottom:12px;">
+      <div style="width:100%;max-width:${mw};max-height:92vh;overflow-y:auto;background:var(--bg-card,#fff);color:var(--text-primary,#0f172a);border-radius:14px;border:1px solid var(--border-color);padding:22px;box-shadow:0 20px 50px rgba(0,0,0,0.3);">
+        <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border-color);padding-bottom:10px;margin-bottom:14px;">
           <h3 style="margin:0;font-size:1.05rem;">${title}</h3>
           <button type="button" onclick="window.KakapRelasional.closeModal()" style="border:none;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--text-muted);">&times;</button>
         </div>
@@ -1044,34 +1105,15 @@
     const ep = db.episodes.find(e => e.ID_Episode === epId);
     const prevLogs = db.logs.filter(l => l.ID_Episode === epId).slice().reverse();
 
-    // Fallback: ambil catatan shift terakhir dari data spreadsheet live bila belum ada di db.logs
-    let fallbackSheetNote = null;
-    if (!prevLogs.length && window.state && window.state.data && window.state.data.recentDays) {
-      const dates = Object.keys(window.state.data.recentDays).sort();
-      const latestDate = dates[dates.length - 1];
-      const latestDay = latestDate ? window.state.data.recentDays[latestDate] : null;
-      const ptRow = (latestDay && Array.isArray(latestDay.patients))
-        ? latestDay.patients.find(p => String(p.bed || '').toUpperCase() === String(bedId || '').toUpperCase() && !p.isEmpty)
-        : null;
-      if (ptRow && ptRow.notes) {
-        const order = [
-          { k: 'malam', label: 'Malam' },
-          { k: 'sore', label: 'Sore' },
-          { k: 'pagi', label: 'Pagi' }
-        ];
-        for (let i = 0; i < order.length; i++) {
-          const txt = String(ptRow.notes[order[i].k] || '').trim();
-          if (txt) {
-            fallbackSheetNote = { tanggal: latestDate, shift: order[i].label, perawat: 'Catatan Spreadsheet', sbar: txt };
-            break;
-          }
-        }
-      }
-    }
+    // Kumpulkan hingga 3 catatan shift sebelumnya (gabungan db.logs + fallback spreadsheet lintas tanggal)
+    const shiftEntries = [];
+    const seenShiftKeys = new Set();
+    const normStr = (v) => String(v || '').trim().toUpperCase();
 
-    let prevNoteBoxHtml = '';
-    if (prevLogs.length > 0) {
-      const latest = prevLogs[0];
+    for (let i = 0; i < prevLogs.length && shiftEntries.length < 3; i++) {
+      const lg = prevLogs[i];
+      const key = `${normStr(lg.Tanggal)}|${normStr(lg.Shift)}`;
+      seenShiftKeys.add(key);
       const pendingItems = [];
       [
         { key: 'Lab', label: 'Cek Lab' },
@@ -1079,53 +1121,134 @@
         { key: 'Advis', label: 'Balasan/Advis DPJP' },
         { key: 'Tindakan', label: 'Tindakan Khusus' }
       ].forEach(it => {
-        if (latest[it.key + '_Status'] === 'Pending' && latest[it.key + '_Desc']) {
-          pendingItems.push(`[${it.label}] ${latest[it.key + '_Desc']}`);
+        if (lg[it.key + '_Status'] === 'Pending' && lg[it.key + '_Desc']) {
+          pendingItems.push(`[${it.label}] ${lg[it.key + '_Desc']}`);
         }
       });
+      if (Array.isArray(lg.Extra_Tasks)) {
+        lg.Extra_Tasks.forEach(ex => {
+          if (ex && ex.status === 'Pending' && ex.desc) {
+            pendingItems.push(`[${ex.label || 'Instruksi Lain'}] ${ex.desc}`);
+          }
+        });
+      }
+      shiftEntries.push({
+        tanggal: lg.Tanggal || '-',
+        shift: lg.Shift || '-',
+        perawat: lg.Perawat_Jaga || '-',
+        sbar: lg.Ringkasan_SBAR || '-',
+        pendingItems
+      });
+    }
+
+    // Lengkapi sampai 3 shift dari data spreadsheet (mundur lintas hari) untuk pasien yang sama
+    if (shiftEntries.length < 3 && window.state && window.state.data && window.state.data.recentDays) {
+      const dates = Object.keys(window.state.data.recentDays).sort().reverse();
+      const epRm = ep ? normStr(ep.No_RM) : '';
+      const epName = ep ? normStr(ep.Nama_Pasien) : '';
+      const targetBed = normStr(bedId);
+      const order = [
+        { k: 'malam', label: 'Malam' },
+        { k: 'sore', label: 'Sore' },
+        { k: 'pagi', label: 'Pagi' }
+      ];
+
+      for (let d = 0; d < dates.length && shiftEntries.length < 3; d++) {
+        const dt = dates[d];
+        const dayObj = window.state.data.recentDays[dt];
+        if (!dayObj || !Array.isArray(dayObj.patients)) continue;
+        const ptRow = dayObj.patients.find(p => {
+          if (!p || p.isEmpty) return false;
+          if (epRm && epRm !== '-' && normStr(p.mr) === epRm) return true;
+          if (epName && normStr(p.name) === epName) return true;
+          return d === 0 && normStr(p.bed) === targetBed;
+        });
+        if (!ptRow || !ptRow.notes) continue;
+        for (let s = 0; s < order.length && shiftEntries.length < 3; s++) {
+          const txt = String(ptRow.notes[order[s].k] || '').trim();
+          if (!txt) continue;
+          const key = `${normStr(dt)}|${normStr(order[s].label)}`;
+          if (seenShiftKeys.has(key)) continue;
+          seenShiftKeys.add(key);
+          shiftEntries.push({
+            tanggal: dt,
+            shift: order[s].label,
+            perawat: 'Catatan Spreadsheet',
+            sbar: txt,
+            pendingItems: []
+          });
+        }
+      }
+    }
+
+    let prevNoteBoxHtml = '';
+    if (shiftEntries.length > 0) {
+      const cardsHtml = shiftEntries.map((item, idx) => `
+        <div style="padding:8px 10px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--border-subtle);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;flex-wrap:wrap;">
+            <strong style="font-size:0.78rem;color:var(--pill-blue-ink);">${idx === 0 ? 'Shift Terakhir' : `Shift -${idx + 1}`} &bull; ${esc(item.tanggal)} (Shift ${esc(item.shift)})</strong>
+            <span style="font-size:0.71rem;color:var(--text-muted);">${esc(item.perawat)}</span>
+          </div>
+          <div style="font-size:0.79rem;color:var(--text-primary);white-space:pre-line;line-height:1.45;">${esc(item.sbar)}</div>
+          ${item.pendingItems && item.pendingItems.length ? `<div style="margin-top:6px;font-size:0.74rem;color:var(--pill-amber-ink);background:var(--pill-amber-bg);padding:4px 8px;border-radius:6px;border:1px solid var(--pill-amber-border);"><strong>Pending:</strong> ${esc(item.pendingItems.join(' • '))}</div>` : ''}
+        </div>
+      `).join('');
 
       prevNoteBoxHtml = `
-        <div style="padding:10px 12px;border-radius:10px;background:#eff6ff;border:1px solid #93c5fd;color:#0f172a;margin-bottom:4px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;flex-wrap:wrap;">
-            <strong style="font-size:0.8rem;color:#1e40af;">📌 Catatan Shift Sebelumnya (${esc(latest.Tanggal)} • Shift ${esc(latest.Shift)})</strong>
-            <span style="font-size:0.72rem;color:#475569;">${esc(latest.Perawat_Jaga || '-')}</span>
+        <div style="padding:10px 12px;border-radius:10px;background:var(--pill-blue-bg);border:1px solid var(--pill-blue-border);color:var(--text-primary);margin-bottom:4px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px;flex-wrap:wrap;">
+            <strong style="font-size:0.82rem;color:var(--pill-blue-ink);">Catatan 3 Shift Sebelumnya</strong>
+            <span style="font-size:0.72rem;color:var(--text-secondary);font-weight:600;">Menampilkan ${shiftEntries.length} shift terakhir</span>
           </div>
-          <div style="font-size:0.8rem;white-space:pre-line;line-height:1.45;background:#ffffff;padding:8px 10px;border-radius:7px;border:1px solid #dbeafe;max-height:130px;overflow-y:auto;">${esc(latest.Ringkasan_SBAR || '-')}</div>
-          ${pendingItems.length ? `<div style="margin-top:6px;font-size:0.75rem;color:#92400e;background:#fffbeb;padding:5px 8px;border-radius:6px;border:1px solid #fde68a;"><strong>⏳ Pending sebelumnya:</strong> ${esc(pendingItems.join(' • '))}</div>` : ''}
-          ${prevLogs.length > 1 ? `
-            <details style="margin-top:6px;font-size:0.75rem;">
-              <summary style="cursor:pointer;color:#1d4ed8;font-weight:600;">Lihat ${Math.min(3, prevLogs.length - 1)} catatan shift lebih lama</summary>
-              <div style="display:flex;flex-direction:column;gap:5px;margin-top:5px;">
-                ${prevLogs.slice(1, 4).map(lg => `<div style="padding:6px 8px;border-radius:6px;background:#fff;border:1px solid #e2e8f0;"><strong>${esc(lg.Tanggal)} (${esc(lg.Shift)}) — ${esc(lg.Perawat_Jaga || '-')}:</strong><div style="white-space:pre-line;margin-top:2px;">${esc(lg.Ringkasan_SBAR || '-')}</div></div>`).join('')}
-              </div>
-            </details>
-          ` : ''}
-        </div>
-      `;
-    } else if (fallbackSheetNote) {
-      prevNoteBoxHtml = `
-        <div style="padding:10px 12px;border-radius:10px;background:#eff6ff;border:1px solid #93c5fd;color:#0f172a;margin-bottom:4px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;flex-wrap:wrap;">
-            <strong style="font-size:0.8rem;color:#1e40af;">📌 Catatan Shift Sebelumnya (${esc(fallbackSheetNote.tanggal)} • Shift ${esc(fallbackSheetNote.shift)})</strong>
-            <span style="font-size:0.72rem;color:#475569;">${esc(fallbackSheetNote.perawat)}</span>
+          <div style="display:flex;flex-direction:column;gap:7px;max-height:220px;overflow-y:auto;padding-right:2px;">
+            ${cardsHtml}
           </div>
-          <div style="font-size:0.8rem;white-space:pre-line;line-height:1.45;background:#ffffff;padding:8px 10px;border-radius:7px;border:1px solid #dbeafe;max-height:130px;overflow-y:auto;">${esc(fallbackSheetNote.sbar)}</div>
         </div>
       `;
     }
 
-    openModal(`📝 Catat SBAR & Checklist — Bed ${esc(bedId)}${ep ? ' (' + esc(ep.Nama_Pasien) + ')' : ''}`, `
-      <form onsubmit="window.KakapRelasional.submitHandover(event,'${esc(epId)}','${esc(bedId)}')" style="display:flex;flex-direction:column;gap:9px;font-size:0.84rem;">
+    openModal(`Catat SBAR & Checklist — Bed ${esc(bedId)}${ep ? ' (' + esc(ep.Nama_Pasien) + ')' : ''}`, `
+      <form onsubmit="window.KakapRelasional.submitHandover(event,'${esc(epId)}','${esc(bedId)}')" style="display:flex;flex-direction:column;gap:12px;font-size:0.85rem;">
         ${prevNoteBoxHtml}
-        <div><label style="font-weight:700;">Ringkasan SBAR (Kondisi Objektif / Keluhan)</label><textarea id="relSbar" rows="3" required style="width:100%;box-sizing:border-box;padding:8px;border-radius:8px;border:1px solid var(--border-color);margin-top:3px;"></textarea></div>
-        <div style="font-weight:700;color:#b45309;">Checklist Tugas Pending Baru (kosongkan jika tidak ada):</div>
-        <input id="relLab" placeholder="Cek Lab (mis: Cek DR & Elektrolit besok pagi)" style="padding:8px;border-radius:8px;border:1px solid var(--border-color);">
-        <input id="relKonsul" placeholder="Konsul / Lapor DPJP (mis: Konsul Jantung)" style="padding:8px;border-radius:8px;border:1px solid var(--border-color);">
-        <input id="relAdvis" placeholder="Balasan / Advis DPJP (mis: Tunggu acc pulang)" style="padding:8px;border-radius:8px;border:1px solid var(--border-color);">
-        <input id="relTind" placeholder="Tindakan Khusus (mis: Transfusi PRC 2 kolf / HD)" style="padding:8px;border-radius:8px;border:1px solid var(--border-color);">
-        <button type="submit" class="btn btn-primary" style="padding:10px;font-weight:700;">💾 Simpan SBAR Shift ${esc(currentShiftWib())}</button>
+        <div>
+          <label for="relSbar" style="display:block;font-weight:700;margin-bottom:6px;color:var(--text-primary);">Ringkasan SBAR (Kondisi Objektif / Keluhan)</label>
+          <textarea id="relSbar" rows="7" required placeholder="Tuliskan kondisi objektif, keluhan, TTV, terapi, atau perkembangan pasien secara lengkap…" style="width:100%;min-height:175px;resize:vertical;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid var(--border-medium);background:var(--bg-surface);color:var(--text-primary);font-family:var(--font-body);font-size:0.88rem;line-height:1.6;"></textarea>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px;">
+          <div style="font-weight:700;color:var(--accent-amber);">Checklist Tugas Pending Baru (kosongkan jika tidak ada):</div>
+          <button type="button" class="btn btn-secondary btn-sm" id="relAddChecklistRowBtn" onclick="window.KakapRelasional.addChecklistRow()" style="padding:5px 11px;font-size:0.78rem;font-weight:700;">+ Tambah Baris</button>
+        </div>
+        <input id="relLab" placeholder="Cek Lab (mis: Cek DR & Elektrolit besok pagi)" style="padding:9px 12px;border-radius:8px;border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-primary);">
+        <input id="relKonsul" placeholder="Konsul / Lapor DPJP (mis: Konsul Jantung)" style="padding:9px 12px;border-radius:8px;border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-primary);">
+        <input id="relAdvis" placeholder="Balasan / Advis DPJP (mis: Tunggu acc pulang)" style="padding:9px 12px;border-radius:8px;border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-primary);">
+        <input id="relTind" placeholder="Tindakan Khusus (mis: Transfusi PRC 2 kolf / HD)" style="padding:9px 12px;border-radius:8px;border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-primary);">
+        <div id="relExtraChecklistRows" style="display:flex;flex-direction:column;gap:7px;"></div>
+        <button type="submit" class="btn btn-primary" style="padding:11px;font-weight:700;margin-top:2px;">Simpan SBAR Shift ${esc(currentShiftWib())}</button>
       </form>
-    `);
+    `, '740px');
+  }
+
+  function addChecklistRow() {
+    const container = document.getElementById('relExtraChecklistRows');
+    if (!container) return;
+    const row = document.createElement('div');
+    row.className = 'rel-extra-task-row';
+    row.style.cssText = 'display:flex;gap:6px;align-items:center;';
+    row.innerHTML = `
+      <select class="rel-extra-task-cat" aria-label="Kategori instruksi" style="padding:8px 6px;border-radius:8px;border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-primary);font-size:0.78rem;flex:0 0 132px;max-width:42%;">
+        <option value="Instruksi Lain">Instruksi Lain</option>
+        <option value="Cek Lab">Cek Lab</option>
+        <option value="Konsul/Lapor DPJP">Konsul/Lapor DPJP</option>
+        <option value="Balasan/Advis DPJP">Balasan/Advis DPJP</option>
+        <option value="Tindakan Khusus">Tindakan Khusus</option>
+        <option value="Obat / Terapi">Obat / Terapi</option>
+      </select>
+      <input type="text" class="rel-extra-task-desc" placeholder="Tulis instruksi / tugas pending tambahan…" style="flex:1;min-width:0;padding:8px;border-radius:8px;border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-primary);">
+      <button type="button" onclick="this.parentElement.remove()" title="Hapus baris" aria-label="Hapus baris" style="flex:0 0 auto;width:32px;height:34px;border-radius:8px;border:1px solid var(--danger-border);background:var(--danger-bg);color:var(--danger-ink);font-weight:700;cursor:pointer;">&times;</button>
+    `;
+    container.appendChild(row);
+    const inp = row.querySelector('.rel-extra-task-desc');
+    if (inp) inp.focus();
   }
 
   function submitHandover(ev, epId, bedId) {
@@ -1134,6 +1257,21 @@
     const konsul = document.getElementById('relKonsul').value.trim();
     const advis = document.getElementById('relAdvis').value.trim();
     const tind = document.getElementById('relTind').value.trim();
+    const extraTasks = [];
+    document.querySelectorAll('#relExtraChecklistRows .rel-extra-task-row').forEach((row, idx) => {
+      const catEl = row.querySelector('.rel-extra-task-cat');
+      const descEl = row.querySelector('.rel-extra-task-desc');
+      const desc = descEl ? descEl.value.trim() : '';
+      if (desc) {
+        extraTasks.push({
+          id: `EX-${Date.now()}-${idx}`,
+          label: catEl ? catEl.value : 'Instruksi Lain',
+          desc,
+          status: 'Pending',
+          doneInfo: ''
+        });
+      }
+    });
     const newLog = {
       ID_Log: 'LOG-' + Date.now(),
       Tanggal: todayWibStr(),
@@ -1146,6 +1284,7 @@
       Konsul_Desc: konsul, Konsul_Status: konsul ? 'Pending' : 'Tidak Ada', Konsul_Done_Info: '',
       Advis_Desc: advis, Advis_Status: advis ? 'Pending' : 'Tidak Ada', Advis_Done_Info: '',
       Tindakan_Desc: tind, Tindakan_Status: tind ? 'Pending' : 'Tidak Ada', Tindakan_Done_Info: '',
+      Extra_Tasks: extraTasks,
       Created_At: nowWibStr()
     };
     db.logs.push(newLog);
@@ -1159,8 +1298,16 @@
   function completeTask(logId, field) {
     const lg = db.logs.find(l => l.ID_Log === logId);
     if (!lg) return;
-    lg[field + '_Status'] = 'Selesai';
-    lg[field + '_Done_Info'] = `${nowWibStr()} WIB oleh ${getActiveNurseName()}`;
+    if (String(field).startsWith('Extra:')) {
+      const idx = parseInt(String(field).split(':')[1], 10);
+      if (Array.isArray(lg.Extra_Tasks) && lg.Extra_Tasks[idx]) {
+        lg.Extra_Tasks[idx].status = 'Selesai';
+        lg.Extra_Tasks[idx].doneInfo = `${nowWibStr()} WIB oleh ${getActiveNurseName()}`;
+      }
+    } else {
+      lg[field + '_Status'] = 'Selesai';
+      lg[field + '_Done_Info'] = `${nowWibStr()} WIB oleh ${getActiveNurseName()}`;
+    }
     saveDb();
     renderMainTab();
     if (typeof showToast === 'function') showToast('Tugas ditandai Selesai!', 'success');
@@ -1320,7 +1467,7 @@
     openAdmitModal, submitAdmit,
     openTransferModal, submitTransfer,
     openDischargeModal, submitDischarge,
-    openHandoverModal, submitHandover,
+    openHandoverModal, addChecklistRow, submitHandover,
     completeTask, toggleBed,
     openLockCensusModal, submitLockCensus,
     openWaModal, closeModal,
