@@ -44,9 +44,9 @@
       "totalObservations": 1155,
       "observationsIncludedCount": 118,
       "observationsExcludedCount": 1037,
-      "totalUniquePatients": 224,
+      "totalUniquePatients": 225,
       "uniqueIncludedCount": 18,
-      "uniqueExcludedCount": 206,
+      "uniqueExcludedCount": 207,
       "uniqueCoveragePct": 8.0,
       "perCpSummary": {
         "CP-MAMMAE-001": {
@@ -2097,22 +2097,22 @@
               "diagnosis": "Asites Permagna ec Cirrosis Hepatis AKI Hipokalemia"
             },
             {
-              "mrNo": "****",
-              "name": "B*** T*** E*** N*** L*** S*** F***",
+              "mrNo": "0030****",
+              "name": "Ny. L*** S*** F***",
               "bed": "10.2",
               "datesSeen": [
                 "2026-12-02"
               ],
-              "diagnosis": "-"
+              "diagnosis": "anemia hematemesis sindrom geriatri"
             }
           ],
-          "pct": 63.6
+          "pct": 63.3
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
           "label": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "color": "#ef4444",
-          "count": 55,
+          "count": 56,
           "patients": [
             {
               "mrNo": "0030****",
@@ -2817,9 +2817,18 @@
                 "2026-12-02"
               ],
               "diagnosis": "anemia CKD on HD"
+            },
+            {
+              "mrNo": "0030****",
+              "name": "Ny. S***",
+              "bed": "2.1",
+              "datesSeen": [
+                "2026-12-02"
+              ],
+              "diagnosis": "CKD on HD Anemia renal Hipertensi grade 2"
             }
           ],
-          "pct": 26.7
+          "pct": 27.1
         },
         "STROKE_SEQUELE_LAMA": {
           "category": "STROKE_SEQUELE_LAMA",
@@ -3010,8 +3019,7 @@
                 "2026-11-28",
                 "2026-11-29",
                 "2026-11-30",
-                "2026-12-01",
-                "2026-12-02"
+                "2026-12-01"
               ],
               "diagnosis": "Gangren lower abdomen DM Type 2 Anemia (Hb 8 ) Obesitas | Gangren lower abdomen post debridemen DM Type 2 Anemia (Hb 8 ) Obesitas Hipoalbumin | Gangren lower abdomen post debridemen DM tipe 2 Anemia (Hb 8 g/dL) Obesitas Hipoalbumin"
             },
@@ -7789,10 +7797,9 @@
             "2026-11-28",
             "2026-11-29",
             "2026-11-30",
-            "2026-12-01",
-            "2026-12-02"
+            "2026-12-01"
           ],
-          "daysInWard": 13,
+          "daysInWard": 12,
           "diagnoses": [
             "Gangren lower abdomen DM Type 2 Anemia (Hb 8 ) Obesitas",
             "Gangren lower abdomen post debridemen DM Type 2 Anemia (Hb 8 ) Obesitas Hipoalbumin",
@@ -7802,7 +7809,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 13,
+          "losLatest": 12,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Gangren lower abdomen DM Type 2 Anemia (Hb 8 ) Obesitas | Gangren lower abdomen post debridemen DM Type 2 Anemia (Hb 8 ) Obesitas Hipoalbumin | Gangren lower abdomen post debridemen DM tipe 2 Anemia (Hb 8 g/dL) Obesitas Hipoalbumin",
@@ -10127,6 +10134,32 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "00300448",
+          "mrNo": "-",
+          "name": "Ny. S***",
+          "bedLatest": "2.1",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "02/12/2026",
+          "datesSeen": [
+            "2026-12-02"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CKD on HD Anemia renal Hipertensi grade 2"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "CKD on HD Anemia renal Hipertensi grade 2",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
+        },
+        {
           "key": "00256264",
           "mrNo": "-",
           "name": "Ny. D*** M***",
@@ -10179,18 +10212,18 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
-          "key": "BOOKINGAN TRANSIT EG NY. LO SIAT FUN",
+          "key": "00309267",
           "mrNo": "-",
-          "name": "B*** T*** E*** N*** L*** S*** F***",
+          "name": "Ny. L*** S*** F***",
           "bedLatest": "10.2",
-          "doctor": "-",
-          "admissionDate": "2026-12-02",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "02/12/2026",
           "datesSeen": [
             "2026-12-02"
           ],
           "daysInWard": 1,
           "diagnoses": [
-            "-"
+            "anemia hematemesis sindrom geriatri"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -10199,7 +10232,7 @@
           "losLatest": 1,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "-",
+          "diagnosisSpreadsheet": "anemia hematemesis sindrom geriatri",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -14842,10 +14875,9 @@
             "2026-11-28",
             "2026-11-29",
             "2026-11-30",
-            "2026-12-01",
-            "2026-12-02"
+            "2026-12-01"
           ],
-          "daysInWard": 13,
+          "daysInWard": 12,
           "diagnoses": [
             "Gangren lower abdomen DM Type 2 Anemia (Hb 8 ) Obesitas",
             "Gangren lower abdomen post debridemen DM Type 2 Anemia (Hb 8 ) Obesitas Hipoalbumin",
@@ -14855,7 +14887,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 13,
+          "losLatest": 12,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Gangren lower abdomen DM Type 2 Anemia (Hb 8 ) Obesitas | Gangren lower abdomen post debridemen DM Type 2 Anemia (Hb 8 ) Obesitas Hipoalbumin | Gangren lower abdomen post debridemen DM tipe 2 Anemia (Hb 8 g/dL) Obesitas Hipoalbumin",
@@ -17068,6 +17100,32 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "00300448",
+          "mrNo": "-",
+          "name": "Ny. S***",
+          "bedLatest": "2.1",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "02/12/2026",
+          "datesSeen": [
+            "2026-12-02"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CKD on HD Anemia renal Hipertensi grade 2"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "CKD on HD Anemia renal Hipertensi grade 2",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
+        },
+        {
           "key": "00256264",
           "mrNo": "-",
           "name": "Ny. D*** M***",
@@ -17120,18 +17178,18 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
-          "key": "BOOKINGAN TRANSIT EG NY. LO SIAT FUN",
+          "key": "00309267",
           "mrNo": "-",
-          "name": "B*** T*** E*** N*** L*** S*** F***",
+          "name": "Ny. L*** S*** F***",
           "bedLatest": "10.2",
-          "doctor": "-",
-          "admissionDate": "2026-12-02",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "02/12/2026",
           "datesSeen": [
             "2026-12-02"
           ],
           "daysInWard": 1,
           "diagnoses": [
-            "-"
+            "anemia hematemesis sindrom geriatri"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -17140,7 +17198,7 @@
           "losLatest": 1,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "-",
+          "diagnosisSpreadsheet": "anemia hematemesis sindrom geriatri",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -17300,17 +17358,17 @@
         },
         {
           "bed": "2.1",
-          "name": "Nn. W*** S***",
+          "name": "Ny. S***",
           "mrNo": "0030****",
-          "diagnosis": "Gangren lower abdomen post debridemen DM tipe 2 Anemia (Hb 8 g/dL) Obesitas Hipoalbumin",
-          "doctor": "dr. Decky Andrea, Sp.PD",
-          "los": 13,
+          "diagnosis": "CKD on HD Anemia renal Hipertensi grade 2",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "los": 1,
           "gender": "P",
           "age": "",
-          "admissionDate": "20/11/2026",
+          "admissionDate": "02/12/2026",
           "date": "2026-12-02",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
         {
           "bed": "2.2",
@@ -17706,14 +17764,14 @@
         },
         {
           "bed": "10.2",
-          "name": "B*** T*** E*** N*** L*** S*** F***",
-          "mrNo": "****",
-          "diagnosis": "-",
-          "doctor": "-",
+          "name": "Ny. L*** S*** F***",
+          "mrNo": "0030****",
+          "diagnosis": "anemia hematemesis sindrom geriatri",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "los": 1,
           "gender": "P",
           "age": "",
-          "admissionDate": "2026-12-02",
+          "admissionDate": "02/12/2026",
           "date": "2026-12-02",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -22359,10 +22417,9 @@
             "2026-11-28",
             "2026-11-29",
             "2026-11-30",
-            "2026-12-01",
-            "2026-12-02"
+            "2026-12-01"
           ],
-          "daysInWard": 13,
+          "daysInWard": 12,
           "diagnoses": [
             "Gangren lower abdomen DM Type 2 Anemia (Hb 8 ) Obesitas",
             "Gangren lower abdomen post debridemen DM Type 2 Anemia (Hb 8 ) Obesitas Hipoalbumin",
@@ -22372,7 +22429,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 13,
+          "losLatest": 12,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Gangren lower abdomen DM Type 2 Anemia (Hb 8 ) Obesitas | Gangren lower abdomen post debridemen DM Type 2 Anemia (Hb 8 ) Obesitas Hipoalbumin | Gangren lower abdomen post debridemen DM tipe 2 Anemia (Hb 8 g/dL) Obesitas Hipoalbumin",
@@ -24585,6 +24642,32 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "00300448",
+          "mrNo": "-",
+          "name": "Ny. S***",
+          "bedLatest": "2.1",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "02/12/2026",
+          "datesSeen": [
+            "2026-12-02"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CKD on HD Anemia renal Hipertensi grade 2"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "CKD on HD Anemia renal Hipertensi grade 2",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
+        },
+        {
           "key": "00256264",
           "mrNo": "-",
           "name": "Ny. D*** M***",
@@ -24637,18 +24720,18 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
-          "key": "BOOKINGAN TRANSIT EG NY. LO SIAT FUN",
+          "key": "00309267",
           "mrNo": "-",
-          "name": "B*** T*** E*** N*** L*** S*** F***",
+          "name": "Ny. L*** S*** F***",
           "bedLatest": "10.2",
-          "doctor": "-",
-          "admissionDate": "2026-12-02",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "02/12/2026",
           "datesSeen": [
             "2026-12-02"
           ],
           "daysInWard": 1,
           "diagnoses": [
-            "-"
+            "anemia hematemesis sindrom geriatri"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -24657,7 +24740,7 @@
           "losLatest": 1,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "-",
+          "diagnosisSpreadsheet": "anemia hematemesis sindrom geriatri",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -30500,7 +30583,7 @@
         "Sheet 2026-12-01",
         "Sheet 2026-12-02"
       ],
-      "totalUniqueInpatients": 224,
+      "totalUniqueInpatients": 225,
       "totalObservations": 1155
     },
     "realSummary": {
@@ -33096,7 +33179,7 @@
         "date": "2026-12-02",
         "sheetTab": "Tab 2026-12-02",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 227,
+        "totalInpatients": 228,
         "denominator": 18,
         "nominator": 0,
         "complianceRatePct": null,
