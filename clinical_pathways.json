@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalEpisodes": 17,
+    "totalEpisodes": 18,
     "overallRawScore": 100.0,
     "overallAdjScore": 100.0,
     "overallBundlePct": 100.0,
@@ -41,13 +41,13 @@
         "2026-12-01",
         "2026-12-02"
       ],
-      "totalObservations": 1153,
-      "observationsIncludedCount": 117,
-      "observationsExcludedCount": 1036,
-      "totalUniquePatients": 221,
-      "uniqueIncludedCount": 17,
-      "uniqueExcludedCount": 204,
-      "uniqueCoveragePct": 7.7,
+      "totalObservations": 1155,
+      "observationsIncludedCount": 118,
+      "observationsExcludedCount": 1037,
+      "totalUniquePatients": 224,
+      "uniqueIncludedCount": 18,
+      "uniqueExcludedCount": 206,
+      "uniqueCoveragePct": 8.0,
       "perCpSummary": {
         "CP-MAMMAE-001": {
           "templateId": "CP-MAMMAE-001",
@@ -62,9 +62,9 @@
           "templateId": "CP-DMCKD-002",
           "nama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
           "kodeIcd10": "E11.22",
-          "uniqueCount": 14,
-          "pctOfIncluded": 82.4,
-          "pctOfTotal": 6.3,
+          "uniqueCount": 15,
+          "pctOfIncluded": 83.3,
+          "pctOfTotal": 6.7,
           "patients": [
             {
               "mrNo": "0030****",
@@ -199,7 +199,7 @@
                 "2026-12-01",
                 "2026-12-02"
               ],
-              "diagnosis": "CKD st v alo HT | CKD 5 HD CHF DM Tipe II",
+              "diagnosis": "CKD st v alo HT | CKD 5 HD CHF DM Tipe II | CKD 5 HD CHF DM Tipe II Efusi Pleura Bilateral Post Pemasangan WSD (Kiri)",
               "reason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)"
             },
             {
@@ -308,6 +308,16 @@
               ],
               "diagnosis": "HHS dd KAD AKI dd CKD Anemia ringan",
               "reason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)"
+            },
+            {
+              "mrNo": "****",
+              "name": "Ny. Y*** S***",
+              "bed": "10.4",
+              "datesSeen": [
+                "2026-12-02"
+              ],
+              "diagnosis": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia",
+              "reason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)"
             }
           ]
         },
@@ -316,8 +326,8 @@
           "nama": "Human Immunodeficiency Virus (HIV / AIDS)",
           "kodeIcd10": "B20",
           "uniqueCount": 3,
-          "pctOfIncluded": 17.6,
-          "pctOfTotal": 1.4,
+          "pctOfIncluded": 16.7,
+          "pctOfTotal": 1.3,
           "patients": [
             {
               "mrNo": "0014****",
@@ -389,7 +399,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 129,
+          "count": 131,
           "patients": [
             {
               "mrNo": "0026****",
@@ -766,7 +776,7 @@
                 "2026-12-01",
                 "2026-12-02"
               ],
-              "diagnosis": "HCC dgn Ascites Permagna Anemia, Hipoalbumin, Hipokalemia | hcc"
+              "diagnosis": "HCC dgn Ascites Permagna Anemia, Hipoalbumin, Hipokalemia | hcc | hcc DNR"
             },
             {
               "mrNo": "0023****",
@@ -1931,7 +1941,7 @@
                 "2026-12-01",
                 "2026-12-02"
               ],
-              "diagnosis": "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia"
+              "diagnosis": "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia | Ca Related Pain Leucopenia Unknown primary carcinoma r std IV metastase tulang"
             },
             {
               "mrNo": "0030****",
@@ -1996,7 +2006,7 @@
                 "2026-12-01",
                 "2026-12-02"
               ],
-              "diagnosis": "Obs jaundice ec Hepatitis B Diare akut | Hepatomegali Anemia Gastropati"
+              "diagnosis": "Obs jaundice ec Hepatitis B Diare akut | Hepatomegali Anemia Gastropati HBsAg REAKTIF"
             },
             {
               "mrNo": "0030****",
@@ -2036,7 +2046,7 @@
                 "2026-12-01",
                 "2026-12-02"
               ],
-              "diagnosis": "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145)"
+              "diagnosis": "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145) | Ca related Anemia Leukimia Akut (ALL) Hiperleukositosis Febris Dengue"
             },
             {
               "mrNo": "0030****",
@@ -2056,7 +2066,7 @@
                 "2026-12-01",
                 "2026-12-02"
               ],
-              "diagnosis": "Kolelitiasis"
+              "diagnosis": "Kolelitiasis | multiple cholelithiasis dgn cholesistitis"
             },
             {
               "mrNo": "0030****",
@@ -2066,7 +2076,7 @@
                 "2026-12-01",
                 "2026-12-02"
               ],
-              "diagnosis": "ACD CML"
+              "diagnosis": "ACD CML | ACD CML ?"
             },
             {
               "mrNo": "0025****",
@@ -2076,9 +2086,27 @@
                 "2026-12-02"
               ],
               "diagnosis": "anemia hematoschezia"
+            },
+            {
+              "mrNo": "0030****",
+              "name": "Tn. H*** 0***",
+              "bed": "7.3",
+              "datesSeen": [
+                "2026-12-02"
+              ],
+              "diagnosis": "Asites Permagna ec Cirrosis Hepatis AKI Hipokalemia"
+            },
+            {
+              "mrNo": "****",
+              "name": "B*** T*** E*** N*** L*** S*** F***",
+              "bed": "10.2",
+              "datesSeen": [
+                "2026-12-02"
+              ],
+              "diagnosis": "-"
             }
           ],
-          "pct": 63.2
+          "pct": 63.6
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -2688,7 +2716,7 @@
                 "2026-12-01",
                 "2026-12-02"
               ],
-              "diagnosis": "Anemia in CKD CKD on HD senin/ kamis"
+              "diagnosis": "Anemia in CKD CKD on HD senin/ kamis | Anemia in CKD CKD on HD"
             },
             {
               "mrNo": "0030****",
@@ -2715,10 +2743,9 @@
                 "2026-11-28",
                 "2026-11-29",
                 "2026-11-30",
-                "2026-12-01",
-                "2026-12-02"
+                "2026-12-01"
               ],
-              "diagnosis": "CKD St V Ascites | CKD St V Ascites Efusi Pleura Edena Pulmonum | CKD St V Ascites Efusi Pleura Edena Pulmonum HCV Reaktif | CKD St V -HD Ascites Efusi Pleura Edena Pulmonum HCV Reaktif IGRA POSITIF"
+              "diagnosis": "CKD St V Ascites | CKD St V Ascites Efusi Pleura Edena Pulmonum | CKD St V Ascites Efusi Pleura Edena Pulmonum HCV Reaktif"
             },
             {
               "mrNo": "0030****",
@@ -2792,7 +2819,7 @@
               "diagnosis": "anemia CKD on HD"
             }
           ],
-          "pct": 27.0
+          "pct": 26.7
         },
         "STROKE_SEQUELE_LAMA": {
           "category": "STROKE_SEQUELE_LAMA",
@@ -3070,7 +3097,7 @@
               "diagnosis": "DM tipe 2"
             }
           ],
-          "pct": 9.3
+          "pct": 9.2
         }
       },
       "dailyBreakdown": [
@@ -3279,10 +3306,10 @@
         },
         {
           "date": "2026-12-02",
-          "total": 38,
-          "included": 4,
-          "excluded": 34,
-          "coveragePct": 10.5
+          "total": 40,
+          "included": 5,
+          "excluded": 35,
+          "coveragePct": 12.5
         }
       ],
       "uniquePatientsList": [
@@ -5054,7 +5081,8 @@
           "daysInWard": 19,
           "diagnoses": [
             "HCC dgn Ascites Permagna Anemia, Hipoalbumin, Hipokalemia",
-            "hcc"
+            "hcc",
+            "hcc DNR"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -5063,7 +5091,7 @@
           "losLatest": 10,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "HCC dgn Ascites Permagna Anemia, Hipoalbumin, Hipokalemia | hcc",
+          "diagnosisSpreadsheet": "HCC dgn Ascites Permagna Anemia, Hipoalbumin, Hipokalemia | hcc | hcc DNR",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -5399,7 +5427,8 @@
           "daysInWard": 15,
           "diagnoses": [
             "CKD st v alo HT",
-            "CKD 5 HD CHF DM Tipe II"
+            "CKD 5 HD CHF DM Tipe II",
+            "CKD 5 HD CHF DM Tipe II Efusi Pleura Bilateral Post Pemasangan WSD (Kiri)"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -5408,7 +5437,7 @@
           "losLatest": 7,
           "gender": "L",
           "age": "",
-          "diagnosisSpreadsheet": "CKD st v alo HT | CKD 5 HD CHF DM Tipe II"
+          "diagnosisSpreadsheet": "CKD st v alo HT | CKD 5 HD CHF DM Tipe II | CKD 5 HD CHF DM Tipe II Efusi Pleura Bilateral Post Pemasangan WSD (Kiri)"
         },
         {
           "key": "00306920",
@@ -8961,7 +8990,8 @@
           ],
           "daysInWard": 8,
           "diagnoses": [
-            "Anemia in CKD CKD on HD senin/ kamis"
+            "Anemia in CKD CKD on HD senin/ kamis",
+            "Anemia in CKD CKD on HD"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -8970,7 +9000,7 @@
           "losLatest": 8,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "Anemia in CKD CKD on HD senin/ kamis",
+          "diagnosisSpreadsheet": "Anemia in CKD CKD on HD senin/ kamis | Anemia in CKD CKD on HD",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -9232,24 +9262,22 @@
             "2026-11-28",
             "2026-11-29",
             "2026-11-30",
-            "2026-12-01",
-            "2026-12-02"
+            "2026-12-01"
           ],
-          "daysInWard": 7,
+          "daysInWard": 6,
           "diagnoses": [
             "CKD St V Ascites",
             "CKD St V Ascites Efusi Pleura Edena Pulmonum",
-            "CKD St V Ascites Efusi Pleura Edena Pulmonum HCV Reaktif",
-            "CKD St V -HD Ascites Efusi Pleura Edena Pulmonum HCV Reaktif IGRA POSITIF"
+            "CKD St V Ascites Efusi Pleura Edena Pulmonum HCV Reaktif"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "CKD St V Ascites | CKD St V Ascites Efusi Pleura Edena Pulmonum | CKD St V Ascites Efusi Pleura Edena Pulmonum HCV Reaktif | CKD St V -HD Ascites Efusi Pleura Edena Pulmonum HCV Reaktif IGRA POSITIF",
+          "diagnosisSpreadsheet": "CKD St V Ascites | CKD St V Ascites Efusi Pleura Edena Pulmonum | CKD St V Ascites Efusi Pleura Edena Pulmonum HCV Reaktif",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -9612,7 +9640,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia"
+            "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia",
+            "Ca Related Pain Leucopenia Unknown primary carcinoma r std IV metastase tulang"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -9621,7 +9650,7 @@
           "losLatest": 3,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia",
+          "diagnosisSpreadsheet": "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia | Ca Related Pain Leucopenia Unknown primary carcinoma r std IV metastase tulang",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -9835,7 +9864,7 @@
           "daysInWard": 2,
           "diagnoses": [
             "Obs jaundice ec Hepatitis B Diare akut",
-            "Hepatomegali Anemia Gastropati"
+            "Hepatomegali Anemia Gastropati HBsAg REAKTIF"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -9844,7 +9873,7 @@
           "losLatest": 7,
           "gender": "L",
           "age": "",
-          "diagnosisSpreadsheet": "Obs jaundice ec Hepatitis B Diare akut | Hepatomegali Anemia Gastropati",
+          "diagnosisSpreadsheet": "Obs jaundice ec Hepatitis B Diare akut | Hepatomegali Anemia Gastropati HBsAg REAKTIF",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -9998,7 +10027,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145)"
+            "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145)",
+            "Ca related Anemia Leukimia Akut (ALL) Hiperleukositosis Febris Dengue"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -10007,7 +10037,7 @@
           "losLatest": 2,
           "gender": "P",
           "age": "30 th",
-          "diagnosisSpreadsheet": "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145)",
+          "diagnosisSpreadsheet": "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145) | Ca related Anemia Leukimia Akut (ALL) Hiperleukositosis Febris Dengue",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -10053,7 +10083,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Kolelitiasis"
+            "Kolelitiasis",
+            "multiple cholelithiasis dgn cholesistitis"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -10062,7 +10093,7 @@
           "losLatest": 2,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "Kolelitiasis",
+          "diagnosisSpreadsheet": "Kolelitiasis | multiple cholelithiasis dgn cholesistitis",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -10080,7 +10111,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "ACD CML"
+            "ACD CML",
+            "ACD CML ?"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -10089,7 +10121,7 @@
           "losLatest": 2,
           "gender": "L",
           "age": "44 th",
-          "diagnosisSpreadsheet": "ACD CML",
+          "diagnosisSpreadsheet": "ACD CML | ACD CML ?",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -10119,6 +10151,81 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00309016",
+          "mrNo": "-",
+          "name": "Tn. H*** 0***",
+          "bedLatest": "7.3",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "admissionDate": "02/12/2026",
+          "datesSeen": [
+            "2026-12-02"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Asites Permagna ec Cirrosis Hepatis AKI Hipokalemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "55 th",
+          "diagnosisSpreadsheet": "Asites Permagna ec Cirrosis Hepatis AKI Hipokalemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "BOOKINGAN TRANSIT EG NY. LO SIAT FUN",
+          "mrNo": "-",
+          "name": "B*** T*** E*** N*** L*** S*** F***",
+          "bedLatest": "10.2",
+          "doctor": "-",
+          "admissionDate": "2026-12-02",
+          "datesSeen": [
+            "2026-12-02"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "-"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "-",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "NY. YUSTINA, SL",
+          "mrNo": "-",
+          "name": "Ny. Y*** S***",
+          "bedLatest": "10.4",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "02/12/2026",
+          "datesSeen": [
+            "2026-12-02"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia"
+          ],
+          "status": "INCLUDED",
+          "cpId": "CP-DMCKD-002",
+          "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
+          "reason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "55 th",
+          "diagnosisSpreadsheet": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia"
         }
       ],
       "includedPatients": [
@@ -10407,7 +10514,8 @@
           "daysInWard": 15,
           "diagnoses": [
             "CKD st v alo HT",
-            "CKD 5 HD CHF DM Tipe II"
+            "CKD 5 HD CHF DM Tipe II",
+            "CKD 5 HD CHF DM Tipe II Efusi Pleura Bilateral Post Pemasangan WSD (Kiri)"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -10416,7 +10524,7 @@
           "losLatest": 7,
           "gender": "L",
           "age": "",
-          "diagnosisSpreadsheet": "CKD st v alo HT | CKD 5 HD CHF DM Tipe II"
+          "diagnosisSpreadsheet": "CKD st v alo HT | CKD 5 HD CHF DM Tipe II | CKD 5 HD CHF DM Tipe II Efusi Pleura Bilateral Post Pemasangan WSD (Kiri)"
         },
         {
           "key": "00306920",
@@ -10651,6 +10759,29 @@
           "gender": "L",
           "age": "",
           "diagnosisSpreadsheet": "HHS dd KAD AKI dd CKD Anemia ringan"
+        },
+        {
+          "key": "NY. YUSTINA, SL",
+          "mrNo": "-",
+          "name": "Ny. Y*** S***",
+          "bedLatest": "10.4",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "02/12/2026",
+          "datesSeen": [
+            "2026-12-02"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia"
+          ],
+          "status": "INCLUDED",
+          "cpId": "CP-DMCKD-002",
+          "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
+          "reason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "55 th",
+          "diagnosisSpreadsheet": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia"
         }
       ],
       "excludedPatients": [
@@ -12219,7 +12350,8 @@
           "daysInWard": 19,
           "diagnoses": [
             "HCC dgn Ascites Permagna Anemia, Hipoalbumin, Hipokalemia",
-            "hcc"
+            "hcc",
+            "hcc DNR"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -12228,7 +12360,7 @@
           "losLatest": 10,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "HCC dgn Ascites Permagna Anemia, Hipoalbumin, Hipokalemia | hcc",
+          "diagnosisSpreadsheet": "HCC dgn Ascites Permagna Anemia, Hipoalbumin, Hipokalemia | hcc | hcc DNR",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -15851,7 +15983,8 @@
           ],
           "daysInWard": 8,
           "diagnoses": [
-            "Anemia in CKD CKD on HD senin/ kamis"
+            "Anemia in CKD CKD on HD senin/ kamis",
+            "Anemia in CKD CKD on HD"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -15860,7 +15993,7 @@
           "losLatest": 8,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "Anemia in CKD CKD on HD senin/ kamis",
+          "diagnosisSpreadsheet": "Anemia in CKD CKD on HD senin/ kamis | Anemia in CKD CKD on HD",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -16122,24 +16255,22 @@
             "2026-11-28",
             "2026-11-29",
             "2026-11-30",
-            "2026-12-01",
-            "2026-12-02"
+            "2026-12-01"
           ],
-          "daysInWard": 7,
+          "daysInWard": 6,
           "diagnoses": [
             "CKD St V Ascites",
             "CKD St V Ascites Efusi Pleura Edena Pulmonum",
-            "CKD St V Ascites Efusi Pleura Edena Pulmonum HCV Reaktif",
-            "CKD St V -HD Ascites Efusi Pleura Edena Pulmonum HCV Reaktif IGRA POSITIF"
+            "CKD St V Ascites Efusi Pleura Edena Pulmonum HCV Reaktif"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "CKD St V Ascites | CKD St V Ascites Efusi Pleura Edena Pulmonum | CKD St V Ascites Efusi Pleura Edena Pulmonum HCV Reaktif | CKD St V -HD Ascites Efusi Pleura Edena Pulmonum HCV Reaktif IGRA POSITIF",
+          "diagnosisSpreadsheet": "CKD St V Ascites | CKD St V Ascites Efusi Pleura Edena Pulmonum | CKD St V Ascites Efusi Pleura Edena Pulmonum HCV Reaktif",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -16475,7 +16606,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia"
+            "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia",
+            "Ca Related Pain Leucopenia Unknown primary carcinoma r std IV metastase tulang"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -16484,7 +16616,7 @@
           "losLatest": 3,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia",
+          "diagnosisSpreadsheet": "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia | Ca Related Pain Leucopenia Unknown primary carcinoma r std IV metastase tulang",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -16673,7 +16805,7 @@
           "daysInWard": 2,
           "diagnoses": [
             "Obs jaundice ec Hepatitis B Diare akut",
-            "Hepatomegali Anemia Gastropati"
+            "Hepatomegali Anemia Gastropati HBsAg REAKTIF"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -16682,7 +16814,7 @@
           "losLatest": 7,
           "gender": "L",
           "age": "",
-          "diagnosisSpreadsheet": "Obs jaundice ec Hepatitis B Diare akut | Hepatomegali Anemia Gastropati",
+          "diagnosisSpreadsheet": "Obs jaundice ec Hepatitis B Diare akut | Hepatomegali Anemia Gastropati HBsAg REAKTIF",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -16836,7 +16968,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145)"
+            "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145)",
+            "Ca related Anemia Leukimia Akut (ALL) Hiperleukositosis Febris Dengue"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -16845,7 +16978,7 @@
           "losLatest": 2,
           "gender": "P",
           "age": "30 th",
-          "diagnosisSpreadsheet": "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145)",
+          "diagnosisSpreadsheet": "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145) | Ca related Anemia Leukimia Akut (ALL) Hiperleukositosis Febris Dengue",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -16891,7 +17024,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Kolelitiasis"
+            "Kolelitiasis",
+            "multiple cholelithiasis dgn cholesistitis"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -16900,7 +17034,7 @@
           "losLatest": 2,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "Kolelitiasis",
+          "diagnosisSpreadsheet": "Kolelitiasis | multiple cholelithiasis dgn cholesistitis",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -16918,7 +17052,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "ACD CML"
+            "ACD CML",
+            "ACD CML ?"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -16927,7 +17062,7 @@
           "losLatest": 2,
           "gender": "L",
           "age": "44 th",
-          "diagnosisSpreadsheet": "ACD CML",
+          "diagnosisSpreadsheet": "ACD CML | ACD CML ?",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -16957,17 +17092,69 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00309016",
+          "mrNo": "-",
+          "name": "Tn. H*** 0***",
+          "bedLatest": "7.3",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "admissionDate": "02/12/2026",
+          "datesSeen": [
+            "2026-12-02"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Asites Permagna ec Cirrosis Hepatis AKI Hipokalemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "55 th",
+          "diagnosisSpreadsheet": "Asites Permagna ec Cirrosis Hepatis AKI Hipokalemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "BOOKINGAN TRANSIT EG NY. LO SIAT FUN",
+          "mrNo": "-",
+          "name": "B*** T*** E*** N*** L*** S*** F***",
+          "bedLatest": "10.2",
+          "doctor": "-",
+          "admissionDate": "2026-12-02",
+          "datesSeen": [
+            "2026-12-02"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "-"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "-",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     },
     "today": {
-      "totalInpatients": 38,
-      "denominatorIncluded": 4,
-      "totalExcluded": 34,
-      "wardCoveragePct": 10.5,
+      "totalInpatients": 40,
+      "denominatorIncluded": 5,
+      "totalExcluded": 35,
+      "wardCoveragePct": 12.5,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
-        "CP-DMCKD-002": 4,
+        "CP-DMCKD-002": 5,
         "CP-HIV-003": 0,
         "CP-STROKE-NON-004": 0,
         "CP-STROKE-PERD-005": 0
@@ -17025,12 +17212,28 @@
           "bed": "9.3",
           "name": "Tn. A*** 0***",
           "mrNo": "0027****",
-          "diagnosis": "CKD 5 HD CHF DM Tipe II",
+          "diagnosis": "CKD 5 HD CHF DM Tipe II Efusi Pleura Bilateral Post Pemasangan WSD (Kiri)",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "los": 7,
           "gender": "L",
           "age": "60 th",
           "admissionDate": "26/11/2026",
+          "date": "2026-12-02",
+          "cpId": "CP-DMCKD-002",
+          "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
+          "status": "INCLUDED",
+          "inclusionReason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)"
+        },
+        {
+          "bed": "10.4",
+          "name": "Ny. Y*** S***",
+          "mrNo": "****",
+          "diagnosis": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "los": 1,
+          "gender": "P",
+          "age": "55 th",
+          "admissionDate": "02/12/2026",
           "date": "2026-12-02",
           "cpId": "CP-DMCKD-002",
           "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
@@ -17071,7 +17274,7 @@
           "bed": "1.3",
           "name": "Tn. S*** S***",
           "mrNo": "0012****",
-          "diagnosis": "Hepatomegali Anemia Gastropati",
+          "diagnosis": "Hepatomegali Anemia Gastropati HBsAg REAKTIF",
           "doctor": "dr. Yustar Mulyadi, Sp.PD",
           "los": 7,
           "gender": "L",
@@ -17155,7 +17358,7 @@
           "bed": "3.1",
           "name": "Sdri. D*** I*** L***",
           "mrNo": "0030****",
-          "diagnosis": "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia",
+          "diagnosis": "Ca Related Pain Leucopenia Unknown primary carcinoma r std IV metastase tulang",
           "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
           "los": 3,
           "gender": "P",
@@ -17337,7 +17540,7 @@
           "bed": "6.2",
           "name": "Ny. D*** H*** 0***",
           "mrNo": "0030****",
-          "diagnosis": "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145)",
+          "diagnosis": "Ca related Anemia Leukimia Akut (ALL) Hiperleukositosis Febris Dengue",
           "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
           "los": 2,
           "gender": "P",
@@ -17390,10 +17593,24 @@
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
+          "bed": "7.3",
+          "name": "Tn. H*** 0***",
+          "mrNo": "0030****",
+          "diagnosis": "Asites Permagna ec Cirrosis Hepatis AKI Hipokalemia",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "los": 1,
+          "gender": "L",
+          "age": "55 th",
+          "admissionDate": "02/12/2026",
+          "date": "2026-12-02",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
           "bed": "8.2",
           "name": "Ny. D*** L*** H***",
           "mrNo": "0030****",
-          "diagnosis": "hcc",
+          "diagnosis": "hcc DNR",
           "doctor": "dr. Yustar Mulyadi, Sp.PD",
           "los": 10,
           "gender": "P",
@@ -17421,7 +17638,7 @@
           "bed": "8.4",
           "name": "Ny. H***",
           "mrNo": "0025****",
-          "diagnosis": "Kolelitiasis",
+          "diagnosis": "multiple cholelithiasis dgn cholesistitis",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "los": 2,
           "gender": "P",
@@ -17449,7 +17666,7 @@
           "bed": "9.2",
           "name": "Tn. A*** 0***",
           "mrNo": "0030****",
-          "diagnosis": "ACD CML",
+          "diagnosis": "ACD CML ?",
           "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
           "los": 2,
           "gender": "L",
@@ -17477,7 +17694,7 @@
           "bed": "10.1",
           "name": "Ny. L***",
           "mrNo": "0026****",
-          "diagnosis": "Anemia in CKD CKD on HD senin/ kamis",
+          "diagnosis": "Anemia in CKD CKD on HD",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "los": 8,
           "gender": "P",
@@ -17489,17 +17706,17 @@
         },
         {
           "bed": "10.2",
-          "name": "Ny. M*** I***",
-          "mrNo": "0024****",
-          "diagnosis": "CKD St V -HD Ascites Efusi Pleura Edena Pulmonum HCV Reaktif IGRA POSITIF",
-          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
-          "los": 7,
+          "name": "B*** T*** E*** N*** L*** S*** F***",
+          "mrNo": "****",
+          "diagnosis": "-",
+          "doctor": "-",
+          "los": 1,
           "gender": "P",
           "age": "",
-          "admissionDate": "26/11/2026",
+          "admissionDate": "2026-12-02",
           "date": "2026-12-02",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "10.3",
@@ -17518,12 +17735,12 @@
       ]
     },
     "historical": {
-      "totalRecords": 1153,
-      "uniqueIncludedCount": 17,
-      "totalExcludedRecords": 1036,
+      "totalRecords": 1155,
+      "uniqueIncludedCount": 18,
+      "totalExcludedRecords": 1037,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
-        "CP-DMCKD-002": 14,
+        "CP-DMCKD-002": 15,
         "CP-HIV-003": 3,
         "CP-STROKE-NON-004": 0,
         "CP-STROKE-PERD-005": 0
@@ -17814,7 +18031,8 @@
           "daysInWard": 15,
           "diagnoses": [
             "CKD st v alo HT",
-            "CKD 5 HD CHF DM Tipe II"
+            "CKD 5 HD CHF DM Tipe II",
+            "CKD 5 HD CHF DM Tipe II Efusi Pleura Bilateral Post Pemasangan WSD (Kiri)"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -17823,7 +18041,7 @@
           "losLatest": 7,
           "gender": "L",
           "age": "",
-          "diagnosisSpreadsheet": "CKD st v alo HT | CKD 5 HD CHF DM Tipe II"
+          "diagnosisSpreadsheet": "CKD st v alo HT | CKD 5 HD CHF DM Tipe II | CKD 5 HD CHF DM Tipe II Efusi Pleura Bilateral Post Pemasangan WSD (Kiri)"
         },
         {
           "key": "00306920",
@@ -18058,6 +18276,29 @@
           "gender": "L",
           "age": "",
           "diagnosisSpreadsheet": "HHS dd KAD AKI dd CKD Anemia ringan"
+        },
+        {
+          "key": "NY. YUSTINA, SL",
+          "mrNo": "-",
+          "name": "Ny. Y*** S***",
+          "bedLatest": "10.4",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "02/12/2026",
+          "datesSeen": [
+            "2026-12-02"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia"
+          ],
+          "status": "INCLUDED",
+          "cpId": "CP-DMCKD-002",
+          "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
+          "reason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "55 th",
+          "diagnosisSpreadsheet": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia"
         }
       ],
       "sampleExcluded": [
@@ -19626,7 +19867,8 @@
           "daysInWard": 19,
           "diagnoses": [
             "HCC dgn Ascites Permagna Anemia, Hipoalbumin, Hipokalemia",
-            "hcc"
+            "hcc",
+            "hcc DNR"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -19635,7 +19877,7 @@
           "losLatest": 10,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "HCC dgn Ascites Permagna Anemia, Hipoalbumin, Hipokalemia | hcc",
+          "diagnosisSpreadsheet": "HCC dgn Ascites Permagna Anemia, Hipoalbumin, Hipokalemia | hcc | hcc DNR",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -23258,7 +23500,8 @@
           ],
           "daysInWard": 8,
           "diagnoses": [
-            "Anemia in CKD CKD on HD senin/ kamis"
+            "Anemia in CKD CKD on HD senin/ kamis",
+            "Anemia in CKD CKD on HD"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -23267,7 +23510,7 @@
           "losLatest": 8,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "Anemia in CKD CKD on HD senin/ kamis",
+          "diagnosisSpreadsheet": "Anemia in CKD CKD on HD senin/ kamis | Anemia in CKD CKD on HD",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -23529,24 +23772,22 @@
             "2026-11-28",
             "2026-11-29",
             "2026-11-30",
-            "2026-12-01",
-            "2026-12-02"
+            "2026-12-01"
           ],
-          "daysInWard": 7,
+          "daysInWard": 6,
           "diagnoses": [
             "CKD St V Ascites",
             "CKD St V Ascites Efusi Pleura Edena Pulmonum",
-            "CKD St V Ascites Efusi Pleura Edena Pulmonum HCV Reaktif",
-            "CKD St V -HD Ascites Efusi Pleura Edena Pulmonum HCV Reaktif IGRA POSITIF"
+            "CKD St V Ascites Efusi Pleura Edena Pulmonum HCV Reaktif"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "CKD St V Ascites | CKD St V Ascites Efusi Pleura Edena Pulmonum | CKD St V Ascites Efusi Pleura Edena Pulmonum HCV Reaktif | CKD St V -HD Ascites Efusi Pleura Edena Pulmonum HCV Reaktif IGRA POSITIF",
+          "diagnosisSpreadsheet": "CKD St V Ascites | CKD St V Ascites Efusi Pleura Edena Pulmonum | CKD St V Ascites Efusi Pleura Edena Pulmonum HCV Reaktif",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -23882,7 +24123,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia"
+            "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia",
+            "Ca Related Pain Leucopenia Unknown primary carcinoma r std IV metastase tulang"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -23891,7 +24133,7 @@
           "losLatest": 3,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia",
+          "diagnosisSpreadsheet": "Unknown primary carcinoma r std IV metastase tulang; Ca related pain; leukopenia | Ca Related Pain Leucopenia Unknown primary carcinoma r std IV metastase tulang",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -24080,7 +24322,7 @@
           "daysInWard": 2,
           "diagnoses": [
             "Obs jaundice ec Hepatitis B Diare akut",
-            "Hepatomegali Anemia Gastropati"
+            "Hepatomegali Anemia Gastropati HBsAg REAKTIF"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -24089,7 +24331,7 @@
           "losLatest": 7,
           "gender": "L",
           "age": "",
-          "diagnosisSpreadsheet": "Obs jaundice ec Hepatitis B Diare akut | Hepatomegali Anemia Gastropati",
+          "diagnosisSpreadsheet": "Obs jaundice ec Hepatitis B Diare akut | Hepatomegali Anemia Gastropati HBsAg REAKTIF",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -24243,7 +24485,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145)"
+            "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145)",
+            "Ca related Anemia Leukimia Akut (ALL) Hiperleukositosis Febris Dengue"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -24252,7 +24495,7 @@
           "losLatest": 2,
           "gender": "P",
           "age": "30 th",
-          "diagnosisSpreadsheet": "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145)",
+          "diagnosisSpreadsheet": "anemia gravis (Hb: 3,3) Leukositosis (Leu: 108) trombositopenia (PLT: 145) | Ca related Anemia Leukimia Akut (ALL) Hiperleukositosis Febris Dengue",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -24298,7 +24541,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Kolelitiasis"
+            "Kolelitiasis",
+            "multiple cholelithiasis dgn cholesistitis"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -24307,7 +24551,7 @@
           "losLatest": 2,
           "gender": "P",
           "age": "",
-          "diagnosisSpreadsheet": "Kolelitiasis",
+          "diagnosisSpreadsheet": "Kolelitiasis | multiple cholelithiasis dgn cholesistitis",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -24325,7 +24569,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "ACD CML"
+            "ACD CML",
+            "ACD CML ?"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -24334,7 +24579,7 @@
           "losLatest": 2,
           "gender": "L",
           "age": "44 th",
-          "diagnosisSpreadsheet": "ACD CML",
+          "diagnosisSpreadsheet": "ACD CML | ACD CML ?",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -24364,6 +24609,58 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00309016",
+          "mrNo": "-",
+          "name": "Tn. H*** 0***",
+          "bedLatest": "7.3",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "admissionDate": "02/12/2026",
+          "datesSeen": [
+            "2026-12-02"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Asites Permagna ec Cirrosis Hepatis AKI Hipokalemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "55 th",
+          "diagnosisSpreadsheet": "Asites Permagna ec Cirrosis Hepatis AKI Hipokalemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "BOOKINGAN TRANSIT EG NY. LO SIAT FUN",
+          "mrNo": "-",
+          "name": "B*** T*** E*** N*** L*** S*** F***",
+          "bedLatest": "10.2",
+          "doctor": "-",
+          "admissionDate": "2026-12-02",
+          "datesSeen": [
+            "2026-12-02"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "-"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "-",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     }
@@ -24382,10 +24679,10 @@
       "nama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
       "ksm": "Penyakit Dalam (Nefrologi & Endokrin)",
       "losTarget": 7,
-      "avgRealLos": 9.8,
-      "totalEpisodes": 14,
-      "realInpatientActive": 4,
-      "realInpatientHistorical": 14,
+      "avgRealLos": 9.2,
+      "totalEpisodes": 15,
+      "realInpatientActive": 5,
+      "realInpatientHistorical": 15,
       "rawAvg": 100.0,
       "adjAvg": 100.0,
       "bundlePassedPct": 100.0,
@@ -25806,7 +26103,7 @@
           "isRealPatient": true,
           "denominatorStatus": "INCLUDED",
           "inclusionReason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)",
-          "diagnosisSpreadsheet": "CKD st v alo HT | CKD 5 HD CHF DM Tipe II",
+          "diagnosisSpreadsheet": "CKD st v alo HT | CKD 5 HD CHF DM Tipe II | CKD 5 HD CHF DM Tipe II Efusi Pleura Bilateral Post Pemasangan WSD (Kiri)",
           "compliance": {
             "totalWajibScheduled": 72,
             "totalTerlaksana": 72,
@@ -27618,6 +27915,229 @@
             ],
             "summaryText": "Belum memenuhi seluruh aspek (3 aspek deviasi: Asuhan keperawatan/medis belum lengkap (None%), Asuhan gizi belum terpenuhi (None%), Edukasi/discharge belum lengkap (None%))"
           }
+        },
+        {
+          "episodeId": "EP-REAL-10.4-20261202",
+          "mrNo": "****",
+          "namaPasien": "Ny. Yustina, Sl",
+          "gender": "P",
+          "usia": "55 th",
+          "ruangRawat": "Ruang Kakap (10.4)",
+          "dpjp": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "templateId": "CP-DMCKD-002",
+          "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
+          "caseProfile": "PASIEN_RIIL_BANGSAL",
+          "statusEnrollment": "AKTIF",
+          "alasanKeluar": null,
+          "hariTerakhirCp": 1,
+          "targetLos": 7,
+          "realLos": 1,
+          "tglMasuk": "02/12/2026",
+          "tglKeluar": null,
+          "executions": {},
+          "variances": [],
+          "isRealPatient": true,
+          "denominatorStatus": "INCLUDED",
+          "inclusionReason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)",
+          "diagnosisSpreadsheet": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia",
+          "compliance": {
+            "totalWajibScheduled": 15,
+            "totalTerlaksana": 15,
+            "totalNaJustified": 0,
+            "totalTidakTerlaksana": 0,
+            "rawScore": 100.0,
+            "adjScore": 100.0,
+            "criticalBundlePassed": true,
+            "criticalItemsFailed": [],
+            "mutuCategory": "HIJAU",
+            "ppaSummary": {
+              "DPJP": {
+                "terlaksana": 8,
+                "wajib": 8,
+                "na": 0,
+                "compliancePct": 100.0
+              },
+              "PERAWAT": {
+                "terlaksana": 4,
+                "wajib": 4,
+                "na": 0,
+                "compliancePct": 100.0
+              },
+              "AHLI_GIZI": {
+                "terlaksana": 2,
+                "wajib": 2,
+                "na": 0,
+                "compliancePct": 100.0
+              },
+              "APOTEKER": {
+                "terlaksana": 1,
+                "wajib": 1,
+                "na": 0,
+                "compliancePct": 100.0
+              }
+            },
+            "domainSummary": {
+              "MED": {
+                "terlaksana": 2,
+                "wajib": 2,
+                "na": 0,
+                "compliancePct": 100.0
+              },
+              "KEP": {
+                "terlaksana": 3,
+                "wajib": 3,
+                "na": 0,
+                "compliancePct": 100.0
+              },
+              "PEN": {
+                "terlaksana": 5,
+                "wajib": 5,
+                "na": 0,
+                "compliancePct": 100.0
+              },
+              "GIZ": {
+                "terlaksana": 1,
+                "wajib": 1,
+                "na": 0,
+                "compliancePct": 100.0
+              },
+              "EDU": {
+                "terlaksana": 1,
+                "wajib": 1,
+                "na": 0,
+                "compliancePct": 100.0
+              },
+              "FAR": {
+                "terlaksana": 1,
+                "wajib": 1,
+                "na": 0,
+                "compliancePct": 100.0
+              },
+              "OBT": {
+                "terlaksana": 2,
+                "wajib": 2,
+                "na": 0,
+                "compliancePct": 100.0
+              },
+              "TIN": {
+                "terlaksana": 0,
+                "wajib": 0,
+                "na": 0,
+                "compliancePct": 100.0
+              },
+              "OUT": {
+                "terlaksana": 0,
+                "wajib": 0,
+                "na": 0,
+                "compliancePct": 100.0
+              }
+            }
+          },
+          "aspectCompliance": {
+            "isNominator": false,
+            "nominatorStatus": "NON_NOMINATOR_PARSIAL",
+            "nominatorBadgeText": "NON-NOMINATOR (DEVIASI)",
+            "compliantAspectsCount": 1,
+            "totalAspects": 6,
+            "aspectsScorePct": 16.7,
+            "aspects": {
+              "los": {
+                "aspectCode": "LOS",
+                "aspectName": "Kontrol Lama Rawat (LOS)",
+                "isCompliant": true,
+                "score": 100.0,
+                "realLos": 1,
+                "targetLos": 7,
+                "details": "Lama rawat 1 hari (aktif berjalan) ≤ Target LOS 7 hari"
+              },
+              "diagnostik": {
+                "aspectCode": "PEN",
+                "aspectName": "Pemeriksaan Diagnostik & Penunjang",
+                "isCompliant": null,
+                "score": null,
+                "details": "Belum diaudit (5 item terjadwal)",
+                "scheduled": 5,
+                "terlaksana": 0,
+                "naJustified": 0,
+                "audited": 0,
+                "itemsSummary": [
+                  "○ Pemeriksaan GDS serial harian (pre-pra (H1) - Belum Diaudit",
+                  "○ Pemeriksaan fungsi ginjal serial: Ureu (H1) - Belum Diaudit",
+                  "○ Pemeriksaan Elektrolit (Na, K, Cl) & A (H1) - Belum Diaudit",
+                  "○ HbA1c & Urinalisis lengkap (proteinuri (H1) - Belum Diaudit",
+                  "○ EKG 12 Lead & Foto Rontgen Thoraks PA (H1) - Belum Diaudit"
+                ]
+              },
+              "terapi": {
+                "aspectCode": "OBT",
+                "aspectName": "Terapi Medikamentosa & Farmasi",
+                "isCompliant": null,
+                "score": null,
+                "details": "Belum diaudit (3 item terjadwal)",
+                "scheduled": 3,
+                "terlaksana": 0,
+                "naJustified": 0,
+                "audited": 0,
+                "itemsSummary": [
+                  "○ Rekonsiliasi obat saat admisi & penyes (H1) - Belum Diaudit",
+                  "○ Antihiperglikemi: Injeksi Insulin (Reg (H1) - Belum Diaudit",
+                  "○ Antihiperglikemi: Obat Hipoglikemik Or (H1) - Belum Diaudit"
+                ]
+              },
+              "keperawatan": {
+                "aspectCode": "KEP",
+                "aspectName": "Asuhan Medis & Keperawatan",
+                "isCompliant": null,
+                "score": null,
+                "details": "Belum diaudit (5 item terjadwal)",
+                "scheduled": 5,
+                "terlaksana": 0,
+                "naJustified": 0,
+                "audited": 0,
+                "itemsSummary": [
+                  "○ Asesmen klinis komplikasi mikrovaskula (H1) - Belum Diaudit",
+                  "○ Visite harian DPJP dan penyesuaian dos (H1) - Belum Diaudit",
+                  "○ Asesmen keperawatan, pemantauan tanda  (H1) - Belum Diaudit",
+                  "○ Monitoring ketat tanda hipoglikemia &  (H1) - Belum Diaudit",
+                  "○ Pencatatan balans cairan ketat per 24  (H1) - Belum Diaudit"
+                ]
+              },
+              "nutrisi": {
+                "aspectCode": "GIZ",
+                "aspectName": "Asesmen & Edukasi Nutrisi Gizi",
+                "isCompliant": null,
+                "score": null,
+                "details": "Belum diaudit (1 item terjadwal)",
+                "scheduled": 1,
+                "terlaksana": 0,
+                "naJustified": 0,
+                "audited": 0,
+                "itemsSummary": [
+                  "○ Asesmen gizi & penetapan diet DM Ginja (H1) - Belum Diaudit"
+                ]
+              },
+              "discharge": {
+                "aspectCode": "EDU",
+                "aspectName": "Edukasi & Discharge Planning",
+                "isCompliant": null,
+                "score": null,
+                "details": "Belum diaudit (1 item terjadwal)",
+                "scheduled": 1,
+                "terlaksana": 0,
+                "naJustified": 0,
+                "audited": 0,
+                "itemsSummary": [
+                  "○ Edukasi gizi terintegrasi untuk pasien (H1) - Belum Diaudit"
+                ]
+              }
+            },
+            "deviations": [
+              "Asuhan keperawatan/medis belum lengkap (None%)",
+              "Asuhan gizi belum terpenuhi (None%)",
+              "Edukasi/discharge belum lengkap (None%)"
+            ],
+            "summaryText": "Belum memenuhi seluruh aspek (3 aspek deviasi: Asuhan keperawatan/medis belum lengkap (None%), Asuhan gizi belum terpenuhi (None%), Edukasi/discharge belum lengkap (None%))"
+          }
         }
       ]
     },
@@ -28336,26 +28856,26 @@
     {
       "ppa": "DPJP",
       "compliancePct": 100.0,
-      "terlaksana": 496,
-      "wajib": 496
+      "terlaksana": 504,
+      "wajib": 504
     },
     {
       "ppa": "PERAWAT",
       "compliancePct": 100.0,
-      "terlaksana": 400,
-      "wajib": 400
+      "terlaksana": 404,
+      "wajib": 404
     },
     {
       "ppa": "AHLI_GIZI",
       "compliancePct": 100.0,
-      "terlaksana": 81,
-      "wajib": 81
+      "terlaksana": 83,
+      "wajib": 83
     },
     {
       "ppa": "APOTEKER",
       "compliancePct": 100.0,
-      "terlaksana": 33,
-      "wajib": 33
+      "terlaksana": 34,
+      "wajib": 34
     },
     {
       "ppa": "KONSULTAN",
@@ -29980,15 +30500,15 @@
         "Sheet 2026-12-01",
         "Sheet 2026-12-02"
       ],
-      "totalUniqueInpatients": 221,
-      "totalObservations": 1153
+      "totalUniqueInpatients": 224,
+      "totalObservations": 1155
     },
     "realSummary": {
-      "denominator": 17,
+      "denominator": 18,
       "denominatorLabel": "Pasien Masuk Kriteria Inklusi CP (Denominator)",
       "nominator": 0,
       "nominatorLabel": "Pasien Sesuai CP Seluruh Aspek (Nominator)",
-      "nonNominator": 17,
+      "nonNominator": 18,
       "complianceRatePct": null,
       "formula": "Kepatuhan CP (%) = (Pasien Patuh Seluruh Aspek [Nominator] ÷ Pasien Inklusi CP [Denominator]) × 100%",
       "mutuTarget": 80.0,
@@ -29998,9 +30518,9 @@
           "code": "LOS",
           "label": "Kontrol Lama Rawat (LOS Control)",
           "standard": "LOS Pasien ≤ Target LOS Dokumen CP (7 Hari)",
-          "compliantCount": 8,
-          "totalCount": 17,
-          "pct": 47.1,
+          "compliantCount": 9,
+          "totalCount": 18,
+          "pct": 50.0,
           "status": "SUBSTANDAR"
         },
         "diagnostik": {
@@ -30008,7 +30528,7 @@
           "label": "Pemeriksaan Diagnostik & Penunjang",
           "standard": "Pemeriksaan Lab (GDS, Urin, Renal) & Radiologi/USG Lengkap",
           "compliantCount": 0,
-          "totalCount": 17,
+          "totalCount": 18,
           "pct": 0.0,
           "status": "SUBSTANDAR"
         },
@@ -30017,7 +30537,7 @@
           "label": "Terapi Medikamentosa & Farmasi",
           "standard": "Regulasi Insulin, Antihipertensi, Terapi Cairan & Medikasi Wajib",
           "compliantCount": 0,
-          "totalCount": 17,
+          "totalCount": 18,
           "pct": 0.0,
           "status": "SUBSTANDAR"
         },
@@ -30026,7 +30546,7 @@
           "label": "Asuhan Medis & Keperawatan",
           "standard": "Visite DPJP Harian & Balans Cairan 24 Jam Terpantau Lengkap",
           "compliantCount": 0,
-          "totalCount": 17,
+          "totalCount": 18,
           "pct": 0.0,
           "status": "SUBSTANDAR"
         },
@@ -30035,7 +30555,7 @@
           "label": "Asesmen & Edukasi Diet Nutrisi",
           "standard": "Konsultasi Diet Khusus Ginjal & DM pada Hari 1-2",
           "compliantCount": 0,
-          "totalCount": 17,
+          "totalCount": 18,
           "pct": 0.0,
           "status": "SUBSTANDAR"
         },
@@ -30044,7 +30564,7 @@
           "label": "Edukasi & Discharge Planning",
           "standard": "Edukasi Obat Pulang, Manajemen Hipoglikemia & Kesiapan Pulang",
           "compliantCount": 0,
-          "totalCount": 17,
+          "totalCount": 18,
           "pct": 0.0,
           "status": "SUBSTANDAR"
         }
@@ -32135,6 +32655,121 @@
           "Edukasi/discharge belum lengkap (None%)"
         ],
         "summaryText": "Belum memenuhi seluruh aspek (3 aspek deviasi: Asuhan keperawatan/medis belum lengkap (None%), Asuhan gizi belum terpenuhi (None%), Edukasi/discharge belum lengkap (None%))"
+      },
+      {
+        "episodeId": "EP-REAL-10.4-20261202",
+        "mrNo": "****",
+        "name": "Ny. Y*** S***",
+        "bed": "Ruang Kakap (10.4)",
+        "dpjp": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+        "cpId": "CP-DMCKD-002",
+        "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
+        "realLos": 1,
+        "targetLos": 7,
+        "tglMasuk": "02/12/2026",
+        "statusEnrollment": "AKTIF",
+        "isNominator": false,
+        "nominatorBadgeText": "NON-NOMINATOR (DEVIASI)",
+        "aspectsScorePct": 16.7,
+        "compliantAspectsCount": 1,
+        "totalAspects": 6,
+        "aspects": {
+          "los": {
+            "aspectCode": "LOS",
+            "aspectName": "Kontrol Lama Rawat (LOS)",
+            "isCompliant": true,
+            "score": 100.0,
+            "realLos": 1,
+            "targetLos": 7,
+            "details": "Lama rawat 1 hari (aktif berjalan) ≤ Target LOS 7 hari"
+          },
+          "diagnostik": {
+            "aspectCode": "PEN",
+            "aspectName": "Pemeriksaan Diagnostik & Penunjang",
+            "isCompliant": null,
+            "score": null,
+            "details": "Belum diaudit (5 item terjadwal)",
+            "scheduled": 5,
+            "terlaksana": 0,
+            "naJustified": 0,
+            "audited": 0,
+            "itemsSummary": [
+              "○ Pemeriksaan GDS serial harian (pre-pra (H1) - Belum Diaudit",
+              "○ Pemeriksaan fungsi ginjal serial: Ureu (H1) - Belum Diaudit",
+              "○ Pemeriksaan Elektrolit (Na, K, Cl) & A (H1) - Belum Diaudit",
+              "○ HbA1c & Urinalisis lengkap (proteinuri (H1) - Belum Diaudit",
+              "○ EKG 12 Lead & Foto Rontgen Thoraks PA (H1) - Belum Diaudit"
+            ]
+          },
+          "terapi": {
+            "aspectCode": "OBT",
+            "aspectName": "Terapi Medikamentosa & Farmasi",
+            "isCompliant": null,
+            "score": null,
+            "details": "Belum diaudit (3 item terjadwal)",
+            "scheduled": 3,
+            "terlaksana": 0,
+            "naJustified": 0,
+            "audited": 0,
+            "itemsSummary": [
+              "○ Rekonsiliasi obat saat admisi & penyes (H1) - Belum Diaudit",
+              "○ Antihiperglikemi: Injeksi Insulin (Reg (H1) - Belum Diaudit",
+              "○ Antihiperglikemi: Obat Hipoglikemik Or (H1) - Belum Diaudit"
+            ]
+          },
+          "keperawatan": {
+            "aspectCode": "KEP",
+            "aspectName": "Asuhan Medis & Keperawatan",
+            "isCompliant": null,
+            "score": null,
+            "details": "Belum diaudit (5 item terjadwal)",
+            "scheduled": 5,
+            "terlaksana": 0,
+            "naJustified": 0,
+            "audited": 0,
+            "itemsSummary": [
+              "○ Asesmen klinis komplikasi mikrovaskula (H1) - Belum Diaudit",
+              "○ Visite harian DPJP dan penyesuaian dos (H1) - Belum Diaudit",
+              "○ Asesmen keperawatan, pemantauan tanda  (H1) - Belum Diaudit",
+              "○ Monitoring ketat tanda hipoglikemia &  (H1) - Belum Diaudit",
+              "○ Pencatatan balans cairan ketat per 24  (H1) - Belum Diaudit"
+            ]
+          },
+          "nutrisi": {
+            "aspectCode": "GIZ",
+            "aspectName": "Asesmen & Edukasi Nutrisi Gizi",
+            "isCompliant": null,
+            "score": null,
+            "details": "Belum diaudit (1 item terjadwal)",
+            "scheduled": 1,
+            "terlaksana": 0,
+            "naJustified": 0,
+            "audited": 0,
+            "itemsSummary": [
+              "○ Asesmen gizi & penetapan diet DM Ginja (H1) - Belum Diaudit"
+            ]
+          },
+          "discharge": {
+            "aspectCode": "EDU",
+            "aspectName": "Edukasi & Discharge Planning",
+            "isCompliant": null,
+            "score": null,
+            "details": "Belum diaudit (1 item terjadwal)",
+            "scheduled": 1,
+            "terlaksana": 0,
+            "naJustified": 0,
+            "audited": 0,
+            "itemsSummary": [
+              "○ Edukasi gizi terintegrasi untuk pasien (H1) - Belum Diaudit"
+            ]
+          }
+        },
+        "deviations": [
+          "Asuhan keperawatan/medis belum lengkap (None%)",
+          "Asuhan gizi belum terpenuhi (None%)",
+          "Edukasi/discharge belum lengkap (None%)"
+        ],
+        "summaryText": "Belum memenuhi seluruh aspek (3 aspek deviasi: Asuhan keperawatan/medis belum lengkap (None%), Asuhan gizi belum terpenuhi (None%), Edukasi/discharge belum lengkap (None%))"
       }
     ],
     "dailyMorningTrend": [
@@ -32461,8 +33096,8 @@
         "date": "2026-12-02",
         "sheetTab": "Tab 2026-12-02",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 224,
-        "denominator": 17,
+        "totalInpatients": 227,
+        "denominator": 18,
         "nominator": 0,
         "complianceRatePct": null,
         "aspectCompliancePct": null,
