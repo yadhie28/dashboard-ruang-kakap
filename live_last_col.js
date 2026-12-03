@@ -331,20 +331,26 @@
 
   async function probeDateTab(dateObj) {
     const candidates = buildTabCandidatesForDate(dateObj);
-    // Uji kandidat paralel per tanggal agar sangat cepat (<1 detik)
-    const results = await Promise.all(
-      candidates.map(async (tabName) => {
-        try {
-          const table = await fetchGvizJsonp({ sheet: tabName }, 8000);
-          const parsed = parseGvizTable(table, dateObj);
-          if (parsed && parsed.filledPatientNotes > 0) {
-            return { tabName, parsed };
-          }
-        } catch (e) {}
-        return null;
-      })
-    );
-    return results.find(Boolean) || null;
+    // Uji 2 pola utama dulu (DD/MM/YYYY & D/MM/YYYY) agar sangat cepat & tidak kena batas koneksi Google
+    const batches = [candidates.slice(0, 2), candidates.slice(2)];
+    for (const batch of batches) {
+      if (!batch.length) continue;
+      const results = await Promise.all(
+        batch.map(async (tabName) => {
+          try {
+            const table = await fetchGvizJsonp({ sheet: tabName }, 10000);
+            const parsed = parseGvizTable(table, dateObj);
+            if (parsed && parsed.filledPatientNotes > 0) {
+              return { tabName, parsed };
+            }
+          } catch (e) {}
+          return null;
+        })
+      );
+      const hit = results.find(Boolean);
+      if (hit) return hit;
+    }
+    return null;
   }
 
   async function refresh(manual = false) {
