@@ -431,6 +431,9 @@
         }
       } catch (uiErr) {}
       try {
+        if (window.KakapRelasional && typeof window.KakapRelasional.syncLiveSheetPatients === 'function') {
+          window.KakapRelasional.syncLiveSheetPatients(liveState.byBed, liveState.dominantColName);
+        }
         if (window.KakapRelasional && typeof window.KakapRelasional.renderMainTab === 'function') {
           window.KakapRelasional.renderMainTab();
         }

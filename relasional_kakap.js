@@ -1492,10 +1492,156 @@
     if (typeof showToast === 'function') showToast('Mode Mandiri aktif (Visual Bed Map & Timbang Terima tidak menarik data spreadsheet lama). Sambungkan Sheets bila ingin tarik data bersama.', 'info');
   }
 
+  // Ekstrak instruksi pending (Lab / Konsul / Advis DPJP / Tindakan) dari teks catatan shift live
+  function extractLivePendingTasks(noteText) {
+    const clean = String(noteText || '').trim();
+    if (!clean) return { lab: '', konsul: '', advis: '', tindakan: '' };
+    const segments = clean
+      .split(/\n+|;\s*/)
+      .map(s => s.replace(/^[-•*]\s*/, '').replace(/[;]+$/, '').trim())
+      .filter(s => s.length >= 4);
+
+    const buckets = { lab: [], konsul: [], advis: [], tindakan: [] };
+    segments.forEach(seg => {
+      if (/\b(lab|darah|hb|dl\b|kimia|urine|kultur|rontgen|ro\b|thorax|usg|ct\s*scan|ekg|gds|elektrolit|swab|ureum|kreatinin|trombosit)\b/i.test(seg)) {
+        buckets.lab.push(seg);
+      } else if (/\b(konsul|rujuk|alih\s*rawat|rawat\s*bersama|balasan\s*konsul)\b/i.test(seg)) {
+        buckets.konsul.push(seg);
+      } else if (/\b(advis|visite|visit|acc\s*pulang|rencana\s*pulang|blpl|pro\s*op|jadwal\s*op|puasa|transfusi|prc|wb|tunggu\s*hasil)\b/i.test(seg)) {
+        buckets.advis.push(seg);
+      } else if (/\b(pasang|aff|ganti|rawat\s*luka|gv\b|nebu|injeksi|infus|kateter|dc\b|ngt|observasi|monitor|ttv|balance|edukasi|mobilisasi|hemodialisa|hd\b|oksigen|o2|nasal)\b/i.test(seg)) {
+        buckets.tindakan.push(seg);
+      }
+    });
+
+    return {
+      lab: buckets.lab.slice(0, 3).join('; '),
+      konsul: buckets.konsul.slice(0, 3).join('; '),
+      advis: buckets.advis.slice(0, 3).join('; '),
+      tindakan: buckets.tindakan.slice(0, 3).join('; ')
+    };
+  }
+
+  // Sinkronkan data pasien + SBAR + instruksi pending dari pembacaan live Google Sheets (read-only)
+  function syncLiveSheetPatients(liveByBed, dominantColName) {
+    if (!liveByBed || typeof liveByBed !== 'object') return;
+    loadDb();
+    const todayStr = todayWibStr();
+    const ts = nowWibStr();
+    const liveBedIds = Object.keys(liveByBed);
+    if (!liveBedIds.length) return;
+
+    const shiftMap = { PAGI: 'Pagi', SORE: 'Sore', MALAM: 'Malam' };
+    let changed = false;
+
+    // 1. Tambah / perbarui pasien aktif dari live spreadsheet + SBAR & instruksi pending
+    liveBedIds.forEach(bedId => {
+      const lp = liveByBed[bedId];
+      if (!lp || !lp.name) return;
+
+      let ep = db.episodes.find(e => e.Status_Rawat === 'Aktif' && e.Bed_Saat_Ini === bedId);
+      const tglIso = (() => {
+        const m = String(lp.tglMasuk || '').match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+        if (m) {
+          const yy = m[3].length === 2 ? '20' + m[3] : m[3];
+          return `${yy}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')} 08:00`;
+        }
+        return `${todayStr} 08:00`;
+      })();
+
+      if (!ep) {
+        const epId = `EP-LIVE-${bedId.replace('.', '')}-${String(lp.mrNo || '0').replace(/\D/g, '') || Date.now()}`;
+        const bedDef = db.masterBeds.find(b => b.Bed_ID === bedId);
+        const gender = /\b(ny\.|nn\.|sdri\.|ibu)\b/i.test(lp.name)
+          ? 'P'
+          : (/\b(tn\.|sdr\.|bpk\.)\b/i.test(lp.name) ? 'L' : (bedDef && bedDef.Kategori_Gender === 'Perempuan' ? 'P' : 'L'));
+        ep = {
+          ID_Episode: epId,
+          No_RM: lp.mrNo || '-',
+          Nama_Pasien: lp.name,
+          Inisial_Pasien: makeInitials(lp.name),
+          Gender: gender,
+          Tgl_Jam_Masuk: tglIso,
+          Is_Pasien_Baru_Hari_Ini: tglIso.slice(0, 10) === todayStr,
+          Shift_Masuk: shiftMap[String(lp.colName || dominantColName || 'PAGI').toUpperCase()] || currentShiftWib(),
+          Penjamin: normalizePayer(lp.jaminan),
+          DPJP_Utama: lp.dpjp || '-',
+          Diagnosa_Medis: lp.diagnosa || '-',
+          Bed_Saat_Ini: bedId,
+          Status_Rawat: 'Aktif',
+          Sheet_Status_Tag: '',
+          Tgl_Jam_Keluar: '',
+          Catatan_Keluar: '',
+          Source_Live: true,
+          Updated_At: ts
+        };
+        db.episodes.push(ep);
+        changed = true;
+      } else {
+        if (lp.name && ep.Nama_Pasien !== lp.name) { ep.Nama_Pasien = lp.name; ep.Inisial_Pasien = makeInitials(lp.name); changed = true; }
+        if (lp.mrNo && lp.mrNo !== '-' && ep.No_RM !== lp.mrNo) { ep.No_RM = lp.mrNo; changed = true; }
+        if (lp.dpjp && lp.dpjp !== '-' && ep.DPJP_Utama !== lp.dpjp) { ep.DPJP_Utama = lp.dpjp; changed = true; }
+        if (lp.diagnosa && lp.diagnosa !== '-' && ep.Diagnosa_Medis !== lp.diagnosa) { ep.Diagnosa_Medis = lp.diagnosa; changed = true; }
+        if (lp.jaminan && lp.jaminan !== '-') {
+          const normP = normalizePayer(lp.jaminan);
+          if (ep.Penjamin !== normP) { ep.Penjamin = normP; changed = true; }
+        }
+      }
+
+      // Perbarui atau buat log SBAR & instruksi pending live untuk pasien ini
+      if (lp.text) {
+        const liveLogId = `LOG-LIVE-${ep.ID_Episode}`;
+        const existingLog = db.logs.find(l => l.ID_Log === liveLogId);
+        const shiftLabel = shiftMap[String(lp.colName || dominantColName || 'PAGI').toUpperCase()] || currentShiftWib();
+        const extracted = extractLivePendingTasks(lp.text);
+
+        if (!existingLog) {
+          db.logs.push({
+            ID_Log: liveLogId,
+            Tanggal: todayStr,
+            Shift: shiftLabel,
+            ID_Episode: ep.ID_Episode,
+            Bed_Saat_Log: bedId,
+            Perawat_Jaga: `Live Spreadsheet (${lp.colName || dominantColName || 'PAGI'})`,
+            Ringkasan_SBAR: lp.text,
+            Lab_Desc: extracted.lab,
+            Lab_Status: extracted.lab ? 'Pending' : 'Tidak Ada',
+            Lab_Done_Info: '',
+            Konsul_Desc: extracted.konsul,
+            Konsul_Status: extracted.konsul ? 'Pending' : 'Tidak Ada',
+            Konsul_Done_Info: '',
+            Advis_Desc: extracted.advis,
+            Advis_Status: extracted.advis ? 'Pending' : 'Tidak Ada',
+            Advis_Done_Info: '',
+            Tindakan_Desc: extracted.tindakan,
+            Tindakan_Status: extracted.tindakan ? 'Pending' : 'Tidak Ada',
+            Tindakan_Done_Info: '',
+            Created_At: ts
+          });
+          changed = true;
+        } else if (existingLog.Ringkasan_SBAR !== lp.text || existingLog.Shift !== shiftLabel) {
+          existingLog.Tanggal = todayStr;
+          existingLog.Shift = shiftLabel;
+          existingLog.Perawat_Jaga = `Live Spreadsheet (${lp.colName || dominantColName || 'PAGI'})`;
+          existingLog.Ringkasan_SBAR = lp.text;
+          // Pertahankan status "Selesai" jika perawat sudah mencentangnya
+          if (existingLog.Lab_Status !== 'Selesai') { existingLog.Lab_Desc = extracted.lab; existingLog.Lab_Status = extracted.lab ? 'Pending' : 'Tidak Ada'; }
+          if (existingLog.Konsul_Status !== 'Selesai') { existingLog.Konsul_Desc = extracted.konsul; existingLog.Konsul_Status = extracted.konsul ? 'Pending' : 'Tidak Ada'; }
+          if (existingLog.Advis_Status !== 'Selesai') { existingLog.Advis_Desc = extracted.advis; existingLog.Advis_Status = extracted.advis ? 'Pending' : 'Tidak Ada'; }
+          if (existingLog.Tindakan_Status !== 'Selesai') { existingLog.Tindakan_Desc = extracted.tindakan; existingLog.Tindakan_Status = extracted.tindakan ? 'Pending' : 'Tidak Ada'; }
+          changed = true;
+        }
+      }
+    });
+
+    if (changed) saveDb();
+  }
+
   window.KakapRelasional = {
     renderMainTab,
     setSubTab: (t) => { subTab = t; renderMainTab(); },
     resyncFromSpreadsheet,
+    syncLiveSheetPatients,
     openCloudConfigModal,
     saveCloudConfig,
     disconnectCloud,
