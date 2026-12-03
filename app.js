@@ -508,32 +508,26 @@ function updateDataFreshnessBanner() {
   }
 
   const formattedLatest = latestIso ? formatIndonesianDate(latestIso) : '-';
-  if (diffDays > 1) {
-    bar.className = 'data-freshness-bar stale-warning';
-    txt.textContent = `⚠️ Perhatian: Data sampai tanggal ${formattedLatest} (lebih dari ${diffDays} hari lalu) • Diperbarui ${updatedWib} • ${totalTabs} hari tercatat`;
-  } else {
-    bar.className = 'data-freshness-bar';
-    txt.textContent = `✅ Data sampai tanggal ${formattedLatest} • Diperbarui ${updatedWib} • ${totalTabs} tab tanggal tercatat (3 Nov s/d terbaru)`;
-  }
+  bar.className = 'data-freshness-bar';
+  txt.textContent = `✅ Mode Mandiri • Arsip sensus s/d ${formattedLatest} (${totalTabs} hari tercatat) • Pencatatan aktif di tab Pencatatan Relasional`;
 
   const cpScopeBadge = document.getElementById('cpMorningDateScopeBadge');
   if (cpScopeBadge && state.data.allDates && state.data.allDates.length > 0) {
-    cpScopeBadge.textContent = `DATA: SELURUH TAB (${formatShortDate(state.data.allDates[0])} – ${formatShortDate(latestIso)} 2026 • ${totalTabs} Hari)`;
+    cpScopeBadge.textContent = `DATA: SELURUH RIWAYAT (${formatShortDate(state.data.allDates[0])} – ${formatShortDate(latestIso)} 2026 • ${totalTabs} Hari)`;
   }
 
-  // Perbarui Footer Sumber Data Resmi di bagian bawah halaman
+  // Perbarui Footer Sumber Data di bagian bawah halaman
   const footerText = document.getElementById('globalDataSourceText');
   const staleBadge = document.getElementById('globalDataStaleBadge');
   const footerEl = document.getElementById('globalDataSourceFooter');
   if (footerText) {
     const uniquePts = meta.totalUniquePatients || (state.data.analytics && state.data.analytics.totalUniquePatients) || '—';
-    footerText.textContent = `Sumber: Google Sheets Laporan_Kakap Nov_2026 • ditarik: ${updatedWib} • ${totalTabs} tab tanggal • ${uniquePts} pasien unik`;
+    footerText.textContent = `Mode Mandiri Ruang Kakap • Arsip sensus lokal (${updatedWib}) • ${totalTabs} hari • ${uniquePts} pasien unik`;
   }
-  const isStale = diffDays > 1;
-  if (staleBadge) staleBadge.style.display = isStale ? 'inline-block' : 'none';
+  if (staleBadge) staleBadge.style.display = 'none';
   if (footerEl) {
-    footerEl.style.borderColor = isStale ? '#f59e0b' : 'var(--border-color)';
-    footerEl.style.background = isStale ? 'rgba(245, 158, 11, 0.08)' : 'var(--bg-surface)';
+    footerEl.style.borderColor = 'var(--border-color)';
+    footerEl.style.background = 'var(--bg-surface)';
   }
 }
 
@@ -599,7 +593,7 @@ async function loadData(options = {}) {
     return true;
   } catch (err) {
     console.error('Error loading data:', err);
-    window.__KAKAP_DATA_LOAD_ERROR = (err && err.message) ? err.message : 'Gagal membaca data spreadsheet';
+    window.__KAKAP_DATA_LOAD_ERROR = (err && err.message) ? err.message : 'Gagal membaca arsip data sensus lokal';
     if (window.KakapTasks && typeof window.KakapTasks.refreshAllViews === 'function') {
       window.KakapTasks.refreshAllViews();
     }
@@ -2555,43 +2549,10 @@ function computeClientSideShiftSchedule() {
 }
 
 function initSyncSchedule() {
-  fetchSyncSchedule();
-  if (syncScheduleTimer) clearInterval(syncScheduleTimer);
-  // Interval pengecekan jadwal & auto-refresh shift tiap 15 detik
-  syncScheduleTimer = setInterval(fetchSyncSchedule, 15000);
-
-  // Catch-up otomatis saat tab browser dibuka kembali / komputer bangun dari sleep
-  if (!state._visibilityRefreshBound) {
-    state._visibilityRefreshBound = true;
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        fetchSyncSchedule();
-        checkShiftAutoRefresh(true);
-      }
-    });
-  }
-
-  // Setup modal triggers
-  const openBtn = document.getElementById('openSyncModalBtn');
-  if (openBtn) openBtn.addEventListener('click', openSyncModal);
-
-  const closeBtn = document.getElementById('closeSyncModalBtn');
-  if (closeBtn) closeBtn.addEventListener('click', closeSyncModal);
-
-  const syncModalCloseFooterBtn = document.getElementById('syncModalCloseFooterBtn');
-  if (syncModalCloseFooterBtn) syncModalCloseFooterBtn.addEventListener('click', closeSyncModal);
-
-  const modalSyncNowBtn = document.getElementById('modalSyncNowBtn');
-  if (modalSyncNowBtn) modalSyncNowBtn.addEventListener('click', () => {
-    closeSyncModal();
-    triggerSync();
-  });
-
-  const backdrop = document.getElementById('syncModalBackdrop');
-  if (backdrop) {
-    backdrop.addEventListener('click', (e) => {
-      if (e.target === backdrop) closeSyncModal();
-    });
+  // Mode Mandiri: penarikan otomatis dari Google Spreadsheet sensus lama dinonaktifkan.
+  if (syncScheduleTimer) {
+    clearInterval(syncScheduleTimer);
+    syncScheduleTimer = null;
   }
 }
 

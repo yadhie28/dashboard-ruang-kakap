@@ -624,8 +624,9 @@
           </div>
         </div>
         <div class="rel-header-actions">
+          <button type="button" class="btn btn-sm btn-primary" onclick="window.KakapRelasional.openPasteImportModal('handover')" title="Copy-paste data langsung dari Google Sheets / Excel ke Pencatatan Relasional & Timbang Terima 1-Klik">📋 Paste Spreadsheet</button>
           <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapRelasional.openCloudConfigModal()">Sambungkan Sheets</button>
-          <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapRelasional.resyncFromSpreadsheet()" title="Tarik data terbaru dari Google Sheets bersama / sensus spreadsheet">${getGasUrl() ? 'Tarik Data Bersama' : 'Sinkron dari Sensus'}</button>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapRelasional.resyncFromSpreadsheet()" title="Tarik data terbaru dari Google Sheets bersama / arsip sensus lokal">${getGasUrl() ? 'Tarik Data Bersama' : 'Muat Arsip Sensus'}</button>
           <button type="button" class="rel-btn-wa" onclick="window.KakapRelasional.openWaModal()">Laporan WA / PDF</button>
           <button type="button" class="btn btn-sm btn-primary" onclick="window.KakapRelasional.openLockCensusModal()">Kunci Sensus Shift</button>
         </div>
@@ -816,11 +817,23 @@
   }
 
   function renderHandoverView(el, st) {
+    const quickBar = `
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;background:var(--pill-blue-bg);border:1px solid var(--pill-blue-border);margin-bottom:12px;">
+        <div style="font-size:0.84rem;color:var(--pill-blue-ink);">
+          <strong>⚡ Timbang Terima 1-Klik (Shift ${esc(currentShiftWib())})</strong>
+          <div style="font-size:0.76rem;opacity:0.9;margin-top:2px;">Copy baris dari Google Sheets / Excel lalu Paste langsung untuk mengisi SBAR &amp; checklist tugas pending otomatis.</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn btn-sm btn-primary" onclick="window.KakapRelasional.openPasteImportModal('handover')">📋 Paste dari Spreadsheet</button>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapRelasional.copyHandoverToClipboard()" title="Salin seluruh ringkasan Timbang Terima 1-Klik dalam format tabel siap tempel ke Spreadsheet / Excel">📄 Salin ke Spreadsheet</button>
+        </div>
+      </div>
+    `;
     if (!st.activeEpisodes.length) {
-      el.innerHTML = `<div style="padding:28px;text-align:center;border-radius:12px;background:var(--bg-card);border:1px solid var(--border-color);color:var(--text-muted);">Belum ada pasien aktif dirawat. Klik <strong>Sinkron dari Sensus</strong> atau tambahkan di Visual Bed Map.</div>`;
+      el.innerHTML = quickBar + `<div style="padding:28px;text-align:center;border-radius:12px;background:var(--bg-card);border:1px solid var(--border-color);color:var(--text-muted);">Belum ada pasien aktif dirawat. Klik <strong>📋 Paste dari Spreadsheet</strong>, <strong>Muat Arsip Sensus</strong>, atau tambahkan di Visual Bed Map.</div>`;
       return;
     }
-    el.innerHTML = `<div style="display:flex;flex-direction:column;gap:12px;">
+    el.innerHTML = quickBar + `<div style="display:flex;flex-direction:column;gap:12px;">
       ${st.activeEpisodes.map(pt => `
         <div style="padding:16px;border-radius:12px;background:var(--bg-card);border:1px solid var(--border-color);box-shadow:var(--shadow-sm);">
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border-color);padding-bottom:10px;margin-bottom:10px;">
@@ -1455,10 +1468,584 @@
     if (typeof showToast === 'function') showToast('Data relasional disinkronkan ulang dari sensus spreadsheet terbaru.', 'success');
   }
 
+  // =========================================================================
+  // 5. COPY-PASTE SPREADSHEET (GOOGLE SHEETS / EXCEL) -> RELASIONAL & TIMBANG TERIMA 1-KLIK
+  // =========================================================================
+  let _lastParsedPaste = { rows: [], formatLabel: '' };
+
+  // Parser TSV/CSV standar RFC-4180 yang mendukung teks multiline dalam tanda kutip ("...")
+  function parseSpreadsheetTSV(rawText) {
+    const text = String(rawText || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+    const rows = [];
+    let row = [];
+    let cell = '';
+    let inQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') {
+            cell += '"';
+            i++;
+          } else {
+            inQuotes = false;
+          }
+        } else {
+          cell += ch;
+        }
+      } else {
+        if (ch === '"' && cell.length === 0) {
+          inQuotes = true;
+        } else if (ch === '\t') {
+          row.push(cell.trim());
+          cell = '';
+        } else if (ch === '\n') {
+          row.push(cell.trim());
+          if (row.some(c => c !== '')) rows.push(row);
+          row = [];
+          cell = '';
+        } else {
+          cell += ch;
+        }
+      }
+    }
+    row.push(cell.trim());
+    if (row.some(c => c !== '')) rows.push(row);
+    return rows;
+  }
+
+  // Normalisasi ID Bed Ruang Kakap (1.1 s/d 10.4 & ISOLASI) termasuk perbaikan auto-date Excel
+  function normalizePastedBedId(raw, kamarHint) {
+    const s = String(raw || '').replace(/\n/g, ' ').trim();
+    if (!s) return '';
+    if (/isolasi|\biso\b|bed\s*41/i.test(s)) return 'ISOLASI';
+
+    // Format langsung seperti "1.1", "Kakap 2.3", "Bed 10.4"
+    const mDirect = s.match(/(?:kakap|bed|k\.?)?\s*(\d{1,2})\s*[.,\-]\s*([1-4])\b/i);
+    if (mDirect) {
+      const room = parseInt(mDirect[1], 10);
+      const num = parseInt(mDirect[2], 10);
+      if (room >= 1 && room <= 10 && num >= 1 && num <= 4) return `${room}.${num}`;
+    }
+
+    // Perbaikan jika Excel/Sheets mengubah "1.1" -> "01-Jan" atau "1/2"
+    const months = { jan: 1, feb: 2, mar: 3, apr: 4, mei: 5, may: 5, jun: 6, jul: 7, agu: 8, aug: 8, sep: 9, okt: 10, oct: 10 };
+    const mMon = s.match(/^0?(\d{1,2})[-\s/](jan|feb|mar|apr|mei|may|jun|jul|agu|aug|sep|okt|oct)/i);
+    if (mMon) {
+      const d = parseInt(mMon[1], 10);
+      const m = months[mMon[2].toLowerCase()];
+      const kHint = String(kamarHint || '').match(/(\d{1,2})/);
+      const roomHint = kHint ? parseInt(kHint[1], 10) : 0;
+      if (roomHint && d === roomHint && m >= 1 && m <= 4) return `${d}.${m}`;
+      if (roomHint && m === roomHint && d >= 1 && d <= 4) return `${m}.${d}`;
+      if (d >= 1 && d <= 10 && m >= 1 && m <= 4) return `${d}.${m}`;
+      if (m >= 1 && m <= 10 && d >= 1 && d <= 4) return `${m}.${d}`;
+    }
+
+    return '';
+  }
+
+  // Pisahkan Nama Pasien & No. RM yang tergabung dalam 1 sel spreadsheet
+  function splitNameAndRm(raw) {
+    const text = String(raw || '').trim();
+    if (!text) return { name: '', rm: '' };
+    const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+    let rm = '';
+    const rmMatch = text.match(/(?:no\.?\s*rm|mr|rm)\s*[:.]?\s*([0-9]{4,10})/i) || text.match(/\b([0-9]{6,9})\b/);
+    if (rmMatch) rm = rmMatch[1];
+
+    let name = lines[0] || text;
+    if (rm) {
+      name = name
+        .replace(new RegExp(`\\(?\\s*(?:no\\.?\\s*rm|mr|rm)?\\s*[:.]?\\s*${rm}\\s*\\)?`, 'ig'), '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
+    return { name: name || lines[0] || '', rm: rm || '-' };
+  }
+
+  // Ekstraksi otomatis tugas pending (Lab / Konsul / Advis DPJP / Tindakan) dari teks SBAR
+  function extractPendingFromText(noteText) {
+    const clean = String(noteText || '').trim();
+    if (!clean) return { lab: '', konsul: '', advis: '', tindakan: '' };
+    const segments = clean
+      .split(/\n+|;\s*/)
+      .map(s => s.replace(/^[-•*]\s*/, '').replace(/[;]+$/, '').trim())
+      .filter(s => s.length >= 4);
+
+    const buckets = { lab: [], konsul: [], advis: [], tindakan: [] };
+    segments.forEach(seg => {
+      if (/\b(lab|darah|hb|dl|kimia|urine|kultur|rontgen|ro\b|thorax|usg|ct\s*scan|ekg|gds|elektrolit|swab)\b/i.test(seg)) {
+        buckets.lab.push(seg);
+      } else if (/\b(konsul|rujuk|alih\s*rawat|rawat\s*bersama|balasan\s*konsul)\b/i.test(seg)) {
+        buckets.konsul.push(seg);
+      } else if (/\b(advis|visite|acc\s*pulang|rencana\s*pulang|blpl|pro\s*op|jadwal\s*op|puasa|transfusi|prc|wb|tunggu\s*hasil)\b/i.test(seg)) {
+        buckets.advis.push(seg);
+      } else if (/\b(pasang|aff|ganti|rawat\s*luka|gv|nebu|injeksi|infus|kateter|dc\b|ngt|observasi|monitor|ttv|balance|edukasi|mobilisasi|hemodialisa|hd\b)\b/i.test(seg)) {
+        buckets.tindakan.push(seg);
+      }
+    });
+
+    return {
+      lab: buckets.lab.join('; '),
+      konsul: buckets.konsul.join('; '),
+      advis: buckets.advis.join('; '),
+      tindakan: buckets.tindakan.join('; ')
+    };
+  }
+
+  function parsePastedKakapRows(rawText, shiftSourceMode) {
+    const matrix = parseSpreadsheetTSV(rawText);
+    if (!matrix.length) return { rows: [], formatLabel: 'Belum ada data' };
+
+    const maxCols = matrix.reduce((m, r) => Math.max(m, r.length), 0);
+    let formatLabel = 'Format Ringkas (Bed + SBAR)';
+    if (maxCols >= 9) formatLabel = 'Format Laporan Kakap (Lengkap 9–10 Kolom)';
+    else if (maxCols >= 5) formatLabel = 'Format Tabel Pasien & SBAR (5–8 Kolom)';
+    else if (maxCols >= 3) formatLabel = 'Format Ringkas (Bed + Nama + SBAR)';
+
+    const parsed = [];
+    let currentRoom = '';
+
+    matrix.forEach(cols => {
+      const joinedUpper = cols.join(' ').toUpperCase();
+      // Lewati baris header tabel spreadsheet
+      if (/\bBED\b/.test(joinedUpper) && (/\bNAMA\b/.test(joinedUpper) || /\bDIAGNOSA\b/.test(joinedUpper) || /\bPAGI\b/.test(joinedUpper) || /\bSBAR\b/.test(joinedUpper))) {
+        return;
+      }
+
+      let bedId = '';
+      let tglMasuk = '';
+      let namaRaw = '';
+      let jaminan = '';
+      let dpjp = '';
+      let diagnosa = '';
+      let pagi = '';
+      let sore = '';
+      let malam = '';
+      let directNote = '';
+
+      if (cols.length >= 8) {
+        // Cek apakah Kolom 0 adalah KAMAR (10 kolom) atau langsung BED (9 kolom)
+        const bedInCol0 = normalizePastedBedId(cols[0], '');
+        const bedInCol1 = normalizePastedBedId(cols[1], cols[0]);
+        if (!bedInCol0 && bedInCol1) {
+          if (cols[0]) currentRoom = cols[0];
+          bedId = bedInCol1;
+          tglMasuk = cols[2] || '';
+          namaRaw = cols[3] || '';
+          jaminan = cols[4] || '';
+          dpjp = cols[5] || '';
+          diagnosa = cols[6] || '';
+          pagi = cols[7] || '';
+          sore = cols[8] || '';
+          malam = cols[9] || '';
+        } else if (bedInCol0) {
+          bedId = bedInCol0;
+          tglMasuk = cols[1] || '';
+          namaRaw = cols[2] || '';
+          jaminan = cols[3] || '';
+          dpjp = cols[4] || '';
+          diagnosa = cols[5] || '';
+          pagi = cols[6] || '';
+          sore = cols[7] || '';
+          malam = cols[8] || '';
+        }
+      } else if (cols.length >= 5) {
+        bedId = normalizePastedBedId(cols[0], currentRoom) || normalizePastedBedId(cols[1], cols[0]);
+        const offset = normalizePastedBedId(cols[0], currentRoom) ? 0 : 1;
+        namaRaw = cols[offset + 1] || '';
+        dpjp = cols[offset + 2] || '';
+        diagnosa = cols[offset + 3] || '';
+        directNote = cols.slice(offset + 4).filter(Boolean).join('\n');
+      } else if (cols.length >= 3) {
+        bedId = normalizePastedBedId(cols[0], currentRoom);
+        namaRaw = cols[1] || '';
+        directNote = cols.slice(2).filter(Boolean).join('\n');
+      } else if (cols.length === 2) {
+        bedId = normalizePastedBedId(cols[0], currentRoom);
+        directNote = cols[1] || '';
+      }
+
+      if (!bedId) return;
+      if (/^(bed\s*kosong|kosong|rusak|non.?aktif|-)$/i.test(namaRaw.trim()) && !directNote && !pagi && !sore && !malam) {
+        return;
+      }
+
+      let sbar = directNote;
+      if (!sbar) {
+        if (shiftSourceMode === 'pagi') sbar = pagi;
+        else if (shiftSourceMode === 'sore') sbar = sore;
+        else if (shiftSourceMode === 'malam') sbar = malam;
+        else if (shiftSourceMode === 'gabung') {
+          const parts = [];
+          if (pagi) parts.push(`[Pagi] ${pagi}`);
+          if (sore) parts.push(`[Sore] ${sore}`);
+          if (malam) parts.push(`[Malam] ${malam}`);
+          sbar = parts.join('\n');
+        } else {
+          // Otomatis: ambil catatan shift terbaru yang terisi
+          sbar = malam || sore || pagi || '';
+        }
+      }
+
+      const { name, rm } = splitNameAndRm(namaRaw);
+      if (!name && !sbar) return;
+
+      const pending = extractPendingFromText(sbar);
+      const pendingCount = ['lab', 'konsul', 'advis', 'tindakan'].filter(k => pending[k]).length;
+
+      parsed.push({
+        bedId,
+        tglMasuk,
+        name,
+        rm,
+        jaminan: jaminan ? normalizePayer(jaminan) : '',
+        dpjp,
+        diagnosa,
+        sbar,
+        pending,
+        pendingCount
+      });
+    });
+
+    return { rows: parsed, formatLabel };
+  }
+
+  function openPasteImportModal(defaultTab) {
+    loadDb();
+    _lastParsedPaste = { rows: [], formatLabel: '' };
+    const todayStr = todayWibStr();
+    const curShift = currentShiftWib();
+
+    openModal('📋 Copy-Paste Spreadsheet ➔ Pencatatan Relasional & Timbang Terima 1-Klik', `
+      <div style="display:flex;flex-direction:column;gap:12px;font-size:0.84rem;">
+        <div style="padding:10px 12px;border-radius:10px;background:var(--pill-blue-bg);border:1px solid var(--pill-blue-border);color:var(--pill-blue-ink);line-height:1.5;">
+          <strong>Cara Cepat (3 Detik):</strong> Blok baris pasien di <strong>Google Sheets / Excel</strong> (format 10 kolom Laporan Kakap maupun format ringkas <code>Bed | Nama | Catatan SBAR</code>), tekan <strong>Ctrl+C / Cmd+C</strong>, lalu tempel (<strong>Ctrl+V / Cmd+V</strong>) di kotak bawah.
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;">
+          <div>
+            <label style="font-weight:700;font-size:0.78rem;">Mode Impor</label>
+            <select id="pasteImportMode" onchange="window.KakapRelasional.previewPasteImport()" style="width:100%;padding:7px;border-radius:8px;border:1px solid var(--border-color);margin-top:3px;background:var(--bg-surface);color:var(--text-primary);">
+              <option value="both" selected>Update Pasien + Timbang Terima 1-Klik</option>
+              <option value="handover_only">Hanya Timbang Terima 1-Klik (SBAR)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-weight:700;font-size:0.78rem;">Kolom Catatan Shift</label>
+            <select id="pasteShiftSource" onchange="window.KakapRelasional.previewPasteImport()" style="width:100%;padding:7px;border-radius:8px;border:1px solid var(--border-color);margin-top:3px;background:var(--bg-surface);color:var(--text-primary);">
+              <option value="auto" selected>Otomatis (Shift Terbaru)</option>
+              <option value="pagi">Kolom Pagi</option>
+              <option value="sore">Kolom Sore</option>
+              <option value="malam">Kolom Malam</option>
+              <option value="gabung">Gabung Pagi + Sore + Malam</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-weight:700;font-size:0.78rem;">Tanggal Log</label>
+            <input type="date" id="pasteLogDate" value="${esc(todayStr)}" style="width:100%;box-sizing:border-box;padding:7px;border-radius:8px;border:1px solid var(--border-color);margin-top:3px;background:var(--bg-surface);color:var(--text-primary);">
+          </div>
+          <div>
+            <label style="font-weight:700;font-size:0.78rem;">Shift Timbang Terima</label>
+            <select id="pasteTargetShift" style="width:100%;padding:7px;border-radius:8px;border:1px solid var(--border-color);margin-top:3px;background:var(--bg-surface);color:var(--text-primary);">
+              <option value="Pagi" ${curShift === 'Pagi' ? 'selected' : ''}>Pagi</option>
+              <option value="Sore" ${curShift === 'Sore' ? 'selected' : ''}>Sore</option>
+              <option value="Malam" ${curShift === 'Malam' ? 'selected' : ''}>Malam</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+            <label style="font-weight:700;font-size:0.8rem;">Tempel Data dari Spreadsheet (Ctrl+V / Cmd+V)</label>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapRelasional.pasteFromClipboardBtn()">📋 Tempel Clipboard</button>
+              <button type="button" class="btn btn-sm btn-secondary" onclick="document.getElementById('pasteSpreadsheetArea').value='';window.KakapRelasional.previewPasteImport();">Bersihkan</button>
+            </div>
+          </div>
+          <textarea id="pasteSpreadsheetArea" rows="6" oninput="window.KakapRelasional.previewPasteImport()" placeholder="Tempel (Ctrl+V) baris dari Google Sheets / Excel di sini...&#10;Contoh ringkas:&#10;1.1	Tn. Budi Santoso (RM 123456)	KU cukup, cek lab DL besok pagi, advis dr. Sp.PD lanjut infus RL" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1.5px solid var(--border-color);font-family:monospace;font-size:0.78rem;background:var(--bg-surface);color:var(--text-primary);"></textarea>
+        </div>
+
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.8rem;cursor:pointer;">
+          <input type="checkbox" id="pasteAutoChecklist" checked onchange="window.KakapRelasional.previewPasteImport()">
+          <span>Otomatis ekstrak <strong>Checklist Tugas Pending</strong> (Lab, Konsul, Advis DPJP, Tindakan) ke Timbang Terima 1-Klik</span>
+        </label>
+
+        <div id="pastePreviewBox" style="padding:10px 12px;border-radius:10px;background:var(--bg-surface);border:1px dashed var(--border-color);color:var(--text-muted);font-size:0.8rem;">
+          Pratinjau data akan muncul otomatis begitu Anda menempel data dari spreadsheet.
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+          <button type="button" class="btn btn-secondary" onclick="window.KakapRelasional.closeModal()">Batal</button>
+          <button type="button" id="pasteApplyBtn" class="btn btn-primary" disabled onclick="window.KakapRelasional.applyPasteImport('${esc(defaultTab || 'handover')}')">✅ Terapkan ke Timbang Terima 1-Klik</button>
+        </div>
+      </div>
+    `, '860px');
+  }
+
+  async function pasteFromClipboardBtn() {
+    const area = document.getElementById('pasteSpreadsheetArea');
+    if (!area) return;
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          area.value = text;
+          previewPasteImport();
+          return;
+        }
+      }
+      area.focus();
+      if (typeof showToast === 'function') showToast('Silakan tekan Ctrl+V / Cmd+V di dalam kotak teks.', 'info');
+    } catch (e) {
+      area.focus();
+      if (typeof showToast === 'function') showToast('Izin clipboard dibatasi browser. Tekan Ctrl+V / Cmd+V langsung di kotak teks.', 'warning');
+    }
+  }
+
+  function previewPasteImport() {
+    const area = document.getElementById('pasteSpreadsheetArea');
+    const box = document.getElementById('pastePreviewBox');
+    const btn = document.getElementById('pasteApplyBtn');
+    const shiftSource = (document.getElementById('pasteShiftSource') || {}).value || 'auto';
+    const autoChecklist = (document.getElementById('pasteAutoChecklist') || {}).checked !== false;
+    if (!area || !box || !btn) return;
+
+    const raw = area.value;
+    if (!raw.trim()) {
+      _lastParsedPaste = { rows: [], formatLabel: '' };
+      box.innerHTML = 'Pratinjau data akan muncul otomatis begitu Anda menempel data dari spreadsheet.';
+      btn.disabled = true;
+      btn.textContent = '✅ Terapkan ke Timbang Terima 1-Klik';
+      return;
+    }
+
+    const res = parsePastedKakapRows(raw, shiftSource);
+    _lastParsedPaste = res;
+
+    if (!res.rows.length) {
+      box.innerHTML = `<span style="color:#dc2626;font-weight:700;">⚠️ Tidak ada baris bed valid yang terdeteksi.</span> Pastikan ada kolom nomor Bed Ruang Kakap (contoh: <code>1.1</code> s/d <code>10.4</code> atau <code>ISOLASI</code>) dipisahkan Tab dari Excel/Google Sheets.`;
+      btn.disabled = true;
+      btn.textContent = '✅ Terapkan ke Timbang Terima 1-Klik';
+      return;
+    }
+
+    const totalPending = autoChecklist ? res.rows.reduce((s, r) => s + r.pendingCount, 0) : 0;
+    const previewRows = res.rows.slice(0, 12).map(r => {
+      const chips = [];
+      if (autoChecklist) {
+        if (r.pending.lab) chips.push('<span style="background:#fef3c7;color:#92400e;padding:1px 6px;border-radius:99px;font-size:0.7rem;font-weight:700;">Lab</span>');
+        if (r.pending.konsul) chips.push('<span style="background:#e0e7ff;color:#3730a3;padding:1px 6px;border-radius:99px;font-size:0.7rem;font-weight:700;">Konsul</span>');
+        if (r.pending.advis) chips.push('<span style="background:#dcfce7;color:#166534;padding:1px 6px;border-radius:99px;font-size:0.7rem;font-weight:700;">Advis</span>');
+        if (r.pending.tindakan) chips.push('<span style="background:#fce7f3;color:#9d174d;padding:1px 6px;border-radius:99px;font-size:0.7rem;font-weight:700;">Tindakan</span>');
+      }
+      const sbarShort = r.sbar ? (r.sbar.length > 110 ? r.sbar.slice(0, 110) + '…' : r.sbar) : '<em style="color:var(--text-muted);">(tanpa catatan)</em>';
+      return `
+        <tr style="border-bottom:1px solid var(--border-color);">
+          <td style="padding:5px 7px;font-weight:800;white-space:nowrap;color:var(--accent-primary);">Bed ${esc(r.bedId)}</td>
+          <td style="padding:5px 7px;"><strong>${esc(r.name || '(Bed eksisting)')}</strong>${r.rm && r.rm !== '-' ? `<div style="font-size:0.72rem;color:var(--text-muted);">RM: ${esc(r.rm)}</div>` : ''}</td>
+          <td style="padding:5px 7px;font-size:0.75rem;">${r.sbar ? esc(sbarShort) : sbarShort}</td>
+          <td style="padding:5px 7px;white-space:nowrap;">${chips.length ? chips.join(' ') : '<span style="font-size:0.72rem;color:var(--text-muted);">-</span>'}</td>
+        </tr>
+      `;
+    }).join('');
+
+    box.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;">
+        <strong style="color:var(--accent-emerald);">✅ ${res.rows.length} bed/pasien terdeteksi (${esc(res.formatLabel)})</strong>
+        <span style="font-size:0.75rem;color:var(--pill-amber-ink);font-weight:700;">${totalPending} checklist tugas pending terdeteksi</span>
+      </div>
+      <div style="max-height:220px;overflow:auto;border:1px solid var(--border-color);border-radius:8px;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.78rem;text-align:left;">
+          <thead>
+            <tr style="background:var(--bg-card);border-bottom:1px solid var(--border-color);">
+              <th style="padding:5px 7px;">Bed</th>
+              <th style="padding:5px 7px;">Pasien</th>
+              <th style="padding:5px 7px;">Catatan SBAR</th>
+              <th style="padding:5px 7px;">Checklist</th>
+            </tr>
+          </thead>
+          <tbody>${previewRows}</tbody>
+        </table>
+      </div>
+      ${res.rows.length > 12 ? `<div style="font-size:0.74rem;color:var(--text-muted);margin-top:5px;">… dan ${res.rows.length - 12} baris lainnya siap diimpor.</div>` : ''}
+    `;
+
+    btn.disabled = false;
+    btn.textContent = `✅ Terapkan ke Timbang Terima 1-Klik (${res.rows.length} Data)`;
+  }
+
+  async function applyPasteImport(targetSubTab) {
+    if (!_lastParsedPaste || !_lastParsedPaste.rows.length) return;
+    loadDb();
+
+    const mode = (document.getElementById('pasteImportMode') || {}).value || 'both';
+    const logDate = (document.getElementById('pasteLogDate') || {}).value || todayWibStr();
+    const targetShift = (document.getElementById('pasteTargetShift') || {}).value || currentShiftWib();
+    const autoChecklist = (document.getElementById('pasteAutoChecklist') || {}).checked !== false;
+    const nurseName = getActiveNurseName();
+    const ts = nowWibStr();
+
+    let updatedEpisodes = 0;
+    let addedEpisodes = 0;
+    let addedLogs = 0;
+    let skippedNoActive = 0;
+    const newLogsToPush = [];
+
+    _lastParsedPaste.rows.forEach((r, idx) => {
+      // Pastikan masterBed aktif jika terisi pasien
+      const bedObj = db.masterBeds.find(b => b.Bed_ID === r.bedId);
+      if (bedObj && bedObj.Status_Fisik !== 'Aktif' && mode === 'both') {
+        bedObj.Status_Fisik = 'Aktif';
+      }
+
+      // Cari episode aktif di bed tersebut
+      let ep = db.episodes.find(e => e.Status_Rawat === 'Aktif' && e.Bed_Saat_Ini === r.bedId);
+
+      if (mode === 'both') {
+        if (ep) {
+          if (r.name) {
+            ep.Nama_Pasien = r.name;
+            ep.Inisial_Pasien = makeInitials(r.name);
+          }
+          if (r.rm && r.rm !== '-') ep.No_RM = r.rm;
+          if (r.jaminan) ep.Penjamin = r.jaminan;
+          if (r.dpjp) ep.DPJP_Utama = r.dpjp;
+          if (r.diagnosa) ep.Diagnosa_Medis = r.diagnosa;
+          ep.Updated_At = ts;
+          updatedEpisodes++;
+        } else {
+          const epId = `EP-${logDate.replace(/-/g, '')}-${r.bedId.replace('.', '')}-${String(db.episodes.length + 1).padStart(3, '0')}`;
+          const cleanName = r.name || `Pasien Bed ${r.bedId}`;
+          ep = {
+            ID_Episode: epId,
+            No_RM: r.rm || '-',
+            Nama_Pasien: cleanName,
+            Inisial_Pasien: makeInitials(cleanName),
+            Gender: /\b(ny\.|nn\.|ibu|sdri\.)\b/i.test(cleanName) ? 'P' : 'L',
+            Tgl_Jam_Masuk: r.tglMasuk || `${logDate} 08:00`,
+            Is_Pasien_Baru_Hari_Ini: false,
+            Shift_Masuk: targetShift,
+            Penjamin: r.jaminan || 'BPJS Kesehatan',
+            DPJP_Utama: r.dpjp || '-',
+            Diagnosa_Medis: r.diagnosa || '-',
+            Bed_Saat_Ini: r.bedId,
+            Status_Rawat: 'Aktif',
+            Sheet_Status_Tag: '',
+            Tgl_Jam_Keluar: '',
+            Catatan_Keluar: '',
+            Updated_At: ts
+          };
+          db.episodes.push(ep);
+          addedEpisodes++;
+        }
+      } else if (!ep) {
+        skippedNoActive++;
+        return;
+      }
+
+      // Tambahkan log SBAR + Checklist ke Log_Shift_Handover (Timbang Terima 1-Klik)
+      if (r.sbar) {
+        const p = autoChecklist ? r.pending : { lab: '', konsul: '', advis: '', tindakan: '' };
+        const logRec = {
+          ID_Log: `LOG-${logDate.replace(/-/g, '')}-${String(Date.now()).slice(-4)}${String(idx).padStart(2, '0')}`,
+          Tanggal: logDate,
+          Shift: targetShift,
+          ID_Episode: ep.ID_Episode,
+          Bed_Saat_Log: r.bedId,
+          Perawat_Jaga: `${nurseName} (Paste Spreadsheet)`,
+          Ringkasan_SBAR: r.sbar,
+          Lab_Desc: p.lab || '',
+          Lab_Status: p.lab ? 'Pending' : 'Tidak Ada',
+          Lab_Done_Info: '',
+          Konsul_Desc: p.konsul || '',
+          Konsul_Status: p.konsul ? 'Pending' : 'Tidak Ada',
+          Konsul_Done_Info: '',
+          Advis_Desc: p.advis || '',
+          Advis_Status: p.advis ? 'Pending' : 'Tidak Ada',
+          Advis_Done_Info: '',
+          Tindakan_Desc: p.tindakan || '',
+          Tindakan_Status: p.tindakan ? 'Pending' : 'Tidak Ada',
+          Tindakan_Done_Info: '',
+          Created_At: ts
+        };
+        db.logs.push(logRec);
+        newLogsToPush.push(logRec);
+        addedLogs++;
+      }
+    });
+
+    saveDb();
+    closeModal();
+    subTab = targetSubTab || 'handover';
+    renderMainTab();
+
+    // Jika terhubung ke GAS Relasional, sinkronkan ke cloud
+    if (getGasUrl()) {
+      if (addedEpisodes > 0 || updatedEpisodes > 0) {
+        pushCloudAction('seed_bulk', { episodes: db.episodes });
+      }
+      newLogsToPush.forEach(lg => pushCloudAction('handover', lg));
+    }
+
+    const parts = [];
+    if (addedEpisodes) parts.push(`${addedEpisodes} pasien baru`);
+    if (updatedEpisodes) parts.push(`${updatedEpisodes} pasien diperbarui`);
+    if (addedLogs) parts.push(`${addedLogs} log SBAR Timbang Terima`);
+    if (skippedNoActive) parts.push(`${skippedNoActive} bed dilewati (belum ada pasien aktif)`);
+    if (typeof showToast === 'function') {
+      showToast(`✅ Berhasil paste: ${parts.join(', ') || 'selesai'}.`, 'success');
+    }
+  }
+
+  // Salin 1-Klik seluruh Timbang Terima aktif dalam format TSV siap tempel ke Excel / Google Sheets
+  async function copyHandoverToClipboard() {
+    const st = getEnrichedState();
+    if (!st.activeEpisodes.length) {
+      if (typeof showToast === 'function') showToast('Belum ada pasien aktif untuk disalin.', 'warning');
+      return;
+    }
+    const header = ['BED', 'NAMA PASIEN', 'NO RM', 'JAMINAN', 'DPJP', 'DIAGNOSA', 'SBAR TERAKHIR', 'TUGAS PENDING'];
+    const cleanCell = (v) => String(v || '').replace(/\t/g, ' ').replace(/\r?\n/g, ' | ').trim();
+    const lines = [header.join('\t')];
+    st.activeEpisodes.forEach(pt => {
+      const pendingStr = (pt.pendingTasks || []).map(t => `[${t.label}] ${t.desc}`).join('; ');
+      lines.push([
+        pt.Bed_Saat_Ini,
+        pt.Nama_Pasien,
+        pt.No_RM,
+        pt.Penjamin,
+        pt.DPJP_Utama,
+        pt.Diagnosa_Medis,
+        pt.latestSbar || '-',
+        pendingStr || 'Tidak ada'
+      ].map(cleanCell).join('\t'));
+    });
+    const tsv = lines.join('\n');
+    try {
+      await navigator.clipboard.writeText(tsv);
+      if (typeof showToast === 'function') {
+        showToast(`📋 ${st.activeEpisodes.length} baris Timbang Terima disalin! Siap Ctrl+V ke Spreadsheet / Excel.`, 'success');
+      }
+    } catch (e) {
+      openModal('📄 Salin Data Timbang Terima (Format Spreadsheet)', `
+        <p style="font-size:0.82rem;margin:0 0 8px 0;">Pilih semua (Ctrl+A) lalu salin (Ctrl+C) untuk ditempel ke Excel / Google Sheets:</p>
+        <textarea readonly rows="10" style="width:100%;box-sizing:border-box;padding:8px;font-family:monospace;font-size:0.76rem;border-radius:8px;border:1px solid var(--border-color);">${esc(tsv)}</textarea>
+      `, '760px');
+    }
+  }
+
   window.KakapRelasional = {
     renderMainTab,
     setSubTab: (t) => { subTab = t; renderMainTab(); },
     resyncFromSpreadsheet,
+    openPasteImportModal,
+    pasteFromClipboardBtn,
+    previewPasteImport,
+    applyPasteImport,
+    copyHandoverToClipboard,
     openCloudConfigModal,
     saveCloudConfig,
     disconnectCloud,

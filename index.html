@@ -78,27 +78,15 @@
         <!-- Portal Akun Perawat & Menu Setting (Menggantikan Mode Klinis) -->
         <div class="role-selector-box" id="portalUserSlot"></div>
 
-        <!-- Shift Auto-Sync Widget (07.00, 14.00, 21.00) -->
+        <!-- Mode Mandiri (Terlepas dari Google Sheets Sensus Lama) -->
         <div class="sync-widget" id="syncWidget">
-          <button class="btn btn-primary btn-sm btn-sync-action" id="syncSheetsBtn"
-            title="Tarik data terbaru dari Google Spreadsheet sekarang (Sinkron Manual)">
-            <svg class="sync-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
-            </svg>
-            <span id="syncBtnText">Sinkron Data</span>
-          </button>
-          <button class="btn-sync-schedule-pill" id="openSyncModalBtn"
-            title="Jadwal Tarik Otomatis Tiap Shift: 07:00, 14:00, 20:00 WIB. Klik untuk info detail &amp; riwayat.">
-            <svg class="sync-schedule-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" />
-              <polyline points="12 6 12 12 16 14" />
-            </svg>
+          <div class="btn-sync-schedule-pill" style="cursor:default;" title="Dashboard berjalan mandiri menggunakan arsip sensus lokal & Pencatatan Relasional (tanpa penarikan otomatis Google Sheets sensus lama).">
+            <span class="sync-live-dot pulse-emerald" title="Mode Mandiri Aktif"></span>
             <div class="sync-schedule-text-col">
-              <span class="sync-schedule-tag">Auto-Sync Shift</span>
-              <span class="sync-schedule-next" id="syncScheduleNextBadge">Memuat jadwal…</span>
+              <span class="sync-schedule-tag">Mode Mandiri</span>
+              <span class="sync-schedule-next">Sensus Lokal &amp; Relasional</span>
             </div>
-            <span class="sync-live-dot pulse-emerald" title="Scheduler Aktif"></span>
-          </button>
+          </div>
         </div>
 
         <button class="btn btn-secondary btn-icon" id="themeToggleBtn" title="Ganti Mode Gelap / Terang">
@@ -926,7 +914,7 @@
           <div>
             <h3>Tabel Rekapitulasi Indikator Pelayanan Ruang Rawat Inap Kakap</h3>
             <p class="chart-subtitle">Data riil Hari Perawatan (HP), Pasien Keluar (D), BOR, AVLOS, TOI, BTO, GDR, dan
-              NDR bersumber langsung dari Google Spreadsheet Ruang Kakap.</p>
+              NDR bersumber dari arsip data sensus Ruang Kakap.</p>
           </div>
           <button class="btn btn-secondary btn-sm" id="exportIndicatorsCsvBtn">Ekspor Data Indikator</button>
         </div>
@@ -985,7 +973,7 @@
                   DIUKUR PER HARI DI PAGI HARI (07:00 WIB)
                 </span>
               </div>
-              <p class="chart-subtitle" id="topDoctorsSubtitle">Data seluruh tab spreadsheet &bull; <strong>Total: <span
+              <p class="chart-subtitle" id="topDoctorsSubtitle">Data seluruh riwayat sensus &bull; <strong>Total: <span
                     class="total-pts-placeholder">—</span> Pasien</strong> (1 Pasien per No. RM)</p>
             </div>
           </div>
@@ -1005,7 +993,7 @@
                   DIUKUR PER HARI DI PAGI HARI (07:00 WIB)
                 </span>
               </div>
-              <p class="chart-subtitle" id="topDiagnosesSubtitle">Data seluruh tab spreadsheet &bull; <strong>Total:
+              <p class="chart-subtitle" id="topDiagnosesSubtitle">Data seluruh riwayat sensus &bull; <strong>Total:
                   <span class="total-pts-placeholder">—</span> Pasien</strong> (1 pasien dapat memiliki &gt;1 diagnosa)
               </p>
             </div>
@@ -1026,7 +1014,7 @@
                   DIUKUR PER HARI DI PAGI HARI (07:00 WIB)
                 </span>
               </div>
-              <p class="chart-subtitle" id="insuranceSubtitle">Data seluruh tab spreadsheet &bull; <strong>Total: <span
+              <p class="chart-subtitle" id="insuranceSubtitle">Data seluruh riwayat sensus &bull; <strong>Total: <span
                     class="total-pts-placeholder">—</span> Pasien</strong></p>
             </div>
           </div>
@@ -1380,7 +1368,7 @@
                       JADWAL: SEKALI SEHARI (PAGI 07:00 WIB)
                     </span>
                     <span class="badge badge-success" id="cpMorningDateScopeBadge" style="font-size:0.72rem;">
-                      DATA: SELURUH TAB SPREADSHEET
+                      DATA: SELURUH RIWAYAT SENSUS
                     </span>
                   </div>
                   <div style="font-size:0.78rem;color:var(--text-muted);margin-top:3px;">
@@ -1451,7 +1439,7 @@
                   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                     <h4
                       style="margin:0;font-size:1.05rem;font-weight:800;color:var(--text-main);letter-spacing:-0.01em;">
-                      Visualisasi &amp; Penapisan Denominator Sensus Bangsal (All Tabs Spreadsheet)
+                      Visualisasi &amp; Penapisan Denominator Sensus Bangsal (Seluruh Riwayat Sensus)
                     </h4>
                     <span class="badge badge-success" style="font-size:0.72rem;padding:3px 8px;">DEDUPLIKASI NO.
                       RM</span>
@@ -2516,7 +2504,7 @@
     <!-- FOOTER SUMBER DATA RESMI (OTOMATIS DARI DATA NYATA) -->
     <footer id="globalDataSourceFooter"
       style="margin:24px 0 12px 0;padding:10px 14px;border-radius:8px;border:1px solid var(--border-color);background:var(--bg-surface);font-size:0.8rem;color:var(--text-muted);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-      <span id="globalDataSourceText">Sumber: Google Sheets Laporan_Kakap Nov_2026 &bull; Memuat data...</span>
+      <span id="globalDataSourceText">Mode Mandiri Ruang Kakap &bull; Memuat arsip sensus lokal...</span>
       <span id="globalDataStaleBadge"
         style="display:none;padding:3px 9px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700;font-size:0.75rem;">⚠️
         Peringatan: Data lebih tua dari 1 hari</span>
@@ -3307,7 +3295,7 @@
               <tr style="background:var(--bg-muted);border-bottom:2px solid var(--border-color);text-align:left;">
                 <th style="padding:8px 10px;width:70px;">Bed</th>
                 <th style="padding:8px 10px;width:180px;">No. RM &amp; Nama Pasien</th>
-                <th style="padding:8px 10px;">Diagnosa Medis Spreadsheet</th>
+                <th style="padding:8px 10px;">Diagnosa Medis Sensus</th>
                 <th style="padding:8px 10px;width:100px;text-align:center;">Status</th>
                 <th style="padding:8px 10px;">Alasan Ilmiah Eksklusi Denominator</th>
               </tr>
