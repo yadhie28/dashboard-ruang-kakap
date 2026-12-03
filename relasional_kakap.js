@@ -1534,12 +1534,20 @@
     const shiftMap = { PAGI: 'Pagi', SORE: 'Sore', MALAM: 'Malam' };
     let changed = false;
 
+    // Migrasi otomatis bila sebelumnya sempat tersimpan Status_Rawat = 'Aktif' -> 'Dirawat'
+    db.episodes.forEach(e => {
+      if (e && e.Status_Rawat === 'Aktif') {
+        e.Status_Rawat = 'Dirawat';
+        changed = true;
+      }
+    });
+
     // 1. Tambah / perbarui pasien aktif dari live spreadsheet + SBAR & instruksi pending
     liveBedIds.forEach(bedId => {
       const lp = liveByBed[bedId];
       if (!lp || !lp.name) return;
 
-      let ep = db.episodes.find(e => e.Status_Rawat === 'Aktif' && e.Bed_Saat_Ini === bedId);
+      let ep = db.episodes.find(e => (e.Status_Rawat === 'Dirawat' || e.Status_Rawat === 'Antrian/Titipan') && e.Bed_Saat_Ini === bedId);
       const tglIso = (() => {
         const m = String(lp.tglMasuk || '').match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
         if (m) {
@@ -1568,7 +1576,7 @@
           DPJP_Utama: lp.dpjp || '-',
           Diagnosa_Medis: lp.diagnosa || '-',
           Bed_Saat_Ini: bedId,
-          Status_Rawat: 'Aktif',
+          Status_Rawat: 'Dirawat',
           Sheet_Status_Tag: '',
           Tgl_Jam_Keluar: '',
           Catatan_Keluar: '',
