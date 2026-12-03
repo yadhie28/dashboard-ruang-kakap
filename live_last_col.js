@@ -207,7 +207,11 @@
 
     // Identifikasi indeks kolom shift (PAGI, SORE, MALAM) atau kolom paling kanan
     const colBed = headers.findIndex(h => /^BED$/i.test(h)) !== -1 ? headers.findIndex(h => /^BED$/i.test(h)) : 1;
+    const colTglMasuk = headers.findIndex(h => /TGL\s*MASUK/i.test(h)) !== -1 ? headers.findIndex(h => /TGL\s*MASUK/i.test(h)) : 2;
     const colNama = headers.findIndex(h => /NAMA/i.test(h)) !== -1 ? headers.findIndex(h => /NAMA/i.test(h)) : 3;
+    const colJaminan = headers.findIndex(h => /JAMINAN/i.test(h)) !== -1 ? headers.findIndex(h => /JAMINAN/i.test(h)) : 4;
+    const colDpjp = headers.findIndex(h => /DOKTER|DPJP/i.test(h)) !== -1 ? headers.findIndex(h => /DOKTER|DPJP/i.test(h)) : 5;
+    const colDiag = headers.findIndex(h => /DIAGNOSA/i.test(h)) !== -1 ? headers.findIndex(h => /DIAGNOSA/i.test(h)) : 6;
     const colPagi = headers.findIndex(h => /^PAGI$/i.test(h)) !== -1 ? headers.findIndex(h => /^PAGI$/i.test(h)) : 7;
     const colSore = headers.findIndex(h => /^SORE$/i.test(h)) !== -1 ? headers.findIndex(h => /^SORE$/i.test(h)) : 8;
     const colMalam = headers.findIndex(h => /^MALAM$/i.test(h)) !== -1 ? headers.findIndex(h => /^MALAM$/i.test(h)) : 9;
@@ -243,6 +247,10 @@
       validBedRows++;
 
       const rawName = cellText(cells[colNama]).replace(/\s+/g, ' ').trim();
+      const tglMasuk = cellText(cells[colTglMasuk]);
+      const jaminan = cellText(cells[colJaminan]).replace(/\s+/g, ' ').trim();
+      const dpjp = cellText(cells[colDpjp]).replace(/\s+/g, ' ').trim();
+      const diagnosa = cellText(cells[colDiag]).replace(/\s+/g, ' ').trim();
       const pagiTxt = cellText(cells[colPagi]);
       const soreTxt = cellText(cells[colSore]);
       const malamTxt = cellText(cells[colMalam]);
@@ -250,6 +258,14 @@
       // Cek apakah bed kosong / rusak
       const isBedEmpty = !rawName || /^(bed\s*kosong|kosong|rusak|bau|-)$/i.test(rawName) || /kosong|rusak|bau/i.test(rawBed);
       if (isBedEmpty) continue;
+
+      // Pisahkan No. MR dari nama bila tergabung
+      const mrMatch = rawName.match(/(?:NO\.?\s*MR|MR|RM)\s*[:.]?\s*([0-9]{4,10})/i) || rawName.match(/\b([0-9]{6,9})\b/);
+      const mrNo = mrMatch ? mrMatch[1] : '-';
+      const cleanName = rawName
+        .replace(/(?:NO\.?\s*MR|MR|RM)\s*[:.]?\s*[0-9]{4,10}/ig, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim() || rawName;
 
       // Cari kolom paling kanan yang benar-benar berisi teks (abaikan kolom kosong / rumus kosong)
       let chosenColName = '';
@@ -276,7 +292,12 @@
         bedLabel: bedId === 'ISOLASI' ? 'Bed 41 (Isolasi)' : `Bed ${bedNum} (K${bedId})`,
         colName: chosenColName,
         text: chosenText,
-        name: rawName,
+        name: cleanName,
+        mrNo,
+        tglMasuk: tglMasuk || '-',
+        jaminan: jaminan || '-',
+        dpjp: dpjp || '-',
+        diagnosa: diagnosa || '-',
         notes: { pagi: pagiTxt, sore: soreTxt, malam: malamTxt }
       };
     }
@@ -403,9 +424,12 @@
       liveState.lastFetchTs = Date.now();
 
       renderStatusBar();
-      // Perbarui tampilan kartu bed map tanpa merusak filter/status yang sedang aktif
+      // Perbarui tampilan kedua Denah Bed (tab Visual Bed Map & tab Denah Bed Sensus)
       if (typeof window.renderBedGrids === 'function') {
         window.renderBedGrids();
+      }
+      if (window.KakapRelasional && typeof window.KakapRelasional.renderMainTab === 'function') {
+        window.KakapRelasional.renderMainTab();
       }
       if (manual && typeof window.showToast === 'function') {
         window.showToast(`Data kolom terakhir (${liveState.dominantColName}) diperbarui dari tab ${liveState.tabDateLabel}.`, 'success');
@@ -414,6 +438,9 @@
       liveState.status = 'error';
       liveState.errorMessage = 'Data belum bisa diambil, coba muat ulang';
       renderStatusBar();
+      if (window.KakapRelasional && typeof window.KakapRelasional.renderMainTab === 'function') {
+        window.KakapRelasional.renderMainTab();
+      }
       if (manual && typeof window.showToast === 'function') {
         window.showToast('Data belum bisa diambil, coba muat ulang.', 'warning');
       }
@@ -424,13 +451,19 @@
     const key = normalizeBedId(bedId, '');
     if (!key) return null;
     const hit = liveState.byBed[key];
-    if (hit && hit.text) {
+    if (hit) {
       return {
         bedId: hit.bedId,
         bedNum: hit.bedNum,
         bedLabel: hit.bedLabel,
         colName: hit.colName || liveState.dominantColName || 'PAGI',
-        text: hit.text,
+        text: hit.text || '',
+        name: hit.name,
+        mrNo: hit.mrNo,
+        tglMasuk: hit.tglMasuk,
+        jaminan: hit.jaminan,
+        dpjp: hit.dpjp,
+        diagnosa: hit.diagnosa,
         tabDateLabel: liveState.tabDateLabel,
         notes: hit.notes,
         isLive: true
@@ -446,6 +479,85 @@
       if (p) return { bedId: key, bedNum: bedIdToNumber(key), colName: 'PAGI', text: p, isLive: false };
     }
     return null;
+  }
+
+  function escapeHtmlSimple(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderInlineStatusBarHtml() {
+    const count = liveState.orderedBeds.length;
+    let infoHtml = `<span class="live-col-spinner" aria-hidden="true"></span> <span>Memuat isi kolom terakhir dari spreadsheet…</span>`;
+    let extraClass = 'is-loading';
+    if (liveState.status === 'ready') {
+      extraClass = '';
+      const fallbackNote = liveState.isFallbackDate ? ' (tab terbaru yang terisi)' : '';
+      infoHtml = `
+        <span class="live-col-dot" aria-hidden="true"></span>
+        <span>
+          Data dari tab tanggal <strong>${escapeHtmlSimple(liveState.tabDateLabel)}</strong>${fallbackNote}
+          &bull; Kolom terakhir: <strong>${escapeHtmlSimple(liveState.dominantColName)}</strong> (${count} bed terisi)
+          &bull; Terakhir diperbarui jam <strong>${escapeHtmlSimple(liveState.lastUpdatedWib)}</strong>
+        </span>
+      `;
+    } else if (liveState.status === 'error') {
+      extraClass = 'is-error';
+      const keptNote = liveState.lastUpdatedWib ? ` (menampilkan data jam ${escapeHtmlSimple(liveState.lastUpdatedWib)})` : '';
+      infoHtml = `<span>⚠️ ${escapeHtmlSimple(liveState.errorMessage)}${keptNote}</span>`;
+    }
+    return `
+      <div class="live-last-col-bar ${extraClass}" style="margin-bottom:12px;">
+        <div class="live-last-col-info">${infoHtml}</div>
+        <div class="live-last-col-actions">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="window.KakapLiveLastCol.refresh(true)" ${liveState.status === 'loading' ? 'disabled' : ''}>🔄 Muat ulang data</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="window.KakapLiveLastCol.copyAll(this)" ${count === 0 ? 'disabled' : ''}>📋 Salin semua</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function openDetailModal(bedId) {
+    const info = getForBed(bedId);
+    if (!info || !info.text) return;
+    let overlay = document.getElementById('kakapLiveDetailOverlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'kakapLiveDetailOverlay';
+      overlay.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;';
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.style.display = 'none'; });
+      document.body.appendChild(overlay);
+    }
+    overlay.innerHTML = `
+      <div style="background:var(--bg-surface,#fff);color:var(--text-primary,#0f172a);border-radius:14px;max-width:640px;width:100%;max-height:85vh;overflow:auto;padding:18px 20px;box-shadow:0 20px 50px rgba(0,0,0,0.3);border:1px solid var(--border-color,#cbd5e1);">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border-color,#e2e8f0);padding-bottom:10px;margin-bottom:12px;">
+          <div>
+            <strong style="font-size:1.02rem;color:#0d5f5b;">${escapeHtmlSimple(info.bedLabel)} — ${escapeHtmlSimple(info.name || '')}</strong>
+            <div style="font-size:0.78rem;color:var(--text-muted,#64748b);margin-top:2px;">
+              Kolom Terakhir: <strong>${escapeHtmlSimple(info.colName)}</strong>${info.tabDateLabel ? ' • ' + escapeHtmlSimple(info.tabDateLabel) : ''}
+            </div>
+          </div>
+          <button type="button" onclick="document.getElementById('kakapLiveDetailOverlay').style.display='none'" style="border:none;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--text-muted,#64748b);line-height:1;">&times;</button>
+        </div>
+        <div style="font-size:0.82rem;color:var(--text-secondary,#334155);margin-bottom:10px;">
+          <strong>RM:</strong> ${escapeHtmlSimple(info.mrNo || '-')} &bull;
+          <strong>Penjamin:</strong> ${escapeHtmlSimple(info.jaminan || '-')} &bull;
+          <strong>DPJP:</strong> ${escapeHtmlSimple(info.dpjp || '-')}<br>
+          <strong>Diagnosa:</strong> ${escapeHtmlSimple(info.diagnosa || '-')}
+        </div>
+        <div class="modal-last-col-box" style="margin:0;">
+          <div class="modal-last-col-header">
+            <span class="modal-last-col-title">Isi Lengkap Kolom ${escapeHtmlSimple(info.colName)}</span>
+            <button type="button" class="bed-last-col-copy-btn" onclick="window.KakapLiveLastCol.copyOne(this, '${escapeHtmlSimple(info.bedId)}')">Salin</button>
+          </div>
+          <div class="modal-last-col-body">${escapeHtmlSimple(info.text)}</div>
+        </div>
+      </div>
+    `;
+    overlay.style.display = 'flex';
   }
 
   async function writeTextToClipboard(text) {
@@ -580,6 +692,8 @@
     getForBed,
     copyOne,
     copyAll,
+    openDetailModal,
+    renderInlineStatusBarHtml,
     getState: () => liveState
   };
 

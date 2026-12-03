@@ -725,11 +725,23 @@
 
   function renderBedMapView(el, st) {
     const a = st.analytics;
+    const liveMod = window.KakapLiveLastCol;
+    const liveState = (liveMod && typeof liveMod.getState === 'function') ? liveMod.getState() : null;
+    const liveCount = (liveState && liveState.status === 'ready') ? Object.keys(liveState.byBed || {}).length : 0;
+    const dispOccupied = Math.max(a.occupiedCount, liveCount);
+    const dispBorReady = a.readyBeds > 0 ? Math.round((dispOccupied / a.readyBeds) * 1000) / 10 : 0;
+    const dispBorTotal = Math.round((dispOccupied / 41) * 1000) / 10;
+    const dispEmptyReady = Math.max(0, a.readyBeds - dispOccupied);
+    const liveBarHtml = (liveMod && typeof liveMod.renderInlineStatusBarHtml === 'function')
+      ? liveMod.renderInlineStatusBarHtml()
+      : '';
+
     el.innerHTML = `
+      ${liveBarHtml}
       <div class="rel-kpi-grid">
-        ${kpiCard('Terisi Aktif', `${a.occupiedCount} / ${a.readyBeds}`, 'Bed siap pakai', 'primary')}
-        ${kpiCard('BOR Siap Pakai', `${a.borReady}%`, `Total 41 bed: ${a.borTotal}%`, a.borReady > 85 ? 'danger' : 'emerald')}
-        ${kpiCard('Bed Kosong Siap', a.emptyReadyBeds, `Non-aktif/Rusak: ${a.brokenBeds}`, 'emerald')}
+        ${kpiCard('Terisi Aktif', `${dispOccupied} / ${a.readyBeds}`, 'Bed siap pakai', 'primary')}
+        ${kpiCard('BOR Siap Pakai', `${dispBorReady}%`, `Total 41 bed: ${dispBorTotal}%`, dispBorReady > 85 ? 'danger' : 'emerald')}
+        ${kpiCard('Bed Kosong Siap', dispEmptyReady, `Non-aktif/Rusak: ${a.brokenBeds}`, 'emerald')}
         ${kpiCard('Tugas Pending', st.activeEpisodes.reduce((s, e) => s + e.pendingCount, 0), 'Terbawa lintas shift', 'amber')}
         ${kpiCard('LOS > 7 Hari', a.prolongedPatients.length, 'Peringatan INA-CBGs', 'danger')}
       </div>
@@ -751,10 +763,23 @@
         const renderCard = (b) => {
           const isBroken = b.Status_Operasional !== 'Aktif';
           const pt = b.patient;
+          const livePt = (!isBroken && liveMod && typeof liveMod.getForBed === 'function')
+            ? liveMod.getForBed(b.Bed_ID)
+            : null;
           let gKey = 'male';
           if (b.Kategori_Gender === 'Perempuan') gKey = 'female';
           else if (b.Kategori_Gender === 'Isolasi') gKey = 'iso';
           const cardMod = isBroken ? 'rel-bed-card--broken' : `rel-bed-card--${gKey}`;
+
+          const liveLastColBox = (livePt && livePt.text) ? `
+            <div class="bed-last-col-box" style="cursor:pointer;" onclick="event.stopPropagation(); window.KakapLiveLastCol.openDetailModal('${esc(b.Bed_ID)}')" title="Klik untuk membaca lengkap isi kolom ${esc(livePt.colName)}">
+              <div class="bed-last-col-header">
+                <span class="bed-last-col-title">${esc(livePt.colName)}</span>
+                <button type="button" class="bed-last-col-copy-btn" onclick="event.stopPropagation(); window.KakapLiveLastCol.copyOne(this, '${esc(b.Bed_ID)}')">Salin</button>
+              </div>
+              <div class="bed-last-col-text">${esc(livePt.text)}</div>
+            </div>
+          ` : '';
 
           return `
             <div class="rel-bed-card ${cardMod}">
@@ -774,6 +799,7 @@
                     <div class="rel-pt-meta">RM: ${esc(pt.No_RM)} &bull; <strong>${esc(pt.Penjamin)}</strong></div>
                     <div class="rel-pt-dpjp" title="${esc(pt.DPJP_Utama)}">DPJP: ${esc(pt.DPJP_Utama)}</div>
                     <div class="rel-pt-dx" title="${esc(pt.Diagnosa_Medis)}">Dx: ${esc(pt.Diagnosa_Medis)}</div>
+                    ${liveLastColBox}
                     <div class="rel-pt-tags">
                       ${(pt.Is_Pasien_Baru_Hari_Ini || isSameDateStr(pt.Tgl_Jam_Masuk, todayWibStr())) ? (() => {
                         const sh = pt.Shift_Masuk || '';
@@ -783,6 +809,16 @@
                       ${pt.Sheet_Status_Tag ? `<span class="rel-tag rel-tag--sheet">${esc(pt.Sheet_Status_Tag)}</span>` : ''}
                       ${pt.pendingCount > 0 ? `<span class="rel-tag rel-tag--pending">${pt.pendingCount} Tugas Pending</span>` : ''}
                     </div>
+                  </div>
+                ` : livePt ? `
+                  <div class="rel-bed-body" style="margin-top:8px;cursor:pointer;" onclick="window.KakapLiveLastCol.openDetailModal('${esc(b.Bed_ID)}')">
+                    <div class="rel-pt-row">
+                      <strong class="rel-pt-name" title="${esc(livePt.name)}">${esc(livePt.name)}</strong>
+                    </div>
+                    <div class="rel-pt-meta">RM: ${esc(livePt.mrNo || '-')} &bull; <strong>${esc(livePt.jaminan || '-')}</strong></div>
+                    <div class="rel-pt-dpjp" title="${esc(livePt.dpjp)}">DPJP: ${esc(livePt.dpjp || '-')}</div>
+                    <div class="rel-pt-dx" title="${esc(livePt.diagnosa)}">Dx: ${esc(livePt.diagnosa || '-')}</div>
+                    ${liveLastColBox}
                   </div>
                 ` : `
                   <div class="rel-bed-empty" style="margin-top:8px;">Bed Kosong Siap Pakai</div>
