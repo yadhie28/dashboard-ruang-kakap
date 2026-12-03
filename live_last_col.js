@@ -1,0 +1,585 @@
+/**
+ * ============================================================================
+ * LIVE READ-ONLY KOLOM TERAKHIR SPREADSHEET RUANG KAKAP (PAGI / SORE / MALAM)
+ * ============================================================================
+ * - Hanya membaca (read-only) dari Google Sheets laporan shift Ruang Kakap
+ *   via Google Visualization JSONP (tanpa mengubah/menulis ke spreadsheet).
+ * - Otomatis memilih tab hari ini (WIB); jika belum ada atau kosong,
+ *   mundur otomatis ke tab terbaru yang berisi data pasien.
+ * - Mengabaikan kolom kosong di kanan, sel rumus kosong, dan baris rekap/perawat bawah.
+ * - Auto-refresh tiap 3 menit + tombol "Muat ulang data", "Salin", dan "Salin semua".
+ * ============================================================================
+ */
+(function () {
+  'use strict';
+
+  const SPREADSHEET_ID = '1-5y9GuHIFbHE0OwS5_tfvdC9j9DMLO55i7uQyKpAKhY';
+  const FALLBACK_GID = '1166022456';
+  const AUTO_REFRESH_MS = 3 * 60 * 1000; // 3 menit
+  const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
+
+  const DAY_NAMES_ID = ['MINGGU', 'SENIN', 'SELASA', 'RABU', 'KAMIS', 'JUMAT', 'SABTU'];
+  const DAY_NAMES_TITLE = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+  const MONTH_NAMES_ID = [
+    'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+    'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+  ];
+
+  const liveState = {
+    status: 'idle', // idle | loading | ready | error
+    errorMessage: '',
+    tabName: '',
+    tabDateLabel: '',
+    isFallbackDate: false,
+    dominantColName: '',
+    lastUpdatedWib: '',
+    lastFetchTs: 0,
+    byBed: {},       // { '1.1': { bedId, bedNum, bedLabel, colName, text, name, notes } }
+    orderedBeds: [], // array terurut Bed 1..40, Bed 41 Isolasi
+    timer: null
+  };
+
+  function getWibDate(offsetDays) {
+    const now = new Date();
+    const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+    const wib = new Date(utcMs + WIB_OFFSET_MS);
+    if (offsetDays) wib.setDate(wib.getDate() + offsetDays);
+    return wib;
+  }
+
+  function formatJamWib() {
+    const w = getWibDate(0);
+    const hh = String(w.getHours()).padStart(2, '0');
+    const mm = String(w.getMinutes()).padStart(2, '0');
+    return `${hh}:${mm} WIB`;
+  }
+
+  function formatTanggalIndo(d) {
+    return `${DAY_NAMES_TITLE[d.getDay()]}, ${d.getDate()} ${MONTH_NAMES_ID[d.getMonth()]} ${d.getFullYear()}`;
+  }
+
+  function bedIdToNumber(bedId) {
+    const up = String(bedId || '').trim().toUpperCase();
+    if (up === 'ISOLASI' || up === 'KAKAP ISOLASI') return 41;
+    const m = up.match(/^K?(\d{1,2})\.([1-4])$/);
+    if (!m) return 999;
+    const room = parseInt(m[1], 10);
+    const slot = parseInt(m[2], 10);
+    if (room >= 1 && room <= 10 && slot >= 1 && slot <= 4) {
+      return (room - 1) * 4 + slot;
+    }
+    return 999;
+  }
+
+  function normalizeBedId(rawBed, rawKamar) {
+    const b = String(rawBed || '').replace(/\s+/g, ' ').trim();
+    const k = String(rawKamar || '').replace(/\s+/g, ' ').trim();
+    if (!b && !k) return '';
+    if (/isolasi/i.test(b) || (/isolasi/i.test(k) && !/\d/.test(b))) return 'ISOLASI';
+
+    // Format langsung: K1.1, K.5.4, 1.1, K10.4, 10.4
+    const m = b.match(/^(?:K\.?\s*|KAKAP\.?\s*|BED\.?\s*)?(\d{1,2})\s*[.,\-]\s*([1-4])$/i);
+    if (m) {
+      const room = parseInt(m[1], 10);
+      const slot = parseInt(m[2], 10);
+      if (room >= 1 && room <= 10 && slot >= 1 && slot <= 4) {
+        return `${room}.${slot}`;
+      }
+    }
+    return '';
+  }
+
+  function cellText(cell) {
+    if (!cell) return '';
+    if (cell.f !== undefined && cell.f !== null && String(cell.f).trim() !== '') {
+      // Gunakan formatted string jika cell berupa tanggal/angka, atau value string asli
+      if (typeof cell.v === 'string' && cell.v.trim().length >= String(cell.f).trim().length) {
+        return cell.v.trim();
+      }
+      return String(cell.f).trim();
+    }
+    if (cell.v === undefined || cell.v === null) return '';
+    return String(cell.v).trim();
+  }
+
+  // JSONP loader untuk Google Sheets gviz/tq (bebas CORS, 100% read-only)
+  let jsonpSeq = 0;
+  function fetchGvizJsonp(queryParams, timeoutMs = 10000) {
+    return new Promise((resolve, reject) => {
+      const cbName = `__kakapGvizCb_${Date.now()}_${++jsonpSeq}`;
+      let settled = false;
+      const script = document.createElement('script');
+
+      const cleanup = () => {
+        if (timerId) clearTimeout(timerId);
+        try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+      };
+
+      const timerId = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        reject(new Error('Waktu tunggu habis'));
+      }, timeoutMs);
+
+      window[cbName] = (resp) => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        if (resp && resp.status === 'ok' && resp.table) {
+          resolve(resp.table);
+        } else {
+          reject(new Error('Respons spreadsheet tidak valid'));
+        }
+      };
+
+      script.onerror = () => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        reject(new Error('Gagal terhubung ke Google Sheets'));
+      };
+
+      const parts = [`tqx=${encodeURIComponent(`out:json;responseHandler:${cbName}`)}`];
+      if (queryParams.sheet) parts.push(`sheet=${encodeURIComponent(queryParams.sheet)}`);
+      if (queryParams.gid) parts.push(`gid=${encodeURIComponent(queryParams.gid)}`);
+      parts.push(`_t=${Date.now()}`);
+
+      script.src = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?${parts.join('&')}`;
+      script.async = true;
+      document.head.appendChild(script);
+    });
+  }
+
+  // Parse tabel gviz -> objek pasien & kolom terakhir terisi
+  function parseGvizTable(table, expectedDateObj) {
+    const rawRows = (table && Array.isArray(table.rows)) ? table.rows : [];
+    const colsMeta = (table && Array.isArray(table.cols)) ? table.cols : [];
+    if (rawRows.length < 5) return null;
+
+    // Cek baris judul tanggal di 3 baris pertama (untuk memastikan bukan tab template "Contoh")
+    const topTexts = [];
+    for (let i = 0; i < Math.min(4, rawRows.length); i++) {
+      const cells = rawRows[i].c || [];
+      cells.forEach(c => {
+        const t = cellText(c);
+        if (t) topTexts.push(t);
+      });
+    }
+    const topJoined = topTexts.join(' ');
+    if (/Ny\.\s*S\s*\/\s*No\.\s*MR\s*:\s*00123456/i.test(topJoined)) {
+      return null; // Ini tab template "Contoh" (fallback ketika nama tab tidak ditemukan)
+    }
+
+    // Jika mencari tanggal spesifik, pastikan teks tanggal di baris atas cocok dengan hari/bulan
+    let extractedDateStr = '';
+    for (let i = 0; i < Math.min(3, rawRows.length); i++) {
+      const c0 = cellText((rawRows[i].c || [])[0]);
+      if (/\d{1,2}\s*\/\s*\d{1,2}\s*\/\s*\d{2,4}/.test(c0)) {
+        extractedDateStr = c0;
+        break;
+      }
+    }
+    if (expectedDateObj && extractedDateStr) {
+      const mDt = extractedDateStr.match(/(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{2,4})/);
+      if (mDt) {
+        const dNum = parseInt(mDt[1], 10);
+        const mNum = parseInt(mDt[2], 10);
+        if (dNum !== expectedDateObj.getDate() || mNum !== (expectedDateObj.getMonth() + 1)) {
+          return null; // Tanggal tab tidak cocok dengan yang dicari
+        }
+      }
+    }
+
+    // Temukan baris header (mengandung BED & PAGI/SORE/MALAM)
+    let headerRowIdx = -1;
+    let headers = colsMeta.map(c => String(c.label || '').trim());
+    for (let i = 0; i < Math.min(6, rawRows.length); i++) {
+      const rowTexts = (rawRows[i].c || []).map(cellText);
+      const upper = rowTexts.join(' ').toUpperCase();
+      if (upper.includes('BED') && (upper.includes('PAGI') || upper.includes('DIAGNOSA') || upper.includes('NAMA'))) {
+        headerRowIdx = i;
+        headers = rowTexts;
+        break;
+      }
+    }
+
+    // Identifikasi indeks kolom shift (PAGI, SORE, MALAM) atau kolom paling kanan
+    const colBed = headers.findIndex(h => /^BED$/i.test(h)) !== -1 ? headers.findIndex(h => /^BED$/i.test(h)) : 1;
+    const colNama = headers.findIndex(h => /NAMA/i.test(h)) !== -1 ? headers.findIndex(h => /NAMA/i.test(h)) : 3;
+    const colPagi = headers.findIndex(h => /^PAGI$/i.test(h)) !== -1 ? headers.findIndex(h => /^PAGI$/i.test(h)) : 7;
+    const colSore = headers.findIndex(h => /^SORE$/i.test(h)) !== -1 ? headers.findIndex(h => /^SORE$/i.test(h)) : 8;
+    const colMalam = headers.findIndex(h => /^MALAM$/i.test(h)) !== -1 ? headers.findIndex(h => /^MALAM$/i.test(h)) : 9;
+
+    const shiftCols = [
+      { idx: colPagi, name: headers[colPagi] || 'PAGI' },
+      { idx: colSore, name: headers[colSore] || 'SORE' },
+      { idx: colMalam, name: headers[colMalam] || 'MALAM' }
+    ].filter(s => s.idx >= 0);
+
+    // Tambah kolom lain di sebelah kanan MALAM bila suatu saat ada kolom baru berisi data pasien
+    for (let ci = Math.max(colPagi, colSore, colMalam) + 1; ci < headers.length; ci++) {
+      if (headers[ci]) shiftCols.push({ idx: ci, name: headers[ci] });
+    }
+
+    const byBed = {};
+    const colCounts = {};
+    let validBedRows = 0;
+    let filledPatientNotes = 0;
+
+    for (let r = headerRowIdx + 1; r < rawRows.length; r++) {
+      const cells = rawRows[r].c || [];
+      const rawKamar = cellText(cells[0]);
+      const rawBed = cellText(cells[colBed]);
+
+      // Berhenti / lewati bagian bawah rekap Perawat / Total / Sensus
+      if (/perawat\s*\d|pasien\s*awal|bed\s*kosong|total/i.test(rawKamar) || /perawat\s*\d/i.test(cellText(cells[6]))) {
+        continue;
+      }
+
+      const bedId = normalizeBedId(rawBed, rawKamar);
+      if (!bedId) continue;
+      validBedRows++;
+
+      const rawName = cellText(cells[colNama]).replace(/\s+/g, ' ').trim();
+      const pagiTxt = cellText(cells[colPagi]);
+      const soreTxt = cellText(cells[colSore]);
+      const malamTxt = cellText(cells[colMalam]);
+
+      // Cek apakah bed kosong / rusak
+      const isBedEmpty = !rawName || /^(bed\s*kosong|kosong|rusak|bau|-)$/i.test(rawName) || /kosong|rusak|bau/i.test(rawBed);
+      if (isBedEmpty) continue;
+
+      // Cari kolom paling kanan yang benar-benar berisi teks (abaikan kolom kosong / rumus kosong)
+      let chosenColName = '';
+      let chosenText = '';
+      for (let si = shiftCols.length - 1; si >= 0; si--) {
+        const sc = shiftCols[si];
+        const val = cellText(cells[sc.idx]);
+        if (val && val !== '-' && val !== '0') {
+          chosenColName = sc.name;
+          chosenText = val;
+          break;
+        }
+      }
+
+      if (chosenText) {
+        filledPatientNotes++;
+        colCounts[chosenColName] = (colCounts[chosenColName] || 0) + 1;
+      }
+
+      const bedNum = bedIdToNumber(bedId);
+      byBed[bedId] = {
+        bedId,
+        bedNum,
+        bedLabel: bedId === 'ISOLASI' ? 'Bed 41 (Isolasi)' : `Bed ${bedNum} (K${bedId})`,
+        colName: chosenColName,
+        text: chosenText,
+        name: rawName,
+        notes: { pagi: pagiTxt, sore: soreTxt, malam: malamTxt }
+      };
+    }
+
+    if (validBedRows < 5) return null;
+
+    // Tentukan kolom terakhir dominan (prioritas paling kanan: MALAM > SORE > PAGI jika terisi)
+    let dominantColName = '';
+    for (let si = shiftCols.length - 1; si >= 0; si--) {
+      const nm = shiftCols[si].name;
+      if (colCounts[nm] > 0) {
+        dominantColName = nm;
+        break;
+      }
+    }
+
+    const orderedBeds = Object.values(byBed)
+      .filter(b => b.text)
+      .sort((a, b) => a.bedNum - b.bedNum);
+
+    return {
+      extractedDateStr,
+      dominantColName: dominantColName || 'PAGI',
+      filledPatientNotes,
+      byBed,
+      orderedBeds
+    };
+  }
+
+  // Buat kandidat nama tab sesuai pola penamaan di spreadsheet Ruang Kakap
+  function buildTabCandidatesForDate(d) {
+    const day = DAY_NAMES_ID[d.getDay()];
+    const dd = String(d.getDate()).padStart(2, '0');
+    const dNoPad = String(d.getDate());
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const mNoPad = String(d.getMonth() + 1);
+    const yyyy = String(d.getFullYear());
+    const yy = yyyy.slice(-2);
+
+    const list = [
+      `${day} ${dd}/${mm}/${yyyy}`,
+      `${day} ${dNoPad}/${mm}/${yyyy}`,
+      `${day} ${dd}/${mm}/${yy}`,
+      `${day} ${dNoPad}/${mm}/${yy}`,
+      `${day} ${dd}/${mNoPad}/${yyyy}`,
+      `${day} ${dNoPad}/${mNoPad}/${yyyy}`,
+      `${day} ${dd} /${mm}/${yyyy}`,
+      `${day} ${dNoPad} /${mm}/${yyyy}`
+    ];
+    return Array.from(new Set(list));
+  }
+
+  async function probeDateTab(dateObj) {
+    const candidates = buildTabCandidatesForDate(dateObj);
+    // Uji kandidat paralel per tanggal agar sangat cepat (<1 detik)
+    const results = await Promise.all(
+      candidates.map(async (tabName) => {
+        try {
+          const table = await fetchGvizJsonp({ sheet: tabName }, 8000);
+          const parsed = parseGvizTable(table, dateObj);
+          if (parsed && parsed.filledPatientNotes > 0) {
+            return { tabName, parsed };
+          }
+        } catch (e) {}
+        return null;
+      })
+    );
+    return results.find(Boolean) || null;
+  }
+
+  async function refresh(manual = false) {
+    if (liveState.status === 'loading') return;
+    liveState.status = 'loading';
+    liveState.errorMessage = '';
+    renderStatusBar();
+
+    try {
+      let found = null;
+      let foundDateObj = null;
+      let isFallback = false;
+
+      // 1. Cek tab hari ini (offset 0), lalu mundur hingga 7 hari ke belakang bila hari ini belum ada/kosong
+      for (let offset = 0; offset >= -7; offset--) {
+        const dObj = getWibDate(offset);
+        const hit = await probeDateTab(dObj);
+        if (hit) {
+          found = hit;
+          foundDateObj = dObj;
+          isFallback = offset < 0;
+          break;
+        }
+      }
+
+      // 2. Fallback terakhir: gunakan gid tab contoh terbaru yang diketahui
+      if (!found) {
+        const table = await fetchGvizJsonp({ gid: FALLBACK_GID }, 10000);
+        const parsed = parseGvizTable(table, null);
+        if (parsed && parsed.filledPatientNotes > 0) {
+          found = { tabName: parsed.extractedDateStr || 'Tab Terbaru', parsed };
+          isFallback = true;
+        }
+      }
+
+      if (!found) {
+        throw new Error('Data belum bisa diambil, coba muat ulang');
+      }
+
+      liveState.status = 'ready';
+      liveState.tabName = found.tabName;
+      liveState.tabDateLabel = foundDateObj
+        ? formatTanggalIndo(foundDateObj)
+        : (found.parsed.extractedDateStr || found.tabName);
+      liveState.isFallbackDate = isFallback;
+      liveState.dominantColName = found.parsed.dominantColName;
+      liveState.byBed = found.parsed.byBed;
+      liveState.orderedBeds = found.parsed.orderedBeds;
+      liveState.lastUpdatedWib = formatJamWib();
+      liveState.lastFetchTs = Date.now();
+
+      renderStatusBar();
+      // Perbarui tampilan kartu bed map tanpa merusak filter/status yang sedang aktif
+      if (typeof window.renderBedGrids === 'function') {
+        window.renderBedGrids();
+      }
+      if (manual && typeof window.showToast === 'function') {
+        window.showToast(`Data kolom terakhir (${liveState.dominantColName}) diperbarui dari tab ${liveState.tabDateLabel}.`, 'success');
+      }
+    } catch (err) {
+      liveState.status = 'error';
+      liveState.errorMessage = 'Data belum bisa diambil, coba muat ulang';
+      renderStatusBar();
+      if (manual && typeof window.showToast === 'function') {
+        window.showToast('Data belum bisa diambil, coba muat ulang.', 'warning');
+      }
+    }
+  }
+
+  function getForBed(bedId, fallbackNotes) {
+    const key = normalizeBedId(bedId, '');
+    if (!key) return null;
+    const hit = liveState.byBed[key];
+    if (hit && hit.text) {
+      return {
+        bedId: hit.bedId,
+        bedNum: hit.bedNum,
+        bedLabel: hit.bedLabel,
+        colName: hit.colName || liveState.dominantColName || 'PAGI',
+        text: hit.text,
+        tabDateLabel: liveState.tabDateLabel,
+        notes: hit.notes,
+        isLive: true
+      };
+    }
+    // Jika live belum selesai dimuat (masih loading awal), pakai fallback dari data lokal bila ada
+    if (liveState.status !== 'ready' && fallbackNotes) {
+      const m = String(fallbackNotes.malam || '').trim();
+      const s = String(fallbackNotes.sore || '').trim();
+      const p = String(fallbackNotes.pagi || '').trim();
+      if (m) return { bedId: key, bedNum: bedIdToNumber(key), colName: 'MALAM', text: m, isLive: false };
+      if (s) return { bedId: key, bedNum: bedIdToNumber(key), colName: 'SORE', text: s, isLive: false };
+      if (p) return { bedId: key, bedNum: bedIdToNumber(key), colName: 'PAGI', text: p, isLive: false };
+    }
+    return null;
+  }
+
+  async function writeTextToClipboard(text) {
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function flashButtonCopied(btnEl, defaultLabel) {
+    if (!btnEl) return;
+    const prev = btnEl.dataset.origLabel || defaultLabel || btnEl.textContent;
+    btnEl.dataset.origLabel = prev;
+    btnEl.textContent = 'Tersalin ✓';
+    btnEl.classList.add('is-copied');
+    clearTimeout(btnEl._copyTimer);
+    btnEl._copyTimer = setTimeout(() => {
+      btnEl.textContent = prev;
+      btnEl.classList.remove('is-copied');
+    }, 1800);
+  }
+
+  async function copyOne(btnEl, bedId, fallbackText) {
+    const info = getForBed(bedId);
+    const txt = (info && info.text) ? info.text : String(fallbackText || '').trim();
+    if (!txt) return;
+    const ok = await writeTextToClipboard(txt);
+    if (ok) {
+      flashButtonCopied(btnEl, 'Salin');
+      if (typeof window.showToast === 'function') {
+        window.showToast('Tersalin ke clipboard', 'success');
+      }
+    }
+  }
+
+  async function copyAll(btnEl) {
+    const list = liveState.orderedBeds || [];
+    if (!list.length) {
+      if (typeof window.showToast === 'function') {
+        window.showToast('Belum ada isi kolom terakhir yang tersedia untuk disalin.', 'warning');
+      }
+      return;
+    }
+    const lines = list.map(item => {
+      const singleLine = item.text.replace(/\r?\n+/g, ' | ').replace(/\s{2,}/g, ' ').trim();
+      return `${item.bedLabel} - ${singleLine}`;
+    });
+    const ok = await writeTextToClipboard(lines.join('\n'));
+    if (ok) {
+      flashButtonCopied(btnEl, 'Salin semua');
+      if (typeof window.showToast === 'function') {
+        window.showToast(`Tersalin (${lines.length} bed)`, 'success');
+      }
+    }
+  }
+
+  function renderStatusBar() {
+    const bar = document.getElementById('liveSheetLastColBar');
+    const infoEl = document.getElementById('liveSheetStatusInfo');
+    const reloadBtn = document.getElementById('liveSheetReloadBtn');
+    const copyAllBtn = document.getElementById('liveSheetCopyAllBtn');
+    if (!bar || !infoEl) return;
+
+    if (liveState.status === 'loading') {
+      bar.classList.remove('is-error');
+      bar.classList.add('is-loading');
+      infoEl.innerHTML = `<span class="live-col-spinner" aria-hidden="true"></span> <span>Memuat isi kolom terakhir dari spreadsheet…</span>`;
+      if (reloadBtn) reloadBtn.disabled = true;
+    } else if (liveState.status === 'ready') {
+      bar.classList.remove('is-error', 'is-loading');
+      const count = liveState.orderedBeds.length;
+      const fallbackNote = liveState.isFallbackDate ? ' (tab terbaru yang terisi)' : '';
+      infoEl.innerHTML = `
+        <span class="live-col-dot" aria-hidden="true"></span>
+        <span>
+          Data dari tab tanggal <strong>${liveState.tabDateLabel}</strong>${fallbackNote}
+          &bull; Kolom terakhir: <strong>${liveState.dominantColName}</strong> (${count} bed terisi)
+          &bull; Terakhir diperbarui jam <strong>${liveState.lastUpdatedWib}</strong>
+        </span>
+      `;
+      if (reloadBtn) reloadBtn.disabled = false;
+      if (copyAllBtn) copyAllBtn.disabled = count === 0;
+    } else if (liveState.status === 'error') {
+      bar.classList.remove('is-loading');
+      bar.classList.add('is-error');
+      const keptNote = liveState.lastUpdatedWib ? ` (menampilkan data jam ${liveState.lastUpdatedWib})` : '';
+      infoEl.innerHTML = `<span>⚠️ ${liveState.errorMessage}${keptNote}</span>`;
+      if (reloadBtn) reloadBtn.disabled = false;
+    }
+  }
+
+  function init() {
+    const reloadBtn = document.getElementById('liveSheetReloadBtn');
+    if (reloadBtn) {
+      reloadBtn.addEventListener('click', () => refresh(true));
+    }
+    const copyAllBtn = document.getElementById('liveSheetCopyAllBtn');
+    if (copyAllBtn) {
+      copyAllBtn.addEventListener('click', () => copyAll(copyAllBtn));
+    }
+
+    refresh(false);
+
+    if (liveState.timer) clearInterval(liveState.timer);
+    liveState.timer = setInterval(() => refresh(false), AUTO_REFRESH_MS);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && Date.now() - liveState.lastFetchTs > 120000) {
+        refresh(false);
+      }
+    });
+  }
+
+  window.KakapLiveLastCol = {
+    init,
+    refresh,
+    getForBed,
+    copyOne,
+    copyAll,
+    getState: () => liveState
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

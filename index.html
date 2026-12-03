@@ -413,6 +413,22 @@
         </div>
       </div>
 
+      <!-- Live Kolom Terakhir Spreadsheet Bar (Read-Only, Auto-Refresh 3 Menit) -->
+      <div class="live-last-col-bar" id="liveSheetLastColBar">
+        <div class="live-last-col-info" id="liveSheetStatusInfo">
+          <span class="live-col-spinner" aria-hidden="true"></span>
+          <span>Memuat isi kolom terakhir dari spreadsheet…</span>
+        </div>
+        <div class="live-last-col-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="liveSheetReloadBtn" title="Ambil data terbaru dari Google Spreadsheet sekarang">
+            🔄 Muat ulang data
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="liveSheetCopyAllBtn" title="Salin seluruh isi kolom terakhir untuk semua bed yang terisi">
+            📋 Salin semua
+          </button>
+        </div>
+      </div>
+
       <!-- Wards Container: 1 Kamar per Row (Tepat 4 Pasien per Baris di Desktop & Mobile) -->
       <div class="wards-container" id="wardsContainer">
         <!-- Tim I Section -->
@@ -2550,6 +2566,15 @@
           </div>
         </div>
 
+        <!-- Live Kolom Terakhir Terisi (Lengkap) -->
+        <div class="modal-last-col-box" id="modalLiveLastColBox" style="display:none;">
+          <div class="modal-last-col-header">
+            <span class="modal-last-col-title" id="modalLiveLastColTitle">Kolom Terakhir</span>
+            <button type="button" class="bed-last-col-copy-btn" id="modalLiveLastColCopyBtn">Salin</button>
+          </div>
+          <div class="modal-last-col-body" id="modalLiveLastColBody"></div>
+        </div>
+
         <!-- Shift Handover Notes (Tabs: Pagi, Sore, Malam) -->
         <div class="modal-shifts-section">
           <h3 class="section-title">Catatan Operan Jaga Shift Harian</h3>
@@ -3452,8 +3477,9 @@
   <script src="cppt_generator.js?v=20261130-asli1"></script>
   <script src="portal_auth.js?v=20261201-pr28"></script>
   <script src="tugas_pasien.js?v=20261201-pr28"></script>
-  <script src="relasional_kakap.js?v=20261201-pr28"></script>
-  <script src="app.js?v=20261201-pr28"></script>
+  <script src="relasional_kakap.js?v=20261203-clean1"></script>
+  <script src="live_last_col.js?v=20261203-live1"></script>
+  <script src="app.js?v=20261203-live1"></script>
 </body>
 
 </html>

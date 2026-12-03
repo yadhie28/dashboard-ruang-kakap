@@ -1507,6 +1507,20 @@ function createBedCard(pt, roomDef) {
       </div>`
     : '';
 
+  // Kolom Terakhir Terisi (Live dari Google Spreadsheet)
+  const lastColInfo = (window.KakapLiveLastCol && typeof window.KakapLiveLastCol.getForBed === 'function')
+    ? window.KakapLiveLastCol.getForBed(pt.bed, pt.notes)
+    : null;
+  const lastColHtml = (lastColInfo && lastColInfo.text)
+    ? `<div class="bed-last-col-box" title="Klik kartu bed untuk membaca lengkap">
+        <div class="bed-last-col-header">
+          <span class="bed-last-col-title">${escapeHtml(lastColInfo.colName)}</span>
+          <button type="button" class="bed-last-col-copy-btn" onclick="event.stopPropagation(); window.KakapLiveLastCol.copyOne(this, '${escapeHtml(pt.bed)}')">Salin</button>
+        </div>
+        <div class="bed-last-col-text">${escapeHtml(lastColInfo.text)}</div>
+      </div>`
+    : '';
+
   card.innerHTML = `
     <div class="bed-card-header">
       <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
@@ -1536,6 +1550,7 @@ function createBedCard(pt, roomDef) {
 
       <p class="patient-diagnosis" title="${escapeHtml(pt.diagnosis)}">${escapeHtml(pt.diagnosis)}</p>
 
+      ${lastColHtml}
       ${sdkiHtml}
       ${hasMalam ? '<div class="night-note-badge" title="Instruksi Operan Shift Malam tersedia">🌙 Catatan Malam Terisi</div>' : ''}
       ${tagsHtml ? `<div class="bed-card-tags">${tagsHtml}</div>` : ''}
@@ -2311,10 +2326,34 @@ function openPatientModal(pt) {
     tagsContainer.appendChild(badge);
   });
 
-  // Shift Notes
-  document.getElementById('modalNotePagi').textContent = (pt.notes && pt.notes.pagi) || 'Tidak ada catatan shift pagi.';
-  document.getElementById('modalNoteSore').textContent = (pt.notes && pt.notes.sore) || 'Tidak ada catatan shift sore.';
-  document.getElementById('modalNoteMalam').textContent = (pt.notes && pt.notes.malam) || 'Tidak ada catatan shift malam.';
+  // Live Kolom Terakhir Terisi (Lengkap di Modal)
+  const liveCol = (window.KakapLiveLastCol && typeof window.KakapLiveLastCol.getForBed === 'function')
+    ? window.KakapLiveLastCol.getForBed(pt.bed, pt.notes)
+    : null;
+  const modalLastBox = document.getElementById('modalLiveLastColBox');
+  const modalLastTitle = document.getElementById('modalLiveLastColTitle');
+  const modalLastBody = document.getElementById('modalLiveLastColBody');
+  const modalLastCopyBtn = document.getElementById('modalLiveLastColCopyBtn');
+  if (modalLastBox && modalLastTitle && modalLastBody) {
+    if (liveCol && liveCol.text) {
+      modalLastBox.style.display = 'block';
+      modalLastTitle.textContent = `Isi Kolom Terakhir (${liveCol.colName})${liveCol.tabDateLabel ? ' • ' + liveCol.tabDateLabel : ''}`;
+      modalLastBody.textContent = liveCol.text;
+      if (modalLastCopyBtn) {
+        modalLastCopyBtn.textContent = 'Salin';
+        modalLastCopyBtn.classList.remove('is-copied');
+        modalLastCopyBtn.onclick = () => window.KakapLiveLastCol.copyOne(modalLastCopyBtn, pt.bed, liveCol.text);
+      }
+    } else {
+      modalLastBox.style.display = 'none';
+    }
+  }
+
+  // Shift Notes (prioritaskan isi live terbaru jika tersedia)
+  const liveNotes = (liveCol && liveCol.notes) ? liveCol.notes : null;
+  document.getElementById('modalNotePagi').textContent = (liveNotes && liveNotes.pagi) || (pt.notes && pt.notes.pagi) || 'Tidak ada catatan shift pagi.';
+  document.getElementById('modalNoteSore').textContent = (liveNotes && liveNotes.sore) || (pt.notes && pt.notes.sore) || 'Tidak ada catatan shift sore.';
+  document.getElementById('modalNoteMalam').textContent = (liveNotes && liveNotes.malam) || (pt.notes && pt.notes.malam) || 'Tidak ada catatan shift malam.';
 
   // Connect Kronologi Rawat Button in Modal
   const modalChronologyBtn = document.getElementById('modalOpenChronologyBtn');
