@@ -1515,32 +1515,85 @@
     return rows;
   }
 
-  // Normalisasi ID Bed Ruang Kakap (1.1 s/d 10.4 & ISOLASI) termasuk perbaikan auto-date Excel
+  // Normalisasi ID Bed Ruang Kakap (1.1 s/d 10.4 & ISOLASI) termasuk perbaikan auto-date Excel/Sheets
   function normalizePastedBedId(raw, kamarHint) {
     const s = String(raw || '').replace(/\n/g, ' ').trim();
     if (!s) return '';
     if (/isolasi|\biso\b|bed\s*41/i.test(s)) return 'ISOLASI';
 
-    // Format langsung seperti "1.1", "Kakap 2.3", "Bed 10.4"
-    const mDirect = s.match(/(?:kakap|bed|k\.?)?\s*(\d{1,2})\s*[.,\-]\s*([1-4])\b/i);
+    const kHint = String(kamarHint || '').match(/(\d{1,2})/);
+    const roomHint = kHint ? parseInt(kHint[1], 10) : 0;
+
+    // 1. Format langsung seperti "1.1", "1,1", "Kakap 2.3", "K2.3", "Bed 10.4"
+    const mDirect = s.match(/^(?:kakap|bed|k\.?)?\s*(\d{1,2})\s*[.,\-]\s*([1-4])$/i)
+      || s.match(/(?:kakap|bed|k\.?)\s*(\d{1,2})\s*[.,\-]\s*([1-4])\b/i);
     if (mDirect) {
       const room = parseInt(mDirect[1], 10);
       const num = parseInt(mDirect[2], 10);
       if (room >= 1 && room <= 10 && num >= 1 && num <= 4) return `${room}.${num}`;
     }
 
-    // Perbaikan jika Excel/Sheets mengubah "1.1" -> "01-Jan" atau "1/2"
-    const months = { jan: 1, feb: 2, mar: 3, apr: 4, mei: 5, may: 5, jun: 6, jul: 7, agu: 8, aug: 8, sep: 9, okt: 10, oct: 10 };
-    const mMon = s.match(/^0?(\d{1,2})[-\s/](jan|feb|mar|apr|mei|may|jun|jul|agu|aug|sep|okt|oct)/i);
-    if (mMon) {
-      const d = parseInt(mMon[1], 10);
-      const m = months[mMon[2].toLowerCase()];
-      const kHint = String(kamarHint || '').match(/(\d{1,2})/);
-      const roomHint = kHint ? parseInt(kHint[1], 10) : 0;
-      if (roomHint && d === roomHint && m >= 1 && m <= 4) return `${d}.${m}`;
-      if (roomHint && m === roomHint && d >= 1 && d <= 4) return `${m}.${d}`;
-      if (d >= 1 && d <= 10 && m >= 1 && m <= 4) return `${d}.${m}`;
-      if (m >= 1 && m <= 10 && d >= 1 && d <= 4) return `${m}.${d}`;
+    // 2. Hanya angka bed 1..4 jika ada petunjuk Kamar (mis. Kolom A = "KAKAP 1", Kolom B = "1" atau "Bed 2")
+    if (roomHint >= 1 && roomHint <= 10) {
+      const mSingle = s.match(/^(?:bed\s*)?([1-4])$/i);
+      if (mSingle) return `${roomHint}.${mSingle[1]}`;
+    }
+
+    // Helper pilih pasangan (room, bed) dari 2 angka tanggal
+    function resolveDatePair(a, b) {
+      if (roomHint >= 1 && roomHint <= 10) {
+        if (a === roomHint && b >= 1 && b <= 4) return `${a}.${b}`;
+        if (b === roomHint && a >= 1 && a <= 4) return `${b}.${a}`;
+      }
+      if (a >= 1 && a <= 10 && b >= 1 && b <= 4) return `${a}.${b}`;
+      if (b >= 1 && b <= 10 && a >= 1 && a <= 4) return `${b}.${a}`;
+      return '';
+    }
+
+    // 3. Nomor serial tanggal Excel (mis. 46023 atau 46023.0)
+    if (/^\d{5}(?:\.\d+)?$/.test(s)) {
+      const numVal = parseFloat(s);
+      if (numVal >= 35000 && numVal <= 65000) {
+        const dt = new Date(Date.UTC(1899, 11, 30) + Math.round(numVal) * 86400000);
+        const res = resolveDatePair(dt.getUTCDate(), dt.getUTCMonth() + 1);
+        if (res) return res;
+      }
+    }
+
+    // 4. Format tanggal numerik Google Sheets/Excel: "1/1/2026", "01/02/2026", "2026-01-01", "1/2"
+    const mIso = s.match(/^20\d{2}[-\/.](\d{1,2})[-\/.](\d{1,2})$/);
+    if (mIso) {
+      const res = resolveDatePair(parseInt(mIso[1], 10), parseInt(mIso[2], 10));
+      if (res) return res;
+    }
+    const mSlash = s.match(/^(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](?:20)?\d{2})?$/);
+    if (mSlash) {
+      const res = resolveDatePair(parseInt(mSlash[1], 10), parseInt(mSlash[2], 10));
+      if (res) return res;
+    }
+
+    // 5. Format tanggal bulan teks: "01-Jan", "1 Jan 2026", "Jan 1", "Jan-01"
+    const months = {
+      jan: 1, januari: 1, january: 1,
+      feb: 2, februari: 2, february: 2,
+      mar: 3, maret: 3, march: 3,
+      apr: 4, april: 4,
+      mei: 5, may: 5,
+      jun: 6, juni: 6, june: 6,
+      jul: 7, juli: 7, july: 7,
+      agu: 8, agt: 8, aug: 8, agustus: 8, august: 8,
+      sep: 9, sept: 9, september: 9,
+      okt: 10, oct: 10, oktober: 10, october: 10
+    };
+    const mDayMon = s.match(/^0?(\d{1,2})[-\s\/]+([a-z]{3,9})(?:[-\s\/,]+\d{2,4})?$/i);
+    if (mDayMon && months[mDayMon[2].toLowerCase()]) {
+      const res = resolveDatePair(parseInt(mDayMon[1], 10), months[mDayMon[2].toLowerCase()]);
+      if (res) return res;
+    }
+    const mMonDay = s.match(/^([a-z]{3,9})[-\s\/]+0?(\d{1,2})(?:[-\s\/,]+\d{2,4})?$/i);
+    if (mMonDay && months[mMonDay[1].toLowerCase()]) {
+      const res = resolveDatePair(months[mMonDay[1].toLowerCase()], parseInt(mMonDay[2], 10));
+      if (res) return res;
     }
 
     return '';
@@ -1597,7 +1650,7 @@
 
   function parsePastedKakapRows(rawText, shiftSourceMode) {
     const matrix = parseSpreadsheetTSV(rawText);
-    if (!matrix.length) return { rows: [], formatLabel: 'Belum ada data' };
+    if (!matrix.length) return { rows: [], formatLabel: 'Belum ada data', debugSample: '' };
 
     const maxCols = matrix.reduce((m, r) => Math.max(m, r.length), 0);
     let formatLabel = 'Format Ringkas (Bed + SBAR)';
@@ -1605,17 +1658,51 @@
     else if (maxCols >= 5) formatLabel = 'Format Tabel Pasien & SBAR (5–8 Kolom)';
     else if (maxCols >= 3) formatLabel = 'Format Ringkas (Bed + Nama + SBAR)';
 
+    const activeEps = (db && Array.isArray(db.episodes)) ? db.episodes.filter(e => e.Status_Rawat === 'Aktif') : [];
+    const findActiveByNameOrRm = (rowCols) => {
+      if (!activeEps.length) return null;
+      const joined = rowCols.join(' ').toLowerCase();
+      // Cek No. RM dulu
+      const rmMatch = joined.match(/\b(\d{6,9})\b/);
+      if (rmMatch) {
+        const hit = activeEps.find(e => String(e.No_RM || '').replace(/\D/g, '') === rmMatch[1]);
+        if (hit) return hit;
+      }
+      // Cek nama pasien eksisting
+      for (let i = 0; i < Math.min(4, rowCols.length); i++) {
+        const cellClean = String(rowCols[i] || '').replace(/^(tn\.|ny\.|nn\.|sdr\.|an\.|by\.)\s*/i, '').trim().toLowerCase();
+        if (cellClean.length < 4) continue;
+        const firstPart = cellClean.split(/[\n(]/)[0].trim();
+        if (firstPart.length < 4) continue;
+        const hit = activeEps.find(e => {
+          const epName = String(e.Nama_Pasien || '').replace(/^(tn\.|ny\.|nn\.|sdr\.|an\.|by\.)\s*/i, '').trim().toLowerCase();
+          return epName && (epName.includes(firstPart) || firstPart.includes(epName));
+        });
+        if (hit) return hit;
+      }
+      return null;
+    };
+
     const parsed = [];
     let currentRoom = '';
 
     matrix.forEach(cols => {
       const joinedUpper = cols.join(' ').toUpperCase();
       // Lewati baris header tabel spreadsheet
-      if (/\bBED\b/.test(joinedUpper) && (/\bNAMA\b/.test(joinedUpper) || /\bDIAGNOSA\b/.test(joinedUpper) || /\bPAGI\b/.test(joinedUpper) || /\bSBAR\b/.test(joinedUpper))) {
+      if ((/\bBED\b/.test(joinedUpper) || /\bKAMAR\b/.test(joinedUpper)) && (/\bNAMA\b/.test(joinedUpper) || /\bDIAGNOSA\b/.test(joinedUpper) || /\bPAGI\b/.test(joinedUpper) || /\bSBAR\b/.test(joinedUpper))) {
         return;
       }
 
+      // Perbarui petunjuk kamar jika ada sel bertulis "KAKAP 1" .. "KAKAP 10" atau "ISOLASI"
+      for (let i = 0; i < Math.min(3, cols.length); i++) {
+        if (/^\s*kakap\s*\d{1,2}\b/i.test(cols[i])) {
+          currentRoom = cols[i];
+          break;
+        }
+      }
+
       let bedId = '';
+      let bedIdx = -1;
       let tglMasuk = '';
       let namaRaw = '';
       let jaminan = '';
@@ -1626,49 +1713,101 @@
       let malam = '';
       let directNote = '';
 
-      if (cols.length >= 8) {
-        // Cek apakah Kolom 0 adalah KAMAR (10 kolom) atau langsung BED (9 kolom)
-        const bedInCol0 = normalizePastedBedId(cols[0], '');
-        const bedInCol1 = normalizePastedBedId(cols[1], cols[0]);
-        if (!bedInCol0 && bedInCol1) {
-          if (cols[0]) currentRoom = cols[0];
-          bedId = bedInCol1;
-          tglMasuk = cols[2] || '';
-          namaRaw = cols[3] || '';
-          jaminan = cols[4] || '';
-          dpjp = cols[5] || '';
-          diagnosa = cols[6] || '';
-          pagi = cols[7] || '';
-          sore = cols[8] || '';
-          malam = cols[9] || '';
-        } else if (bedInCol0) {
-          bedId = bedInCol0;
-          tglMasuk = cols[1] || '';
-          namaRaw = cols[2] || '';
-          jaminan = cols[3] || '';
-          dpjp = cols[4] || '';
-          diagnosa = cols[5] || '';
-          pagi = cols[6] || '';
-          sore = cols[7] || '';
-          malam = cols[8] || '';
+      // 1. Pindai 3 kolom pertama: prioritaskan Bed ID eksplisit (1.1..10.4 / ISOLASI / tanggal Excel)
+      for (let i = 0; i < Math.min(3, cols.length); i++) {
+        if (/^\s*kakap\s*\d{1,2}\s*(?:\([^)]*\))?\s*$/i.test(cols[i])) {
+          currentRoom = cols[i];
+          continue;
         }
-      } else if (cols.length >= 5) {
-        bedId = normalizePastedBedId(cols[0], currentRoom) || normalizePastedBedId(cols[1], cols[0]);
-        const offset = normalizePastedBedId(cols[0], currentRoom) ? 0 : 1;
-        namaRaw = cols[offset + 1] || '';
-        dpjp = cols[offset + 2] || '';
-        diagnosa = cols[offset + 3] || '';
-        directNote = cols.slice(offset + 4).filter(Boolean).join('\n');
-      } else if (cols.length >= 3) {
-        bedId = normalizePastedBedId(cols[0], currentRoom);
-        namaRaw = cols[1] || '';
-        directNote = cols.slice(2).filter(Boolean).join('\n');
-      } else if (cols.length === 2) {
-        bedId = normalizePastedBedId(cols[0], currentRoom);
-        directNote = cols[1] || '';
+        if (/^(?:bed\s*)?[1-4]$/i.test(cols[i].trim())) continue; // tunda ke pass 2
+        const cand = normalizePastedBedId(cols[i], i > 0 ? (cols[i - 1] || currentRoom) : currentRoom);
+        if (cand) {
+          bedId = cand;
+          bedIdx = i;
+          break;
+        }
+      }
+      // Pass 2: jika hanya ada angka bed tunggal (1..4) setelah kolom KAKAP
+      if (!bedId && currentRoom) {
+        for (let i = 0; i < Math.min(3, cols.length); i++) {
+          if (/^\s*kakap\s*\d{1,2}\s*(?:\([^)]*\))?\s*$/i.test(cols[i])) continue;
+          const cand = normalizePastedBedId(cols[i], currentRoom);
+          if (cand) {
+            bedId = cand;
+            bedIdx = i;
+            break;
+          }
+        }
+      }
+
+      // 2. Jika 1 kolom saja (tanpa Tab), coba pecah pola "1.1 Tn. Budi ..." atau "Bed 1.1: ..."
+      if (!bedId && cols.length === 1) {
+        const mLine = cols[0].match(/^(?:kakap|bed|k\.?)?\s*(\d{1,2}\.[1-4]|isolasi)\s*[:\-–|\t ]+(.+)$/i);
+        if (mLine) {
+          bedId = mLine[1].toUpperCase();
+          directNote = mLine[2].trim();
+        }
+      }
+
+      // 3. Jika tetap belum ditemukan kolom Bed, coba cocokkan otomatis dengan Nama / No. RM pasien aktif
+      if (!bedId) {
+        const matchedEp = findActiveByNameOrRm(cols);
+        if (matchedEp) {
+          bedId = matchedEp.Bed_Saat_Ini;
+          namaRaw = matchedEp.Nama_Pasien;
+          // Ambil kolom catatan terpanjang sebagai SBAR
+          const noteCandidates = cols.filter(c => c && c.length >= 6 && !String(c).toLowerCase().includes(matchedEp.Nama_Pasien.toLowerCase().slice(0, 6)));
+          directNote = noteCandidates.join('\n');
+        }
       }
 
       if (!bedId) return;
+
+      if (bedIdx >= 0) {
+        const rest = cols.slice(bedIdx + 1);
+        if (rest.length >= 7) {
+          // Format Laporan Kakap lengkap setelah kolom BED: TGL MASUK | NAMA | JAMINAN | DPJP | DIAGNOSA | PAGI | SORE | MALAM
+          tglMasuk = rest[0] || '';
+          namaRaw = rest[1] || '';
+          jaminan = rest[2] || '';
+          dpjp = rest[3] || '';
+          diagnosa = rest[4] || '';
+          pagi = rest[5] || '';
+          sore = rest[6] || '';
+          malam = rest[7] || '';
+        } else if (rest.length >= 4) {
+          // Format menengah (4–6 kolom setelah BED)
+          const firstIsDate = /^\d{1,2}[\/\-]\d{1,2}/.test(rest[0]);
+          const off = firstIsDate ? 1 : 0;
+          if (firstIsDate) tglMasuk = rest[0];
+          namaRaw = rest[off] || '';
+          if (/\b(bpjs|umum|jkn|asuransi|kis|jamkesda)\b/i.test(rest[off + 1] || '')) {
+            jaminan = rest[off + 1] || '';
+            dpjp = rest[off + 2] || '';
+            diagnosa = rest[off + 3] || '';
+            directNote = rest.slice(off + 4).filter(Boolean).join('\n');
+          } else {
+            dpjp = rest[off + 1] || '';
+            diagnosa = rest[off + 2] || '';
+            directNote = rest.slice(off + 3).filter(Boolean).join('\n');
+          }
+        } else if (rest.length === 3) {
+          if (/^\d{1,2}[\/\-]\d{1,2}/.test(rest[0])) {
+            tglMasuk = rest[0];
+            namaRaw = rest[1] || '';
+            directNote = rest[2] || '';
+          } else {
+            namaRaw = rest[0] || '';
+            directNote = [rest[1], rest[2]].filter(Boolean).join('\n');
+          }
+        } else if (rest.length === 2) {
+          namaRaw = rest[0] || '';
+          directNote = rest[1] || '';
+        } else if (rest.length === 1) {
+          directNote = rest[0] || '';
+        }
+      }
+
       if (/^(bed\s*kosong|kosong|rusak|non.?aktif|-)$/i.test(namaRaw.trim()) && !directNote && !pagi && !sore && !malam) {
         return;
       }
@@ -1710,7 +1849,8 @@
       });
     });
 
-    return { rows: parsed, formatLabel };
+    const sampleLine = matrix[0] ? matrix[0].slice(0, 5).map((c, i) => `Kol ${i + 1}: "${c.slice(0, 24)}"`).join(' | ') : '';
+    return { rows: parsed, formatLabel, debugSample: sampleLine };
   }
 
   function openPasteImportModal(defaultTab) {
@@ -1826,7 +1966,8 @@
     _lastParsedPaste = res;
 
     if (!res.rows.length) {
-      box.innerHTML = `<span style="color:#dc2626;font-weight:700;">⚠️ Tidak ada baris bed valid yang terdeteksi.</span> Pastikan ada kolom nomor Bed Ruang Kakap (contoh: <code>1.1</code> s/d <code>10.4</code> atau <code>ISOLASI</code>) dipisahkan Tab dari Excel/Google Sheets.`;
+      const dbg = res.debugSample ? `<div style="margin-top:6px;font-family:monospace;font-size:0.74rem;color:var(--text-muted);">Baris pertama terbaca: ${esc(res.debugSample)}</div>` : '';
+      box.innerHTML = `<span style="color:#dc2626;font-weight:700;">⚠️ Tidak ada baris bed/pasien valid yang terdeteksi.</span> Pastikan menyertakan kolom nomor Bed (mis. <code>1.1</code> s/d <code>10.4</code>, <code>ISOLASI</code>) atau Nama/No. RM pasien aktif.${dbg}`;
       btn.disabled = true;
       btn.textContent = '✅ Terapkan ke Timbang Terima 1-Klik';
       return;
