@@ -424,13 +424,17 @@
       liveState.lastFetchTs = Date.now();
 
       renderStatusBar();
-      // Perbarui tampilan kedua Denah Bed (tab Visual Bed Map & tab Denah Bed Sensus)
-      if (typeof window.renderBedGrids === 'function') {
-        window.renderBedGrids();
-      }
-      if (window.KakapRelasional && typeof window.KakapRelasional.renderMainTab === 'function') {
-        window.KakapRelasional.renderMainTab();
-      }
+      // Perbarui tampilan kedua Denah Bed secara aman (terpisah dari catch jaringan)
+      try {
+        if (typeof window.renderBedGrids === 'function' && window.state && window.state.data) {
+          window.renderBedGrids();
+        }
+      } catch (uiErr) {}
+      try {
+        if (window.KakapRelasional && typeof window.KakapRelasional.renderMainTab === 'function') {
+          window.KakapRelasional.renderMainTab();
+        }
+      } catch (uiErr) {}
       if (manual && typeof window.showToast === 'function') {
         window.showToast(`Data kolom terakhir (${liveState.dominantColName}) diperbarui dari tab ${liveState.tabDateLabel}.`, 'success');
       }
