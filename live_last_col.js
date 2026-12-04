@@ -423,6 +423,44 @@
       liveState.lastUpdatedWib = formatJamWib();
       liveState.lastFetchTs = Date.now();
 
+      // Deteksi Pasien Baru Shift Malam (20.00–07.00 WIB lintas tengah malam):
+      // Jika pasien bertanggal masuk hari ini ternyata sudah tercatat pada kolom MALAM di tab kemarin,
+      // maka shift masuk sebenarnya adalah "Malam" (bukan "Pagi" meski perawat Pagi menulis follow-up di kolom PAGI).
+      try {
+        if (foundDateObj && liveState.byBed) {
+          const dd = String(foundDateObj.getDate()).padStart(2, '0');
+          const dNo = String(foundDateObj.getDate());
+          const mm = String(foundDateObj.getMonth() + 1).padStart(2, '0');
+          const mNo = String(foundDateObj.getMonth() + 1);
+          const yyyy = String(foundDateObj.getFullYear());
+          const isTodayTgl = (tglStr) => {
+            const s = String(tglStr || '').trim();
+            return new RegExp(`^(?:${dd}|${dNo})[\\/\\-](?:${mm}|${mNo})[\\/\\-](?:${yyyy}|${yyyy.slice(-2)})\\b`).test(s)
+              || s.startsWith(`${yyyy}-${mm}-${dd}`);
+          };
+          const newTodayBeds = Object.values(liveState.byBed).filter(b => b && isTodayTgl(b.tglMasuk));
+          if (newTodayBeds.length > 0) {
+            const prevDateObj = new Date(foundDateObj.getTime() - 86400000);
+            const prevHit = await probeDateTab(prevDateObj);
+            if (prevHit && prevHit.parsed && prevHit.parsed.byBed) {
+              const prevByBed = prevHit.parsed.byBed;
+              newTodayBeds.forEach(b => {
+                const pb = prevByBed[b.bedId];
+                if (!pb) return;
+                const sameTgl = isTodayTgl(pb.tglMasuk);
+                const sameMr = b.mrNo && b.mrNo !== '-' && pb.mrNo === b.mrNo;
+                const sameName = b.name && pb.name && b.name.toLowerCase() === pb.name.toLowerCase();
+                const hasPrevMalam = !!(pb.notes && pb.notes.malam && pb.notes.malam.trim());
+                if (hasPrevMalam && (sameTgl || sameMr || sameName)) {
+                  b.admittedShift = 'Malam';
+                  b.prevMalamNote = pb.notes.malam;
+                }
+              });
+            }
+          }
+        }
+      } catch (prevErr) {}
+
       renderStatusBar();
       // Perbarui tampilan kedua Denah Bed secara aman (terpisah dari catch jaringan)
       try {

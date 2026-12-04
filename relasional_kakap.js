@@ -1595,7 +1595,18 @@
       const parsedTglIso = parseAdmissionDateIso(lp.tglMasuk, bedId, todayStr);
       const isTrulyNewToday = !!(parsedTglIso && parsedTglIso.slice(0, 10) === todayStr);
       const tglIso = parsedTglIso || '';
-      const firstShiftNote = lp.notes && lp.notes.pagi ? 'Pagi' : (lp.notes && lp.notes.sore ? 'Sore' : (lp.notes && lp.notes.malam ? 'Malam' : (shiftMap[String(lp.colName || dominantColName || 'PAGI').toUpperCase()] || currentShiftWib())));
+      const detectShiftMasuk = () => {
+        if (lp.admittedShift) return lp.admittedShift;
+        const allTxt = `${lp.prevMalamNote || ''} ${(lp.notes && lp.notes.malam) || ''} ${(lp.notes && lp.notes.sore) || ''} ${(lp.notes && lp.notes.pagi) || ''} ${lp.text || ''}`;
+        if (/(?:p\/b|px\s*baru|pasien\s*baru|baru\s*igd|masuk\s*igd)[^\n]{0,40}(?:malam|jam\s*(?:2[0-3]|0?[0-6])[.:]\d{2})/i.test(allTxt)) return 'Malam';
+        if (/(?:p\/b|px\s*baru|pasien\s*baru|baru\s*igd|masuk\s*igd)[^\n]{0,40}(?:sore|jam\s*1[4-9][.:]\d{2})/i.test(allTxt)) return 'Sore';
+        if (/(?:p\/b|px\s*baru|pasien\s*baru|baru\s*igd|masuk\s*igd)[^\n]{0,40}(?:pagi|jam\s*(?:0?[7-9]|1[0-3])[.:]\d{2})/i.test(allTxt)) return 'Pagi';
+        if (lp.notes && lp.notes.pagi) return 'Pagi';
+        if (lp.notes && lp.notes.sore) return 'Sore';
+        if (lp.notes && lp.notes.malam) return 'Malam';
+        return shiftMap[String(lp.colName || dominantColName || 'PAGI').toUpperCase()] || currentShiftWib();
+      };
+      const firstShiftNote = detectShiftMasuk();
 
       if (!ep) {
         const epId = `EP-LIVE-${bedId.replace('.', '')}-${String(lp.mrNo || '0').replace(/\D/g, '') || Date.now()}`;
