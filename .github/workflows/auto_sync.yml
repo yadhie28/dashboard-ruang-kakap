@@ -1,8 +1,11 @@
 name: Auto Sync Spreadsheet & Deploy Dashboard Ruang Kakap
 
 on:
+  repository_dispatch:
+    # Menerima sinyal otomatis dari Google Apps Script setiap ada perubahan di spreadsheet
+    types: [sheets-updated]
   schedule:
-    # Tarik data otomatis 3x sehari sesuai jam operan shift WIB (07:00, 14:00, 20:00 WIB)
+    # Cadangan tarik data otomatis 3x sehari sesuai jam operan shift WIB (07:00, 14:00, 20:00 WIB)
     - cron: '0 0,7,13 * * *'
   push:
     branches:
