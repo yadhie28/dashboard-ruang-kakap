@@ -720,11 +720,17 @@
       ? liveState.bookingByBed
       : (db && db.bookings ? db.bookings : {});
     const bookingCount = Object.keys(bookingMap).length;
+    const occupiedBedSet = new Set(liveCount > 0 ? Object.keys(liveState.byBed || {}) : st.activeEpisodes.map(e => e.Bed_Saat_Ini));
+    const bookingOnEmpty = Object.keys(bookingMap).filter(id => !occupiedBedSet.has(id)).length;
+    const bookingOnOccupied = bookingCount - bookingOnEmpty;
     const dispOccupied = liveCount > 0 ? liveCount : a.occupiedCount;
     const dispBorReady = a.readyBeds > 0 ? Math.round((dispOccupied / a.readyBeds) * 1000) / 10 : 0;
     const dispBorTotal = Math.round((dispOccupied / 41) * 1000) / 10;
     const dispEmptyReady = Math.max(0, a.readyBeds - dispOccupied);
-    const dispFreeReady = Math.max(0, dispEmptyReady - bookingCount);
+    const dispFreeReady = Math.max(0, dispEmptyReady - bookingOnEmpty);
+    const bookingSub = bookingOnOccupied > 0
+      ? `${bookingOnEmpty} bed kosong • ${bookingOnOccupied} antre bed terisi`
+      : 'Menunggu masuk ruangan';
     const liveBarHtml = (liveMod && typeof liveMod.renderInlineStatusBarHtml === 'function')
       ? liveMod.renderInlineStatusBarHtml()
       : '';
@@ -735,7 +741,7 @@
         ${kpiCard('Terisi Aktif', `${dispOccupied} / ${a.readyBeds}`, 'Bed siap pakai', 'primary')}
         ${kpiCard('BOR Siap Pakai', `${dispBorReady}%`, `Total 41 bed: ${dispBorTotal}%`, dispBorReady > 85 ? 'danger' : 'emerald')}
         ${kpiCard('Bed Kosong Siap', dispEmptyReady, `Bebas: ${dispFreeReady} • Rusak: ${a.brokenBeds}`, 'emerald')}
-        ${kpiCard('Booking Bed', bookingCount, 'Menunggu masuk ruangan', 'purple')}
+        ${kpiCard('Booking Bed', bookingCount, bookingSub, 'purple')}
         ${kpiCard('Tugas Pending', st.activeEpisodes.reduce((s, e) => s + e.pendingCount, 0), 'Terbawa lintas shift', 'amber')}
         ${kpiCard('LOS > 7 Hari', a.prolongedPatients.length, 'Peringatan INA-CBGs', 'danger')}
       </div>
@@ -801,6 +807,7 @@
                         return `<button type="button" class="rel-tag ${tagMod}" onclick="window.KakapRelasional.cycleNewPatientShift('${esc(pt.ID_Episode)}')" title="Klik untuk ubah shift masuk (Pagi / Sore / Malam)">Pasien Baru${sh ? ' • Shift ' + esc(sh) : ' Hari Ini'}</button>`;
                       })() : ''}
                       ${pt.Sheet_Status_Tag ? `<span class="rel-tag rel-tag--sheet">${esc(pt.Sheet_Status_Tag)}</span>` : ''}
+                      ${bookingMap[b.Bed_ID] ? `<span class="rel-tag" style="background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;" title="${(window.state && window.state.clinicalUnlocked) ? esc(bookingMap[b.Bed_ID].text || bookingMap[b.Bed_ID].rawLabel || 'Bed Booking') : 'Bed dibooking'}">BOOKING</span>` : ''}
                       ${pt.pendingCount > 0 ? `<span class="rel-tag rel-tag--pending">${pt.pendingCount} Tugas Pending</span>` : ''}
                     </div>
                   </div>
