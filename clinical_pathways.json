@@ -43,13 +43,13 @@
         "2026-12-03",
         "2026-12-04"
       ],
-      "totalObservations": 1242,
+      "totalObservations": 1245,
       "observationsIncludedCount": 130,
-      "observationsExcludedCount": 1112,
-      "totalUniquePatients": 231,
+      "observationsExcludedCount": 1115,
+      "totalUniquePatients": 234,
       "uniqueIncludedCount": 17,
-      "uniqueExcludedCount": 214,
-      "uniqueCoveragePct": 7.4,
+      "uniqueExcludedCount": 217,
+      "uniqueCoveragePct": 7.3,
       "perCpSummary": {
         "CP-MAMMAE-001": {
           "templateId": "CP-MAMMAE-001",
@@ -66,7 +66,7 @@
           "kodeIcd10": "E11.22",
           "uniqueCount": 14,
           "pctOfIncluded": 82.4,
-          "pctOfTotal": 6.1,
+          "pctOfTotal": 6.0,
           "patients": [
             {
               "mrNo": "0030****",
@@ -400,7 +400,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 136,
+          "count": 137,
           "patients": [
             {
               "mrNo": "0026****",
@@ -2203,15 +2203,24 @@
                 "2026-12-04"
               ],
               "diagnosis": "herpes zosterfasialis"
+            },
+            {
+              "mrNo": "0030****",
+              "name": "Ny. F***",
+              "bed": "6.4",
+              "datesSeen": [
+                "2026-12-04"
+              ],
+              "diagnosis": "Anemia berat Hiponatremia Ca colon"
             }
           ],
-          "pct": 63.6
+          "pct": 63.1
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
           "label": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "color": "#ef4444",
-          "count": 57,
+          "count": 59,
           "patients": [
             {
               "mrNo": "0030****",
@@ -2954,9 +2963,27 @@
                 "2026-12-04"
               ],
               "diagnosis": "CKD on HD anemia renal (Hb: 7,3) HD Senin - Kamis"
+            },
+            {
+              "mrNo": "0029****",
+              "name": "Ny. M***",
+              "bed": "3.1",
+              "datesSeen": [
+                "2026-12-04"
+              ],
+              "diagnosis": "sindrom uremikum CKD st v pro hd inisiasi anemia renal HT hiperkalemia"
+            },
+            {
+              "mrNo": "0021****",
+              "name": "Ny. M*** K***",
+              "bed": "3.3",
+              "datesSeen": [
+                "2026-12-04"
+              ],
+              "diagnosis": "CKD On HD Selasa/ Jumat"
             }
           ],
-          "pct": 26.6
+          "pct": 27.2
         },
         "STROKE_SEQUELE_LAMA": {
           "category": "STROKE_SEQUELE_LAMA",
@@ -3240,7 +3267,7 @@
               "diagnosis": "Susp Sepsis Febris Ulkus decubitus Stroke sequale DM tipe II HT Hipokalemia | ISK Ulkus dekubitus Stroke sequale DM tipe II HT Hipokalemia"
             }
           ],
-          "pct": 9.3
+          "pct": 9.2
         }
       },
       "dailyBreakdown": [
@@ -3463,10 +3490,10 @@
         },
         {
           "date": "2026-12-04",
-          "total": 38,
+          "total": 41,
           "included": 5,
-          "excluded": 33,
-          "coveragePct": 13.2
+          "excluded": 36,
+          "coveragePct": 12.2
         }
       ],
       "uniquePatientsList": [
@@ -10657,6 +10684,84 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00292005",
+          "mrNo": "-",
+          "name": "Ny. M***",
+          "bedLatest": "3.1",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "sindrom uremikum CKD st v pro hd inisiasi anemia renal HT hiperkalemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "sindrom uremikum CKD st v pro hd inisiasi anemia renal HT hiperkalemia",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "00215032",
+          "mrNo": "-",
+          "name": "Ny. M*** K***",
+          "bedLatest": "3.3",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CKD On HD Selasa/ Jumat"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "CKD On HD Selasa/ Jumat",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "00301433",
+          "mrNo": "-",
+          "name": "Ny. F***",
+          "bedLatest": "6.4",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Anemia berat Hiponatremia Ca colon"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "Anemia berat Hiponatremia Ca colon",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ],
       "includedPatients": [
@@ -17849,14 +17954,92 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00292005",
+          "mrNo": "-",
+          "name": "Ny. M***",
+          "bedLatest": "3.1",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "sindrom uremikum CKD st v pro hd inisiasi anemia renal HT hiperkalemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "sindrom uremikum CKD st v pro hd inisiasi anemia renal HT hiperkalemia",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "00215032",
+          "mrNo": "-",
+          "name": "Ny. M*** K***",
+          "bedLatest": "3.3",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CKD On HD Selasa/ Jumat"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "CKD On HD Selasa/ Jumat",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "00301433",
+          "mrNo": "-",
+          "name": "Ny. F***",
+          "bedLatest": "6.4",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Anemia berat Hiponatremia Ca colon"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "Anemia berat Hiponatremia Ca colon",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     },
     "today": {
-      "totalInpatients": 38,
+      "totalInpatients": 41,
       "denominatorIncluded": 5,
-      "totalExcluded": 33,
-      "wardCoveragePct": 13.2,
+      "totalExcluded": 36,
+      "wardCoveragePct": 12.2,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 5,
@@ -18060,6 +18243,20 @@
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
+          "bed": "3.1",
+          "name": "Ny. M***",
+          "mrNo": "0029****",
+          "diagnosis": "sindrom uremikum CKD st v pro hd inisiasi anemia renal HT hiperkalemia",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "los": 1,
+          "gender": "P",
+          "age": "",
+          "admissionDate": "04/12/2026",
+          "date": "2026-12-04",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+        },
+        {
           "bed": "3.2",
           "name": "Ny. J***",
           "mrNo": "0028****",
@@ -18069,6 +18266,20 @@
           "gender": "P",
           "age": "",
           "admissionDate": "25/11/2026",
+          "date": "2026-12-04",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+        },
+        {
+          "bed": "3.3",
+          "name": "Ny. M*** K***",
+          "mrNo": "0021****",
+          "diagnosis": "CKD On HD Selasa/ Jumat",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "los": 1,
+          "gender": "P",
+          "age": "",
+          "admissionDate": "04/12/2026",
           "date": "2026-12-04",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
@@ -18223,6 +18434,20 @@
           "gender": "P",
           "age": "30 th",
           "admissionDate": "01/12/2026",
+          "date": "2026-12-04",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
+          "bed": "6.4",
+          "name": "Ny. F***",
+          "mrNo": "0030****",
+          "diagnosis": "Anemia berat Hiponatremia Ca colon",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "los": 1,
+          "gender": "P",
+          "age": "",
+          "admissionDate": "04/12/2026",
           "date": "2026-12-04",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -18412,9 +18637,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 1242,
+      "totalRecords": 1245,
       "uniqueIncludedCount": 17,
-      "totalExcludedRecords": 1112,
+      "totalExcludedRecords": 1115,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 14,
@@ -25612,6 +25837,84 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00292005",
+          "mrNo": "-",
+          "name": "Ny. M***",
+          "bedLatest": "3.1",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "sindrom uremikum CKD st v pro hd inisiasi anemia renal HT hiperkalemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "sindrom uremikum CKD st v pro hd inisiasi anemia renal HT hiperkalemia",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "00215032",
+          "mrNo": "-",
+          "name": "Ny. M*** K***",
+          "bedLatest": "3.3",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CKD On HD Selasa/ Jumat"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "CKD On HD Selasa/ Jumat",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "00301433",
+          "mrNo": "-",
+          "name": "Ny. F***",
+          "bedLatest": "6.4",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Anemia berat Hiponatremia Ca colon"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "Anemia berat Hiponatremia Ca colon",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     }
@@ -31223,8 +31526,8 @@
         "Sheet 2026-12-03",
         "Sheet 2026-12-04"
       ],
-      "totalUniqueInpatients": 231,
-      "totalObservations": 1242
+      "totalUniqueInpatients": 234,
+      "totalObservations": 1245
     },
     "realSummary": {
       "denominator": 17,
@@ -33719,7 +34022,7 @@
         "date": "2026-12-04",
         "sheetTab": "Tab 2026-12-04",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 234,
+        "totalInpatients": 237,
         "denominator": 17,
         "nominator": 0,
         "complianceRatePct": null,
