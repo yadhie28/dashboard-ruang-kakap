@@ -620,9 +620,12 @@
         const sheetPats = (sheetToday && Array.isArray(sheetToday.patients)) ? sheetToday.patients : [];
         const sheetSensus = (sheetToday && sheetToday.sensus) ? sheetToday.sensus : null;
 
-        const sheetPulangBeds = sheetPats.filter(p => p.isDischargedToday && /pulang|blpl|aps/i.test(String(p.dischargeType || p.status || ''))).map(p => p.bed);
+        const isSoftPinkBlpl = (p) => String(p.dischargeColor || '').toUpperCase() === 'FFEAD1DC';
+        const sheetPulangBeds = sheetPats.filter(p => p.isDischargedToday && (
+          /pulang|blpl|aps/i.test(String(p.dischargeType || p.status || '')) || isSoftPinkBlpl(p)
+        )).map(p => p.bed);
         const sheetPindahBeds = sheetPats.filter(p => p.isDischargedToday && /pindah/i.test(String(p.dischargeType || p.status || ''))).map(p => p.bed);
-        const sheetMeninggalBeds = sheetPats.filter(p => p.isDischargedToday && /meninggal/i.test(String(p.dischargeType || p.status || ''))).map(p => p.bed);
+        const sheetMeninggalBeds = sheetPats.filter(p => p.isDischargedToday && !isSoftPinkBlpl(p) && /meninggal/i.test(String(p.dischargeType || p.status || ''))).map(p => p.bed);
 
         const uniqBeds = (localArr, sheetArr) => {
           const s = new Set([...localArr.map(e => String(e.Bed_Saat_Ini)), ...sheetArr.map(b => String(b))]);
@@ -633,9 +636,9 @@
         const allMeninggalBeds = uniqBeds(meninggalList, sheetMeninggalBeds);
 
         const cntBaru = lastShiftNew.length;
-        const cntPulang = Math.max(allPulangBeds.length, Number((sheetSensus && sheetSensus.pulang && sheetSensus.pulang[lastShKey]) || 0));
-        const cntPindah = Math.max(allPindahBeds.length, Number((sheetSensus && sheetSensus.pindah && sheetSensus.pindah[lastShKey]) || 0));
-        const cntMeninggal = Math.max(allMeninggalBeds.length, Number((sheetSensus && sheetSensus.meninggal && sheetSensus.meninggal[lastShKey]) || 0));
+        const cntPulang = allPulangBeds.length || Number((sheetSensus && sheetSensus.pulang && sheetSensus.pulang[lastShKey]) || 0);
+        const cntPindah = allPindahBeds.length || Number((sheetSensus && sheetSensus.pindah && sheetSensus.pindah[lastShKey]) || 0);
+        const cntMeninggal = allMeninggalBeds.length;
 
         const fmtBeds = (arr) => arr.length ? ` (${arr.map(e => 'Bed ' + (typeof e === 'string' ? e : e.Bed_Saat_Ini)).join(', ')})` : '';
         return `

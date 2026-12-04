@@ -40,10 +40,10 @@ IGNORE_COLORS = {'FFFFFFFF', 'FF000000', 'FFF8F9FA', 'FFF6F8F9', 'FFF3F3F3', 'FF
 
 # Warna status pasien (hanya dibaca dari kolom pasien D/G/H/I/J, BUKAN kolom kamar A)
 COLOR_STATUS_MAP = {
-    'meninggal': {'FFEAD1DC', 'FFFF0000', 'FFEA9999', 'FFF4CCCC', 'FFE06666', 'FFCC0000', 'FFDD7E6B'},
+    'meninggal': {'FFFF0000', 'FFEA9999', 'FFF4CCCC', 'FFE06666', 'FFCC0000', 'FFDD7E6B'},
     'aps': {'FFFF9900', 'FFF6B26B', 'FFE69138', 'FFFFB347'},
     'pindah': {'FFFFFF00', 'FFFFE599', 'FFFFF2CC', 'FFF1C232'},
-    'blpl': {'FF00FF00', 'FFD9EAD3', 'FFB6D7A8', 'FF93C47D', 'FF6AA84F', 'FF34A853'}
+    'blpl': {'FF00FF00', 'FFD9EAD3', 'FFB6D7A8', 'FF93C47D', 'FF6AA84F', 'FF34A853', 'FFEAD1DC'}
 }
 
 # Doctor Name Canonical Map (diperluas mencakup seluruh DPJP & konsulen Ruang Kakap)
