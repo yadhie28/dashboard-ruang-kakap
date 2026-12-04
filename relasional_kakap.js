@@ -626,12 +626,6 @@
             }
           </div>
         </div>
-        <div class="rel-header-actions">
-          <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapRelasional.openCloudConfigModal()">Sambungkan Sheets</button>
-          <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapRelasional.resyncFromSpreadsheet()" title="Tarik data terbaru dari Google Sheets bersama / sensus spreadsheet">${getGasUrl() ? 'Tarik Data Bersama' : 'Sinkron dari Sensus'}</button>
-          <button type="button" class="rel-btn-wa" onclick="window.KakapRelasional.openWaModal()">Laporan WA / PDF</button>
-          <button type="button" class="btn btn-sm btn-primary" onclick="window.KakapRelasional.openLockCensusModal()">Kunci Sensus Shift</button>
-        </div>
       </div>
 
       <!-- Sub-Navigasi -->
@@ -944,7 +938,7 @@
 
       <div style="padding:14px;border-radius:12px;background:var(--bg-card);border:1px solid var(--border-color);">
         <h3 style="margin:0 0 8px 0;font-size:0.95rem;">👩‍⚕️ Riwayat Sensus Terkunci &amp; Rasio Beban Kerja Perawat</h3>
-        ${st.census.length === 0 ? '<div style="font-size:0.82rem;color:var(--text-muted);">Belum ada sensus shift yang dikunci. Klik <strong>🔒 Kunci Sensus Shift</strong> di kanan atas.</div>' : `
+        ${st.census.length === 0 ? '<div style="font-size:0.82rem;color:var(--text-muted);">Belum ada riwayat sensus shift yang dikunci.</div>' : `
           <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:0.84rem;">
             <thead><tr style="background:var(--bg-surface);text-align:left;"><th style="padding:7px;">Tanggal / Shift</th><th style="padding:7px;">Pasien Akhir</th><th style="padding:7px;">Perawat Jaga</th><th style="padding:7px;">Rasio</th><th style="padding:7px;">BOR Siap</th><th style="padding:7px;">Dikunci Oleh</th></tr></thead>
             <tbody>${st.census.map(c => `<tr style="border-top:1px solid var(--border-color);"><td style="padding:7px;">${esc(c.Tanggal)} (${esc(c.Shift)})</td><td style="padding:7px;font-weight:700;">${esc(c.Pasien_Akhir)}</td><td style="padding:7px;">${esc(c.Jumlah_Perawat_Jaga)} org</td><td style="padding:7px;font-weight:800;color:#4f46e5;">${esc(c.Rasio_Pasien_Perawat)}</td><td style="padding:7px;">${esc(c.BOR_Siap_Pakai_Pct)}%</td><td style="padding:7px;">${esc(c.Dikunci_Oleh)}</td></tr>`).join('')}</tbody>
