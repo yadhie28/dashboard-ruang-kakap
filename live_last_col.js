@@ -433,10 +433,12 @@
           const mm = String(foundDateObj.getMonth() + 1).padStart(2, '0');
           const mNo = String(foundDateObj.getMonth() + 1);
           const yyyy = String(foundDateObj.getFullYear());
+          const m0 = String(foundDateObj.getMonth());
           const isTodayTgl = (tglStr) => {
             const s = String(tglStr || '').trim();
             return new RegExp(`^(?:${dd}|${dNo})[\\/\\-](?:${mm}|${mNo})[\\/\\-](?:${yyyy}|${yyyy.slice(-2)})\\b`).test(s)
-              || s.startsWith(`${yyyy}-${mm}-${dd}`);
+              || s.startsWith(`${yyyy}-${mm}-${dd}`)
+              || new RegExp(`^Date\\(\\s*${yyyy}\\s*,\\s*${m0}\\s*,\\s*(?:${dNo}|${dd})\\b`, 'i').test(s);
           };
           const newTodayBeds = Object.values(liveState.byBed).filter(b => b && isTodayTgl(b.tglMasuk));
           if (newTodayBeds.length > 0) {
