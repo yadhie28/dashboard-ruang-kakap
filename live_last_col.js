@@ -316,7 +316,7 @@
         liveDischargeType = 'meninggal';
       } else if (/\b(TTD\s*APS\s*\(\+\)|APS\s*,\s*TTD\s*APS|PULANG\s*APS|SUDAH\s*APS)\b/.test(noteUpper)) {
         liveDischargeType = 'aps';
-      } else if (/\b(BLPL\s*=+>|SUDAH\s*PULANG|PULANG\s*BLPL)\b/.test(noteUpper)) {
+      } else if (/\b(BLPL\s*=+>|SUDAH\s*PULANG|PULANG\s*BLPL)/i.test(noteUpper)) {
         liveDischargeType = 'blpl';
       }
       if (liveDischargeType) {
@@ -828,9 +828,28 @@
     });
   }
 
+  function pruneDischargedBeds(bedIdSet) {
+    if (!bedIdSet || !bedIdSet.size || !liveState.byBed) return false;
+    let removed = false;
+    bedIdSet.forEach(bid => {
+      if (liveState.byBed[bid]) {
+        delete liveState.byBed[bid];
+        removed = true;
+      }
+    });
+    if (removed) {
+      liveState.orderedBeds = Object.values(liveState.byBed)
+        .filter(b => b.text)
+        .sort((a, b) => a.bedNum - b.bedNum);
+      renderStatusBar();
+    }
+    return removed;
+  }
+
   window.KakapLiveLastCol = {
     init,
     refresh,
+    pruneDischargedBeds,
     getForBed,
     copyOne,
     copyAll,

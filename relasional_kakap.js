@@ -560,6 +560,36 @@
   function renderMainTab() {
     const root = document.getElementById('relasionalTabRoot');
     if (!root) return;
+    // Pastikan bed yang sudah bertanda Pulang/Keluar (warna sel) di dashboard_data.json hari ini
+    // langsung dikeluarkan dari bed terisi aktif (mengatasi urutan muat asynchronous)
+    try {
+      const todayStrReconcile = todayWibStr();
+      const sheetTodayR = window.state && window.state.data && window.state.data.today;
+      if (sheetTodayR && sheetTodayR.date === todayStrReconcile && Array.isArray(sheetTodayR.patients)) {
+        const disSet = new Set(
+          sheetTodayR.patients
+            .filter(p => p && p.isDischargedToday && p.bed)
+            .map(p => String(p.bed).trim().toUpperCase())
+        );
+        if (disSet.size > 0) {
+          if (window.KakapLiveLastCol && typeof window.KakapLiveLastCol.pruneDischargedBeds === 'function') {
+            window.KakapLiveLastCol.pruneDischargedBeds(disSet);
+          }
+          loadDb();
+          let pruned = false;
+          const tsNow = nowWibStr();
+          db.episodes.forEach(e => {
+            if (e && e.Status_Rawat === 'Dirawat' && disSet.has(String(e.Bed_Saat_Ini || '').trim().toUpperCase())) {
+              e.Status_Rawat = 'Keluar (Sinkron Live)';
+              if (!e.Tgl_Jam_Keluar) e.Tgl_Jam_Keluar = tsNow;
+              e.Updated_At = tsNow;
+              pruned = true;
+            }
+          });
+          if (pruned) saveDb();
+        }
+      }
+    } catch (recErr) {}
     const st = getEnrichedState();
     const a = st.analytics;
     const totalPending = st.activeEpisodes.reduce((s, e) => s + e.pendingCount, 0);
