@@ -327,7 +327,8 @@
           type: liveDischargeType,
           name: cleanName,
           colName: chosenColName || 'PAGI',
-          text: chosenText || combinedShiftNotes
+          text: chosenText || combinedShiftNotes,
+          notes: { pagi: pagiTxt, sore: soreTxt, malam: malamTxt }
         };
         continue; // Pasien sudah pulang/keluar -> bed sekarang kosong, bukan terisi aktif
       }

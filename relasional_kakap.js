@@ -663,17 +663,29 @@
         const sheetSensus = (sheetToday && sheetToday.sensus) ? sheetToday.sensus : null;
 
         const isSoftPinkBlpl = (p) => String(p.dischargeColor || '').toUpperCase() === 'FFEAD1DC';
+        const isDischargeInShift = (colName, notesObj) => {
+          if (notesObj && typeof notesObj === 'object') {
+            const pTxt = String(notesObj.pagi || '').trim();
+            const sTxt = String(notesObj.sore || '').trim();
+            const mTxt = String(notesObj.malam || '').trim();
+            if (lastShKey === 'malam') return !!mTxt;
+            if (lastShKey === 'sore') return !!sTxt;
+            return !!pTxt && !sTxt && !mTxt;
+          }
+          return String(colName || 'PAGI').trim().toLowerCase() === lastShKey;
+        };
         const liveDisMap = (liveStMut && liveStMut.dischargedByBed) ? liveStMut.dischargedByBed : {};
-        const liveDisList = Object.values(liveDisMap);
+        const liveDisList = Object.values(liveDisMap).filter(x => isDischargeInShift(x.colName, x.notes));
         const livePulangBeds = liveDisList.filter(x => x.type === 'blpl' || x.type === 'aps').map(x => x.bedId);
         const livePindahBeds = liveDisList.filter(x => x.type === 'pindah').map(x => x.bedId);
         const liveMeninggalBeds = liveDisList.filter(x => x.type === 'meninggal').map(x => x.bedId);
 
-        const sheetPulangBeds = sheetPats.filter(p => p.isDischargedToday && (
+        const sheetDisInShift = sheetPats.filter(p => p.isDischargedToday && isDischargeInShift(null, p.notes));
+        const sheetPulangBeds = sheetDisInShift.filter(p => (
           /pulang|blpl|aps/i.test(String(p.dischargeType || p.status || '')) || isSoftPinkBlpl(p)
         )).map(p => p.bed);
-        const sheetPindahBeds = sheetPats.filter(p => p.isDischargedToday && /pindah/i.test(String(p.dischargeType || p.status || ''))).map(p => p.bed);
-        const sheetMeninggalBeds = sheetPats.filter(p => p.isDischargedToday && !isSoftPinkBlpl(p) && /meninggal/i.test(String(p.dischargeType || p.status || ''))).map(p => p.bed);
+        const sheetPindahBeds = sheetDisInShift.filter(p => /pindah/i.test(String(p.dischargeType || p.status || ''))).map(p => p.bed);
+        const sheetMeninggalBeds = sheetDisInShift.filter(p => !isSoftPinkBlpl(p) && /meninggal/i.test(String(p.dischargeType || p.status || ''))).map(p => p.bed);
 
         const uniqBeds = (localArr, sheetArr, liveArr) => {
           const s = new Set([
@@ -725,12 +737,8 @@
                 Meninggal: ${cntMeninggal} pasien<span>${esc(fmtBeds(allMeninggalBeds))}</span>
               </span>
               <span class="rel-mut-pill" style="background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;">
-                Bed Kosong: ${emptyBedList.length} bed<span>${esc(fmtBeds(emptyBedList))}</span>
+                Bed Kosong Siap: ${freeBedList.length} bed<span>${esc(fmtBeds(freeBedList))}</span>
               </span>
-              ${bookingBedList.length > 0 ? `
-              <span class="rel-mut-pill" style="background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4;">
-                Kosong Bebas: ${freeBedList.length} bed<span>${esc(fmtBeds(freeBedList))}</span>
-              </span>` : ''}
               <span class="rel-mut-pill" style="background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;">
                 Booking: ${bookingBedList.length} bed<span>${esc(fmtBeds(bookingBedList))}</span>
               </span>
@@ -795,7 +803,7 @@
       <div class="rel-kpi-grid">
         ${kpiCard('Terisi Aktif', `${dispOccupied} / ${a.readyBeds}`, 'Bed siap pakai', 'primary')}
         ${kpiCard('BOR Siap Pakai', `${dispBorReady}%`, `Total 41 bed: ${dispBorTotal}%`, dispBorReady > 85 ? 'danger' : 'emerald')}
-        ${kpiCard('Bed Kosong Siap', dispEmptyReady, `Bebas: ${dispFreeReady} • Rusak: ${a.brokenBeds}`, 'emerald')}
+        ${kpiCard('Bed Kosong Siap', dispFreeReady, `Bebas: ${dispFreeReady} • Rusak: ${a.brokenBeds}`, 'emerald')}
         ${kpiCard('Booking Bed', bookingCount, bookingSub, 'purple')}
         ${kpiCard('Tugas Pending', st.activeEpisodes.reduce((s, e) => s + e.pendingCount, 0), 'Terbawa lintas shift', 'amber')}
         ${kpiCard('LOS > 7 Hari', a.prolongedPatients.length, 'Peringatan INA-CBGs', 'danger')}
