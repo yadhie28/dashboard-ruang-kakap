@@ -598,10 +598,22 @@
         const lastShKey = lastShift.toLowerCase();
         const todayStr = todayWibStr();
 
-        // Hanya hitung pasien yang benar-benar memiliki tanggal masuk hari ini (bukan fallback/basi)
+        const liveModMut = window.KakapLiveLastCol;
+        const liveStMut = (liveModMut && typeof liveModMut.getState === 'function') ? liveModMut.getState() : null;
+        const bookingMapMut = (liveStMut && liveStMut.bookingByBed && Object.keys(liveStMut.bookingByBed).length)
+          ? liveStMut.bookingByBed
+          : (db && db.bookings ? db.bookings : {});
+        const bookingBedList = Object.values(bookingMapMut)
+          .sort((x, y) => (x.bedNum || 999) - (y.bedNum || 999))
+          .map(x => x.bedId);
+        const bookingBedSet = new Set(bookingBedList);
+
+        // Hanya hitung pasien yang benar-benar memiliki tanggal masuk hari ini (bukan fallback/basi dan bukan Booking)
         const newTodayList = st.activeEpisodes.filter(e =>
-          (e.Manual_Local && e.Is_Pasien_Baru_Hari_Ini) ||
-          (e.Tgl_Jam_Masuk && isSameDateStr(e.Tgl_Jam_Masuk, todayStr))
+          !bookingBedSet.has(e.Bed_Saat_Ini) && (
+            (e.Manual_Local && e.Is_Pasien_Baru_Hari_Ini) ||
+            (e.Tgl_Jam_Masuk && isSameDateStr(e.Tgl_Jam_Masuk, todayStr))
+          )
         );
         const lastShiftNew = newTodayList.filter(e => e.Shift_Masuk === lastShift);
         const pagiNew = newTodayList.filter(e => e.Shift_Masuk === 'Pagi');
@@ -664,6 +676,9 @@
               <span class="rel-mut-pill rel-mut-pill--meninggal">
                 Meninggal: ${cntMeninggal} pasien<span>${esc(fmtBeds(allMeninggalBeds))}</span>
               </span>
+              <span class="rel-mut-pill" style="background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;">
+                Booking: ${bookingBedList.length} bed<span>${esc(fmtBeds(bookingBedList))}</span>
+              </span>
             </div>
           </div>
         `;
@@ -701,10 +716,15 @@
     const liveMod = window.KakapLiveLastCol;
     const liveState = (liveMod && typeof liveMod.getState === 'function') ? liveMod.getState() : null;
     const liveCount = (liveState && liveState.status === 'ready') ? Object.keys(liveState.byBed || {}).length : 0;
-    const dispOccupied = Math.max(a.occupiedCount, liveCount);
+    const bookingMap = (liveState && liveState.bookingByBed && Object.keys(liveState.bookingByBed).length)
+      ? liveState.bookingByBed
+      : (db && db.bookings ? db.bookings : {});
+    const bookingCount = Object.keys(bookingMap).length;
+    const dispOccupied = liveCount > 0 ? liveCount : a.occupiedCount;
     const dispBorReady = a.readyBeds > 0 ? Math.round((dispOccupied / a.readyBeds) * 1000) / 10 : 0;
     const dispBorTotal = Math.round((dispOccupied / 41) * 1000) / 10;
     const dispEmptyReady = Math.max(0, a.readyBeds - dispOccupied);
+    const dispFreeReady = Math.max(0, dispEmptyReady - bookingCount);
     const liveBarHtml = (liveMod && typeof liveMod.renderInlineStatusBarHtml === 'function')
       ? liveMod.renderInlineStatusBarHtml()
       : '';
@@ -714,7 +734,8 @@
       <div class="rel-kpi-grid">
         ${kpiCard('Terisi Aktif', `${dispOccupied} / ${a.readyBeds}`, 'Bed siap pakai', 'primary')}
         ${kpiCard('BOR Siap Pakai', `${dispBorReady}%`, `Total 41 bed: ${dispBorTotal}%`, dispBorReady > 85 ? 'danger' : 'emerald')}
-        ${kpiCard('Bed Kosong Siap', dispEmptyReady, `Non-aktif/Rusak: ${a.brokenBeds}`, 'emerald')}
+        ${kpiCard('Bed Kosong Siap', dispEmptyReady, `Bebas: ${dispFreeReady} • Rusak: ${a.brokenBeds}`, 'emerald')}
+        ${kpiCard('Booking Bed', bookingCount, 'Menunggu masuk ruangan', 'purple')}
         ${kpiCard('Tugas Pending', st.activeEpisodes.reduce((s, e) => s + e.pendingCount, 0), 'Terbawa lintas shift', 'amber')}
         ${kpiCard('LOS > 7 Hari', a.prolongedPatients.length, 'Peringatan INA-CBGs', 'danger')}
       </div>
@@ -793,7 +814,19 @@
                     <div class="rel-pt-dx" title="${esc(livePt.diagnosa)}">Dx: ${esc(livePt.diagnosa || '-')}</div>
                     ${liveLastColBox}
                   </div>
-                ` : `
+                ` : bookingMap[b.Bed_ID] ? (() => {
+                  const bk = bookingMap[b.Bed_ID];
+                  const unlocked = !!(window.state && window.state.clinicalUnlocked);
+                  const bkDesc = unlocked
+                    ? esc(bk.text || bk.rawLabel || 'Bed Booking')
+                    : 'Bed dibooking (buka Mode Klinis untuk lihat detail)';
+                  return `
+                    <div class="rel-bed-body" style="margin-top:8px;">
+                      <span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:800;background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;">BOOKING • ${esc(bk.colName || 'PAGI')}</span>
+                      <div style="margin-top:6px;font-size:0.78rem;color:var(--text-secondary);line-height:1.35;">${bkDesc}</div>
+                    </div>
+                  `;
+                })() : `
                   <div class="rel-bed-empty" style="margin-top:8px;">Bed Kosong Siap Pakai</div>
                 `}
               </div>
@@ -1553,10 +1586,13 @@
     return null;
   }
 
-  // Sinkronkan data pasien + SBAR + instruksi pending dari pembacaan live Google Sheets (read-only)
-  function syncLiveSheetPatients(liveByBed, dominantColName) {
+  // Sinkronkan data pasien + SBAR + instruksi pending + bed booking dari pembacaan live Google Sheets (read-only)
+  function syncLiveSheetPatients(liveByBed, dominantColName, liveBookingByBed) {
     if (!liveByBed || typeof liveByBed !== 'object') return;
     loadDb();
+    if (liveBookingByBed && typeof liveBookingByBed === 'object') {
+      db.bookings = liveBookingByBed;
+    }
     const todayStr = todayWibStr();
     const ts = nowWibStr();
     const liveBedIds = Object.keys(liveByBed).filter(id => liveByBed[id] && liveByBed[id].name);

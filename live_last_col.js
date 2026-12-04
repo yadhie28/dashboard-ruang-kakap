@@ -34,8 +34,9 @@
     dominantColName: '',
     lastUpdatedWib: '',
     lastFetchTs: 0,
-    byBed: {},       // { '1.1': { bedId, bedNum, bedLabel, colName, text, name, notes } }
-    orderedBeds: [], // array terurut Bed 1..40, Bed 41 Isolasi
+    byBed: {},        // { '1.1': { bedId, bedNum, bedLabel, colName, text, name, notes } }
+    bookingByBed: {}, // { '4.1': { bedId, bedNum, bedLabel, colName, rawLabel, text } }
+    orderedBeds: [],  // array terurut Bed 1..40, Bed 41 Isolasi
     timer: null
   };
 
@@ -228,6 +229,7 @@
     }
 
     const byBed = {};
+    const bookingByBed = {};
     const colCounts = {};
     let validBedRows = 0;
     let filledPatientNotes = 0;
@@ -255,8 +257,28 @@
       const soreTxt = cellText(cells[colSore]);
       const malamTxt = cellText(cells[colMalam]);
 
-      // Cek apakah bed kosong / rusak
+      // Cek apakah bed kosong / rusak / booking
       const isBedEmpty = !rawName || /^(bed\s*kosong|kosong|rusak|bau|-)$/i.test(rawName) || /kosong|rusak|bau/i.test(rawBed);
+      const combinedShiftNotes = `${pagiTxt} ${soreTxt} ${malamTxt}`.trim();
+      const bookingRx = /\b(booking|boking|book\s*bed|pesan\s*bed|di\s*booking)\b/i;
+      const isBookingRow = bookingRx.test(rawName) || (isBedEmpty && bookingRx.test(combinedShiftNotes));
+      if (isBookingRow) {
+        const bedNum = bedIdToNumber(bedId);
+        const bkCol = malamTxt ? 'MALAM' : (soreTxt ? 'SORE' : 'PAGI');
+        const bkText = combinedShiftNotes || rawName;
+        bookingByBed[bedId] = {
+          bedId,
+          bedNum,
+          bedLabel: bedId === 'ISOLASI' ? 'Bed 41 (Isolasi)' : `Bed ${bedNum} (K${bedId})`,
+          colName: bkCol,
+          rawLabel: rawName || bkText,
+          text: bkText,
+          tglMasuk: tglMasuk || '-',
+          dpjp: dpjp || '-',
+          diagnosa: diagnosa || '-'
+        };
+        continue; // Bed Booking belum terisi pasien aktif — dipisahkan ke sensus Booking
+      }
       if (isBedEmpty) continue;
 
       // Pisahkan No. MR dari nama bila tergabung
@@ -323,6 +345,7 @@
       dominantColName: dominantColName || 'PAGI',
       filledPatientNotes,
       byBed,
+      bookingByBed,
       orderedBeds
     };
   }
@@ -419,6 +442,7 @@
       liveState.isFallbackDate = isFallback;
       liveState.dominantColName = found.parsed.dominantColName;
       liveState.byBed = found.parsed.byBed;
+      liveState.bookingByBed = found.parsed.bookingByBed || {};
       liveState.orderedBeds = found.parsed.orderedBeds;
       liveState.lastUpdatedWib = formatJamWib();
       liveState.lastFetchTs = Date.now();
@@ -472,7 +496,7 @@
       } catch (uiErr) {}
       try {
         if (window.KakapRelasional && typeof window.KakapRelasional.syncLiveSheetPatients === 'function') {
-          window.KakapRelasional.syncLiveSheetPatients(liveState.byBed, liveState.dominantColName);
+          window.KakapRelasional.syncLiveSheetPatients(liveState.byBed, liveState.dominantColName, liveState.bookingByBed);
         }
         if (window.KakapRelasional && typeof window.KakapRelasional.renderMainTab === 'function') {
           window.KakapRelasional.renderMainTab();
@@ -538,10 +562,12 @@
 
   function renderInlineStatusBarHtml() {
     const occupiedCount = Object.keys(liveState.byBed || {}).length;
+    const bookingCount = Object.keys(liveState.bookingByBed || {}).length;
     const noteCount = liveState.orderedBeds.length;
-    const countLabel = (noteCount > 0 && noteCount !== occupiedCount)
-      ? `${occupiedCount} bed terisi, ${noteCount} catatan`
-      : `${occupiedCount} bed terisi`;
+    const countParts = [`${occupiedCount} bed terisi`];
+    if (bookingCount > 0) countParts.push(`${bookingCount} booking`);
+    if (noteCount > 0 && noteCount !== occupiedCount) countParts.push(`${noteCount} catatan`);
+    const countLabel = countParts.join(', ');
     let infoHtml = `<span class="live-col-spinner" aria-hidden="true"></span> <span>Memuat isi kolom terakhir dari spreadsheet…</span>`;
     let extraClass = 'is-loading';
     if (liveState.status === 'ready') {
@@ -695,10 +721,12 @@
     } else if (liveState.status === 'ready') {
       bar.classList.remove('is-error', 'is-loading');
       const occupiedCount = Object.keys(liveState.byBed || {}).length;
+      const bookingCount = Object.keys(liveState.bookingByBed || {}).length;
       const noteCount = liveState.orderedBeds.length;
-      const countLabel = (noteCount > 0 && noteCount !== occupiedCount)
-        ? `${occupiedCount} bed terisi, ${noteCount} catatan`
-        : `${occupiedCount} bed terisi`;
+      const countParts = [`${occupiedCount} bed terisi`];
+      if (bookingCount > 0) countParts.push(`${bookingCount} booking`);
+      if (noteCount > 0 && noteCount !== occupiedCount) countParts.push(`${noteCount} catatan`);
+      const countLabel = countParts.join(', ');
       const fallbackNote = liveState.isFallbackDate ? ' (tab terbaru yang terisi)' : '';
       infoEl.innerHTML = `
         <span class="live-col-dot" aria-hidden="true"></span>
