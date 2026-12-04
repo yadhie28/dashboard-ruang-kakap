@@ -692,6 +692,14 @@
         const cntPindah = allPindahBeds.length || Number((sheetSensus && sheetSensus.pindah && sheetSensus.pindah[lastShKey]) || 0);
         const cntMeninggal = allMeninggalBeds.length;
 
+        const liveReadyMut = !!(liveStMut && liveStMut.status === 'ready' && liveStMut.byBed && Object.keys(liveStMut.byBed).length > 0);
+        const occupiedSetMut = new Set(liveReadyMut ? Object.keys(liveStMut.byBed) : st.activeEpisodes.map(e => e.Bed_Saat_Ini));
+        const emptyBedList = (st.beds || [])
+          .filter(b => b.Status_Operasional === 'Aktif' && !occupiedSetMut.has(b.Bed_ID))
+          .map(b => b.Bed_ID)
+          .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+        const freeBedList = emptyBedList.filter(id => !bookingBedSet.has(id));
+
         const fmtBeds = (arr) => arr.length ? ` (${arr.map(e => 'Bed ' + (typeof e === 'string' ? e : e.Bed_Saat_Ini)).join(', ')})` : '';
         return `
           <div class="rel-mutation-strip">
@@ -716,6 +724,13 @@
               <span class="rel-mut-pill rel-mut-pill--meninggal">
                 Meninggal: ${cntMeninggal} pasien<span>${esc(fmtBeds(allMeninggalBeds))}</span>
               </span>
+              <span class="rel-mut-pill" style="background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;">
+                Bed Kosong: ${emptyBedList.length} bed<span>${esc(fmtBeds(emptyBedList))}</span>
+              </span>
+              ${bookingBedList.length > 0 ? `
+              <span class="rel-mut-pill" style="background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4;">
+                Kosong Bebas: ${freeBedList.length} bed<span>${esc(fmtBeds(freeBedList))}</span>
+              </span>` : ''}
               <span class="rel-mut-pill" style="background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;">
                 Booking: ${bookingBedList.length} bed<span>${esc(fmtBeds(bookingBedList))}</span>
               </span>
