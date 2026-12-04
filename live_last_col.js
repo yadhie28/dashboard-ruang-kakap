@@ -550,7 +550,8 @@
                 const sameName = b.name && pb.name && b.name.toLowerCase() === pb.name.toLowerCase();
                 const hasPrevMalam = !!(pb.notes && pb.notes.malam && pb.notes.malam.trim());
                 if (hasPrevMalam && (sameTgl || sameMr || sameName)) {
-                  b.admittedShift = 'Malam';
+                  // Pasien sudah tercatat di kolom MALAM tab kemarin -> bukan pasien baru hari ini (dan bukan Baru Malam hari ini)
+                  b.alreadyInPrevDay = true;
                   b.prevMalamNote = pb.notes.malam;
                 }
               });

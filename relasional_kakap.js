@@ -638,17 +638,30 @@
           .map(x => x.bedId);
         const bookingBedSet = new Set(bookingBedList);
 
-        // Hanya hitung pasien yang benar-benar memiliki tanggal masuk hari ini (bukan fallback/basi dan bukan Booking)
-        const newTodayList = st.activeEpisodes.filter(e =>
-          !bookingBedSet.has(e.Bed_Saat_Ini) && (
+        const liveReadyMutEarly = !!(liveStMut && liveStMut.status === 'ready' && liveStMut.byBed && Object.keys(liveStMut.byBed).length > 0);
+        // Hanya hitung pasien yang benar-benar memiliki tanggal masuk hari ini (bukan fallback/basi, bukan Booking, dan belum tercatat di tab kemarin)
+        const newTodayList = st.activeEpisodes.filter(e => {
+          if (bookingBedSet.has(e.Bed_Saat_Ini)) return false;
+          if (e.Already_In_Prev_Day) return false;
+          const liveRec = liveReadyMutEarly ? liveStMut.byBed[e.Bed_Saat_Ini] : null;
+          if (liveRec && liveRec.alreadyInPrevDay) return false;
+          return (
             (e.Manual_Local && e.Is_Pasien_Baru_Hari_Ini) ||
             (e.Tgl_Jam_Masuk && isSameDateStr(e.Tgl_Jam_Masuk, todayStr))
-          )
-        );
+          );
+        });
         const lastShiftNew = newTodayList.filter(e => e.Shift_Masuk === lastShift);
         const pagiNew = newTodayList.filter(e => e.Shift_Masuk === 'Pagi');
         const soreNew = newTodayList.filter(e => e.Shift_Masuk === 'Sore');
-        const malamNew = newTodayList.filter(e => e.Shift_Masuk === 'Malam');
+        const malamNew = newTodayList.filter(e => {
+          if (e.Shift_Masuk !== 'Malam') return false;
+          if (e.Manual_Local) return true;
+          if (liveReadyMutEarly) {
+            const liveRec = liveStMut.byBed[e.Bed_Saat_Ini];
+            return !!(liveRec && liveRec.notes && liveRec.notes.malam && liveRec.notes.malam.trim());
+          }
+          return true;
+        });
 
         const outToday = st.allEpisodes.filter(e => e.Status_Rawat !== 'Dirawat' && e.Status_Rawat !== 'Antrian/Titipan' && isSameDateStr(e.Tgl_Jam_Keluar, todayStr));
         const pulangList = outToday.filter(e => e.Status_Rawat === 'Pulang BLPL' || e.Status_Rawat === 'Pulang APS');
@@ -1702,17 +1715,20 @@
 
       let ep = db.episodes.find(e => (e.Status_Rawat === 'Dirawat' || e.Status_Rawat === 'Antrian/Titipan') && e.Bed_Saat_Ini === bedId);
       const parsedTglIso = parseAdmissionDateIso(lp.tglMasuk, bedId, todayStr);
-      const isTrulyNewToday = !!(parsedTglIso && parsedTglIso.slice(0, 10) === todayStr);
+      const isTrulyNewToday = !lp.alreadyInPrevDay && !!(parsedTglIso && parsedTglIso.slice(0, 10) === todayStr);
       const tglIso = parsedTglIso || '';
       const detectShiftMasuk = () => {
-        if (lp.admittedShift) return lp.admittedShift;
-        const allTxt = `${lp.prevMalamNote || ''} ${(lp.notes && lp.notes.malam) || ''} ${(lp.notes && lp.notes.sore) || ''} ${(lp.notes && lp.notes.pagi) || ''} ${lp.text || ''}`;
-        if (/(?:p\/b|px\s*baru|pasien\s*baru|baru\s*igd|masuk\s*igd)[^\n]{0,40}(?:malam|jam\s*(?:2[0-3]|0?[0-6])[.:]\d{2})/i.test(allTxt)) return 'Malam';
-        if (/(?:p\/b|px\s*baru|pasien\s*baru|baru\s*igd|masuk\s*igd)[^\n]{0,40}(?:sore|jam\s*1[4-9][.:]\d{2})/i.test(allTxt)) return 'Sore';
-        if (/(?:p\/b|px\s*baru|pasien\s*baru|baru\s*igd|masuk\s*igd)[^\n]{0,40}(?:pagi|jam\s*(?:0?[7-9]|1[0-3])[.:]\d{2})/i.test(allTxt)) return 'Pagi';
-        if (lp.notes && lp.notes.pagi) return 'Pagi';
-        if (lp.notes && lp.notes.sore) return 'Sore';
-        if (lp.notes && lp.notes.malam) return 'Malam';
+        const hasMalamToday = !!(lp.notes && lp.notes.malam && lp.notes.malam.trim());
+        const hasSoreToday = !!(lp.notes && lp.notes.sore && lp.notes.sore.trim());
+        const hasPagiToday = !!(lp.notes && lp.notes.pagi && lp.notes.pagi.trim());
+        if (lp.admittedShift && (lp.admittedShift !== 'Malam' || hasMalamToday)) return lp.admittedShift;
+        const allTxt = `${(lp.notes && lp.notes.malam) || ''} ${(lp.notes && lp.notes.sore) || ''} ${(lp.notes && lp.notes.pagi) || ''} ${lp.text || ''}`;
+        if (hasMalamToday && /(?:p\/b|px\s*baru|pasien\s*baru|baru\s*igd|masuk\s*igd)[^\n]{0,40}(?:malam|jam\s*(?:2[0-3]|0?[0-6])[.:]\d{2})/i.test(allTxt)) return 'Malam';
+        if (hasSoreToday && /(?:p\/b|px\s*baru|pasien\s*baru|baru\s*igd|masuk\s*igd)[^\n]{0,40}(?:sore|jam\s*1[4-9][.:]\d{2})/i.test(allTxt)) return 'Sore';
+        if (hasPagiToday && /(?:p\/b|px\s*baru|pasien\s*baru|baru\s*igd|masuk\s*igd)[^\n]{0,40}(?:pagi|jam\s*(?:0?[7-9]|1[0-3])[.:]\d{2})/i.test(allTxt)) return 'Pagi';
+        if (hasPagiToday) return 'Pagi';
+        if (hasSoreToday) return 'Sore';
+        if (hasMalamToday) return 'Malam';
         return shiftMap[String(lp.colName || dominantColName || 'PAGI').toUpperCase()] || currentShiftWib();
       };
       const firstShiftNote = detectShiftMasuk();
@@ -1731,6 +1747,7 @@
           Gender: gender,
           Tgl_Jam_Masuk: tglIso,
           Is_Pasien_Baru_Hari_Ini: isTrulyNewToday,
+          Already_In_Prev_Day: !!lp.alreadyInPrevDay,
           Shift_Masuk: firstShiftNote,
           Penjamin: normalizePayer(lp.jaminan),
           DPJP_Utama: lp.dpjp || '-',
@@ -1758,7 +1775,11 @@
           ep.Is_Pasien_Baru_Hari_Ini = isTrulyNewToday;
           changed = true;
         }
-        if (isTrulyNewToday && ep.Shift_Masuk !== firstShiftNote && !ep.Manual_Local) {
+        if (ep.Already_In_Prev_Day !== !!lp.alreadyInPrevDay) {
+          ep.Already_In_Prev_Day = !!lp.alreadyInPrevDay;
+          changed = true;
+        }
+        if (!ep.Manual_Local && ep.Shift_Masuk !== firstShiftNote && (isTrulyNewToday || ep.Shift_Masuk === 'Malam')) {
           ep.Shift_Masuk = firstShiftNote;
           changed = true;
         }
