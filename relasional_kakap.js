@@ -1470,14 +1470,73 @@
     };
   }
 
+  // Parser tanggal masuk fleksibel (DD/MM/YYYY, YYYY-MM-DD, DD MMM YYYY, Date(y,m,d), DD/MM, atau fallback dashboard_data.json)
+  function parseAdmissionDateIso(rawTgl, bedId, todayStr) {
+    const parseRaw = (s) => {
+      if (!s) return null;
+      const clean = String(s).trim();
+      if (!clean || clean === '-') return null;
+      // Google gviz Date(YYYY,M,D) (month 0-based)
+      const mGviz = clean.match(/^Date\(\s*(\d{4})\s*,\s*(\d{1,2})\s*,\s*(\d{1,2})/i);
+      if (mGviz) {
+        return `${mGviz[1]}-${pad2(parseInt(mGviz[2], 10) + 1)}-${pad2(parseInt(mGviz[3], 10))} 08:00`;
+      }
+      // ISO YYYY-MM-DD
+      const mIso = clean.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+      if (mIso) {
+        return `${mIso[1]}-${pad2(mIso[2])}-${pad2(mIso[3])} 08:00`;
+      }
+      // DD/MM/YYYY or DD-MM-YY
+      const mDmy = clean.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+      if (mDmy) {
+        const yy = mDmy[3].length === 2 ? '20' + mDmy[3] : mDmy[3];
+        return `${yy}-${pad2(mDmy[2])}-${pad2(mDmy[1])} 08:00`;
+      }
+      // DD MMM YYYY (Indonesia / Inggris)
+      const bulanMap = { jan:1, feb:2, mar:3, apr:4, mei:5, may:5, jun:6, jul:7, agu:8, ags:8, aug:8, sep:9, okt:10, oct:10, nov:11, nop:11, des:12, dec:12 };
+      const mTxt = clean.match(/^(\d{1,2})\s+([A-Za-z]{3,})\s*(\d{2,4})?/);
+      if (mTxt) {
+        const key = mTxt[2].slice(0, 3).toLowerCase();
+        if (bulanMap[key]) {
+          const yr = mTxt[3] ? (mTxt[3].length === 2 ? '20' + mTxt[3] : mTxt[3]) : todayStr.slice(0, 4);
+          return `${yr}-${pad2(bulanMap[key])}-${pad2(mTxt[1])} 08:00`;
+        }
+      }
+      // DD/MM tanpa tahun
+      const mDm = clean.match(/^(\d{1,2})[\/\-](\d{1,2})$/);
+      if (mDm) {
+        const yr = todayStr.slice(0, 4);
+        return `${yr}-${pad2(mDm[2])}-${pad2(mDm[1])} 08:00`;
+      }
+      return null;
+    };
+
+    const parsed = parseRaw(rawTgl);
+    if (parsed) return parsed;
+
+    // Fallback: cek admissionDate dari dashboard_data.json untuk bed yang sama
+    try {
+      const pats = window.state && window.state.data && window.state.data.today && window.state.data.today.patients;
+      if (Array.isArray(pats)) {
+        const hit = pats.find(p => String(p.bed || '').trim().toUpperCase() === String(bedId || '').trim().toUpperCase() && !p.isEmpty);
+        if (hit && hit.admissionDate) {
+          const fromData = parseRaw(hit.admissionDate);
+          if (fromData) return fromData;
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+
   // Sinkronkan data pasien + SBAR + instruksi pending dari pembacaan live Google Sheets (read-only)
   function syncLiveSheetPatients(liveByBed, dominantColName) {
     if (!liveByBed || typeof liveByBed !== 'object') return;
     loadDb();
     const todayStr = todayWibStr();
     const ts = nowWibStr();
-    const liveBedIds = Object.keys(liveByBed);
+    const liveBedIds = Object.keys(liveByBed).filter(id => liveByBed[id] && liveByBed[id].name);
     if (!liveBedIds.length) return;
+    const liveBedSet = new Set(liveBedIds);
 
     const shiftMap = { PAGI: 'Pagi', SORE: 'Sore', MALAM: 'Malam' };
     let changed = false;
@@ -1490,20 +1549,29 @@
       }
     });
 
+    // 0. Rekonsiliasi: tutup episode aktif lama yang bed-nya sudah KOSONG di spreadsheet live,
+    //    serta pastikan tidak ada 2 episode aktif pada bed yang sama agar angka "Terisi Aktif" 100% cocok.
+    const seenActiveBeds = new Set();
+    db.episodes.forEach(e => {
+      if (!e || e.Status_Rawat !== 'Dirawat') return;
+      if (!liveBedSet.has(e.Bed_Saat_Ini) || seenActiveBeds.has(e.Bed_Saat_Ini)) {
+        e.Status_Rawat = 'Keluar (Sinkron Live)';
+        if (!e.Tgl_Jam_Keluar) e.Tgl_Jam_Keluar = ts;
+        e.Updated_At = ts;
+        changed = true;
+      } else {
+        seenActiveBeds.add(e.Bed_Saat_Ini);
+      }
+    });
+
     // 1. Tambah / perbarui pasien aktif dari live spreadsheet + SBAR & instruksi pending
     liveBedIds.forEach(bedId => {
       const lp = liveByBed[bedId];
       if (!lp || !lp.name) return;
 
       let ep = db.episodes.find(e => (e.Status_Rawat === 'Dirawat' || e.Status_Rawat === 'Antrian/Titipan') && e.Bed_Saat_Ini === bedId);
-      const tglIso = (() => {
-        const m = String(lp.tglMasuk || '').match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
-        if (m) {
-          const yy = m[3].length === 2 ? '20' + m[3] : m[3];
-          return `${yy}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')} 08:00`;
-        }
-        return `${todayStr} 08:00`;
-      })();
+      const parsedTglIso = parseAdmissionDateIso(lp.tglMasuk, bedId, todayStr);
+      const tglIso = parsedTglIso || `${todayStr} 08:00`;
 
       if (!ep) {
         const epId = `EP-LIVE-${bedId.replace('.', '')}-${String(lp.mrNo || '0').replace(/\D/g, '') || Date.now()}`;
@@ -1536,6 +1604,11 @@
       } else {
         if (lp.name && ep.Nama_Pasien !== lp.name) { ep.Nama_Pasien = lp.name; ep.Inisial_Pasien = makeInitials(lp.name); changed = true; }
         if (lp.mrNo && lp.mrNo !== '-' && ep.No_RM !== lp.mrNo) { ep.No_RM = lp.mrNo; changed = true; }
+        if (parsedTglIso && ep.Tgl_Jam_Masuk !== parsedTglIso) {
+          ep.Tgl_Jam_Masuk = parsedTglIso;
+          ep.Is_Pasien_Baru_Hari_Ini = parsedTglIso.slice(0, 10) === todayStr;
+          changed = true;
+        }
         if (lp.dpjp && lp.dpjp !== '-' && ep.DPJP_Utama !== lp.dpjp) { ep.DPJP_Utama = lp.dpjp; changed = true; }
         if (lp.diagnosa && lp.diagnosa !== '-' && ep.Diagnosa_Medis !== lp.diagnosa) { ep.Diagnosa_Medis = lp.diagnosa; changed = true; }
         if (lp.jaminan && lp.jaminan !== '-') {

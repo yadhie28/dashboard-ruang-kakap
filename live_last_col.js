@@ -497,7 +497,11 @@
   }
 
   function renderInlineStatusBarHtml() {
-    const count = liveState.orderedBeds.length;
+    const occupiedCount = Object.keys(liveState.byBed || {}).length;
+    const noteCount = liveState.orderedBeds.length;
+    const countLabel = (noteCount > 0 && noteCount !== occupiedCount)
+      ? `${occupiedCount} bed terisi, ${noteCount} catatan`
+      : `${occupiedCount} bed terisi`;
     let infoHtml = `<span class="live-col-spinner" aria-hidden="true"></span> <span>Memuat isi kolom terakhir dari spreadsheet…</span>`;
     let extraClass = 'is-loading';
     if (liveState.status === 'ready') {
@@ -507,7 +511,7 @@
         <span class="live-col-dot" aria-hidden="true"></span>
         <span>
           Data dari tab tanggal <strong>${escapeHtmlSimple(liveState.tabDateLabel)}</strong>${fallbackNote}
-          &bull; Kolom terakhir: <strong>${escapeHtmlSimple(liveState.dominantColName)}</strong> (${count} bed terisi)
+          &bull; Kolom terakhir: <strong>${escapeHtmlSimple(liveState.dominantColName)}</strong> (${countLabel})
           &bull; Terakhir diperbarui jam <strong>${escapeHtmlSimple(liveState.lastUpdatedWib)}</strong>
         </span>
       `;
@@ -521,7 +525,7 @@
         <div class="live-last-col-info">${infoHtml}</div>
         <div class="live-last-col-actions">
           <button type="button" class="btn btn-secondary btn-sm" onclick="window.KakapLiveLastCol.refresh(true)" ${liveState.status === 'loading' ? 'disabled' : ''}>🔄 Muat ulang data</button>
-          <button type="button" class="btn btn-primary btn-sm" onclick="window.KakapLiveLastCol.copyAll(this)" ${count === 0 ? 'disabled' : ''}>📋 Salin semua</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="window.KakapLiveLastCol.copyAll(this)" ${noteCount === 0 ? 'disabled' : ''}>📋 Salin semua</button>
         </div>
       </div>
     `;
@@ -650,18 +654,22 @@
       if (reloadBtn) reloadBtn.disabled = true;
     } else if (liveState.status === 'ready') {
       bar.classList.remove('is-error', 'is-loading');
-      const count = liveState.orderedBeds.length;
+      const occupiedCount = Object.keys(liveState.byBed || {}).length;
+      const noteCount = liveState.orderedBeds.length;
+      const countLabel = (noteCount > 0 && noteCount !== occupiedCount)
+        ? `${occupiedCount} bed terisi, ${noteCount} catatan`
+        : `${occupiedCount} bed terisi`;
       const fallbackNote = liveState.isFallbackDate ? ' (tab terbaru yang terisi)' : '';
       infoEl.innerHTML = `
         <span class="live-col-dot" aria-hidden="true"></span>
         <span>
           Data dari tab tanggal <strong>${liveState.tabDateLabel}</strong>${fallbackNote}
-          &bull; Kolom terakhir: <strong>${liveState.dominantColName}</strong> (${count} bed terisi)
+          &bull; Kolom terakhir: <strong>${liveState.dominantColName}</strong> (${countLabel})
           &bull; Terakhir diperbarui jam <strong>${liveState.lastUpdatedWib}</strong>
         </span>
       `;
       if (reloadBtn) reloadBtn.disabled = false;
-      if (copyAllBtn) copyAllBtn.disabled = count === 0;
+      if (copyAllBtn) copyAllBtn.disabled = noteCount === 0;
     } else if (liveState.status === 'error') {
       bar.classList.remove('is-loading');
       bar.classList.add('is-error');
