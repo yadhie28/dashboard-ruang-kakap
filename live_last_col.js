@@ -260,7 +260,7 @@
       // Cek apakah bed kosong / rusak / booking
       const isBedEmpty = !rawName || /^(bed\s*kosong|kosong|rusak|bau|-)$/i.test(rawName) || /kosong|rusak|bau/i.test(rawBed);
       const combinedShiftNotes = `${pagiTxt} ${soreTxt} ${malamTxt}`.trim();
-      const bookingRx = /\b(booking|boking|book\s*bed|pesan\s*bed|di\s*booking)\b/i;
+      const bookingRx = /booking|boking|book\s*bed|pesan\s*bed/i;
       const isBookingRow = bookingRx.test(rawName) || (isBedEmpty && bookingRx.test(combinedShiftNotes));
       if (isBookingRow) {
         const bedNum = bedIdToNumber(bedId);
