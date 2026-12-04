@@ -598,7 +598,11 @@
         const lastShKey = lastShift.toLowerCase();
         const todayStr = todayWibStr();
 
-        const newTodayList = st.activeEpisodes.filter(e => e.Is_Pasien_Baru_Hari_Ini || isSameDateStr(e.Tgl_Jam_Masuk, todayStr));
+        // Hanya hitung pasien yang benar-benar memiliki tanggal masuk hari ini (bukan fallback/basi)
+        const newTodayList = st.activeEpisodes.filter(e =>
+          (e.Manual_Local && e.Is_Pasien_Baru_Hari_Ini) ||
+          (e.Tgl_Jam_Masuk && isSameDateStr(e.Tgl_Jam_Masuk, todayStr))
+        );
         const lastShiftNew = newTodayList.filter(e => e.Shift_Masuk === lastShift);
         const pagiNew = newTodayList.filter(e => e.Shift_Masuk === 'Pagi');
         const soreNew = newTodayList.filter(e => e.Shift_Masuk === 'Sore');
@@ -609,13 +613,31 @@
         const pindahList = outToday.filter(e => e.Status_Rawat === 'Pindah Ruangan');
         const meninggalList = outToday.filter(e => e.Status_Rawat === 'Meninggal');
 
-        // Hitung 100% langsung dari baris pasien relasional nyata (bukan angka rumus bawah sheet yang bisa basi/selisih)
-        const cntBaru = lastShiftNew.length;
-        const cntPulang = pulangList.length;
-        const cntPindah = pindahList.length;
-        const cntMeninggal = meninggalList.length;
+        // Gabungkan dengan data nyata hari ini dari spreadsheet (dashboard_data.json) jika tanggal cocok
+        const sheetToday = window.state && window.state.data && window.state.data.today && window.state.data.today.date === todayStr
+          ? window.state.data.today
+          : null;
+        const sheetPats = (sheetToday && Array.isArray(sheetToday.patients)) ? sheetToday.patients : [];
+        const sheetSensus = (sheetToday && sheetToday.sensus) ? sheetToday.sensus : null;
 
-        const fmtBeds = (arr) => arr.length ? ` (${arr.map(e => 'Bed ' + e.Bed_Saat_Ini).join(', ')})` : '';
+        const sheetPulangBeds = sheetPats.filter(p => p.isDischargedToday && /pulang|blpl|aps/i.test(String(p.dischargeType || p.status || ''))).map(p => p.bed);
+        const sheetPindahBeds = sheetPats.filter(p => p.isDischargedToday && /pindah/i.test(String(p.dischargeType || p.status || ''))).map(p => p.bed);
+        const sheetMeninggalBeds = sheetPats.filter(p => p.isDischargedToday && /meninggal/i.test(String(p.dischargeType || p.status || ''))).map(p => p.bed);
+
+        const uniqBeds = (localArr, sheetArr) => {
+          const s = new Set([...localArr.map(e => String(e.Bed_Saat_Ini)), ...sheetArr.map(b => String(b))]);
+          return Array.from(s);
+        };
+        const allPulangBeds = uniqBeds(pulangList, sheetPulangBeds);
+        const allPindahBeds = uniqBeds(pindahList, sheetPindahBeds);
+        const allMeninggalBeds = uniqBeds(meninggalList, sheetMeninggalBeds);
+
+        const cntBaru = lastShiftNew.length;
+        const cntPulang = Math.max(allPulangBeds.length, Number((sheetSensus && sheetSensus.pulang && sheetSensus.pulang[lastShKey]) || 0));
+        const cntPindah = Math.max(allPindahBeds.length, Number((sheetSensus && sheetSensus.pindah && sheetSensus.pindah[lastShKey]) || 0));
+        const cntMeninggal = Math.max(allMeninggalBeds.length, Number((sheetSensus && sheetSensus.meninggal && sheetSensus.meninggal[lastShKey]) || 0));
+
+        const fmtBeds = (arr) => arr.length ? ` (${arr.map(e => 'Bed ' + (typeof e === 'string' ? e : e.Bed_Saat_Ini)).join(', ')})` : '';
         return `
           <div class="rel-mutation-strip">
             <div class="rel-mutation-top">
@@ -631,13 +653,13 @@
                 Baru: ${cntBaru} pasien<span>${esc(fmtBeds(lastShiftNew))}</span>
               </span>
               <span class="rel-mut-pill rel-mut-pill--pulang">
-                Pulang: ${cntPulang} pasien<span>${esc(fmtBeds(pulangList))}</span>
+                Pulang: ${cntPulang} pasien<span>${esc(fmtBeds(allPulangBeds))}</span>
               </span>
               <span class="rel-mut-pill rel-mut-pill--pindah">
-                Pindah: ${cntPindah} pasien<span>${esc(fmtBeds(pindahList))}</span>
+                Pindah: ${cntPindah} pasien<span>${esc(fmtBeds(allPindahBeds))}</span>
               </span>
               <span class="rel-mut-pill rel-mut-pill--meninggal">
-                Meninggal: ${cntMeninggal} pasien<span>${esc(fmtBeds(meninggalList))}</span>
+                Meninggal: ${cntMeninggal} pasien<span>${esc(fmtBeds(allMeninggalBeds))}</span>
               </span>
             </div>
           </div>
@@ -1571,7 +1593,9 @@
 
       let ep = db.episodes.find(e => (e.Status_Rawat === 'Dirawat' || e.Status_Rawat === 'Antrian/Titipan') && e.Bed_Saat_Ini === bedId);
       const parsedTglIso = parseAdmissionDateIso(lp.tglMasuk, bedId, todayStr);
-      const tglIso = parsedTglIso || `${todayStr} 08:00`;
+      const isTrulyNewToday = !!(parsedTglIso && parsedTglIso.slice(0, 10) === todayStr);
+      const tglIso = parsedTglIso || '';
+      const firstShiftNote = lp.notes && lp.notes.pagi ? 'Pagi' : (lp.notes && lp.notes.sore ? 'Sore' : (lp.notes && lp.notes.malam ? 'Malam' : (shiftMap[String(lp.colName || dominantColName || 'PAGI').toUpperCase()] || currentShiftWib())));
 
       if (!ep) {
         const epId = `EP-LIVE-${bedId.replace('.', '')}-${String(lp.mrNo || '0').replace(/\D/g, '') || Date.now()}`;
@@ -1586,8 +1610,8 @@
           Inisial_Pasien: makeInitials(lp.name),
           Gender: gender,
           Tgl_Jam_Masuk: tglIso,
-          Is_Pasien_Baru_Hari_Ini: tglIso.slice(0, 10) === todayStr,
-          Shift_Masuk: shiftMap[String(lp.colName || dominantColName || 'PAGI').toUpperCase()] || currentShiftWib(),
+          Is_Pasien_Baru_Hari_Ini: isTrulyNewToday,
+          Shift_Masuk: firstShiftNote,
           Penjamin: normalizePayer(lp.jaminan),
           DPJP_Utama: lp.dpjp || '-',
           Diagnosa_Medis: lp.diagnosa || '-',
@@ -1604,9 +1628,18 @@
       } else {
         if (lp.name && ep.Nama_Pasien !== lp.name) { ep.Nama_Pasien = lp.name; ep.Inisial_Pasien = makeInitials(lp.name); changed = true; }
         if (lp.mrNo && lp.mrNo !== '-' && ep.No_RM !== lp.mrNo) { ep.No_RM = lp.mrNo; changed = true; }
-        if (parsedTglIso && ep.Tgl_Jam_Masuk !== parsedTglIso) {
-          ep.Tgl_Jam_Masuk = parsedTglIso;
-          ep.Is_Pasien_Baru_Hari_Ini = parsedTglIso.slice(0, 10) === todayStr;
+        if (parsedTglIso) {
+          if (ep.Tgl_Jam_Masuk !== parsedTglIso) { ep.Tgl_Jam_Masuk = parsedTglIso; changed = true; }
+        } else if (ep.Source_Live && ep.Tgl_Jam_Masuk === `${todayStr} 08:00`) {
+          ep.Tgl_Jam_Masuk = '';
+          changed = true;
+        }
+        if (!ep.Manual_Local && ep.Is_Pasien_Baru_Hari_Ini !== isTrulyNewToday) {
+          ep.Is_Pasien_Baru_Hari_Ini = isTrulyNewToday;
+          changed = true;
+        }
+        if (isTrulyNewToday && ep.Shift_Masuk !== firstShiftNote && !ep.Manual_Local) {
+          ep.Shift_Masuk = firstShiftNote;
           changed = true;
         }
         if (lp.dpjp && lp.dpjp !== '-' && ep.DPJP_Utama !== lp.dpjp) { ep.DPJP_Utama = lp.dpjp; changed = true; }
