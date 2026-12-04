@@ -263,7 +263,8 @@
       const isBedEmpty = !rawName || /^(bed\s*kosong|kosong|rusak|bau|-)$/i.test(rawName) || /kosong|rusak|bau/i.test(rawBed);
       const combinedShiftNotes = `${pagiTxt} ${soreTxt} ${malamTxt}`.trim();
       const bookingRx = /booking|boking|book\s*bed|pesan\s*bed/i;
-      const isBookingRow = bookingRx.test(rawName) || (isBedEmpty && bookingRx.test(combinedShiftNotes));
+      const isBookingInName = bookingRx.test(rawName);
+      const isBookingRow = isBookingInName || (isBedEmpty && bookingRx.test(combinedShiftNotes));
       if (isBookingRow) {
         const bedNum = bedIdToNumber(bedId);
         const bkCol = malamTxt ? 'MALAM' : (soreTxt ? 'SORE' : 'PAGI');
@@ -273,6 +274,7 @@
           bedNum,
           bedLabel: bedId === 'ISOLASI' ? 'Bed 41 (Isolasi)' : `Bed ${bedNum} (K${bedId})`,
           colName: bkCol,
+          fromNameCol: isBookingInName,
           rawLabel: rawName || bkText,
           text: bkText,
           tglMasuk: tglMasuk || '-',
@@ -316,7 +318,7 @@
         liveDischargeType = 'meninggal';
       } else if (/\b(TTD\s*APS\s*\(\+\)|APS\s*,\s*TTD\s*APS|PULANG\s*APS|SUDAH\s*APS)\b/.test(noteUpper)) {
         liveDischargeType = 'aps';
-      } else if (/\b(BLPL\s*=+>|SUDAH\s*PULANG|PULANG\s*BLPL)/i.test(noteUpper)) {
+      } else if (/\b(BLPL\s*=+>|BLPL\s+JAM\s*\d|BLPL\s+\d{1,2}[:.]\d{2}|SUDAH\s*PULANG|PULANG\s*BLPL|SUDAH\s*BLPL)/i.test(noteUpper)) {
         liveDischargeType = 'blpl';
       }
       if (liveDischargeType) {
@@ -358,6 +360,16 @@
         break;
       }
     }
+    const finalDomCol = (dominantColName || 'PAGI').toUpperCase();
+
+    // Saring booking dari catatan shift lama: jika nama kosong dan teks BOOKING hanya ada di kolom shift sebelumnya
+    // (mis. hanya di PAGI padahal shift aktif sudah SORE/MALAM dan kolom shift aktif kosong), maka booking lama tidak dihitung aktif.
+    Object.keys(bookingByBed).forEach(bid => {
+      const bk = bookingByBed[bid];
+      if (bk && !bk.fromNameCol && String(bk.colName || '').toUpperCase() !== finalDomCol) {
+        delete bookingByBed[bid];
+      }
+    });
 
     const orderedBeds = Object.values(byBed)
       .filter(b => b.text)

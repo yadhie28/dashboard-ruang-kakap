@@ -407,10 +407,15 @@ def parse_patient_block(row_cells, current_room, current_iso_date, xf_to_color):
         room_name = kamar_raw.replace('\n', ' ').strip()
         team = "Tim I"
 
-    # Empty bed detection
+    # Empty / Booking bed detection
+    booking_rx = re.compile(r'booking|boking|book\s*bed|pesan\s*bed', re.IGNORECASE)
+    is_booking = bool(booking_rx.search(nama_raw))
     is_empty = False
     status = "Terisi"
-    if (not nama_raw and not diag_raw) or any(k in (bed_raw + nama_raw).upper() for k in ["KOSONG", "RUSAK", "BAU"]):
+    if is_booking:
+        is_empty = True
+        status = "Booking"
+    elif (not nama_raw and not diag_raw) or any(k in (bed_raw + nama_raw).upper() for k in ["KOSONG", "RUSAK", "BAU"]):
         is_empty = True
         status = "Kosong"
     elif "ANTRIAN" in nama_raw.upper() and not diag_raw:
@@ -513,7 +518,7 @@ def parse_patient_block(row_cells, current_room, current_iso_date, xf_to_color):
             discharge_type = 'aps'
             status_color = 'orange'
             status = 'Pulang APS'
-        elif re.search(r'\b(BLPL\s*=+>|SUDAH\s*PULANG|PULANG\s*BLPL)\b', combined_notes_u):
+        elif re.search(r'\b(BLPL\s*=+>|BLPL\s+JAM\s*\d|BLPL\s+\d{1,2}[:.]\d{2}|SUDAH\s*PULANG|PULANG\s*BLPL|SUDAH\s*BLPL)\b', combined_notes_u):
             discharge_type = 'blpl'
             status_color = 'green'
             status = 'Pulang BLPL'
@@ -531,6 +536,8 @@ def parse_patient_block(row_cells, current_room, current_iso_date, xf_to_color):
         "dischargeType": discharge_type,
         "statusColor": status_color,
         "isEmpty": is_empty,
+        "isBooking": is_booking,
+        "bookingLabel": nama_raw if is_booking else "",
         "isDischargedToday": is_discharged,
         "dischargeColor": color_hex,
         "name": clean_name if (not is_empty or is_discharged) else "Bed Kosong",
@@ -663,18 +670,54 @@ def parse_day_sheet(z, target_file, shared_strings, xf_to_color, iso_date):
             continue
         if bed_val or nama_val:
             p = parse_patient_block(c, current_kamar, iso_date, xf_to_color)
-            if p: patients_parsed.append(p)
+            if p:
+                patients_parsed.append(p)
+                m_prev_room = re.match(r'^(\d{1,2})\.[1-4]$', str(p.get('bed', '')).strip())
+                if m_prev_room:
+                    current_kamar = f"KAKAP {m_prev_room.group(1)}"
 
     # Standardize to exactly 41 beds layout
     standard_layout = get_full_41_bed_layout()
     bed_map = {}
+    bookings_map = {}
+
+    def _bed_priority(rec):
+        if not rec:
+            return -1
+        if not rec.get('isEmpty') and not rec.get('isDischargedToday') and not rec.get('isBooking'):
+            return 3  # Pasien aktif dirawat
+        if rec.get('isDischargedToday'):
+            return 2  # Pasien pulang/meninggal hari ini (penting untuk sensus keluar)
+        if rec.get('isBooking'):
+            return 1  # Baris booking saja
+        return 0      # Kosong
+
     for p in patients_parsed:
         b_key = str(p['bed']).upper()
         # Clean matching e.g. 1.1 or ISOLASI
+        matched_bed = None
         for std in standard_layout:
             if std['bed'].upper() == b_key or std['bed'].upper() in b_key:
-                bed_map[std['bed']] = p
+                matched_bed = std['bed']
                 break
+        if not matched_bed:
+            continue
+        if p.get('isBooking'):
+            bookings_map[matched_bed] = {
+                "bed": matched_bed,
+                "label": p.get('bookingLabel') or p.get('name') or 'Booking',
+                "admissionDate": p.get('admissionDate', '-'),
+                "doctor": p.get('doctor', '-'),
+                "diagnosis": p.get('diagnosis', '-')
+            }
+        prev_rec = bed_map.get(matched_bed)
+        if _bed_priority(p) >= _bed_priority(prev_rec):
+            bed_map[matched_bed] = p
+
+    for bk_bed, bk_info in bookings_map.items():
+        if bk_bed in bed_map:
+            bed_map[bk_bed]['isBooking'] = True
+            bed_map[bk_bed]['bookingInfo'] = bk_info
 
     final_patients = []
     for std in standard_layout:
@@ -775,10 +818,13 @@ def parse_day_sheet(z, target_file, shared_strings, xf_to_color, iso_date):
     tim1_patients = [p for p in final_patients if p['team'] == 'Tim I']
     tim2_patients = [p for p in final_patients if p['team'] == 'Tim II']
 
-    # Occupied count
-    occ_total = sum(1 for p in final_patients if not p['isEmpty'])
-    occ_t1 = sum(1 for p in tim1_patients if not p['isEmpty'])
-    occ_t2 = sum(1 for p in tim2_patients if not p['isEmpty'])
+    # Active occupied count (bed yang benar-benar terisi pasien aktif: bukan kosong, bukan booking-only, bukan sudah pulang/meninggal hari ini)
+    def _is_active_occ(p):
+        return (not p.get('isEmpty')) and (not p.get('isDischargedToday'))
+
+    occ_total = sum(1 for p in final_patients if _is_active_occ(p))
+    occ_t1 = sum(1 for p in tim1_patients if _is_active_occ(p))
+    occ_t2 = sum(1 for p in tim2_patients if _is_active_occ(p))
 
     # Fill fallback sensus totals if missing
     if sensus["total"]["pagi"] == 0: sensus["total"]["pagi"] = occ_total
@@ -793,11 +839,11 @@ def parse_day_sheet(z, target_file, shared_strings, xf_to_color, iso_date):
     if sensus["pasienAwal"]["malam"] == 0:
         sensus["pasienAwal"]["malam"] = sensus["total"]["sore"]
 
-    # Dynamic free bed calculation from actual beds
-    male_empty = sum(1 for p in final_patients if p.get('isEmpty') and ('♂' in p.get('room', '') or re.search(r'\bKAKAP\s+(1|5|6|7|9)\b', p.get('room', ''), re.I)))
-    female_empty = sum(1 for p in final_patients if p.get('isEmpty') and ('♀' in p.get('room', '') or re.search(r'\bKAKAP\s+(2|3|4|8|10)\b', p.get('room', ''), re.I)))
+    # Dynamic free bed calculation from actual beds (termasuk bed yang sudah pulang/keluar hari ini)
+    male_empty = sum(1 for p in final_patients if not _is_active_occ(p) and ('♂' in p.get('room', '') or re.search(r'\bKAKAP\s+(1|5|6|7|9)\b', p.get('room', ''), re.I)))
+    female_empty = sum(1 for p in final_patients if not _is_active_occ(p) and ('♀' in p.get('room', '') or re.search(r'\bKAKAP\s+(2|3|4|8|10)\b', p.get('room', ''), re.I)))
     iso_patient = next((p for p in final_patients if 'ISOLASI' in p.get('room', '').upper() or p.get('bed') == 'ISOLASI'), None)
-    iso_empty = 1 if (iso_patient and iso_patient.get('isEmpty')) else 0
+    iso_empty = 1 if (iso_patient and not _is_active_occ(iso_patient)) else 0
 
     for sh in ["pagi", "sore", "malam"]:
         raw_sh_txt = sensus["bedKosongText"][sh]
@@ -849,6 +895,7 @@ def parse_day_sheet(z, target_file, shared_strings, xf_to_color, iso_date):
         "emptyTim2": TIM2_BEDS - occ_t2,
         "emptyA": TIM1_BEDS - occ_t1,
         "emptyB": TIM2_BEDS - occ_t2,
+        "bookingCount": len(bookings_map),
         "dischargedToday": sum(1 for p in final_patients if p.get('isDischargedToday')),
         "tagCounts": dict(tag_counts),
         "criticalEWS": sum(1 for p in final_patients if p.get('ews', {}).get('level') == 'critical'),
@@ -872,6 +919,7 @@ def parse_day_sheet(z, target_file, shared_strings, xf_to_color, iso_date):
         "eg2b": tim2_patients,
         "summary": summary,
         "sensus": sensus,
+        "bookings": bookings_map,
         "roomNotes": room_notes,
         "fasilitasNotes": fasilitas_notes,
         "antrean": antrean_dict
@@ -1108,9 +1156,12 @@ def build_data(download=False):
                 if pk:
                     cur_active_map[pk] = p
 
-        occ_total = sum(1 for p in patients if not p.get("isEmpty"))
-        occ_t1 = sum(1 for p in patients if not p.get("isEmpty") and p.get("team") == "Tim I")
-        occ_t2 = sum(1 for p in patients if not p.get("isEmpty") and p.get("team") == "Tim II")
+        def _is_occ_active(p):
+            return (not p.get("isEmpty")) and (not p.get("isDischargedToday"))
+
+        occ_total = sum(1 for p in patients if _is_occ_active(p))
+        occ_t1 = sum(1 for p in patients if _is_occ_active(p) and p.get("team") == "Tim I")
+        occ_t2 = sum(1 for p in patients if _is_occ_active(p) and p.get("team") == "Tim II")
 
         # Hitung pasien masuk (baru) & keluar (4 jenis terpisah) dari perbandingan pasien hari ini vs hari sebelumnya
         day_blpl = 0
@@ -1170,11 +1221,11 @@ def build_data(download=False):
         prev_occ = len(prev_active_map) if idx_d > 0 else occ_total
         day_keluar_total = day_blpl + day_aps + day_pindah + day_meninggal
 
-        # Hitung bed kosong langsung dari denah 41 bed
-        male_empty = sum(1 for p in patients if p.get("isEmpty") and ("♂" in p.get("room", "") or re.search(r"\bKAKAP\s+(1|5|6|7|9)\b", p.get("room", ""), re.I)))
-        female_empty = sum(1 for p in patients if p.get("isEmpty") and ("♀" in p.get("room", "") or re.search(r"\bKAKAP\s+(2|3|4|8|10)\b", p.get("room", ""), re.I)))
+        # Hitung bed kosong langsung dari denah 41 bed (termasuk bed yang pasiennya sudah pulang/keluar hari ini)
+        male_empty = sum(1 for p in patients if not _is_occ_active(p) and ("♂" in p.get("room", "") or re.search(r"\bKAKAP\s+(1|5|6|7|9)\b", p.get("room", ""), re.I)))
+        female_empty = sum(1 for p in patients if not _is_occ_active(p) and ("♀" in p.get("room", "") or re.search(r"\bKAKAP\s+(2|3|4|8|10)\b", p.get("room", ""), re.I)))
         iso_patient = next((p for p in patients if "ISOLASI" in p.get("room", "").upper() or p.get("bed") == "ISOLASI"), None)
-        iso_empty = 1 if (iso_patient and iso_patient.get("isEmpty")) else 0
+        iso_empty = 1 if (iso_patient and not _is_occ_active(iso_patient)) else 0
         free_total = TOTAL_BEDS - occ_total
 
         s = day_data["sensus"]
