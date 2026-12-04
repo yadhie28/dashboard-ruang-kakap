@@ -2242,8 +2242,13 @@ function filterDirectoryTable() {
   tbody.innerHTML = '';
   const allPatients = getDayPatients(dayData).filter(pt => !pt.isEmpty);
 
+  const tim1Set = new Set(dayData.tim1 || []);
   const filtered = allPatients.filter(pt => {
-    if (wing && pt.room !== wing) return false;
+    if (wing) {
+      const isTim1 = tim1Set.has(pt) || pt.team === 'Tim I' || pt.wing === 'Tim I' || /^(Kakap\s*[1-5]\b|Isolasi)/i.test(pt.room || '');
+      const ptTeam = isTim1 ? 'Tim I' : 'Tim II';
+      if (ptTeam !== wing) return false;
+    }
     if (cat && pt.category !== cat) return false;
     if (ins && pt.insurance !== ins) return false;
     if (search) {

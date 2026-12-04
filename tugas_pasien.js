@@ -1270,7 +1270,14 @@
   function openTasksTab() {
     if (typeof document === 'undefined') return;
     const btn = document.getElementById('btnTabTugasPasien');
-    if (btn) btn.click();
+    if (btn) {
+      btn.click();
+    } else {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      const tab = document.getElementById('tabTugasPasien');
+      if (tab) tab.classList.add('active');
+    }
     renderMainTasksTab();
   }
 

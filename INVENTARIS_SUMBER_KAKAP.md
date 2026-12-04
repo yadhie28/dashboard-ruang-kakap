@@ -17,3 +17,4 @@
 | Menu *Pencatatan Relasional (Mode Mandiri)* | **(A/B)** | Disimpan di `localStorage` PC nurse station & disinkronkan dari data asli `dashboard_data.json` (tidak ada pasien contoh/dummy) |
 | Katalog 3S (`sdki_siki_slki_data.js`: 149 SDKI, 98 SIKI, 81 SLKI), Daftar Perawat (dari sheet), 5 Template CP (`cp_master_templates.json`) | **(C/Verifikasi)** | Jumlah SDKI cocok (149); tidak ada entri contoh (0 tindakan); 5 template CP & pemetaan SIKI/SLKI ditandai **perlu verifikasi** terhadap dokumen resmi PPNI/RS; tombol reset CP sudah memakai konfirmasi `"Yakin?"` dan tidak menyentuh data pasien |
 | Template CPPT SOAPIER (`cppt_generator.js`) | **(C)** | Kerangka bersih memakai `[ISI]` (tanpa tanda vital rekaan). Alamat SIMRS internal & panduan flag Chrome **tidak diubah** (hanya dilaporkan) |
+
