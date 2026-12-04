@@ -1,13 +1,16 @@
-name: Deploy Dashboard Ruang Kakap (Mode Mandiri)
+name: Auto Sync Spreadsheet & Deploy Dashboard Ruang Kakap
 
 on:
+  schedule:
+    # Tarik data otomatis 3x sehari sesuai jam operan shift WIB (07:00, 14:00, 20:00 WIB)
+    - cron: '0 0,7,13 * * *'
   push:
     branches:
       - main
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -16,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  sync-and-deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -24,6 +27,28 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
+
+      - name: Setup Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Unduh Google Sheets Laporan Ruang Kakap
+        run: |
+          curl -s -L --retry 3 "https://docs.google.com/spreadsheets/d/1-5y9GuHIFbHE0OwS5_tfvdC9j9DMLO55i7uQyKpAKhY/export?format=xlsx" -o kakap_data.xlsx
+
+      - name: Bangun Ulang Data Dashboard Ruang Kakap
+        run: |
+          python run_build_data.py --no-download
+          rm -f kakap_data.xlsx
+
+      - name: Simpan Pembaruan Data ke Repositori
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Auto-Sync"
+          git add dashboard_data.json hospital_indicators.json clinical_pathways.json
+          git commit -m "chore(auto-sync): perbarui sensus harian Ruang Kakap [skip ci]" || echo "Tidak ada perubahan data"
+          git push || echo "Push dilewati"
 
       - name: Siapkan Folder Publikasi GitHub Pages (_site)
         run: |

@@ -14,7 +14,7 @@
   'use strict';
 
   const SPREADSHEET_ID = '1-5y9GuHIFbHE0OwS5_tfvdC9j9DMLO55i7uQyKpAKhY';
-  const FALLBACK_GID = '1166022456';
+  const FALLBACK_GID = '847513458';
   const AUTO_REFRESH_MS = 3 * 60 * 1000; // 3 menit
   const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
 
