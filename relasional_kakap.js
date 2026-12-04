@@ -1454,7 +1454,7 @@
         </label>
         <textarea id="relWaText" rows="12" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid var(--border-color);font-family:monospace;font-size:0.78rem;"></textarea>
         <div style="display:flex;gap:8px;">
-          <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('relWaText').value); if(typeof showToast==='function') showToast('Laporan WhatsApp berhasil disalin!','success');" style="flex:1;padding:9px;border-radius:8px;border:none;background:#16a34a;color:#fff;font-weight:700;cursor:pointer;">📋 Salin ke WhatsApp</button>
+          <button type="button" onclick="if(typeof window.safeCopyText==='function'){window.safeCopyText(document.getElementById('relWaText').value,'Laporan WhatsApp berhasil disalin!');}else{navigator.clipboard.writeText(document.getElementById('relWaText').value);}" style="flex:1;padding:9px;border-radius:8px;border:none;background:#16a34a;color:#fff;font-weight:700;cursor:pointer;">📋 Salin ke WhatsApp</button>
           <button type="button" onclick="window.print()" class="btn btn-secondary">🖨️ Cetak PDF</button>
         </div>
       </div>
