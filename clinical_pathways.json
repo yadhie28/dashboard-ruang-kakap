@@ -46,10 +46,10 @@
       "totalObservations": 1233,
       "observationsIncludedCount": 128,
       "observationsExcludedCount": 1105,
-      "totalUniquePatients": 232,
+      "totalUniquePatients": 233,
       "uniqueIncludedCount": 18,
-      "uniqueExcludedCount": 214,
-      "uniqueCoveragePct": 7.8,
+      "uniqueExcludedCount": 215,
+      "uniqueCoveragePct": 7.7,
       "perCpSummary": {
         "CP-MAMMAE-001": {
           "templateId": "CP-MAMMAE-001",
@@ -66,7 +66,7 @@
           "kodeIcd10": "E11.22",
           "uniqueCount": 15,
           "pctOfIncluded": 83.3,
-          "pctOfTotal": 6.5,
+          "pctOfTotal": 6.4,
           "patients": [
             {
               "mrNo": "0030****",
@@ -411,7 +411,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 136,
+          "count": 137,
           "patients": [
             {
               "mrNo": "0026****",
@@ -1995,8 +1995,7 @@
                 "2026-11-30",
                 "2026-12-01",
                 "2026-12-02",
-                "2026-12-03",
-                "2026-12-04"
+                "2026-12-03"
               ],
               "diagnosis": "susp sirosis hepatis obs jaundice hematemesis melena | susp Sirosis Hepatis obs Jaundice Hematemesis-melena"
             },
@@ -2202,9 +2201,18 @@
                 "2026-12-04"
               ],
               "diagnosis": "herpes zosterfasialis"
+            },
+            {
+              "mrNo": "****",
+              "name": "B*** T*** E*** A*** M***",
+              "bed": "7.1",
+              "datesSeen": [
+                "2026-12-04"
+              ],
+              "diagnosis": "-"
             }
           ],
-          "pct": 63.6
+          "pct": 63.7
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -2954,7 +2962,7 @@
               "diagnosis": "CKD on HD anemia renal (Hb: 7,3) HD Senin - Kamis"
             }
           ],
-          "pct": 26.6
+          "pct": 26.5
         },
         "STROKE_SEQUELE_LAMA": {
           "category": "STROKE_SEQUELE_LAMA",
@@ -9908,10 +9916,9 @@
             "2026-11-30",
             "2026-12-01",
             "2026-12-02",
-            "2026-12-03",
-            "2026-12-04"
+            "2026-12-03"
           ],
-          "daysInWard": 5,
+          "daysInWard": 4,
           "diagnoses": [
             "susp sirosis hepatis obs jaundice hematemesis melena",
             "susp Sirosis Hepatis obs Jaundice Hematemesis-melena"
@@ -9920,7 +9927,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 5,
+          "losLatest": 4,
           "gender": "L",
           "age": "",
           "diagnosisSpreadsheet": "susp sirosis hepatis obs jaundice hematemesis melena | susp Sirosis Hepatis obs Jaundice Hematemesis-melena",
@@ -10667,6 +10674,32 @@
           "gender": "L",
           "age": "",
           "diagnosisSpreadsheet": "herpes zosterfasialis",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "BOOKINGAN TRANSIT EGTN. AHMAD MUS",
+          "mrNo": "-",
+          "name": "B*** T*** E*** A*** M***",
+          "bedLatest": "7.1",
+          "doctor": "-",
+          "admissionDate": "2026-12-04",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "-"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "-",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -17164,10 +17197,9 @@
             "2026-11-30",
             "2026-12-01",
             "2026-12-02",
-            "2026-12-03",
-            "2026-12-04"
+            "2026-12-03"
           ],
-          "daysInWard": 5,
+          "daysInWard": 4,
           "diagnoses": [
             "susp sirosis hepatis obs jaundice hematemesis melena",
             "susp Sirosis Hepatis obs Jaundice Hematemesis-melena"
@@ -17176,7 +17208,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 5,
+          "losLatest": 4,
           "gender": "L",
           "age": "",
           "diagnosisSpreadsheet": "susp sirosis hepatis obs jaundice hematemesis melena | susp Sirosis Hepatis obs Jaundice Hematemesis-melena",
@@ -17874,6 +17906,32 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "BOOKINGAN TRANSIT EGTN. AHMAD MUS",
+          "mrNo": "-",
+          "name": "B*** T*** E*** A*** M***",
+          "bedLatest": "7.1",
+          "doctor": "-",
+          "admissionDate": "2026-12-04",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "-"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "-",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     },
@@ -18240,14 +18298,14 @@
         },
         {
           "bed": "7.1",
-          "name": "Tn. T*** A*** S***",
-          "mrNo": "2718****",
-          "diagnosis": "susp Sirosis Hepatis obs Jaundice Hematemesis-melena",
-          "doctor": "dr. Harry Andhika, Sp.PD",
-          "los": 5,
-          "gender": "L",
+          "name": "B*** T*** E*** A*** M***",
+          "mrNo": "****",
+          "diagnosis": "-",
+          "doctor": "-",
+          "los": 1,
+          "gender": "P",
           "age": "",
-          "admissionDate": "30/11/2026",
+          "admissionDate": "2026-12-04",
           "date": "2026-12-04",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -24925,10 +24983,9 @@
             "2026-11-30",
             "2026-12-01",
             "2026-12-02",
-            "2026-12-03",
-            "2026-12-04"
+            "2026-12-03"
           ],
-          "daysInWard": 5,
+          "daysInWard": 4,
           "diagnoses": [
             "susp sirosis hepatis obs jaundice hematemesis melena",
             "susp Sirosis Hepatis obs Jaundice Hematemesis-melena"
@@ -24937,7 +24994,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 5,
+          "losLatest": 4,
           "gender": "L",
           "age": "",
           "diagnosisSpreadsheet": "susp sirosis hepatis obs jaundice hematemesis melena | susp Sirosis Hepatis obs Jaundice Hematemesis-melena",
@@ -25632,6 +25689,32 @@
           "gender": "L",
           "age": "",
           "diagnosisSpreadsheet": "herpes zosterfasialis",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "BOOKINGAN TRANSIT EGTN. AHMAD MUS",
+          "mrNo": "-",
+          "name": "B*** T*** E*** A*** M***",
+          "bedLatest": "7.1",
+          "doctor": "-",
+          "admissionDate": "2026-12-04",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "-"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "-",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -31484,7 +31567,7 @@
         "Sheet 2026-12-03",
         "Sheet 2026-12-04"
       ],
-      "totalUniqueInpatients": 232,
+      "totalUniqueInpatients": 233,
       "totalObservations": 1233
     },
     "realSummary": {
@@ -34110,7 +34193,7 @@
         "date": "2026-12-04",
         "sheetTab": "Tab 2026-12-04",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 235,
+        "totalInpatients": 236,
         "denominator": 18,
         "nominator": 0,
         "complianceRatePct": null,
