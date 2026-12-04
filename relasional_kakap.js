@@ -633,19 +633,29 @@
         const sheetSensus = (sheetToday && sheetToday.sensus) ? sheetToday.sensus : null;
 
         const isSoftPinkBlpl = (p) => String(p.dischargeColor || '').toUpperCase() === 'FFEAD1DC';
+        const liveDisMap = (liveStMut && liveStMut.dischargedByBed) ? liveStMut.dischargedByBed : {};
+        const liveDisList = Object.values(liveDisMap);
+        const livePulangBeds = liveDisList.filter(x => x.type === 'blpl' || x.type === 'aps').map(x => x.bedId);
+        const livePindahBeds = liveDisList.filter(x => x.type === 'pindah').map(x => x.bedId);
+        const liveMeninggalBeds = liveDisList.filter(x => x.type === 'meninggal').map(x => x.bedId);
+
         const sheetPulangBeds = sheetPats.filter(p => p.isDischargedToday && (
           /pulang|blpl|aps/i.test(String(p.dischargeType || p.status || '')) || isSoftPinkBlpl(p)
         )).map(p => p.bed);
         const sheetPindahBeds = sheetPats.filter(p => p.isDischargedToday && /pindah/i.test(String(p.dischargeType || p.status || ''))).map(p => p.bed);
         const sheetMeninggalBeds = sheetPats.filter(p => p.isDischargedToday && !isSoftPinkBlpl(p) && /meninggal/i.test(String(p.dischargeType || p.status || ''))).map(p => p.bed);
 
-        const uniqBeds = (localArr, sheetArr) => {
-          const s = new Set([...localArr.map(e => String(e.Bed_Saat_Ini)), ...sheetArr.map(b => String(b))]);
-          return Array.from(s);
+        const uniqBeds = (localArr, sheetArr, liveArr) => {
+          const s = new Set([
+            ...localArr.map(e => String(e.Bed_Saat_Ini)),
+            ...sheetArr.map(b => String(b)),
+            ...(liveArr || []).map(b => String(b))
+          ]);
+          return Array.from(s).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
         };
-        const allPulangBeds = uniqBeds(pulangList, sheetPulangBeds);
-        const allPindahBeds = uniqBeds(pindahList, sheetPindahBeds);
-        const allMeninggalBeds = uniqBeds(meninggalList, sheetMeninggalBeds);
+        const allPulangBeds = uniqBeds(pulangList, sheetPulangBeds, livePulangBeds);
+        const allPindahBeds = uniqBeds(pindahList, sheetPindahBeds, livePindahBeds);
+        const allMeninggalBeds = uniqBeds(meninggalList, sheetMeninggalBeds, liveMeninggalBeds);
 
         const cntBaru = lastShiftNew.length;
         const cntPulang = allPulangBeds.length || Number((sheetSensus && sheetSensus.pulang && sheetSensus.pulang[lastShKey]) || 0);

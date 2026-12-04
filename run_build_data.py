@@ -509,6 +509,14 @@ def parse_patient_block(row_cells, current_room, current_iso_date, xf_to_color):
             discharge_type = 'meninggal'
             status_color = 'red'
             status = 'Meninggal'
+        elif re.search(r'\b(TTD\s*APS\s*\(\+\)|APS\s*,\s*TTD\s*APS|PULANG\s*APS|ATAS\s*PERMINTAAN\s*SENDIRI|SUDAH\s*APS)\b', combined_notes_u):
+            discharge_type = 'aps'
+            status_color = 'orange'
+            status = 'Pulang APS'
+        elif re.search(r'\b(BLPL\s*=+>|SUDAH\s*PULANG|PULANG\s*BLPL)\b', combined_notes_u):
+            discharge_type = 'blpl'
+            status_color = 'green'
+            status = 'Pulang BLPL'
 
     is_discharged = discharge_type is not None
     if is_discharged:

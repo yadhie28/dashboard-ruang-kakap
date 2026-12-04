@@ -34,9 +34,10 @@
     dominantColName: '',
     lastUpdatedWib: '',
     lastFetchTs: 0,
-    byBed: {},        // { '1.1': { bedId, bedNum, bedLabel, colName, text, name, notes } }
-    bookingByBed: {}, // { '4.1': { bedId, bedNum, bedLabel, colName, rawLabel, text } }
-    orderedBeds: [],  // array terurut Bed 1..40, Bed 41 Isolasi
+    byBed: {},          // { '1.1': { bedId, bedNum, bedLabel, colName, text, name, notes } }
+    bookingByBed: {},   // { '4.1': { bedId, bedNum, bedLabel, colName, rawLabel, text } }
+    dischargedByBed: {}, // { '7.3': { bedId, type: 'aps'|'blpl'|'pindah'|'meninggal', label } }
+    orderedBeds: [],    // array terurut Bed 1..40, Bed 41 Isolasi
     timer: null
   };
 
@@ -230,6 +231,7 @@
 
     const byBed = {};
     const bookingByBed = {};
+    const dischargedByBed = {};
     const colCounts = {};
     let validBedRows = 0;
     let filledPatientNotes = 0;
@@ -307,6 +309,27 @@
         colCounts[chosenColName] = (colCounts[chosenColName] || 0) + 1;
       }
 
+      // Deteksi pasien sudah pulang / APS / meninggal dari catatan shift (meski warna sel belum terbaca di gviz)
+      const noteUpper = combinedShiftNotes.toUpperCase();
+      let liveDischargeType = null;
+      if (/\b(MENINGGAL|EXPIRED|WAFAT|TUTUP\s*USIA)\b/.test(noteUpper)) {
+        liveDischargeType = 'meninggal';
+      } else if (/\b(TTD\s*APS\s*\(\+\)|APS\s*,\s*TTD\s*APS|PULANG\s*APS|SUDAH\s*APS)\b/.test(noteUpper)) {
+        liveDischargeType = 'aps';
+      } else if (/\b(BLPL\s*=+>|SUDAH\s*PULANG|PULANG\s*BLPL)\b/.test(noteUpper)) {
+        liveDischargeType = 'blpl';
+      }
+      if (liveDischargeType) {
+        dischargedByBed[bedId] = {
+          bedId,
+          type: liveDischargeType,
+          name: cleanName,
+          colName: chosenColName || 'PAGI',
+          text: chosenText || combinedShiftNotes
+        };
+        continue; // Pasien sudah pulang/keluar -> bed sekarang kosong, bukan terisi aktif
+      }
+
       const bedNum = bedIdToNumber(bedId);
       byBed[bedId] = {
         bedId,
@@ -346,6 +369,7 @@
       filledPatientNotes,
       byBed,
       bookingByBed,
+      dischargedByBed,
       orderedBeds
     };
   }
@@ -443,9 +467,44 @@
       liveState.dominantColName = found.parsed.dominantColName;
       liveState.byBed = found.parsed.byBed;
       liveState.bookingByBed = found.parsed.bookingByBed || {};
+      liveState.dischargedByBed = found.parsed.dischargedByBed || {};
       liveState.orderedBeds = found.parsed.orderedBeds;
       liveState.lastUpdatedWib = formatJamWib();
       liveState.lastFetchTs = Date.now();
+
+      // Sinkronkan juga status keluar berbasis warna sel dari dashboard_data.json (karena gviz tidak membawa warna sel):
+      // Jika bed sudah bertanda Pulang/APS/Pindah/Meninggal (warna sel) di hari yang sama, keluarkan dari byBed (bed sudah kosong).
+      try {
+        const sheetToday = window.state && window.state.data && window.state.data.today;
+        if (foundDateObj && sheetToday && Array.isArray(sheetToday.patients)) {
+          const dd = String(foundDateObj.getDate()).padStart(2, '0');
+          const mm = String(foundDateObj.getMonth() + 1).padStart(2, '0');
+          const yyyy = String(foundDateObj.getFullYear());
+          const foundIso = `${yyyy}-${mm}-${dd}`;
+          if (sheetToday.date === foundIso) {
+            sheetToday.patients.forEach(p => {
+              if (!p || !p.isDischargedToday) return;
+              const bid = String(p.bed || '').trim().toUpperCase();
+              if (liveState.byBed[bid]) {
+                const dtype = String(p.dischargeColor || '').toUpperCase() === 'FFEAD1DC'
+                  ? 'blpl'
+                  : (p.dischargeType || 'blpl');
+                liveState.dischargedByBed[bid] = {
+                  bedId: bid,
+                  type: dtype,
+                  name: liveState.byBed[bid].name,
+                  colName: liveState.byBed[bid].colName || 'PAGI',
+                  text: liveState.byBed[bid].text || ''
+                };
+                delete liveState.byBed[bid];
+              }
+            });
+            liveState.orderedBeds = Object.values(liveState.byBed)
+              .filter(b => b.text)
+              .sort((a, b) => a.bedNum - b.bedNum);
+          }
+        }
+      } catch (disErr) {}
 
       // Deteksi Pasien Baru Shift Malam (20.00–07.00 WIB lintas tengah malam):
       // Jika pasien bertanggal masuk hari ini ternyata sudah tercatat pada kolom MALAM di tab kemarin,
