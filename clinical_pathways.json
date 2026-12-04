@@ -43,9 +43,9 @@
         "2026-12-03",
         "2026-12-04"
       ],
-      "totalObservations": 1234,
+      "totalObservations": 1233,
       "observationsIncludedCount": 128,
-      "observationsExcludedCount": 1106,
+      "observationsExcludedCount": 1105,
       "totalUniquePatients": 232,
       "uniqueIncludedCount": 18,
       "uniqueExcludedCount": 214,
@@ -2057,8 +2057,7 @@
               "datesSeen": [
                 "2026-12-01",
                 "2026-12-02",
-                "2026-12-03",
-                "2026-12-04"
+                "2026-12-03"
               ],
               "diagnosis": "DF dd DHF"
             },
@@ -3465,10 +3464,10 @@
         },
         {
           "date": "2026-12-04",
-          "total": 38,
+          "total": 37,
           "included": 5,
-          "excluded": 33,
-          "coveragePct": 13.2
+          "excluded": 32,
+          "coveragePct": 13.5
         }
       ],
       "uniquePatientsList": [
@@ -10176,10 +10175,9 @@
           "datesSeen": [
             "2026-12-01",
             "2026-12-02",
-            "2026-12-03",
-            "2026-12-04"
+            "2026-12-03"
           ],
-          "daysInWard": 4,
+          "daysInWard": 3,
           "diagnoses": [
             "DF dd DHF"
           ],
@@ -10187,7 +10185,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "DF dd DHF",
@@ -17405,10 +17403,9 @@
           "datesSeen": [
             "2026-12-01",
             "2026-12-02",
-            "2026-12-03",
-            "2026-12-04"
+            "2026-12-03"
           ],
-          "daysInWard": 4,
+          "daysInWard": 3,
           "diagnoses": [
             "DF dd DHF"
           ],
@@ -17416,7 +17413,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "DF dd DHF",
@@ -17879,10 +17876,10 @@
       ]
     },
     "today": {
-      "totalInpatients": 38,
+      "totalInpatients": 37,
       "denominatorIncluded": 5,
-      "totalExcluded": 33,
-      "wardCoveragePct": 13.2,
+      "totalExcluded": 32,
+      "wardCoveragePct": 13.5,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 5,
@@ -18184,20 +18181,6 @@
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
-          "bed": "5.2",
-          "name": "Nn. R***",
-          "mrNo": "0030****",
-          "diagnosis": "DF dd DHF",
-          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
-          "los": 4,
-          "gender": "P",
-          "age": "",
-          "admissionDate": "01/12/2026",
-          "date": "2026-12-04",
-          "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
-        },
-        {
           "bed": "5.3",
           "name": "Ny. E*** O*** R***",
           "mrNo": "0018****",
@@ -18438,9 +18421,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 1234,
+      "totalRecords": 1233,
       "uniqueIncludedCount": 18,
-      "totalExcludedRecords": 1106,
+      "totalExcludedRecords": 1105,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 15,
@@ -25180,10 +25163,9 @@
           "datesSeen": [
             "2026-12-01",
             "2026-12-02",
-            "2026-12-03",
-            "2026-12-04"
+            "2026-12-03"
           ],
-          "daysInWard": 4,
+          "daysInWard": 3,
           "diagnoses": [
             "DF dd DHF"
           ],
@@ -25191,7 +25173,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "DF dd DHF",
@@ -31500,7 +31482,7 @@
         "Sheet 2026-12-04"
       ],
       "totalUniqueInpatients": 232,
-      "totalObservations": 1234
+      "totalObservations": 1233
     },
     "realSummary": {
       "denominator": 18,
