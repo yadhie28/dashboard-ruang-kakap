@@ -112,48 +112,6 @@
     return false;
   }
 
-  function openCloudConfigModal() {
-    const cur = getGasUrl();
-    openModal('☁️ Sambungkan ke Google Sheets (Laporan_Kakap)', `
-      <form onsubmit="window.KakapRelasional.saveCloudConfig(event)" style="display:flex;flex-direction:column;gap:10px;font-size:0.84rem;">
-        <div style="padding:10px 12px;border-radius:8px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;">
-          <strong>Mode Dual-Write (Adaptasi &amp; Keamanan):</strong><br>
-          Setiap simpan/mutasi/SBAR otomatis tercatat di <strong>4 Tab Relasional</strong> (<code>Master_Bed</code>, <code>Registrasi_Pasien</code>, <code>Log_Shift_Handover</code>, <code>Sensus_Harian_Otomatis</code>) <strong>SEKALIGUS</strong> disalin aman ke <strong>Tab Tanggal Harian lama</strong> di file <code>Laporan_Kakap</code>.
-        </div>
-        <div>
-          <label style="font-weight:700;">URL Web App Google Apps Script (berakhiran <code>/exec</code>)</label>
-          <input type="url" id="relGasUrlInput" value="${esc(cur)}" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;box-sizing:border-box;padding:9px;border-radius:8px;border:1px solid var(--border-color);margin-top:4px;">
-          <div style="font-size:0.74rem;color:var(--text-muted);margin-top:4px;">Skrip tersedia di <code>apps-script/Relasional_Bridge_Kakap.gs</code>. Kosongkan untuk kembali ke Mode Lokal PC.</div>
-        </div>
-        <div style="display:flex;gap:8px;">
-          <button type="submit" class="btn btn-primary" style="flex:1;padding:9px;font-weight:700;">💾 Simpan &amp; Sambungkan</button>
-          ${cur ? `<button type="button" onclick="window.KakapRelasional.disconnectCloud()" class="btn btn-secondary" style="color:#dc2626;">Putuskan</button>` : ''}
-        </div>
-      </form>
-    `);
-  }
-
-  async function saveCloudConfig(ev) {
-    ev.preventDefault();
-    const val = document.getElementById('relGasUrlInput').value.trim();
-    setGasUrl(val);
-    closeModal();
-    if (val) {
-      await pullFromCloudSheets(false);
-    } else {
-      renderMainTab();
-      if (typeof showToast === 'function') showToast('Kembali ke Mode Lokal PC.', 'info');
-    }
-  }
-
-  function disconnectCloud() {
-    setGasUrl('');
-    lastCloudSyncAt = '';
-    closeModal();
-    renderMainTab();
-    if (typeof showToast === 'function') showToast('Koneksi Google Sheets diputus (Mode Lokal PC).', 'info');
-  }
-
   function pad2(n) { return String(n).padStart(2, '0'); }
   function nowWibParts() {
     const d = new Date(Date.now() + WIB_OFFSET_MS);
@@ -620,10 +578,6 @@
           <h2 class="rel-header-title">Sistem Pencatatan Relasional &amp; Analitik Keperawatan Ruang Kakap</h2>
           <div class="rel-header-meta">
             <span>Petugas: <strong>${esc(getActiveNurseName())}</strong> &bull; Shift <strong>${esc(currentShiftWib())}</strong></span>
-            ${getGasUrl()
-              ? `<span class="rel-status-pill rel-status-pill--cloud">Terhubung Laporan_Kakap (Dual-Write: 4 Tab + Tab Harian${lastCloudSyncAt ? ' • ' + lastCloudSyncAt : ''})</span>`
-              : `<span class="rel-status-pill rel-status-pill--local">Mode Lokal PC (Belum tersambung Sheets)</span>`
-            }
           </div>
         </div>
       </div>
@@ -1483,7 +1437,7 @@
       await pullFromCloudSheets(false);
       return;
     }
-    if (typeof showToast === 'function') showToast('Mode Mandiri aktif (Visual Bed Map & Timbang Terima tidak menarik data spreadsheet lama). Sambungkan Sheets bila ingin tarik data bersama.', 'info');
+    if (typeof showToast === 'function') showToast('Mode Mandiri aktif (penyimpanan lokal perangkat).', 'info');
   }
 
   // Ekstrak instruksi pending (Lab / Konsul / Advis DPJP / Tindakan) dari teks catatan shift live
@@ -1644,9 +1598,6 @@
     setSubTab: (t) => { subTab = t; renderMainTab(); },
     resyncFromSpreadsheet,
     syncLiveSheetPatients,
-    openCloudConfigModal,
-    saveCloudConfig,
-    disconnectCloud,
     pullFromCloudSheets,
     cycleNewPatientShift,
     openAdmitModal, submitAdmit,

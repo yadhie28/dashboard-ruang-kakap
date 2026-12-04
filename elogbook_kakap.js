@@ -1202,28 +1202,6 @@
     reader.readAsText(file, 'UTF-8');
   }
 
-  function configureCloudSync() {
-    const cur = getGasUrl();
-    const entered = prompt(
-      'Masukkan URL Web App Google Apps Script "Logbook_Kakap" (berakhiran /exec) untuk sinkronisasi bersama antar perangkat.\nBiarkan kosong untuk memakai penyimpanan perangkat saja:',
-      cur
-    );
-    if (entered === null) return;
-    const clean = entered.trim();
-    if (!clean) {
-      localStorage.removeItem(STORAGE_GAS_URL);
-      toast('Sinkronisasi spreadsheet bersama dinonaktifkan. Data disimpan di perangkat ini.', 'info');
-      return;
-    }
-    if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/i.test(clean)) {
-      toast('URL tidak valid. Pastikan berakhiran /exec dari Google Apps Script.', 'warning');
-      return;
-    }
-    localStorage.setItem(STORAGE_GAS_URL, clean);
-    toast('URL Spreadsheet Logbook_Kakap disimpan! Memuat data bersama...', 'success');
-    pullFromCloudSpreadsheet();
-  }
-
   function onClinicalRoleChanged() {
     renderHistorySection();
     if (isClinicalUnlocked() && typeof lbState.pendingActionAfterPin === 'function') {
@@ -1396,7 +1374,6 @@
     exportCsv,
     triggerImportCsv,
     importCsvText,
-    configureCloudSync,
     openLocalModal,
     closeLocalModal,
     onClinicalRoleChanged,
