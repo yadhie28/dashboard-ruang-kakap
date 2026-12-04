@@ -942,14 +942,16 @@ function updateDashboard() {
     return;
   }
 
-  // Update Live Indicator
+  // Update Status Indicator (LIVE SENSUS hanya bila data benar-benar hari ini WIB)
   const liveIndicator = document.getElementById('liveIndicator');
   if (liveIndicator) {
-    if (state.currentDate === state.data.metadata.latestDate) {
+    const nowWib = new Date(Date.now() + 7 * 3600 * 1000);
+    const todayWibIso = nowWib.toISOString().slice(0, 10);
+    if (state.currentDate === todayWibIso) {
       liveIndicator.innerHTML = '<span class="pulsing-dot"></span> LIVE SENSUS';
       liveIndicator.className = 'badge live-badge';
     } else {
-      liveIndicator.textContent = 'ARSIP SENSUS';
+      liveIndicator.textContent = `Data terakhir: ${formatIndonesianDate(state.currentDate)}`;
       liveIndicator.className = 'badge badge-outline';
     }
   }
@@ -1774,7 +1776,7 @@ function renderAnalyticsTab() {
           <span class="dist-total-icon">👨‍⚕️</span>
           <div>
             <div class="dist-total-label">Total Akumulasi Pasien Unik:</div>
-            <div class="dist-total-subtext">Diukur per hari di pagi hari (07:00 WIB) &bull; Seluruh Tab Spreadsheet Sensus (1 Pasien per No. RM)</div>
+            <div class="dist-total-subtext">Pasien unik (deduplikasi No. RM) &bull; Seluruh Tab Spreadsheet Sensus (1 Pasien per No. RM)</div>
           </div>
         </div>
         <div class="dist-total-value">${totalPatients.toLocaleString('id-ID')} Pasien</div>
@@ -1852,7 +1854,7 @@ function renderAnalyticsTab() {
           <span class="dist-total-icon">👥</span>
           <div>
             <div class="dist-total-label">Total Akumulasi Pasien Unik:</div>
-            <div class="dist-total-subtext">Diukur per hari di pagi hari (07:00 WIB) &bull; Seluruh Tab Spreadsheet Sensus (1 Pasien per No. RM)</div>
+            <div class="dist-total-subtext">Pasien unik (deduplikasi No. RM) &bull; Seluruh Tab Spreadsheet Sensus (1 Pasien per No. RM)</div>
           </div>
         </div>
         <div class="dist-total-value">${totalPatients.toLocaleString('id-ID')} Pasien</div>
@@ -1969,7 +1971,7 @@ function renderAnalyticsTab() {
           <span class="dist-total-icon">💳</span>
           <div>
             <div class="dist-total-label">Total Akumulasi Pasien Unik:</div>
-            <div class="dist-total-subtext">Diukur per hari di pagi hari (07:00 WIB) &bull; Seluruh Tab Spreadsheet Sensus (1 Pasien per No. RM)</div>
+            <div class="dist-total-subtext">Pasien unik (deduplikasi No. RM) &bull; Seluruh Tab Spreadsheet Sensus (1 Pasien per No. RM)</div>
           </div>
         </div>
         <div class="dist-total-value">${totalPatients.toLocaleString('id-ID')} Pasien</div>
@@ -2066,7 +2068,11 @@ function renderBorChart() {
   const chartH = height - padding.top - padding.bottom;
 
   const totalDaysBadge = document.getElementById('totalDaysBadge');
-  if (totalDaysBadge) totalDaysBadge.textContent = `${history.length} Hari Tercatat (Nov 2026)`;
+  if (totalDaysBadge) {
+    const firstD = history.length ? history[0].date : '';
+    const lastD = history.length ? history[history.length - 1].date : '';
+    totalDaysBadge.textContent = history.length ? `${history.length} Hari Tercatat (${firstD} s/d ${lastD})` : '0 Hari Tercatat';
+  }
 
   // Compute points
   const maxBor = 100;
@@ -2761,7 +2767,7 @@ function updateSyncScheduleUI(info) {
         status.textContent = `★ Berikutnya (${info.nextSync.remainingFormatted})`;
       } else {
         card.classList.remove('active-next');
-        status.textContent = 'Terjadwal Harian';
+        status.textContent = 'Mode Mandiri (Manual)';
       }
     }
   });

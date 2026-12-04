@@ -1325,11 +1325,9 @@ def build_data(download=False):
     sufficient_data = (total_days >= 30 and total_discharges >= 30)
 
     bor_overall = round((total_hp / (TOTAL_BEDS * total_days)) * 100, 1) if total_days > 0 else 0.0
-    total_los_discharged = sum(r["los"] for r in discharged_records)
-    if total_discharges > 0 and total_los_discharged > 0:
-        avlos = round(total_los_discharged / total_discharges, 1)
-    elif total_discharges > 0:
-        avlos = round(total_hp / total_discharges, 1)
+    # Gunakan rumus baku Kemenkes (Total HP / Total Pasien Keluar) agar tidak terdistorsi salah ketik tahun masuk (mis. 2016)
+    if total_discharges > 0:
+        avlos = round(total_hp / total_discharges, 2)
     else:
         avlos = 0.0
 
