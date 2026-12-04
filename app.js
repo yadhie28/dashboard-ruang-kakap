@@ -86,6 +86,73 @@ function formatShortDate(isoStr) {
   return `${day} ${month}`;
 }
 
+// Helper aman untuk penyimpanan lokal (tangani mode privat / kuota penuh tanpa error diam-diam)
+function safeStorageSet(key, val) {
+  try {
+    localStorage.setItem(key, val);
+    return true;
+  } catch (e) {
+    console.warn('Storage error:', e);
+    if (typeof showToast === 'function') {
+      showToast('⚠️ Penyimpanan peramban penuh atau diblokir (mode privat). Perubahan belum tersimpan otomatis.', 'warning');
+    }
+    return false;
+  }
+}
+window.safeStorageSet = safeStorageSet;
+
+// Helper aman untuk menyalin teks ke clipboard dengan cadangan bila diblokir peramban
+function safeCopyText(text, successMsg = 'Berhasil disalin ke clipboard!') {
+  const fallbackCopy = () => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) {
+        if (typeof showToast === 'function') showToast(successMsg, 'success');
+        return;
+      }
+    } catch (err) {}
+    if (typeof showToast === 'function') {
+      showToast('⚠️ Clipboard diblokir peramban. Silakan salin manual dari kotak pratinjau.', 'warning');
+    }
+  };
+
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    navigator.clipboard.writeText(text).then(() => {
+      if (typeof showToast === 'function') showToast(successMsg, 'success');
+    }).catch(fallbackCopy);
+  } else {
+    fallbackCopy();
+  }
+}
+window.safeCopyText = safeCopyText;
+
+// Tutup semua jendela modal yang sedang terbuka dengan tombol Esc
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const modalSelectors = [
+    '#patientModal', '#pinModal', '#syncModalBackdrop', '#chronologyEntryModal',
+    '#cpBuilderModal', '#cpNonCpAuditModal', '#cpPrintPreviewModal', '#whatsAppModal',
+    '#lbDetailModal', '#lbCatalogModal', '#cpptTplModal', '#portalSettingsModal'
+  ];
+  for (const sel of modalSelectors) {
+    const el = document.querySelector(sel);
+    if (el && el.style.display && el.style.display !== 'none') {
+      el.style.display = 'none';
+      document.body.style.overflow = '';
+      break;
+    }
+  }
+});
+
 // Versi rilis data bersih — otomatis membersihkan cache lama/contoh di browser pengguna
 const APP_DATA_VERSION = '2026-11-30-data-asli-v1';
 
@@ -105,10 +172,10 @@ function cleanupLegacyDummyStorage() {
             delete store[k];
           }
         });
-        localStorage.setItem('kakap_cp_episodes_store', JSON.stringify(store));
+        safeStorageSet('kakap_cp_episodes_store', JSON.stringify(store));
       }
     }
-    localStorage.setItem('kakap_app_version', APP_DATA_VERSION);
+    safeStorageSet('kakap_app_version', APP_DATA_VERSION);
   } catch (e) {
     console.warn('Pembersihan cache versi lama dilewati:', e);
   }
@@ -141,7 +208,7 @@ function initTheme() {
     themeBtn.addEventListener('click', () => {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', state.theme);
-      localStorage.setItem('kakap_theme', state.theme);
+      safeStorageSet('kakap_theme', state.theme);
       // Re-render chart if active
       if (document.getElementById('tabAnalytics').classList.contains('active')) {
         renderBorChart();
@@ -2772,7 +2839,7 @@ function updateSyncScheduleUI(info) {
         status.textContent = `★ Berikutnya (${info.nextSync.remainingFormatted})`;
       } else {
         card.classList.remove('active-next');
-        status.textContent = 'Mode Mandiri (Manual)';
+        status.textContent = 'Terjadwal (07/14/20 WIB)';
       }
     }
   });
@@ -4926,7 +4993,7 @@ function saveCustomChronologyEntry() {
     const key = 'kakap_chronology_custom_' + patientKey;
     const existing = JSON.parse(localStorage.getItem(key) || '[]');
     existing.push(newEntry);
-    localStorage.setItem(key, JSON.stringify(existing));
+    safeStorageSet(key, JSON.stringify(existing));
 
     closeChronologyEntryModal();
     showToast('Catatan kronologi rawat berhasil disimpan!', 'success');
@@ -7799,7 +7866,7 @@ function saveEpisodeOverride(ep) {
       executions: ep.executions,
       variances: ep.variances
     };
-    localStorage.setItem("kakap_cp_episodes_store", JSON.stringify(store));
+    safeStorageSet("kakap_cp_episodes_store", JSON.stringify(store));
   } catch (e) {
     console.warn("Failed saving episode override:", e);
   }
@@ -8288,7 +8355,7 @@ function saveCpBuilderTemplate() {
 
   CP_STATE.customTemplates.push(newTmpl);
   try {
-    localStorage.setItem("kakap_cp_custom_templates", JSON.stringify(CP_STATE.customTemplates));
+    safeStorageSet("kakap_cp_custom_templates", JSON.stringify(CP_STATE.customTemplates));
   } catch (e) {
     console.warn("Failed saving custom template:", e);
   }
@@ -8310,7 +8377,7 @@ function duplicateCpTemplate(tmplId) {
   CP_STATE.customTemplates.push(copy);
 
   try {
-    localStorage.setItem("kakap_cp_custom_templates", JSON.stringify(CP_STATE.customTemplates));
+    safeStorageSet("kakap_cp_custom_templates", JSON.stringify(CP_STATE.customTemplates));
   } catch (e) {}
 
   renderCpBuilderSubView();
