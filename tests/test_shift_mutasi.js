@@ -194,5 +194,61 @@ test('6. Bed yang berstatus Booking tidak pernah dihitung sebagai pasien baru', 
   assert.deepStrictEqual(Array.from(shifts.Malam), []);
 });
 
-console.log(`\nTotal passed: ${passed}/6`);
+test('7. Tab hari ini (SABTU 05/12/2026) yang sel A1-nya lupa diganti (masih "Jumat 4/12/2026") TIDAK boleh ditolak & tidak fallback ke 4 Des', () => {
+  const mkRow = (vals) => ({ c: vals.map(v => (v === '' ? null : { v })) });
+  const dec5TableWithStaleA1 = {
+    cols: [{ label: '' }, { label: '' }, { label: '' }, { label: '' }, { label: '' }, { label: '' }, { label: '' }, { label: '' }, { label: '' }, { label: '' }],
+    rows: [
+      mkRow(['Jumat 4/12/2026', '', '', '', '', '', '', '', '', '']),
+      mkRow(['KAMAR', 'BED', 'TGL MASUK', 'NAMA (+ No. MR)', 'JAMINAN', 'DOKTER (DPJP)', 'DIAGNOSA', 'PAGI', 'SORE', 'MALAM']),
+      mkRow(['', 'K1.1', '12/4/2026', 'Tn. Suwarto', 'BPJS 3', 'dr. Apriani', 'ISK', 'Follow up pagi 5 Des', 'Follow up sore 5 Des', '']),
+      mkRow(['', 'K1.2', '26/11/2026', 'Tn. Antonius', 'BPJS 3', 'dr. Harry', 'CLD', 'Visit 05/12/2026', 'Follow up sore 5 Des', '']),
+      mkRow(['', 'K3.3', '04/12/2026', 'Ny. Menuk Karyati', 'BPJS 2', 'dr. Darmawan', 'CKD', 'px. meninggal jam 11.01', '', '']),
+      mkRow(['', 'K4.4', '04/12/2026', 'Ny. Riska Artika Sari', 'BPJS 3', 'dr. Apriani', 'Vomitus', 'Follow up pagi 5 Des', 'Follow up sore 5 Des', '']),
+      mkRow(['', 'K5.1', '01/12/2026', 'Tn. Budi', 'BPJS 3', 'dr. Apriani', 'DM', 'Follow up pagi 5 Des', 'Follow up sore 5 Des', '']),
+    ],
+  };
+  const parsed = live.parseGvizTable(dec5TableWithStaleA1, new Date(2026, 11, 5));
+  assert.ok(parsed, 'Tab 5 Des dengan sel A1 basi (Jumat 4/12/2026) harus tetap diterima');
+  assert.strictEqual(parsed.isStaleHeaderDate, true, 'Harus menandai isStaleHeaderDate=true');
+  assert.ok(parsed.byBed['4.4'], 'Bed 4.4 aktif di 5 Des harus tetap berada di byBed');
+  assert.strictEqual(parsed.dischargedByBed['4.4'], undefined, 'Bed 4.4 tidak pulang pada 5 Des');
+  assert.ok(parsed.dischargedByBed['3.3'] && parsed.dischargedByBed['3.3'].type === 'meninggal', 'Bed 3.3 meninggal pagi 5 Des terdeteksi');
+});
+
+test('8. Fallback tab pertama (template Contoh atau tab lain dengan fingerprint sama) tetap ditolak oleh parseGvizTable', () => {
+  const mkRow = (vals) => ({ c: vals.map(v => (v === '' ? null : { v })) });
+  const contohTable = {
+    cols: [{ label: '' }, { label: '' }],
+    rows: [
+      mkRow(['TGL MASUK', '02/11/2026']),
+      mkRow(['NAMA (+ No. MR)', 'Ny. S / No. MR : 00123456']),
+      mkRow(['JAMINAN / DOKTER', 'BPJS 3 / dr. A, Sp.PD']),
+      mkRow(['DIAGNOSA', 'CHF NYHA III']),
+      mkRow(['', '']),
+    ],
+  };
+  assert.strictEqual(live.parseGvizTable(contohTable, new Date(2026, 11, 5)), null, 'Tab Contoh harus selalu ditolak');
+
+  const fakeFirstSheet = {
+    cols: [{ label: '' }, { label: '' }, { label: '' }, { label: '' }, { label: '' }, { label: '' }, { label: '' }, { label: '' }, { label: '' }, { label: '' }],
+    rows: [
+      mkRow(['Jumat 4/12/2026', '', '', '', '', '', '', '', '', '']),
+      mkRow(['KAMAR', 'BED', 'TGL MASUK', 'NAMA', 'JAMINAN', 'DOKTER', 'DIAGNOSA', 'PAGI', 'SORE', 'MALAM']),
+      mkRow(['', 'K1.1', '04/12/2026', 'Tn. A', 'BPJS', 'dr. X', 'Dx', 'Note', '', '']),
+      mkRow(['', 'K1.2', '04/12/2026', 'Tn. B', 'BPJS', 'dr. X', 'Dx', 'Note', '', '']),
+      mkRow(['', 'K1.3', '04/12/2026', 'Tn. C', 'BPJS', 'dr. X', 'Dx', 'Note', '', '']),
+      mkRow(['', 'K1.4', '04/12/2026', 'Tn. D', 'BPJS', 'dr. X', 'Dx', 'Note', '', '']),
+      mkRow(['', 'K2.1', '04/12/2026', 'Tn. E', 'BPJS', 'dr. X', 'Dx', 'Note', '', '']),
+    ],
+  };
+  const fp = live.getTableFingerprint(fakeFirstSheet);
+  assert.strictEqual(
+    live.parseGvizTable(fakeFirstSheet, new Date(2026, 11, 5), { fallbackFingerprint: fp }),
+    null,
+    'Tab yang identik dengan fallback sheet pertama harus ditolak'
+  );
+});
+
+console.log(`\nTotal passed: ${passed}/8`);
 process.exit(process.exitCode || 0);

@@ -156,11 +156,29 @@
     });
   }
 
+  // Buat sidik jari ringan tabel gviz untuk mendeteksi fallback diam-diam ke sheet pertama
+  function getTableFingerprint(table) {
+    const rawRows = (table && Array.isArray(table.rows)) ? table.rows : [];
+    const tokens = [`len:${rawRows.length}`];
+    for (let i = 0; i < Math.min(6, rawRows.length) && tokens.length < 9; i++) {
+      const cells = rawRows[i].c || [];
+      for (let j = 0; j < cells.length && tokens.length < 9; j++) {
+        const t = cellText(cells[j]);
+        if (t) tokens.push(`${i}:${j}:${t.slice(0, 60)}`);
+      }
+    }
+    return tokens.join('|');
+  }
+
   // Parse tabel gviz -> objek pasien & kolom terakhir terisi
-  function parseGvizTable(table, expectedDateObj) {
+  function parseGvizTable(table, expectedDateObj, options) {
     const rawRows = (table && Array.isArray(table.rows)) ? table.rows : [];
     const colsMeta = (table && Array.isArray(table.cols)) ? table.cols : [];
     if (rawRows.length < 5) return null;
+
+    if (options && options.fallbackFingerprint && getTableFingerprint(table) === options.fallbackFingerprint) {
+      return null; // Identik dengan sheet pertama (fallback diam-diam saat nama tab tidak ditemukan)
+    }
 
     // Cek baris judul tanggal di 3 baris pertama (untuk memastikan bukan tab template "Contoh")
     const topTexts = [];
@@ -176,7 +194,10 @@
       return null; // Ini tab template "Contoh" (fallback ketika nama tab tidak ditemukan)
     }
 
-    // Jika mencari tanggal spesifik, pastikan teks tanggal di baris atas cocok dengan hari/bulan
+    // Catat tanggal di sel A1 bila ada.
+    // PENTING: Perawat sering menduplikasi tab kemarin dan lupa mengganti sel A1 (mis. tab "SABTU 05/12/2026"
+    // masih bertuliskan "Jumat 4/12/2026" di A1). Jangan menolak tab hanya karena sel A1 basi;
+    // tandai isStaleHeaderDate agar probeDateTab memverifikasi bahwa tab bukan fallback sheet pertama.
     let extractedDateStr = '';
     for (let i = 0; i < Math.min(3, rawRows.length); i++) {
       const c0 = cellText((rawRows[i].c || [])[0]);
@@ -185,13 +206,14 @@
         break;
       }
     }
+    let isStaleHeaderDate = false;
     if (expectedDateObj && extractedDateStr) {
       const mDt = extractedDateStr.match(/(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{2,4})/);
       if (mDt) {
         const dNum = parseInt(mDt[1], 10);
         const mNum = parseInt(mDt[2], 10);
         if (dNum !== expectedDateObj.getDate() || mNum !== (expectedDateObj.getMonth() + 1)) {
-          return null; // Tanggal tab tidak cocok dengan yang dicari
+          isStaleHeaderDate = true;
         }
       }
     }
@@ -397,6 +419,7 @@
 
     return {
       extractedDateStr,
+      isStaleHeaderDate,
       dominantColName: dominantColName || 'PAGI',
       filledPatientNotes,
       byBed,
@@ -429,7 +452,7 @@
     return Array.from(new Set(list));
   }
 
-  async function probeDateTab(dateObj) {
+  async function probeDateTab(dateObj, getFallbackFp) {
     const candidates = buildTabCandidatesForDate(dateObj);
     // Uji 2 pola utama dulu (DD/MM/YYYY & D/MM/YYYY) agar sangat cepat & tidak kena batas koneksi Google
     const batches = [candidates.slice(0, 2), candidates.slice(2)];
@@ -441,6 +464,12 @@
             const table = await fetchGvizJsonp({ sheet: tabName }, 10000);
             const parsed = parseGvizTable(table, dateObj);
             if (parsed && parsed.filledPatientNotes > 0) {
+              if (parsed.isStaleHeaderDate && typeof getFallbackFp === 'function') {
+                const fbFp = await getFallbackFp();
+                if (fbFp && getTableFingerprint(table) === fbFp) {
+                  return null; // Ternyata hanya fallback sheet pertama
+                }
+              }
               return { tabName, parsed };
             }
           } catch (e) {}
@@ -459,6 +488,16 @@
     liveState.errorMessage = '';
     renderStatusBar();
 
+    let cachedFallbackFpPromise = null;
+    const getFallbackFp = () => {
+      if (!cachedFallbackFpPromise) {
+        cachedFallbackFpPromise = fetchGvizJsonp({ sheet: '__KAKAP_NONEXISTENT_TAB__' }, 8000)
+          .then(tbl => getTableFingerprint(tbl))
+          .catch(() => '');
+      }
+      return cachedFallbackFpPromise;
+    };
+
     try {
       let found = null;
       let foundDateObj = null;
@@ -467,7 +506,7 @@
       // 1. Cek tab hari ini (offset 0), lalu mundur hingga 7 hari ke belakang bila hari ini belum ada/kosong
       for (let offset = 0; offset >= -7; offset--) {
         const dObj = getWibDate(offset);
-        const hit = await probeDateTab(dObj);
+        const hit = await probeDateTab(dObj, getFallbackFp);
         if (hit) {
           found = hit;
           foundDateObj = dObj;
@@ -547,7 +586,7 @@
           };
           const prevDateObj = new Date(foundDateObj.getTime() - 86400000);
           const prevIso = `${prevDateObj.getFullYear()}-${String(prevDateObj.getMonth() + 1).padStart(2, '0')}-${String(prevDateObj.getDate()).padStart(2, '0')}`;
-          const prevHit = await probeDateTab(prevDateObj);
+          const prevHit = await probeDateTab(prevDateObj, getFallbackFp);
           if (prevHit && prevHit.parsed && prevHit.parsed.byBed) {
             const prevByBed = prevHit.parsed.byBed;
             liveState.prevDay = {
@@ -932,6 +971,8 @@
   window.KakapLiveLastCol = {
     init,
     refresh,
+    parseGvizTable,
+    getTableFingerprint,
     pruneDischargedBeds,
     reconcileDischargedFromDashboard,
     getForBed,
