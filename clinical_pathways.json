@@ -46,10 +46,10 @@
       "totalObservations": 1245,
       "observationsIncludedCount": 130,
       "observationsExcludedCount": 1115,
-      "totalUniquePatients": 234,
+      "totalUniquePatients": 239,
       "uniqueIncludedCount": 17,
-      "uniqueExcludedCount": 217,
-      "uniqueCoveragePct": 7.3,
+      "uniqueExcludedCount": 222,
+      "uniqueCoveragePct": 7.1,
       "perCpSummary": {
         "CP-MAMMAE-001": {
           "templateId": "CP-MAMMAE-001",
@@ -66,7 +66,7 @@
           "kodeIcd10": "E11.22",
           "uniqueCount": 14,
           "pctOfIncluded": 82.4,
-          "pctOfTotal": 6.0,
+          "pctOfTotal": 5.9,
           "patients": [
             {
               "mrNo": "0030****",
@@ -400,7 +400,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 137,
+          "count": 140,
           "patients": [
             {
               "mrNo": "0026****",
@@ -509,8 +509,7 @@
                 "2026-11-30",
                 "2026-12-01",
                 "2026-12-02",
-                "2026-12-03",
-                "2026-12-04"
+                "2026-12-03"
               ],
               "diagnosis": "Oedema Anasarka HT | obs dyspnea susp edema pulmo AKI dd CKD hipoalbumin"
             },
@@ -1829,8 +1828,7 @@
                 "2026-11-30",
                 "2026-12-01",
                 "2026-12-02",
-                "2026-12-03",
-                "2026-12-04"
+                "2026-12-03"
               ],
               "diagnosis": "Curiga Pneumonia dd/ Edema Pulmo HHD Hipokalemia ( K 2.94 ) | Hipokalemia Multiple Cholelithiasis CAP CKD"
             },
@@ -2019,10 +2017,9 @@
                 "2026-11-30",
                 "2026-12-01",
                 "2026-12-02",
-                "2026-12-03",
-                "2026-12-04"
+                "2026-12-03"
               ],
-              "diagnosis": "Dengue fever | Dengue fever CRS"
+              "diagnosis": "Dengue fever"
             },
             {
               "mrNo": "0012****",
@@ -2101,8 +2098,7 @@
               "datesSeen": [
                 "2026-12-01",
                 "2026-12-02",
-                "2026-12-03",
-                "2026-12-04"
+                "2026-12-03"
               ],
               "diagnosis": "Kolelitiasis | multiple cholelithiasis dgn cholesistitis | Multiple Cholelithiasis"
             },
@@ -2205,6 +2201,33 @@
               "diagnosis": "herpes zosterfasialis"
             },
             {
+              "mrNo": "0001****",
+              "name": "Ny. L*** H***",
+              "bed": "4.1",
+              "datesSeen": [
+                "2026-12-04"
+              ],
+              "diagnosis": "GEA tanpa dehidrasi Abdominal pain PLANNING"
+            },
+            {
+              "mrNo": "0024****",
+              "name": "Ny. R*** A*** S*** 0***",
+              "bed": "4.4",
+              "datesSeen": [
+                "2026-12-04"
+              ],
+              "diagnosis": "Vomitus Gravida uk 10 minggu Hipokalemia berulang"
+            },
+            {
+              "mrNo": "0030****",
+              "name": "Nn. G*** J***",
+              "bed": "6.1",
+              "datesSeen": [
+                "2026-12-04"
+              ],
+              "diagnosis": "DF"
+            },
+            {
               "mrNo": "0030****",
               "name": "Ny. F***",
               "bed": "6.4",
@@ -2220,7 +2243,7 @@
           "category": "CKD_NON_DM",
           "label": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "color": "#ef4444",
-          "count": 59,
+          "count": 61,
           "patients": [
             {
               "mrNo": "0030****",
@@ -2888,8 +2911,7 @@
                 "2026-11-30",
                 "2026-12-01",
                 "2026-12-02",
-                "2026-12-03",
-                "2026-12-04"
+                "2026-12-03"
               ],
               "diagnosis": "anemia ec? AKI dd CKD HT hiperglikemia"
             },
@@ -2981,9 +3003,27 @@
                 "2026-12-04"
               ],
               "diagnosis": "CKD On HD Selasa/ Jumat"
+            },
+            {
+              "mrNo": "0030****",
+              "name": "Tn. I***",
+              "bed": "7.2",
+              "datesSeen": [
+                "2026-12-04"
+              ],
+              "diagnosis": "Sistitis BPH AKI dd CKD"
+            },
+            {
+              "mrNo": "0030****",
+              "name": "Ny. D*** Y***",
+              "bed": "8.4",
+              "datesSeen": [
+                "2026-12-04"
+              ],
+              "diagnosis": "CKD st5"
             }
           ],
-          "pct": 27.2
+          "pct": 27.5
         },
         "STROKE_SEQUELE_LAMA": {
           "category": "STROKE_SEQUELE_LAMA",
@@ -3267,7 +3307,7 @@
               "diagnosis": "Susp Sepsis Febris Ulkus decubitus Stroke sequale DM tipe II HT Hipokalemia | ISK Ulkus dekubitus Stroke sequale DM tipe II HT Hipokalemia"
             }
           ],
-          "pct": 9.2
+          "pct": 9.0
         }
       },
       "dailyBreakdown": [
@@ -3928,10 +3968,9 @@
             "2026-11-30",
             "2026-12-01",
             "2026-12-02",
-            "2026-12-03",
-            "2026-12-04"
+            "2026-12-03"
           ],
-          "daysInWard": 18,
+          "daysInWard": 17,
           "diagnoses": [
             "Oedema Anasarka HT",
             "obs dyspnea susp edema pulmo AKI dd CKD hipoalbumin"
@@ -3940,7 +3979,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 9,
+          "losLatest": 8,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Oedema Anasarka HT | obs dyspnea susp edema pulmo AKI dd CKD hipoalbumin",
@@ -9251,10 +9290,9 @@
             "2026-11-30",
             "2026-12-01",
             "2026-12-02",
-            "2026-12-03",
-            "2026-12-04"
+            "2026-12-03"
           ],
-          "daysInWard": 8,
+          "daysInWard": 7,
           "diagnoses": [
             "Curiga Pneumonia dd/ Edema Pulmo HHD Hipokalemia ( K 2.94 )",
             "Hipokalemia Multiple Cholelithiasis CAP CKD"
@@ -9263,7 +9301,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 10,
+          "losLatest": 9,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Curiga Pneumonia dd/ Edema Pulmo HHD Hipokalemia ( K 2.94 ) | Hipokalemia Multiple Cholelithiasis CAP CKD",
@@ -9573,10 +9611,9 @@
             "2026-11-30",
             "2026-12-01",
             "2026-12-02",
-            "2026-12-03",
-            "2026-12-04"
+            "2026-12-03"
           ],
-          "daysInWard": 8,
+          "daysInWard": 7,
           "diagnoses": [
             "anemia ec? AKI dd CKD HT hiperglikemia"
           ],
@@ -9584,7 +9621,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "anemia ec? AKI dd CKD HT hiperglikemia",
@@ -10007,22 +10044,20 @@
             "2026-11-30",
             "2026-12-01",
             "2026-12-02",
-            "2026-12-03",
-            "2026-12-04"
+            "2026-12-03"
           ],
-          "daysInWard": 5,
+          "daysInWard": 4,
           "diagnoses": [
-            "Dengue fever",
-            "Dengue fever CRS"
+            "Dengue fever"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
-          "diagnosisSpreadsheet": "Dengue fever | Dengue fever CRS",
+          "diagnosisSpreadsheet": "Dengue fever",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -10302,10 +10337,9 @@
           "datesSeen": [
             "2026-12-01",
             "2026-12-02",
-            "2026-12-03",
-            "2026-12-04"
+            "2026-12-03"
           ],
-          "daysInWard": 4,
+          "daysInWard": 3,
           "diagnoses": [
             "Kolelitiasis",
             "multiple cholelithiasis dgn cholesistitis",
@@ -10315,7 +10349,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Kolelitiasis | multiple cholelithiasis dgn cholesistitis | Multiple Cholelithiasis",
@@ -10738,6 +10772,84 @@
           "exclusionCategoryColor": "#ef4444"
         },
         {
+          "key": "00018342",
+          "mrNo": "-",
+          "name": "Ny. L*** H***",
+          "bedLatest": "4.1",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "GEA tanpa dehidrasi Abdominal pain PLANNING"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "GEA tanpa dehidrasi Abdominal pain PLANNING",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00248221",
+          "mrNo": "-",
+          "name": "Ny. R*** A*** S*** 0***",
+          "bedLatest": "4.4",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Vomitus Gravida uk 10 minggu Hipokalemia berulang"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "Vomitus Gravida uk 10 minggu Hipokalemia berulang",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00309788",
+          "mrNo": "-",
+          "name": "Nn. G*** J***",
+          "bedLatest": "6.1",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "DF"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "DF",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "00301433",
           "mrNo": "-",
           "name": "Ny. F***",
@@ -10762,6 +10874,58 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00309493",
+          "mrNo": "-",
+          "name": "Tn. I***",
+          "bedLatest": "7.2",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Sistitis BPH AKI dd CKD"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "diagnosisSpreadsheet": "Sistitis BPH AKI dd CKD",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "00305192",
+          "mrNo": "-",
+          "name": "Ny. D*** Y***",
+          "bedLatest": "8.4",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CKD st5"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "CKD st5",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
         }
       ],
       "includedPatients": [
@@ -11667,10 +11831,9 @@
             "2026-11-30",
             "2026-12-01",
             "2026-12-02",
-            "2026-12-03",
-            "2026-12-04"
+            "2026-12-03"
           ],
-          "daysInWard": 18,
+          "daysInWard": 17,
           "diagnoses": [
             "Oedema Anasarka HT",
             "obs dyspnea susp edema pulmo AKI dd CKD hipoalbumin"
@@ -11679,7 +11842,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 9,
+          "losLatest": 8,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Oedema Anasarka HT | obs dyspnea susp edema pulmo AKI dd CKD hipoalbumin",
@@ -16602,10 +16765,9 @@
             "2026-11-30",
             "2026-12-01",
             "2026-12-02",
-            "2026-12-03",
-            "2026-12-04"
+            "2026-12-03"
           ],
-          "daysInWard": 8,
+          "daysInWard": 7,
           "diagnoses": [
             "Curiga Pneumonia dd/ Edema Pulmo HHD Hipokalemia ( K 2.94 )",
             "Hipokalemia Multiple Cholelithiasis CAP CKD"
@@ -16614,7 +16776,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 10,
+          "losLatest": 9,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Curiga Pneumonia dd/ Edema Pulmo HHD Hipokalemia ( K 2.94 ) | Hipokalemia Multiple Cholelithiasis CAP CKD",
@@ -16924,10 +17086,9 @@
             "2026-11-30",
             "2026-12-01",
             "2026-12-02",
-            "2026-12-03",
-            "2026-12-04"
+            "2026-12-03"
           ],
-          "daysInWard": 8,
+          "daysInWard": 7,
           "diagnoses": [
             "anemia ec? AKI dd CKD HT hiperglikemia"
           ],
@@ -16935,7 +17096,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "anemia ec? AKI dd CKD HT hiperglikemia",
@@ -17329,22 +17490,20 @@
             "2026-11-30",
             "2026-12-01",
             "2026-12-02",
-            "2026-12-03",
-            "2026-12-04"
+            "2026-12-03"
           ],
-          "daysInWard": 5,
+          "daysInWard": 4,
           "diagnoses": [
-            "Dengue fever",
-            "Dengue fever CRS"
+            "Dengue fever"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
-          "diagnosisSpreadsheet": "Dengue fever | Dengue fever CRS",
+          "diagnosisSpreadsheet": "Dengue fever",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -17597,10 +17756,9 @@
           "datesSeen": [
             "2026-12-01",
             "2026-12-02",
-            "2026-12-03",
-            "2026-12-04"
+            "2026-12-03"
           ],
-          "daysInWard": 4,
+          "daysInWard": 3,
           "diagnoses": [
             "Kolelitiasis",
             "multiple cholelithiasis dgn cholesistitis",
@@ -17610,7 +17768,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Kolelitiasis | multiple cholelithiasis dgn cholesistitis | Multiple Cholelithiasis",
@@ -18008,6 +18166,84 @@
           "exclusionCategoryColor": "#ef4444"
         },
         {
+          "key": "00018342",
+          "mrNo": "-",
+          "name": "Ny. L*** H***",
+          "bedLatest": "4.1",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "GEA tanpa dehidrasi Abdominal pain PLANNING"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "GEA tanpa dehidrasi Abdominal pain PLANNING",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00248221",
+          "mrNo": "-",
+          "name": "Ny. R*** A*** S*** 0***",
+          "bedLatest": "4.4",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Vomitus Gravida uk 10 minggu Hipokalemia berulang"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "Vomitus Gravida uk 10 minggu Hipokalemia berulang",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00309788",
+          "mrNo": "-",
+          "name": "Nn. G*** J***",
+          "bedLatest": "6.1",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "DF"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "DF",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "00301433",
           "mrNo": "-",
           "name": "Ny. F***",
@@ -18032,6 +18268,58 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00309493",
+          "mrNo": "-",
+          "name": "Tn. I***",
+          "bedLatest": "7.2",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Sistitis BPH AKI dd CKD"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "diagnosisSpreadsheet": "Sistitis BPH AKI dd CKD",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "00305192",
+          "mrNo": "-",
+          "name": "Ny. D*** Y***",
+          "bedLatest": "8.4",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CKD st5"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "CKD st5",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
         }
       ]
     },
@@ -18300,17 +18588,17 @@
         },
         {
           "bed": "4.1",
-          "name": "Ny. A***",
-          "mrNo": "0027****",
-          "diagnosis": "obs dyspnea susp edema pulmo AKI dd CKD hipoalbumin",
-          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "los": 9,
+          "name": "Ny. L*** H***",
+          "mrNo": "0001****",
+          "diagnosis": "GEA tanpa dehidrasi Abdominal pain PLANNING",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "los": 1,
           "gender": "P",
           "age": "",
-          "admissionDate": "26/11/2026",
+          "admissionDate": "04/12/2026",
           "date": "2026-12-04",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "4.2",
@@ -18342,17 +18630,17 @@
         },
         {
           "bed": "4.4",
-          "name": "Ny. N***",
-          "mrNo": "0030****",
-          "diagnosis": "anemia ec? AKI dd CKD HT hiperglikemia",
-          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "los": 7,
+          "name": "Ny. R*** A*** S*** 0***",
+          "mrNo": "0024****",
+          "diagnosis": "Vomitus Gravida uk 10 minggu Hipokalemia berulang",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "los": 1,
           "gender": "P",
           "age": "",
-          "admissionDate": "28/11/2026",
+          "admissionDate": "04/12/2026",
           "date": "2026-12-04",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "5.1",
@@ -18412,17 +18700,17 @@
         },
         {
           "bed": "6.1",
-          "name": "Ny. H***",
-          "mrNo": "0011****",
-          "diagnosis": "Hipokalemia Multiple Cholelithiasis CAP CKD",
-          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "los": 10,
+          "name": "Nn. G*** J***",
+          "mrNo": "0030****",
+          "diagnosis": "DF",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "los": 1,
           "gender": "P",
           "age": "",
-          "admissionDate": "25/11/2026",
+          "admissionDate": "04/12/2026",
           "date": "2026-12-04",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "6.2",
@@ -18468,17 +18756,17 @@
         },
         {
           "bed": "7.2",
-          "name": "Sdr. A*** F*** M***",
-          "mrNo": "0022****",
-          "diagnosis": "Dengue fever CRS",
-          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "los": 4,
+          "name": "Tn. I***",
+          "mrNo": "0030****",
+          "diagnosis": "Sistitis BPH AKI dd CKD",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "los": 1,
           "gender": "L",
           "age": "",
-          "admissionDate": "01/12/2026",
+          "admissionDate": "04/12/2026",
           "date": "2026-12-04",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
         {
           "bed": "7.3",
@@ -18524,17 +18812,17 @@
         },
         {
           "bed": "8.4",
-          "name": "Ny. H*** P*** A*** D*** D*** N*** 0*** A*** J*** A*** G*** F*** N*** 3***",
-          "mrNo": "0025****",
-          "diagnosis": "Multiple Cholelithiasis",
-          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "los": 4,
+          "name": "Ny. D*** Y***",
+          "mrNo": "0030****",
+          "diagnosis": "CKD st5",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "los": 1,
           "gender": "P",
           "age": "",
-          "admissionDate": "01/12/2026",
+          "admissionDate": "04/12/2026",
           "date": "2026-12-04",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
         {
           "bed": "9.1",
@@ -19550,10 +19838,9 @@
             "2026-11-30",
             "2026-12-01",
             "2026-12-02",
-            "2026-12-03",
-            "2026-12-04"
+            "2026-12-03"
           ],
-          "daysInWard": 18,
+          "daysInWard": 17,
           "diagnoses": [
             "Oedema Anasarka HT",
             "obs dyspnea susp edema pulmo AKI dd CKD hipoalbumin"
@@ -19562,7 +19849,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 9,
+          "losLatest": 8,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Oedema Anasarka HT | obs dyspnea susp edema pulmo AKI dd CKD hipoalbumin",
@@ -24485,10 +24772,9 @@
             "2026-11-30",
             "2026-12-01",
             "2026-12-02",
-            "2026-12-03",
-            "2026-12-04"
+            "2026-12-03"
           ],
-          "daysInWard": 8,
+          "daysInWard": 7,
           "diagnoses": [
             "Curiga Pneumonia dd/ Edema Pulmo HHD Hipokalemia ( K 2.94 )",
             "Hipokalemia Multiple Cholelithiasis CAP CKD"
@@ -24497,7 +24783,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 10,
+          "losLatest": 9,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Curiga Pneumonia dd/ Edema Pulmo HHD Hipokalemia ( K 2.94 ) | Hipokalemia Multiple Cholelithiasis CAP CKD",
@@ -24807,10 +25093,9 @@
             "2026-11-30",
             "2026-12-01",
             "2026-12-02",
-            "2026-12-03",
-            "2026-12-04"
+            "2026-12-03"
           ],
-          "daysInWard": 8,
+          "daysInWard": 7,
           "diagnoses": [
             "anemia ec? AKI dd CKD HT hiperglikemia"
           ],
@@ -24818,7 +25103,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "anemia ec? AKI dd CKD HT hiperglikemia",
@@ -25212,22 +25497,20 @@
             "2026-11-30",
             "2026-12-01",
             "2026-12-02",
-            "2026-12-03",
-            "2026-12-04"
+            "2026-12-03"
           ],
-          "daysInWard": 5,
+          "daysInWard": 4,
           "diagnoses": [
-            "Dengue fever",
-            "Dengue fever CRS"
+            "Dengue fever"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
-          "diagnosisSpreadsheet": "Dengue fever | Dengue fever CRS",
+          "diagnosisSpreadsheet": "Dengue fever",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -25480,10 +25763,9 @@
           "datesSeen": [
             "2026-12-01",
             "2026-12-02",
-            "2026-12-03",
-            "2026-12-04"
+            "2026-12-03"
           ],
-          "daysInWard": 4,
+          "daysInWard": 3,
           "diagnoses": [
             "Kolelitiasis",
             "multiple cholelithiasis dgn cholesistitis",
@@ -25493,7 +25775,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "P",
           "age": "",
           "diagnosisSpreadsheet": "Kolelitiasis | multiple cholelithiasis dgn cholesistitis | Multiple Cholelithiasis",
@@ -25891,6 +26173,84 @@
           "exclusionCategoryColor": "#ef4444"
         },
         {
+          "key": "00018342",
+          "mrNo": "-",
+          "name": "Ny. L*** H***",
+          "bedLatest": "4.1",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "GEA tanpa dehidrasi Abdominal pain PLANNING"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "GEA tanpa dehidrasi Abdominal pain PLANNING",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00248221",
+          "mrNo": "-",
+          "name": "Ny. R*** A*** S*** 0***",
+          "bedLatest": "4.4",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Vomitus Gravida uk 10 minggu Hipokalemia berulang"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "Vomitus Gravida uk 10 minggu Hipokalemia berulang",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00309788",
+          "mrNo": "-",
+          "name": "Nn. G*** J***",
+          "bedLatest": "6.1",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "DF"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "DF",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "00301433",
           "mrNo": "-",
           "name": "Ny. F***",
@@ -25915,6 +26275,58 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00309493",
+          "mrNo": "-",
+          "name": "Tn. I***",
+          "bedLatest": "7.2",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Sistitis BPH AKI dd CKD"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "diagnosisSpreadsheet": "Sistitis BPH AKI dd CKD",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "00305192",
+          "mrNo": "-",
+          "name": "Ny. D*** Y***",
+          "bedLatest": "8.4",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "04/12/2026",
+          "datesSeen": [
+            "2026-12-04"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CKD st5"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "diagnosisSpreadsheet": "CKD st5",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
         }
       ]
     }
@@ -31526,7 +31938,7 @@
         "Sheet 2026-12-03",
         "Sheet 2026-12-04"
       ],
-      "totalUniqueInpatients": 234,
+      "totalUniqueInpatients": 239,
       "totalObservations": 1245
     },
     "realSummary": {
@@ -34022,7 +34434,7 @@
         "date": "2026-12-04",
         "sheetTab": "Tab 2026-12-04",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 237,
+        "totalInpatients": 242,
         "denominator": 17,
         "nominator": 0,
         "complianceRatePct": null,
