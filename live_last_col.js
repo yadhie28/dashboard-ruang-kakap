@@ -625,7 +625,7 @@
       } catch (uiErr) {}
       try {
         if (window.KakapRelasional && typeof window.KakapRelasional.syncLiveSheetPatients === 'function') {
-          window.KakapRelasional.syncLiveSheetPatients(liveState.byBed, liveState.dominantColName, liveState.bookingByBed, liveState.tabDateIso);
+          window.KakapRelasional.syncLiveSheetPatients(liveState.byBed, liveState.dominantColName, liveState.bookingByBed, liveState.tabDateIso, liveState.dischargedByBed);
         }
         if (window.KakapRelasional && typeof window.KakapRelasional.renderMainTab === 'function') {
           window.KakapRelasional.renderMainTab();

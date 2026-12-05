@@ -7995,3 +7995,9 @@ i.rel-bu-bed--empty { border-width: 1.5px; }
 .rel-bu-delta--down { background: var(--pill-amber-bg);   color: var(--pill-amber-ink);   border-color: var(--pill-amber-border); }
 .rel-bu-delta--flat { background: var(--bg-card);         color: var(--text-secondary);   border-color: var(--border-subtle); }
 .rel-bu-ev--empty-diff { background: var(--bg-card); border-style: dashed; border-color: var(--border-medium); color: var(--text-secondary); }
+
+/* Sinkronisasi kondisi bed & pasien di bawah mengikuti Update Bed Terakhir */
+.rel-bed-card--live-new   { border-color: var(--pill-emerald-border); box-shadow: 0 0 0 1px var(--pill-emerald-border); }
+.rel-bed-card--live-moved { border-color: var(--pill-purple-border);  box-shadow: 0 0 0 1px var(--pill-purple-border); }
+.rel-tag--moved { background: var(--pill-purple-bg); color: var(--pill-purple-ink); border: 1px solid var(--pill-purple-border); }
+.rel-tag--out   { background: var(--pill-amber-bg);  color: var(--pill-amber-ink);  border: 1px solid var(--pill-amber-border); }

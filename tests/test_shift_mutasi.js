@@ -468,5 +468,85 @@ test('11. unlockLastShift menghapus kunci DB agar Ringkasan Mutasi Shift Terakhi
   assert.ok(updatedPagi && updatedPagi.Baru_Count === 1, 'Setelah Hitung ulang, Shift Pagi harus menyimpan Baru_Count=1 ke DB');
 });
 
-console.log(`\nTotal passed: ${passed}/11`);
+test('12. Data kondisi pasien di bawah (Peta Bed, episode, SBAR, tugas pending, KPI) selalu mengikuti Update Bed Terakhir dari spreadsheet', () => {
+  const noop = () => {};
+  const subEl = { innerHTML: '' };
+  const rootEl = { innerHTML: '' };
+  const fakeEl = () => ({
+    innerHTML: '', textContent: '', style: {},
+    classList: { add: noop, remove: noop, toggle: noop, contains: () => false },
+    addEventListener: noop, querySelector: () => null, querySelectorAll: () => [],
+    setAttribute: noop, disabled: false,
+  });
+  const storage = new Map();
+  let nowMs = Date.parse('2026-12-05T16:30:00+07:00');
+  const RealDate = Date;
+  class FakeDate extends RealDate {
+    constructor(...args) { super(...(args.length ? args : [nowMs])); }
+    static now() { return nowMs; }
+  }
+  const sb = {
+    console, Date: FakeDate, Math, JSON, RegExp, Array, Object, String, Number, Boolean, Set, Map, Promise,
+    setTimeout, clearTimeout, setInterval: () => 0, clearInterval: noop, encodeURIComponent, decodeURIComponent,
+    localStorage: {
+      getItem: (k) => (storage.has(k) ? storage.get(k) : null),
+      setItem: (k, v) => storage.set(k, String(v)),
+      removeItem: (k) => storage.delete(k),
+    },
+    document: {
+      readyState: 'complete', visibilityState: 'visible',
+      getElementById: (id) => (id === 'relasionalTabRoot' ? rootEl : (id === 'relasionalSubContent' ? subEl : null)),
+      querySelector: () => null, querySelectorAll: () => [],
+      createElement: fakeEl, addEventListener: noop, head: { appendChild: noop }, body: { appendChild: noop },
+    },
+    navigator: { clipboard: { writeText: () => Promise.resolve() } },
+    window: null,
+  };
+  sb.window = sb;
+  vm.createContext(sb);
+  const rootDir = path.resolve(__dirname, '..');
+  vm.runInContext(fs.readFileSync(path.join(rootDir, 'live_last_col.js'), 'utf8'), sb, { filename: 'live_last_col.js' });
+  vm.runInContext(fs.readFileSync(path.join(rootDir, 'relasional_kakap.js'), 'utf8'), sb, { filename: 'relasional_kakap.js' });
+
+  // Shift Pagi awal: Bed 4.4 berisi Ny. Riska, Bed 2.2 berisi Ny. Bariyanti
+  nowMs = Date.parse('2026-12-05T10:00:00+07:00');
+  let curLive = {
+    status: 'ready', tabDateIso: '2026-12-05', dominantColName: 'PAGI',
+    byBed: {
+      '2.2': { bedId: '2.2', name: 'Ny. Bariyanti', mrNo: '222001', jaminan: 'BPJS 3', dpjp: 'dr. A', diagnosa: 'Anemia', colName: 'PAGI', text: 'Keluhan pucat', notes: { pagi: 'Keluhan pucat', sore: '', malam: '' } },
+      '4.4': { bedId: '4.4', name: 'Ny. Riska Sari', mrNo: '444001', jaminan: 'BPJS 3', dpjp: 'dr. B', diagnosa: 'Vomitus', colName: 'PAGI', text: 'Infus RL terpasang', notes: { pagi: 'Infus RL terpasang', sore: '', malam: '' } },
+    },
+    bookingByBed: {}, dischargedByBed: {}, prevDay: null
+  };
+  sb.KakapLiveLastCol.getState = () => curLive;
+  sb.KakapLiveLastCol.getForBed = (id) => curLive.byBed[id] || null;
+  sb.KakapRelasional.renderMainTab();
+
+  // Update spreadsheet di Shift Sore:
+  // - Ny. Riska pindah dari Bed 4.4 -> Bed 4.1 dengan kondisi baru (R/ Lab Hb)
+  // - Bed 2.2 pasien pulang BLPL (dikeluarkan dari byBed -> masuk dischargedByBed)
+  // - Bed 6.1 kedatangan pasien baru Tn. Ahmad (ganti/isi baru)
+  nowMs = Date.parse('2026-12-05T16:40:00+07:00');
+  curLive = {
+    status: 'ready', tabDateIso: '2026-12-05', dominantColName: 'SORE',
+    byBed: {
+      '4.1': { bedId: '4.1', name: 'Ny. Riska Sari', mrNo: '444001', jaminan: 'BPJS 3', dpjp: 'dr. B', diagnosa: 'Vomitus membaik', colName: 'SORE', text: 'R/ Lab cek Hb ulang', notes: { pagi: '', sore: 'R/ Lab cek Hb ulang', malam: '' } },
+      '6.1': { bedId: '6.1', name: 'Tn. Ahmad', mrNo: '610001', tglMasuk: '05/12/2026', tglMasukIso: '2026-12-05', jaminan: 'BPJS 1', dpjp: 'dr. C', diagnosa: 'Obs Febris', colName: 'SORE', text: 'PB IGD demam H-3', notes: { pagi: '', sore: 'PB IGD demam H-3', malam: '' } },
+    },
+    bookingByBed: {},
+    dischargedByBed: {
+      '2.2': { bedId: '2.2', type: 'blpl', name: 'Ny. Bariyanti', colName: 'SORE', notes: { pagi: '', sore: 'BLPL jam 16.00', malam: '' } }
+    },
+    prevDay: null
+  };
+  sb.KakapRelasional.renderMainTab();
+
+  assert.ok(rootEl.innerHTML.includes('sinkron dgn Peta Bed'), 'Update Bed Terakhir & Peta Bed di bawah harus 100% sinkron');
+  assert.ok(subEl.innerHTML.includes('Ny. Riska Sari') && subEl.innerHTML.includes('R/ Lab cek Hb ulang'), 'Kondisi & SBAR terbaru Ny. Riska harus tampil di Peta Bed bawah');
+  assert.ok(subEl.innerHTML.includes('Pindah dari Bed 4.4'), 'Kartu Bed 4.1 di bawah harus menampilkan badge Pindah dari Bed 4.4');
+  assert.ok(subEl.innerHTML.includes('Tn. Ahmad') && subEl.innerHTML.includes('Pasien Baru'), 'Pasien baru Bed 6.1 harus tampil di Peta Bed bawah');
+  assert.ok(subEl.innerHTML.includes('Baru Keluar (Pulang BLPL)'), 'Bed 2.2 di bawah harus berstatus Baru Keluar (Pulang BLPL) dan tidak lagi terisi Ny. Bariyanti');
+});
+
+console.log(`\nTotal passed: ${passed}/12`);
 process.exit(process.exitCode || 0);

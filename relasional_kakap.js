@@ -789,9 +789,33 @@
         }
       }
     } catch (recErr) {}
+    // Sinkronkan kondisi pasien di database lokal terhadap 'Update Bed Terakhir' (spreadsheet live)
+    // sebelum menghitung KPI, Peta Bed, Timbang Terima, dan Analitik Mutu di bawahnya.
+    try {
+      const liveModPre = window.KakapLiveLastCol;
+      const liveStPre = (liveModPre && typeof liveModPre.getState === 'function') ? liveModPre.getState() : null;
+      if (liveStPre && liveStPre.status === 'ready' && liveStPre.byBed && Object.keys(liveStPre.byBed).length > 0) {
+        syncLiveSheetPatients(
+          liveStPre.byBed,
+          liveStPre.dominantColName,
+          liveStPre.bookingByBed,
+          liveStPre.tabDateIso,
+          liveStPre.dischargedByBed
+        );
+      }
+    } catch (syncErr) {}
     const st = getEnrichedState();
     const a = st.analytics;
     const totalPending = st.activeEpisodes.reduce((s, e) => s + e.pendingCount, 0);
+    let liveBedCtx = {
+      curSh: currentShiftWib(),
+      activeTabIso: todayWibStr(),
+      lastShift: '',
+      movesByTo: {},
+      curNewSet: new Set(),
+      newlyOccupiedSet: new Set(),
+      outByBed: {}
+    };
 
     const subBtns = [
       { id: 'bedmap', label: '🛏️ Peta Bed (41)' },
@@ -1187,6 +1211,20 @@
             newlyEmptied.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
           }
 
+          const movesByTo = {};
+          moves.forEach(m => { movesByTo[m.to] = m; });
+          const outByBed = {};
+          outList.forEach(x => { outByBed[String(x.bedId)] = x; });
+          liveBedCtx = {
+            curSh,
+            activeTabIso: activeTabIso || todayStr,
+            lastShift,
+            movesByTo,
+            curNewSet: newSet,
+            newlyOccupiedSet: new Set(newlyOccupied),
+            outByBed
+          };
+
           // Pembanding dengan data di bawahnya (Peta Bed / Episode Aktif)
           const belowOccupiedSet = new Set(st.activeEpisodes.map(e => String(e.Bed_Saat_Ini || '')).filter(Boolean));
           const belowDiffCount = liveReadyMut
@@ -1331,7 +1369,7 @@
     `;
 
     const sub = document.getElementById('relasionalSubContent');
-    if (subTab === 'bedmap') renderBedMapView(sub, st);
+    if (subTab === 'bedmap') renderBedMapView(sub, st, liveBedCtx);
     else if (subTab === 'handover') renderHandoverView(sub, st);
     else if (subTab === 'analytics') renderAnalyticsView(sub, st);
     else renderTablesView(sub, st);
@@ -1354,7 +1392,16 @@
     return `<div class="rel-kpi-card"><div class="rel-kpi-title">${title}</div><div class="rel-kpi-val ${cls}">${val}</div><div class="rel-kpi-sub">${sub}</div></div>`;
   }
 
-  function renderBedMapView(el, st) {
+  function renderBedMapView(el, st, liveBedCtx) {
+    const ctx = liveBedCtx || {
+      curSh: currentShiftWib(),
+      activeTabIso: todayWibStr(),
+      lastShift: '',
+      movesByTo: {},
+      curNewSet: new Set(),
+      newlyOccupiedSet: new Set(),
+      outByBed: {}
+    };
     const a = st.analytics;
     const liveMod = window.KakapLiveLastCol;
     const liveState = (liveMod && typeof liveMod.getState === 'function') ? liveMod.getState() : null;
@@ -1418,10 +1465,23 @@
           const livePt = (!isBroken && liveMod && typeof liveMod.getForBed === 'function')
             ? liveMod.getForBed(b.Bed_ID)
             : null;
+          const moveInfo = ctx.movesByTo ? ctx.movesByTo[b.Bed_ID] : null;
+          const isLiveNewShift = Boolean(ctx.curNewSet && ctx.curNewSet.has(b.Bed_ID));
+          const isLiveNewlyOcc = Boolean(ctx.newlyOccupiedSet && ctx.newlyOccupiedSet.has(b.Bed_ID));
+          const outInfo = ctx.outByBed ? ctx.outByBed[b.Bed_ID] : null;
           let gKey = 'male';
           if (b.Kategori_Gender === 'Perempuan') gKey = 'female';
           else if (b.Kategori_Gender === 'Isolasi') gKey = 'iso';
-          const cardMod = isBroken ? 'rel-bed-card--broken' : `rel-bed-card--${gKey}`;
+          const liveStateMod = moveInfo
+            ? ' rel-bed-card--live-moved'
+            : ((isLiveNewShift || isLiveNewlyOcc) ? ' rel-bed-card--live-new' : '');
+          const cardMod = (isBroken ? 'rel-bed-card--broken' : `rel-bed-card--${gKey}`) + liveStateMod;
+          const dispName = (livePt && livePt.name) ? livePt.name : (pt ? pt.Nama_Pasien : '');
+          const dispMr = (livePt && livePt.mrNo && livePt.mrNo !== '-') ? livePt.mrNo : (pt ? pt.No_RM : '-');
+          const dispPayer = (livePt && livePt.jaminan && livePt.jaminan !== '-') ? normalizePayer(livePt.jaminan) : (pt ? pt.Penjamin : '-');
+          const dispDpjp = (livePt && livePt.dpjp && livePt.dpjp !== '-') ? livePt.dpjp : (pt ? pt.DPJP_Utama : '-');
+          const dispDx = (livePt && livePt.diagnosa && livePt.diagnosa !== '-') ? livePt.diagnosa : (pt ? pt.Diagnosa_Medis : '-');
+          const outTypeLabel = { blpl: 'Pulang BLPL', aps: 'Pulang APS', pindah: 'Pindah Ruangan', meninggal: 'Meninggal' };
 
           const liveLastColBox = (livePt && livePt.text) ? `
             <div class="bed-last-col-box" style="cursor:pointer;" onclick="event.stopPropagation(); window.KakapLiveLastCol.openDetailModal('${esc(b.Bed_ID)}')" title="Klik untuk membaca lengkap isi kolom ${esc(livePt.colName)}">
@@ -1445,19 +1505,20 @@
                 ` : pt ? `
                   <div class="rel-bed-body" style="margin-top:8px;">
                     <div class="rel-pt-row">
-                      <strong class="rel-pt-name" title="${esc(pt.Nama_Pasien)}">${esc(pt.Nama_Pasien)}</strong>
+                      <strong class="rel-pt-name" title="${esc(dispName)}">${esc(dispName)}</strong>
                       <span class="rel-los-badge${pt.isProlongedLos ? ' rel-los-badge--prolonged' : ''}">LOS ${pt.los}h</span>
                     </div>
-                    <div class="rel-pt-meta">RM: ${esc(pt.No_RM)} &bull; <strong>${esc(pt.Penjamin)}</strong></div>
-                    <div class="rel-pt-dpjp" title="${esc(pt.DPJP_Utama)}">DPJP: ${esc(pt.DPJP_Utama)}</div>
-                    <div class="rel-pt-dx" title="${esc(pt.Diagnosa_Medis)}">Dx: ${esc(pt.Diagnosa_Medis)}</div>
+                    <div class="rel-pt-meta">RM: ${esc(dispMr)} &bull; <strong>${esc(dispPayer)}</strong></div>
+                    <div class="rel-pt-dpjp" title="${esc(dispDpjp)}">DPJP: ${esc(dispDpjp)}</div>
+                    <div class="rel-pt-dx" title="${esc(dispDx)}">Dx: ${esc(dispDx)}</div>
                     ${liveLastColBox}
                     <div class="rel-pt-tags">
-                      ${(pt.Is_Pasien_Baru_Hari_Ini || isSameDateStr(pt.Tgl_Jam_Masuk, todayWibStr())) ? (() => {
-                        const sh = pt.Shift_Masuk || '';
+                      ${moveInfo ? `<span class="rel-tag rel-tag--moved" title="Mengikuti Update Bed Terakhir">🔀 Pindah dari Bed ${esc(moveInfo.from)}</span>` : ''}
+                      ${(pt.Is_Pasien_Baru_Hari_Ini || isSameDateStr(pt.Tgl_Jam_Masuk, ctx.activeTabIso || todayWibStr()) || isLiveNewShift) ? (() => {
+                        const sh = pt.Shift_Masuk || (isLiveNewShift ? ctx.curSh : '');
                         const tagMod = sh === 'Malam' ? 'rel-tag--new-malam' : (sh === 'Sore' ? 'rel-tag--new-sore' : 'rel-tag--new-pagi');
                         return `<button type="button" class="rel-tag ${tagMod}" onclick="window.KakapRelasional.cycleNewPatientShift('${esc(pt.ID_Episode)}')" title="Klik untuk ubah shift masuk (Pagi / Sore / Malam)">Pasien Baru${sh ? ' • Shift ' + esc(sh) : ' Hari Ini'}</button>`;
-                      })() : ''}
+                      })() : (isLiveNewlyOcc ? `<span class="rel-tag rel-tag--new-sore">➕ Baru terisi${ctx.lastShift ? ' vs Shift ' + esc(ctx.lastShift) : ''}</span>` : '')}
                       ${pt.Sheet_Status_Tag ? `<span class="rel-tag rel-tag--sheet">${esc(pt.Sheet_Status_Tag)}</span>` : ''}
                       ${bookingMap[b.Bed_ID] ? `<span class="rel-tag" style="background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;" title="${(window.state && window.state.clinicalUnlocked) ? esc(bookingMap[b.Bed_ID].text || bookingMap[b.Bed_ID].rawLabel || 'Bed Booking') : 'Bed dibooking'}">BOOKING</span>` : ''}
                       ${pt.pendingCount > 0 ? `<span class="rel-tag rel-tag--pending">${pt.pendingCount} Tugas Pending</span>` : ''}
@@ -1485,7 +1546,13 @@
                       <div style="margin-top:6px;font-size:0.78rem;color:var(--text-secondary);line-height:1.35;">${bkDesc}</div>
                     </div>
                   `;
-                })() : `
+                })() : outInfo ? `
+                  <div class="rel-bed-body" style="margin-top:8px;">
+                    <span class="rel-tag rel-tag--out">🚪 Baru Keluar (${esc(outTypeLabel[outInfo.type] || 'Keluar')})</span>
+                    ${outInfo.name ? `<div style="margin-top:5px;font-size:0.76rem;color:var(--text-secondary);">Eks: ${esc(shortPatientName(outInfo.name))}</div>` : ''}
+                    <div class="rel-bed-empty" style="margin-top:6px;">Bed Kosong Siap Pakai</div>
+                  </div>
+                ` : `
                   <div class="rel-bed-empty" style="margin-top:8px;">Bed Kosong Siap Pakai</div>
                 `}
               </div>
@@ -2288,7 +2355,7 @@
   }
 
   // Sinkronkan data pasien + SBAR + instruksi pending + bed booking dari pembacaan live Google Sheets (read-only)
-  function syncLiveSheetPatients(liveByBed, dominantColName, liveBookingByBed, liveTabDateIso) {
+  function syncLiveSheetPatients(liveByBed, dominantColName, liveBookingByBed, liveTabDateIso, liveDischargedByBed) {
     if (!liveByBed || typeof liveByBed !== 'object') return;
     loadDb();
     if (liveBookingByBed && typeof liveBookingByBed === 'object') {
@@ -2299,6 +2366,13 @@
     const liveBedIds = Object.keys(liveByBed).filter(id => liveByBed[id] && liveByBed[id].name);
     if (!liveBedIds.length) return;
     const liveBedSet = new Set(liveBedIds);
+    const disMap = (liveDischargedByBed && typeof liveDischargedByBed === 'object') ? liveDischargedByBed : {};
+    const disStatusLabel = {
+      blpl: 'Pulang BLPL',
+      aps: 'Pulang APS',
+      pindah: 'Pindah Ruangan',
+      meninggal: 'Meninggal'
+    };
 
     const shiftMap = { PAGI: 'Pagi', SORE: 'Sore', MALAM: 'Malam' };
     let changed = false;
@@ -2311,13 +2385,14 @@
       }
     });
 
-    // 0. Rekonsiliasi: tutup episode aktif lama yang bed-nya sudah KOSONG di spreadsheet live,
+    // 0. Rekonsiliasi: tutup episode aktif lama yang bed-nya sudah KOSONG/keluar di spreadsheet live,
     //    serta pastikan tidak ada 2 episode aktif pada bed yang sama agar angka "Terisi Aktif" 100% cocok.
     const seenActiveBeds = new Set();
     db.episodes.forEach(e => {
       if (!e || e.Status_Rawat !== 'Dirawat') return;
       if (!liveBedSet.has(e.Bed_Saat_Ini) || seenActiveBeds.has(e.Bed_Saat_Ini)) {
-        e.Status_Rawat = 'Keluar (Sinkron Live)';
+        const dRec = disMap[e.Bed_Saat_Ini];
+        e.Status_Rawat = (dRec && disStatusLabel[dRec.type]) ? disStatusLabel[dRec.type] : 'Keluar (Sinkron Live)';
         if (!e.Tgl_Jam_Keluar) e.Tgl_Jam_Keluar = ts;
         e.Updated_At = ts;
         changed = true;
@@ -2332,6 +2407,18 @@
       if (!lp || !lp.name) return;
 
       let ep = db.episodes.find(e => (e.Status_Rawat === 'Dirawat' || e.Status_Rawat === 'Antrian/Titipan') && e.Bed_Saat_Ini === bedId);
+      // Jika pasien di bed ini berganti orang di spreadsheet, tutup episode lama agar data pasien baru bersih
+      if (ep) {
+        const oldKey = patIdentityKey(ep);
+        const newKey = patIdentityKey(lp);
+        if (oldKey && newKey && oldKey !== newKey) {
+          ep.Status_Rawat = 'Keluar (Ganti Pasien Live)';
+          if (!ep.Tgl_Jam_Keluar) ep.Tgl_Jam_Keluar = ts;
+          ep.Updated_At = ts;
+          ep = null;
+          changed = true;
+        }
+      }
       const parsedTglIso = (lp.tglMasukIso && /^\d{4}-\d{2}-\d{2}$/.test(lp.tglMasukIso))
         ? `${lp.tglMasukIso} 08:00`
         : parseAdmissionDateIso(lp.tglMasuk, bedId, todayStr);
@@ -2445,16 +2532,29 @@
             Created_At: ts
           });
           changed = true;
-        } else if (existingLog.Ringkasan_SBAR !== lp.text || existingLog.Shift !== shiftLabel) {
+        } else if (existingLog.Ringkasan_SBAR !== lp.text || existingLog.Shift !== shiftLabel || existingLog.Tanggal !== todayStr) {
           existingLog.Tanggal = todayStr;
           existingLog.Shift = shiftLabel;
           existingLog.Perawat_Jaga = `Live Spreadsheet (${lp.colName || dominantColName || 'PAGI'})`;
           existingLog.Ringkasan_SBAR = lp.text;
-          // Pertahankan status "Selesai" jika perawat sudah mencentangnya
+          // Pertahankan status "Selesai" jika perawat sudah mencentangnya; perbarui deskripsi & status lain sesuai catatan terbaru
           if (existingLog.Lab_Status !== 'Selesai') { existingLog.Lab_Desc = extracted.lab; existingLog.Lab_Status = extracted.lab ? 'Pending' : 'Tidak Ada'; }
           if (existingLog.Konsul_Status !== 'Selesai') { existingLog.Konsul_Desc = extracted.konsul; existingLog.Konsul_Status = extracted.konsul ? 'Pending' : 'Tidak Ada'; }
           if (existingLog.Advis_Status !== 'Selesai') { existingLog.Advis_Desc = extracted.advis; existingLog.Advis_Status = extracted.advis ? 'Pending' : 'Tidak Ada'; }
           if (existingLog.Tindakan_Status !== 'Selesai') { existingLog.Tindakan_Desc = extracted.tindakan; existingLog.Tindakan_Status = extracted.tindakan ? 'Pending' : 'Tidak Ada'; }
+          changed = true;
+        }
+      } else {
+        const liveLogId = `LOG-LIVE-${ep.ID_Episode}`;
+        const existingLog = db.logs.find(l => l.ID_Log === liveLogId);
+        if (existingLog && existingLog.Ringkasan_SBAR) {
+          existingLog.Ringkasan_SBAR = '';
+          ['Lab', 'Konsul', 'Advis', 'Tindakan'].forEach(k => {
+            if (existingLog[k + '_Status'] !== 'Selesai') {
+              existingLog[k + '_Desc'] = '';
+              existingLog[k + '_Status'] = 'Tidak Ada';
+            }
+          });
           changed = true;
         }
       }
