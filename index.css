@@ -7981,3 +7981,17 @@ i.rel-bu-bed--empty { border-width: 1.5px; }
 .rel-bu-g--l { color: var(--pill-blue-ink);   border-color: var(--pill-blue-border); }
 .rel-bu-g--p { color: var(--pill-pink-ink);   border-color: var(--pill-pink-border, var(--pill-blue-border)); }
 .rel-bu-g--i { color: var(--pill-purple-ink); border-color: var(--pill-purple-border); }
+
+/* Delta pembanding & status pipeline shift pada Update Bed Terakhir */
+.rel-bu-live-pill {
+  font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: var(--radius-full);
+  background: var(--pill-blue-bg); color: var(--pill-blue-ink); border: 1px solid var(--pill-blue-border);
+}
+.rel-bu-delta {
+  display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 1px 8px; border-radius: var(--radius-full);
+  margin-right: 4px; border: 1px solid transparent;
+}
+.rel-bu-delta--up   { background: var(--pill-emerald-bg); color: var(--pill-emerald-ink); border-color: var(--pill-emerald-border); }
+.rel-bu-delta--down { background: var(--pill-amber-bg);   color: var(--pill-amber-ink);   border-color: var(--pill-amber-border); }
+.rel-bu-delta--flat { background: var(--bg-card);         color: var(--text-secondary);   border-color: var(--border-subtle); }
+.rel-bu-ev--empty-diff { background: var(--bg-card); border-style: dashed; border-color: var(--border-medium); color: var(--text-secondary); }

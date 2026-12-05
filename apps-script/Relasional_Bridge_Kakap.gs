@@ -29,7 +29,8 @@ const REL_SHEETS = {
   BED: 'Master_Bed',
   EPISODE: 'Registrasi_Pasien',
   LOG: 'Log_Shift_Handover',
-  SENSUS: 'Sensus_Harian_Otomatis'
+  SENSUS: 'Sensus_Harian_Otomatis',
+  MUTASI: 'Riwayat_Mutasi_Shift'
 };
 
 // Warna status keluar yang selaras dengan run_build_data.py
@@ -90,7 +91,14 @@ function setupRelationalTabs() {
     'Rasio_Pasien_Perawat', 'BOR_Siap_Pakai_Pct', 'Dikunci_Oleh', 'Locked_At'
   ]);
 
-  return { ok: true, message: '4 tab relasional berhasil disiapkan di dalam Laporan_Kakap.' };
+  getOrCreateRelSheet_(ss, REL_SHEETS.MUTASI, [
+    'ID_Shift', 'Tanggal', 'Shift', 'Status_Shift', 'Terisi_Akhir', 'Kosong_Siap',
+    'Booking_Count', 'Rusak_Count', 'Baru_Count', 'Pulang_Count', 'Pindah_Count',
+    'Meninggal_Count', 'Baru_Beds', 'Pulang_Beds', 'Pindah_Beds', 'Meninggal_Beds',
+    'Pindah_Posisi', 'Locked_At'
+  ]);
+
+  return { ok: true, message: 'Tab relasional berhasil disiapkan di dalam Laporan_Kakap.' };
 }
 
 function getOrCreateRelSheet_(ss, name, headers) {
@@ -121,7 +129,8 @@ function doGet(e) {
       masterBeds: readSheetObjs_(ss, REL_SHEETS.BED),
       episodes: readSheetObjs_(ss, REL_SHEETS.EPISODE),
       logs: readSheetObjs_(ss, REL_SHEETS.LOG),
-      census: readSheetObjs_(ss, REL_SHEETS.SENSUS)
+      census: readSheetObjs_(ss, REL_SHEETS.SENSUS),
+      shiftMutations: readSheetObjs_(ss, REL_SHEETS.MUTASI)
     });
   } catch (err) {
     return jsonOut_({ ok: false, error: err.message });
@@ -156,6 +165,8 @@ function doPost(e) {
       result = handleToggleBed_(ss, p);
     } else if (action === 'lock_census') {
       result = handleLockCensus_(ss, p);
+    } else if (action === 'save_shift_mutation') {
+      result = handleSaveShiftMutation_(ss, p);
     } else if (action === 'seed_bulk') {
       result = handleSeedBulk_(ss, p);
     }
@@ -324,12 +335,41 @@ function handleToggleBed_(ss, p) {
 
 function handleLockCensus_(ss, p) {
   const sh = ss.getSheetByName(REL_SHEETS.SENSUS);
-  sh.appendRow([
+  const rowVals = [
     p.ID_Sensus, p.Tanggal, p.Shift, p.Bed_Total, p.Bed_Siap_Pakai, p.Bed_Rusak,
     p.Pasien_Awal, p.Pasien_Baru, p.Pulang_BLPL, p.Pulang_APS, p.Pindah_Ruangan,
     p.Meninggal, p.Pasien_Akhir, p.Bed_Kosong_Siap, p.Jumlah_Perawat_Jaga,
     p.Rasio_Pasien_Perawat, p.BOR_Siap_Pakai_Pct, p.Dikunci_Oleh, p.Locked_At
-  ]);
+  ];
+  const rowIdx = findRowByCol1_(sh, p.ID_Sensus);
+  if (rowIdx > 0) {
+    sh.getRange(rowIdx, 1, 1, rowVals.length).setValues([rowVals]);
+  } else {
+    sh.appendRow(rowVals);
+  }
+  return { ok: true, relationalSaved: true, dailyTabMirrored: false };
+}
+
+function handleSaveShiftMutation_(ss, p) {
+  let sh = ss.getSheetByName(REL_SHEETS.MUTASI);
+  if (!sh) {
+    setupRelationalTabs();
+    sh = ss.getSheetByName(REL_SHEETS.MUTASI);
+  }
+  const rowVals = [
+    p.ID_Shift || '', p.Tanggal || '', p.Shift || '', p.Status_Shift || 'Selesai',
+    p.Terisi_Akhir != null ? p.Terisi_Akhir : '', p.Kosong_Siap != null ? p.Kosong_Siap : '',
+    p.Booking_Count || 0, p.Rusak_Count || 0,
+    p.Baru_Count || 0, p.Pulang_Count || 0, p.Pindah_Count || 0, p.Meninggal_Count || 0,
+    p.Baru_Beds || '', p.Pulang_Beds || '', p.Pindah_Beds || '', p.Meninggal_Beds || '',
+    p.Pindah_Posisi || '', p.Locked_At || fmtWib_(new Date(), 'yyyy-MM-dd HH:mm')
+  ];
+  const rowIdx = findRowByCol1_(sh, p.ID_Shift);
+  if (rowIdx > 0) {
+    sh.getRange(rowIdx, 1, 1, rowVals.length).setValues([rowVals]);
+  } else {
+    sh.appendRow(rowVals);
+  }
   return { ok: true, relationalSaved: true, dailyTabMirrored: false };
 }
 

@@ -73,6 +73,87 @@ function loadProductionModules() {
   return {
     live: sandbox.KakapLiveLastCol,
     rel: sandbox.KakapRelasional,
+    sandbox,
+    storage,
+  };
+}
+
+function loadRenderHarness(fixedIso, sharedStorage) {
+  const noop = () => {};
+  const rootEl = { innerHTML: '' };
+  const fakeEl = () => ({
+    innerHTML: '',
+    textContent: '',
+    style: {},
+    classList: { add: noop, remove: noop, toggle: noop, contains: () => false },
+    addEventListener: noop,
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    setAttribute: noop,
+    disabled: false,
+  });
+  const storage = sharedStorage || new Map();
+  let nowMs = Date.parse(fixedIso);
+  const RealDate = Date;
+  class FakeDate extends RealDate {
+    constructor(...args) {
+      super(...(args.length ? args : [nowMs]));
+    }
+    static now() { return nowMs; }
+  }
+  const sandbox = {
+    console,
+    Date: FakeDate,
+    Math,
+    JSON,
+    RegExp,
+    Array,
+    Object,
+    String,
+    Number,
+    Boolean,
+    Set,
+    Map,
+    Promise,
+    setTimeout,
+    clearTimeout,
+    setInterval: () => 0,
+    clearInterval: noop,
+    encodeURIComponent,
+    decodeURIComponent,
+    localStorage: {
+      getItem: (k) => (storage.has(k) ? storage.get(k) : null),
+      setItem: (k, v) => storage.set(k, String(v)),
+      removeItem: (k) => storage.delete(k),
+    },
+    document: {
+      readyState: 'complete',
+      visibilityState: 'visible',
+      getElementById: (id) => (id === 'relasionalTabRoot' ? rootEl : (id === 'relasionalSubContent' ? fakeEl() : null)),
+      querySelector: () => null,
+      querySelectorAll: () => [],
+      createElement: fakeEl,
+      addEventListener: noop,
+      head: { appendChild: noop },
+      body: { appendChild: noop },
+    },
+    navigator: { clipboard: { writeText: () => Promise.resolve() } },
+    window: null,
+  };
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+
+  const root = path.resolve(__dirname, '..');
+  vm.runInContext(fs.readFileSync(path.join(root, 'live_last_col.js'), 'utf8'), sandbox, { filename: 'live_last_col.js' });
+  vm.runInContext(fs.readFileSync(path.join(root, 'relasional_kakap.js'), 'utf8'), sandbox, { filename: 'relasional_kakap.js' });
+
+  return {
+    rel: sandbox.KakapRelasional,
+    live: sandbox.KakapLiveLastCol,
+    sandbox,
+    rootEl,
+    storage,
+    setNow: (iso) => { nowMs = Date.parse(iso); },
   };
 }
 
@@ -251,5 +332,141 @@ test('8. Fallback tab pertama (template Contoh atau tab lain dengan fingerprint 
   );
 });
 
-console.log(`\nTotal passed: ${passed}/8`);
+test('9. Update Bed Terakhir dibandingkan dengan Ringkasan Mutasi Shift Terakhir di database & deteksi pergeseran posisi bed', () => {
+  const h = loadRenderHarness('2026-12-05T16:30:00+07:00');
+  const mk = (bedId, name, mrNo, notes) => ({
+    bedId, name, mrNo,
+    tglMasuk: '01/12/2026', tglMasukIso: '2026-12-01',
+    colName: 'SORE', text: 'Follow up',
+    notes: notes || { pagi: 'Follow up pagi', sore: 'Follow up sore', malam: '' }
+  });
+  // Simulasikan Shift Pagi: pasien 222222 di Bed 4.4, total 2 terisi (1.1 & 4.4)
+  h.setNow('2026-12-05T10:00:00+07:00');
+  const pagiByBed = {
+    '1.1': mk('1.1', 'Tn. Suwarto', '111111', { pagi: 'Follow up pagi', sore: '', malam: '' }),
+    '4.4': mk('4.4', 'Ny. Riska Sari', '222222', { pagi: 'Follow up pagi', sore: '', malam: '' }),
+  };
+  h.live.getState = () => ({
+    status: 'ready', tabDateIso: '2026-12-05',
+    byBed: pagiByBed, bookingByBed: {}, dischargedByBed: {}, prevDay: null
+  });
+  h.rel.renderMainTab();
+
+  // Sekarang masuk Shift Sore: Ny. Riska pindah dari Bed 4.4 -> Bed 4.1, plus pasien baru masuk Bed 7.1 (total 3 terisi)
+  h.setNow('2026-12-05T16:30:00+07:00');
+  const soreByBed = {
+    '1.1': mk('1.1', 'Tn. Suwarto', '111111'),
+    '4.1': mk('4.1', 'Ny. Riska Sari', '222222'),
+    '7.1': {
+      bedId: '7.1', name: 'Tn. Baru Sore', mrNo: '333333',
+      tglMasuk: '05/12/2026', tglMasukIso: '2026-12-05',
+      colName: 'SORE', text: 'PB via IGD',
+      notes: { pagi: '', sore: 'PB via IGD jam 15.00', malam: '' }
+    },
+  };
+  h.live.getState = () => ({
+    status: 'ready', tabDateIso: '2026-12-05',
+    byBed: soreByBed, bookingByBed: {}, dischargedByBed: {}, prevDay: null
+  });
+  h.rel.renderMainTab();
+
+  const html = h.rootEl.innerHTML;
+  assert.ok(html.includes('pembanding: Ringkasan Shift Pagi'), 'Harus membandingkan terhadap Ringkasan Shift Pagi');
+  assert.ok(/Bed 4\.4 → Bed 4\.1/.test(html), 'Harus mendeteksi pergeseran posisi Bed 4.4 -> Bed 4.1 dibanding Shift Pagi');
+  assert.ok(/\+1 terisi vs Shift Pagi/.test(html), 'Harus menampilkan delta +1 terisi dibanding Shift Pagi');
+  assert.ok(html.includes('💾 Tersimpan di DB'), 'Ringkasan Mutasi Shift Terakhir harus bertanda tersimpan di DB');
+
+  const muts = h.rel.getShiftMutations();
+  const pagiRec = muts.find(m => m.ID_Shift === '2026-12-05|Pagi');
+  const soreRec = muts.find(m => m.ID_Shift === '2026-12-05|Sore');
+  assert.ok(pagiRec && pagiRec.Status_Shift === 'Selesai', 'Shift Pagi harus tersimpan di DB dengan Status_Shift=Selesai');
+  assert.ok(soreRec && soreRec.Status_Shift === 'Berjalan', 'Update Bed Terakhir Shift Sore harus tersimpan di DB dengan Status_Shift=Berjalan');
+  assert.strictEqual(soreRec.Terisi_Akhir, 3, 'Shift Sore mencatat 3 bed terisi');
+  assert.deepStrictEqual(soreRec.Baru_Beds, ['7.1'], 'Shift Sore mencatat Bed 7.1 sebagai pasien baru');
+});
+
+test('10. Pergeseran shift (Sore -> Malam): Update Bed Terakhir Shift Sore menjadi Ringkasan Mutasi Shift Terakhir & tersimpan di database', () => {
+  const sharedStorage = new Map();
+  const h = loadRenderHarness('2026-12-05T16:30:00+07:00', sharedStorage);
+  const mk = (bedId, name, mrNo, notes, tglIso) => ({
+    bedId, name, mrNo,
+    tglMasuk: tglIso === '2026-12-05' ? '05/12/2026' : '01/12/2026',
+    tglMasukIso: tglIso || '2026-12-01',
+    colName: 'SORE', text: 'Catatan',
+    notes: notes || { pagi: '', sore: 'Follow up sore', malam: '' }
+  });
+  const soreByBed = {
+    '1.1': mk('1.1', 'Tn. Suwarto', '111111'),
+    '7.1': mk('7.1', 'Tn. Baru Sore', '333333', { pagi: '', sore: 'PB jam 15.00', malam: '' }, '2026-12-05'),
+  };
+  h.live.getState = () => ({
+    status: 'ready', tabDateIso: '2026-12-05',
+    byBed: soreByBed, bookingByBed: {},
+    dischargedByBed: {
+      '2.2': { bedId: '2.2', type: 'blpl', colName: 'SORE', notes: { pagi: '', sore: 'BLPL jam 16.00', malam: '' } }
+    },
+    prevDay: null
+  });
+  h.rel.renderMainTab();
+
+  // Masuk Shift Malam: reload halaman (instance baru dgn storage sama)
+  const hMalam = loadRenderHarness('2026-12-05T21:00:00+07:00', sharedStorage);
+  const malamByBed = {
+    '1.1': mk('1.1', 'Tn. Suwarto', '111111', { pagi: '', sore: 'Follow up sore', malam: 'Follow up malam' }),
+    '7.1': mk('7.1', 'Tn. Baru Sore', '333333', { pagi: '', sore: 'PB jam 15.00', malam: 'Follow up malam' }, '2026-12-05'),
+    '5.1': mk('5.1', 'Tn. Baru Malam', '444444', { pagi: '', sore: '', malam: 'PB jam 20.30' }, '2026-12-05'),
+  };
+  hMalam.live.getState = () => ({
+    status: 'ready', tabDateIso: '2026-12-05',
+    byBed: malamByBed, bookingByBed: {}, dischargedByBed: {}, prevDay: null
+  });
+  hMalam.rel.renderMainTab();
+
+  const html = hMalam.rootEl.innerHTML;
+  assert.ok(html.includes('Ringkasan Mutasi Shift Terakhir <span class="rel-mut-sub">Shift Sore</span>'), 'Shift Sore harus menjadi Ringkasan Mutasi Shift Terakhir saat masuk Shift Malam');
+  assert.ok(html.includes('pembanding: Ringkasan Shift Sore'), 'Update Bed Terakhir Shift Malam harus membandingkan dengan Ringkasan Shift Sore');
+  assert.ok(/\+1 terisi vs Shift Sore/.test(html), 'Shift Malam (3 bed) harus menampilkan +1 terisi vs Shift Sore (2 bed)');
+
+  // Pastikan Shift Sore dipromosikan ke Selesai di db.shiftMutations & masuk ke db.census (Sensus_Harian_Otomatis)
+  const muts = hMalam.rel.getShiftMutations();
+  const soreSaved = muts.find(m => m.ID_Shift === '2026-12-05|Sore');
+  const malamSaved = muts.find(m => m.ID_Shift === '2026-12-05|Malam');
+  assert.ok(soreSaved && soreSaved.Status_Shift === 'Selesai', 'Shift Sore harus dipromosikan menjadi Selesai di database');
+  assert.strictEqual(soreSaved.Baru_Count, 1, 'Shift Sore harus menyimpan Baru_Count=1 (Bed 7.1)');
+  assert.strictEqual(soreSaved.Pulang_Count, 1, 'Shift Sore harus menyimpan Pulang_Count=1 (Bed 2.2)');
+  assert.ok(malamSaved && malamSaved.Status_Shift === 'Berjalan', 'Shift Malam harus tersimpan sebagai Berjalan');
+
+  const census = hMalam.rel.getCensusRecords();
+  const cenSore = census.find(c => c.ID_Sensus === 'SEN-20261205-SORE');
+  assert.ok(cenSore, 'Ringkasan Mutasi Shift Terakhir (Shift Sore) harus otomatis tersimpan di Sensus_Harian_Otomatis');
+  assert.strictEqual(cenSore.Pasien_Baru, 1);
+  assert.strictEqual(cenSore.Pulang_BLPL, 1);
+  assert.strictEqual(cenSore.Pasien_Akhir, 2);
+});
+
+test('11. unlockLastShift menghapus kunci DB agar Ringkasan Mutasi Shift Terakhir dihitung ulang dan disimpan ulang', () => {
+  const h = loadRenderHarness('2026-12-05T16:30:00+07:00');
+  h.live.getState = () => ({
+    status: 'ready', tabDateIso: '2026-12-05',
+    byBed: { '1.1': { bedId: '1.1', name: 'Tn. A', mrNo: '100001', notes: { pagi: 'x', sore: 'y', malam: '' } } },
+    bookingByBed: {}, dischargedByBed: {}, prevDay: null
+  });
+  h.rel.renderMainTab();
+  assert.ok(h.rel.getShiftMutations().some(m => m.ID_Shift === '2026-12-05|Pagi' && m.Status_Shift === 'Selesai'));
+
+  // Tambah pasien baru di Shift Pagi lalu klik Hitung ulang
+  h.live.getState = () => ({
+    status: 'ready', tabDateIso: '2026-12-05',
+    byBed: {
+      '1.1': { bedId: '1.1', name: 'Tn. A', mrNo: '100001', notes: { pagi: 'x', sore: 'y', malam: '' } },
+      '1.2': { bedId: '1.2', name: 'Tn. B', mrNo: '100002', tglMasuk: '05/12/2026', tglMasukIso: '2026-12-05', notes: { pagi: 'PB pagi', sore: '', malam: '' } }
+    },
+    bookingByBed: {}, dischargedByBed: {}, prevDay: null
+  });
+  h.rel.unlockLastShift('2026-12-05|Pagi');
+  const updatedPagi = h.rel.getShiftMutations().find(m => m.ID_Shift === '2026-12-05|Pagi');
+  assert.ok(updatedPagi && updatedPagi.Baru_Count === 1, 'Setelah Hitung ulang, Shift Pagi harus menyimpan Baru_Count=1 ke DB');
+});
+
+console.log(`\nTotal passed: ${passed}/11`);
 process.exit(process.exitCode || 0);
