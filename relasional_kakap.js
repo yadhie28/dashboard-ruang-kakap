@@ -628,6 +628,19 @@
         const lastShKey = lastShift.toLowerCase();
         const todayStr = todayWibStr();
 
+        const shiftIsoDate = (iso, deltaDays) => {
+          if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+          const parts = iso.split('-').map(Number);
+          const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + deltaDays));
+          return `${dt.getUTCFullYear()}-${pad2(dt.getUTCMonth() + 1)}-${pad2(dt.getUTCDate())}`;
+        };
+        const formatShortDateId = (iso) => {
+          if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+          const bln = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+          const p = iso.split('-').map(Number);
+          return `${p[2]} ${bln[(p[1] || 1) - 1] || ''}`;
+        };
+
         const liveModMut = window.KakapLiveLastCol;
         const liveStMut = (liveModMut && typeof liveModMut.getState === 'function') ? liveModMut.getState() : null;
         const bookingMapMut = (liveStMut && liveStMut.bookingByBed && Object.keys(liveStMut.bookingByBed).length)
@@ -639,37 +652,123 @@
         const bookingBedSet = new Set(bookingBedList);
 
         const liveReadyMutEarly = !!(liveStMut && liveStMut.status === 'ready' && liveStMut.byBed && Object.keys(liveStMut.byBed).length > 0);
-        // Hanya hitung pasien yang benar-benar memiliki tanggal masuk hari ini (bukan fallback/basi, bukan Booking, dan belum tercatat di tab kemarin)
-        const newTodayList = st.activeEpisodes.filter(e => {
-          if (bookingBedSet.has(e.Bed_Saat_Ini)) return false;
-          if (e.Already_In_Prev_Day) return false;
-          const liveRec = liveReadyMutEarly ? liveStMut.byBed[e.Bed_Saat_Ini] : null;
-          if (liveRec && liveRec.alreadyInPrevDay) return false;
-          return (
-            (e.Manual_Local && e.Is_Pasien_Baru_Hari_Ini) ||
-            (e.Tgl_Jam_Masuk && isSameDateStr(e.Tgl_Jam_Masuk, todayStr))
-          );
-        });
-        const lastShiftNew = newTodayList.filter(e => e.Shift_Masuk === lastShift);
-        const pagiNew = newTodayList.filter(e => e.Shift_Masuk === 'Pagi');
-        const soreNew = newTodayList.filter(e => e.Shift_Masuk === 'Sore');
-        const malamNew = newTodayList.filter(e => {
-          if (e.Shift_Masuk !== 'Malam') return false;
-          if (e.Manual_Local) return true;
-          if (liveReadyMutEarly) {
-            const liveRec = liveStMut.byBed[e.Bed_Saat_Ini];
-            return !!(liveRec && liveRec.notes && liveRec.notes.malam && liveRec.notes.malam.trim());
-          }
-          return true;
-        });
+        const activeTabIso = (liveReadyMutEarly && liveStMut.tabDateIso) ? liveStMut.tabDateIso : todayStr;
 
-        const outToday = st.allEpisodes.filter(e => e.Status_Rawat !== 'Dirawat' && e.Status_Rawat !== 'Antrian/Titipan' && isSameDateStr(e.Tgl_Jam_Keluar, todayStr));
+        // Helper: klasifikasi pasien baru per shift dari satu tab spreadsheet (berdasarkan tanggal tab + kolom PAGI/SORE/MALAM)
+        const classifyTabNewBeds = (byBedMap, tabIso, bSet) => {
+          const res = { Pagi: [], Sore: [], Malam: [] };
+          if (!byBedMap || !tabIso) return res;
+          const nextIso = shiftIsoDate(tabIso, 1);
+          Object.values(byBedMap).forEach(rec => {
+            if (!rec || !rec.bedId || !rec.name) return;
+            if (bSet && bSet.has(rec.bedId)) return;
+            if (rec.alreadyInPrevDay) return;
+
+            const hasP = !!(rec.notes && rec.notes.pagi && rec.notes.pagi.trim());
+            const hasS = !!(rec.notes && rec.notes.sore && rec.notes.sore.trim());
+            const hasM = !!(rec.notes && rec.notes.malam && rec.notes.malam.trim());
+
+            const rawIso = rec.tglMasukIso || toIsoDateOnly(parseAdmissionDateIso(rec.tglMasuk, rec.bedId, tabIso));
+            const isTabDate = Boolean(rawIso && rawIso === tabIso);
+            // Pasien masuk dini hari (00.00–07.00) saat Shift Malam ditulis di kolom MALAM tab kemarin
+            const isCrossMidnightMalam = Boolean(!hasP && !hasS && hasM && rawIso && rawIso === nextIso);
+            if (!isTabDate && !isCrossMidnightMalam) return;
+
+            let sh = '';
+            if (!hasP && !hasS && hasM) {
+              sh = 'Malam';
+            } else if (!hasP && hasS) {
+              sh = 'Sore';
+            } else if (hasP) {
+              sh = 'Pagi';
+            } else {
+              const allTxt = `${(rec.notes && rec.notes.malam) || ''} ${(rec.notes && rec.notes.sore) || ''} ${(rec.notes && rec.notes.pagi) || ''} ${rec.text || ''}`;
+              if (/(?:\bpb\b|p\/b|px\s*baru|pasien\s*baru|baru\s*igd|masuk\s*igd)[^\n]{0,40}(?:malam|jam\s*(?:2[0-3]|0?[0-6])[.:]\d{2})/i.test(allTxt)) sh = 'Malam';
+              else if (/(?:\bpb\b|p\/b|px\s*baru|pasien\s*baru|baru\s*igd|masuk\s*igd)[^\n]{0,40}(?:sore|jam\s*1[4-9][.:]\d{2})/i.test(allTxt)) sh = 'Sore';
+              else if (/(?:\bpb\b|p\/b|px\s*baru|pasien\s*baru|baru\s*igd|masuk\s*igd)[^\n]{0,40}(?:pagi|jam\s*(?:0?[7-9]|1[0-3])[.:]\d{2})/i.test(allTxt)) sh = 'Pagi';
+              else sh = String(rec.colName || 'PAGI').toUpperCase() === 'MALAM' ? 'Malam' : (String(rec.colName || 'PAGI').toUpperCase() === 'SORE' ? 'Sore' : 'Pagi');
+            }
+            if (res[sh]) res[sh].push(rec.bedId);
+          });
+          ['Pagi', 'Sore', 'Malam'].forEach(k => {
+            res[k].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+          });
+          return res;
+        };
+
+        // Tentukan sumber tab otoritatif untuk "Shift Terakhir":
+        // Saat Shift Pagi (07.00–13.59 WIB), Shift Terakhir adalah Shift Malam kemarin (tab H-1).
+        // Baik saat tab hari ini belum dibuat (activeTabIso === H-1) MAUPUN sudah dibuat (pakai liveStMut.prevDay),
+        // data Shift Malam tetap terbaca akurat dan tidak kembali menjadi 0.
+        const usePrevDayForLastShift = Boolean(
+          liveReadyMutEarly &&
+          lastShift === 'Malam' &&
+          activeTabIso === todayStr &&
+          liveStMut.prevDay &&
+          liveStMut.prevDay.byBed &&
+          Object.keys(liveStMut.prevDay.byBed).length > 0
+        );
+        const lastShiftSourceByBed = usePrevDayForLastShift ? liveStMut.prevDay.byBed : (liveReadyMutEarly ? liveStMut.byBed : null);
+        const lastShiftSourceDis = usePrevDayForLastShift ? (liveStMut.prevDay.dischargedByBed || {}) : ((liveStMut && liveStMut.dischargedByBed) ? liveStMut.dischargedByBed : {});
+        const lastShiftSourceDateIso = usePrevDayForLastShift ? liveStMut.prevDay.tabDateIso : activeTabIso;
+
+        // Hitung Baru Pagi / Sore / Malam untuk chip dan Shift Terakhir
+        const mergeUniqueBeds = (a, b) => Array.from(new Set([...(a || []), ...(b || [])])).sort((x, y) => x.localeCompare(y, undefined, { numeric: true }));
+        let pagiNewBeds = [];
+        let soreNewBeds = [];
+        let malamNewBeds = [];
+        let lastShiftNewBeds = [];
+
+        if (liveReadyMutEarly) {
+          const activeShifts = classifyTabNewBeds(liveStMut.byBed, activeTabIso, bookingBedSet);
+          pagiNewBeds = activeShifts.Pagi;
+          soreNewBeds = activeShifts.Sore;
+          malamNewBeds = activeShifts.Malam;
+
+          if (usePrevDayForLastShift) {
+            const prevShifts = classifyTabNewBeds(lastShiftSourceByBed, lastShiftSourceDateIso, null);
+            lastShiftNewBeds = prevShifts.Malam;
+          } else {
+            lastShiftNewBeds = activeShifts[lastShift] || [];
+          }
+
+          // Gabungkan juga entri Manual_Local yang dibuat langsung di aplikasi
+          const manualForActive = st.activeEpisodes.filter(e =>
+            e.Manual_Local && e.Is_Pasien_Baru_Hari_Ini && !bookingBedSet.has(e.Bed_Saat_Ini) &&
+            isSameDateStr(e.Tgl_Jam_Masuk, activeTabIso)
+          );
+          pagiNewBeds = mergeUniqueBeds(pagiNewBeds, manualForActive.filter(e => e.Shift_Masuk === 'Pagi').map(e => e.Bed_Saat_Ini));
+          soreNewBeds = mergeUniqueBeds(soreNewBeds, manualForActive.filter(e => e.Shift_Masuk === 'Sore').map(e => e.Bed_Saat_Ini));
+          malamNewBeds = mergeUniqueBeds(malamNewBeds, manualForActive.filter(e => e.Shift_Masuk === 'Malam').map(e => e.Bed_Saat_Ini));
+          const manualForLast = st.activeEpisodes.filter(e =>
+            e.Manual_Local && e.Is_Pasien_Baru_Hari_Ini && !bookingBedSet.has(e.Bed_Saat_Ini) &&
+            e.Shift_Masuk === lastShift && isSameDateStr(e.Tgl_Jam_Masuk, lastShiftSourceDateIso)
+          );
+          lastShiftNewBeds = mergeUniqueBeds(lastShiftNewBeds, manualForLast.map(e => e.Bed_Saat_Ini));
+        } else {
+          // Fallback offline bila live sheet belum selesai dimuat
+          const fallbackRefDate = (window.state && window.state.data && window.state.data.today && window.state.data.today.date) || todayStr;
+          const newTodayList = st.activeEpisodes.filter(e => {
+            if (bookingBedSet.has(e.Bed_Saat_Ini)) return false;
+            if (e.Already_In_Prev_Day) return false;
+            return (
+              (e.Manual_Local && e.Is_Pasien_Baru_Hari_Ini) ||
+              (e.Tgl_Jam_Masuk && isSameDateStr(e.Tgl_Jam_Masuk, fallbackRefDate))
+            );
+          });
+          pagiNewBeds = newTodayList.filter(e => e.Shift_Masuk === 'Pagi').map(e => e.Bed_Saat_Ini);
+          soreNewBeds = newTodayList.filter(e => e.Shift_Masuk === 'Sore').map(e => e.Bed_Saat_Ini);
+          malamNewBeds = newTodayList.filter(e => e.Shift_Masuk === 'Malam').map(e => e.Bed_Saat_Ini);
+          lastShiftNewBeds = newTodayList.filter(e => e.Shift_Masuk === lastShift).map(e => e.Bed_Saat_Ini);
+        }
+
+        const outToday = st.allEpisodes.filter(e => e.Status_Rawat !== 'Dirawat' && e.Status_Rawat !== 'Antrian/Titipan' && isSameDateStr(e.Tgl_Jam_Keluar, lastShiftSourceDateIso));
         const pulangList = outToday.filter(e => e.Status_Rawat === 'Pulang BLPL' || e.Status_Rawat === 'Pulang APS');
         const pindahList = outToday.filter(e => e.Status_Rawat === 'Pindah Ruangan');
         const meninggalList = outToday.filter(e => e.Status_Rawat === 'Meninggal');
 
-        // Gabungkan dengan data nyata hari ini dari spreadsheet (dashboard_data.json) jika tanggal cocok
-        const sheetToday = window.state && window.state.data && window.state.data.today && window.state.data.today.date === todayStr
+        // Gabungkan dengan data nyata dari spreadsheet (dashboard_data.json) jika tanggal cocok dengan sumber shift terakhir
+        const sheetToday = window.state && window.state.data && window.state.data.today && window.state.data.today.date === lastShiftSourceDateIso
           ? window.state.data.today
           : null;
         const sheetPats = (sheetToday && Array.isArray(sheetToday.patients)) ? sheetToday.patients : [];
@@ -687,8 +786,7 @@
           }
           return String(colName || 'PAGI').trim().toLowerCase() === lastShKey;
         };
-        const liveDisMap = (liveStMut && liveStMut.dischargedByBed) ? liveStMut.dischargedByBed : {};
-        const liveDisList = Object.values(liveDisMap).filter(x => isDischargeInShift(x.colName, x.notes));
+        const liveDisList = Object.values(lastShiftSourceDis || {}).filter(x => isDischargeInShift(x.colName, x.notes));
         const livePulangBeds = liveDisList.filter(x => x.type === 'blpl' || x.type === 'aps').map(x => x.bedId);
         const livePindahBeds = liveDisList.filter(x => x.type === 'pindah').map(x => x.bedId);
         const liveMeninggalBeds = liveDisList.filter(x => x.type === 'meninggal').map(x => x.bedId);
@@ -712,7 +810,7 @@
         const allPindahBeds = uniqBeds(pindahList, sheetPindahBeds, livePindahBeds);
         const allMeninggalBeds = uniqBeds(meninggalList, sheetMeninggalBeds, liveMeninggalBeds);
 
-        const cntBaru = lastShiftNew.length;
+        const cntBaru = lastShiftNewBeds.length;
         const cntPulang = allPulangBeds.length || Number((sheetSensus && sheetSensus.pulang && sheetSensus.pulang[lastShKey]) || 0);
         const cntPindah = allPindahBeds.length || Number((sheetSensus && sheetSensus.pindah && sheetSensus.pindah[lastShKey]) || 0);
         const cntMeninggal = allMeninggalBeds.length;
@@ -726,19 +824,22 @@
         const freeBedList = emptyBedList.filter(id => !bookingBedSet.has(id));
 
         const fmtBeds = (arr) => arr.length ? ` (${arr.map(e => 'Bed ' + (typeof e === 'string' ? e : e.Bed_Saat_Ini)).join(', ')})` : '';
+        const shiftDateHint = (lastShiftSourceDateIso && lastShiftSourceDateIso !== todayStr)
+          ? ` • ${formatShortDateId(lastShiftSourceDateIso)}`
+          : '';
         return `
           <div class="rel-mutation-strip">
             <div class="rel-mutation-top">
-              <strong style="color:var(--text-primary);">Ringkasan Mutasi Shift Terakhir (Shift ${esc(lastShift)})</strong>
+              <strong style="color:var(--text-primary);">Ringkasan Mutasi Shift Terakhir (Shift ${esc(lastShift)}${esc(shiftDateHint)})</strong>
               <div class="rel-shift-chips">
-                <span class="rel-shift-chip rel-shift-chip--pagi">Baru Pagi: ${pagiNew.length}</span>
-                <span class="rel-shift-chip rel-shift-chip--sore">Baru Sore: ${soreNew.length}</span>
-                <span class="rel-shift-chip rel-shift-chip--malam">Baru Malam: ${malamNew.length}</span>
+                <span class="rel-shift-chip rel-shift-chip--pagi">Baru Pagi: ${pagiNewBeds.length}</span>
+                <span class="rel-shift-chip rel-shift-chip--sore">Baru Sore: ${soreNewBeds.length}</span>
+                <span class="rel-shift-chip rel-shift-chip--malam">Baru Malam: ${malamNewBeds.length}</span>
               </div>
             </div>
             <div class="rel-mut-pills">
               <span class="rel-mut-pill rel-mut-pill--baru">
-                Baru: ${cntBaru} pasien<span>${esc(fmtBeds(lastShiftNew))}</span>
+                Baru: ${cntBaru} pasien<span>${esc(fmtBeds(lastShiftNewBeds))}</span>
               </span>
               <span class="rel-mut-pill rel-mut-pill--pulang">
                 Pulang: ${cntPulang} pasien<span>${esc(fmtBeds(allPulangBeds))}</span>
@@ -1670,13 +1771,13 @@
   }
 
   // Sinkronkan data pasien + SBAR + instruksi pending + bed booking dari pembacaan live Google Sheets (read-only)
-  function syncLiveSheetPatients(liveByBed, dominantColName, liveBookingByBed) {
+  function syncLiveSheetPatients(liveByBed, dominantColName, liveBookingByBed, liveTabDateIso) {
     if (!liveByBed || typeof liveByBed !== 'object') return;
     loadDb();
     if (liveBookingByBed && typeof liveBookingByBed === 'object') {
       db.bookings = liveBookingByBed;
     }
-    const todayStr = todayWibStr();
+    const todayStr = (liveTabDateIso && /^\d{4}-\d{2}-\d{2}$/.test(liveTabDateIso)) ? liveTabDateIso : todayWibStr();
     const ts = nowWibStr();
     const liveBedIds = Object.keys(liveByBed).filter(id => liveByBed[id] && liveByBed[id].name);
     if (!liveBedIds.length) return;
@@ -1714,7 +1815,9 @@
       if (!lp || !lp.name) return;
 
       let ep = db.episodes.find(e => (e.Status_Rawat === 'Dirawat' || e.Status_Rawat === 'Antrian/Titipan') && e.Bed_Saat_Ini === bedId);
-      const parsedTglIso = parseAdmissionDateIso(lp.tglMasuk, bedId, todayStr);
+      const parsedTglIso = (lp.tglMasukIso && /^\d{4}-\d{2}-\d{2}$/.test(lp.tglMasukIso))
+        ? `${lp.tglMasukIso} 08:00`
+        : parseAdmissionDateIso(lp.tglMasuk, bedId, todayStr);
       const isTrulyNewToday = !lp.alreadyInPrevDay && !!(parsedTglIso && parsedTglIso.slice(0, 10) === todayStr);
       const tglIso = parsedTglIso || '';
       const detectShiftMasuk = () => {
@@ -1722,10 +1825,13 @@
         const hasSoreToday = !!(lp.notes && lp.notes.sore && lp.notes.sore.trim());
         const hasPagiToday = !!(lp.notes && lp.notes.pagi && lp.notes.pagi.trim());
         if (lp.admittedShift && (lp.admittedShift !== 'Malam' || hasMalamToday)) return lp.admittedShift;
+        // Prioritaskan kolom pertama kemunculan pasien pada tab shift (paling akurat secara struktural)
+        if (!hasPagiToday && !hasSoreToday && hasMalamToday) return 'Malam';
+        if (!hasPagiToday && hasSoreToday) return 'Sore';
         const allTxt = `${(lp.notes && lp.notes.malam) || ''} ${(lp.notes && lp.notes.sore) || ''} ${(lp.notes && lp.notes.pagi) || ''} ${lp.text || ''}`;
-        if (hasMalamToday && /(?:p\/b|px\s*baru|pasien\s*baru|baru\s*igd|masuk\s*igd)[^\n]{0,40}(?:malam|jam\s*(?:2[0-3]|0?[0-6])[.:]\d{2})/i.test(allTxt)) return 'Malam';
-        if (hasSoreToday && /(?:p\/b|px\s*baru|pasien\s*baru|baru\s*igd|masuk\s*igd)[^\n]{0,40}(?:sore|jam\s*1[4-9][.:]\d{2})/i.test(allTxt)) return 'Sore';
-        if (hasPagiToday && /(?:p\/b|px\s*baru|pasien\s*baru|baru\s*igd|masuk\s*igd)[^\n]{0,40}(?:pagi|jam\s*(?:0?[7-9]|1[0-3])[.:]\d{2})/i.test(allTxt)) return 'Pagi';
+        if (hasMalamToday && /(?:\bpb\b|p\/b|px\s*baru|pasien\s*baru|baru\s*igd|masuk\s*igd)[^\n]{0,40}(?:malam|jam\s*(?:2[0-3]|0?[0-6])[.:]\d{2})/i.test(allTxt)) return 'Malam';
+        if (hasSoreToday && /(?:\bpb\b|p\/b|px\s*baru|pasien\s*baru|baru\s*igd|masuk\s*igd)[^\n]{0,40}(?:sore|jam\s*1[4-9][.:]\d{2})/i.test(allTxt)) return 'Sore';
+        if (hasPagiToday && /(?:\bpb\b|p\/b|px\s*baru|pasien\s*baru|baru\s*igd|masuk\s*igd)[^\n]{0,40}(?:pagi|jam\s*(?:0?[7-9]|1[0-3])[.:]\d{2})/i.test(allTxt)) return 'Pagi';
         if (hasPagiToday) return 'Pagi';
         if (hasSoreToday) return 'Sore';
         if (hasMalamToday) return 'Malam';

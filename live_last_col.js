@@ -30,6 +30,7 @@
     errorMessage: '',
     tabName: '',
     tabDateLabel: '',
+    tabDateIso: '',
     isFallbackDate: false,
     dominantColName: '',
     lastUpdatedWib: '',
@@ -37,6 +38,7 @@
     byBed: {},          // { '1.1': { bedId, bedNum, bedLabel, colName, text, name, notes } }
     bookingByBed: {},   // { '4.1': { bedId, bedNum, bedLabel, colName, rawLabel, text } }
     dischargedByBed: {}, // { '7.3': { bedId, type: 'aps'|'blpl'|'pindah'|'meninggal', label } }
+    prevDay: null,      // { tabName, tabDateIso, byBed, dischargedByBed } untuk Shift Malam kemarin saat Shift Pagi
     orderedBeds: [],    // array terurut Bed 1..40, Bed 41 Isolasi
     timer: null
   };
@@ -251,7 +253,23 @@
       validBedRows++;
 
       const rawName = cellText(cells[colNama]).replace(/\s+/g, ' ').trim();
-      const tglMasuk = cellText(cells[colTglMasuk]);
+      const tglCell = cells[colTglMasuk];
+      const tglMasuk = cellText(tglCell);
+      const tglMasukIso = (() => {
+        const rawV = tglCell && typeof tglCell.v === 'string' ? tglCell.v.trim() : '';
+        const mGviz = rawV.match(/^Date\(\s*(\d{4})\s*,\s*(\d{1,2})\s*,\s*(\d{1,2})/i);
+        if (mGviz) {
+          return `${mGviz[1]}-${String(parseInt(mGviz[2], 10) + 1).padStart(2, '0')}-${String(parseInt(mGviz[3], 10)).padStart(2, '0')}`;
+        }
+        const mIso = tglMasuk.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+        if (mIso) return `${mIso[1]}-${String(mIso[2]).padStart(2, '0')}-${String(mIso[3]).padStart(2, '0')}`;
+        const mDmy = tglMasuk.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+        if (mDmy) {
+          const yy = mDmy[3].length === 2 ? '20' + mDmy[3] : mDmy[3];
+          return `${yy}-${String(mDmy[2]).padStart(2, '0')}-${String(mDmy[1]).padStart(2, '0')}`;
+        }
+        return '';
+      })();
       const jaminan = cellText(cells[colJaminan]).replace(/\s+/g, ' ').trim();
       const dpjp = cellText(cells[colDpjp]).replace(/\s+/g, ' ').trim();
       const diagnosa = cellText(cells[colDiag]).replace(/\s+/g, ' ').trim();
@@ -343,6 +361,7 @@
         name: cleanName,
         mrNo,
         tglMasuk: tglMasuk || '-',
+        tglMasukIso: tglMasukIso || '',
         jaminan: jaminan || '-',
         dpjp: dpjp || '-',
         diagnosa: diagnosa || '-',
@@ -476,11 +495,15 @@
       liveState.tabDateLabel = foundDateObj
         ? formatTanggalIndo(foundDateObj)
         : (found.parsed.extractedDateStr || found.tabName);
+      liveState.tabDateIso = foundDateObj
+        ? `${foundDateObj.getFullYear()}-${String(foundDateObj.getMonth() + 1).padStart(2, '0')}-${String(foundDateObj.getDate()).padStart(2, '0')}`
+        : '';
       liveState.isFallbackDate = isFallback;
       liveState.dominantColName = found.parsed.dominantColName;
       liveState.byBed = found.parsed.byBed;
       liveState.bookingByBed = found.parsed.bookingByBed || {};
       liveState.dischargedByBed = found.parsed.dischargedByBed || {};
+      liveState.prevDay = null;
       liveState.orderedBeds = found.parsed.orderedBeds;
       liveState.lastUpdatedWib = formatJamWib();
       liveState.lastFetchTs = Date.now();
@@ -495,19 +518,53 @@
           const yyyy = String(foundDateObj.getFullYear());
           const foundIso = `${yyyy}-${mm}-${dd}`;
           if (sheetToday.date === foundIso) {
+            const getFirstToken = (s) => {
+              const cleaned = String(s || '')
+                .replace(/^(?:tn|ny|nn|an|by|sdr|sdri|bpk|ibu)\.?\s+/i, '')
+                .replace(/(?:no\.?\s*mr|mr|rm)\s*[:.]?\s*[0-9]+/ig, '')
+                .trim()
+                .toLowerCase();
+              const m = cleaned.match(/[a-z]+/);
+              return m ? m[0] : '';
+            };
+            const normDateIso = (s) => {
+              const str = String(s || '').trim();
+              const mIso = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+              if (mIso) return `${mIso[1]}-${mIso[2]}-${mIso[3]}`;
+              const mDmy = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+              if (mDmy) return `${mDmy[3].length === 2 ? '20' + mDmy[3] : mDmy[3]}-${String(mDmy[2]).padStart(2, '0')}-${String(mDmy[1]).padStart(2, '0')}`;
+              return '';
+            };
             sheetToday.patients.forEach(p => {
               if (!p || !p.isDischargedToday) return;
               const bid = String(p.bed || '').trim().toUpperCase();
-              if (liveState.byBed[bid]) {
+              const liveRec = liveState.byBed[bid];
+              if (!liveRec) return;
+              // Jangan hapus pasien BARU yang baru masuk menempati bed kosong setelah pasien sebelumnya pulang/meninggal di shift sebelumnya!
+              const pAdmIso = normDateIso(p.admissionDate);
+              const lAdmIso = liveRec.tglMasukIso || normDateIso(liveRec.tglMasuk);
+              const isLiveNewerReplacement = Boolean(
+                (lAdmIso && lAdmIso === foundIso && pAdmIso && pAdmIso !== foundIso) ||
+                (!(liveRec.notes && liveRec.notes.pagi && liveRec.notes.pagi.trim()) &&
+                  ((liveRec.notes && liveRec.notes.malam && liveRec.notes.malam.trim()) || (liveRec.notes && liveRec.notes.sore && liveRec.notes.sore.trim())) &&
+                  p.notes && p.notes.pagi && String(p.notes.pagi).trim())
+              );
+              if (isLiveNewerReplacement) return;
+              const pTok = getFirstToken(p.name);
+              const lTok = getFirstToken(liveRec.name);
+              const sameInitial = Boolean(pTok && lTok && pTok[0] === lTok[0]);
+              const sameAdm = Boolean(pAdmIso && lAdmIso && pAdmIso === lAdmIso);
+              if (sameAdm || sameInitial) {
                 const dtype = String(p.dischargeColor || '').toUpperCase() === 'FFEAD1DC'
                   ? 'blpl'
                   : (p.dischargeType || 'blpl');
                 liveState.dischargedByBed[bid] = {
                   bedId: bid,
                   type: dtype,
-                  name: liveState.byBed[bid].name,
-                  colName: liveState.byBed[bid].colName || 'PAGI',
-                  text: liveState.byBed[bid].text || ''
+                  name: liveRec.name,
+                  colName: liveRec.colName || 'PAGI',
+                  text: liveRec.text || '',
+                  notes: liveRec.notes || null
                 };
                 delete liveState.byBed[bid];
               }
@@ -519,9 +576,9 @@
         }
       } catch (disErr) {}
 
-      // Deteksi Pasien Baru Shift Malam (20.00–07.00 WIB lintas tengah malam):
-      // Jika pasien bertanggal masuk hari ini ternyata sudah tercatat pada kolom MALAM di tab kemarin,
-      // maka shift masuk sebenarnya adalah "Malam" (bukan "Pagi" meski perawat Pagi menulis follow-up di kolom PAGI).
+      // Ambil juga tab hari sebelumnya (H-1) untuk:
+      // 1) Mendeteksi pasien yang sudah tercatat di kolom MALAM kemarin (agar tidak dihitung ganda sebagai pasien baru hari ini),
+      // 2) Menyediakan data Shift Malam kemarin secara akurat saat Shift Pagi hari ini sudah berjalan (tab hari ini sudah dibuat).
       try {
         if (foundDateObj && liveState.byBed) {
           const dd = String(foundDateObj.getDate()).padStart(2, '0');
@@ -530,32 +587,39 @@
           const mNo = String(foundDateObj.getMonth() + 1);
           const yyyy = String(foundDateObj.getFullYear());
           const m0 = String(foundDateObj.getMonth());
-          const isTodayTgl = (tglStr) => {
+          const foundIso = `${yyyy}-${mm}-${dd}`;
+          const isTodayTgl = (tglStr, tglIso) => {
+            if (tglIso && tglIso === foundIso) return true;
             const s = String(tglStr || '').trim();
             return new RegExp(`^(?:${dd}|${dNo})[\\/\\-](?:${mm}|${mNo})[\\/\\-](?:${yyyy}|${yyyy.slice(-2)})\\b`).test(s)
-              || s.startsWith(`${yyyy}-${mm}-${dd}`)
+              || s.startsWith(foundIso)
               || new RegExp(`^Date\\(\\s*${yyyy}\\s*,\\s*${m0}\\s*,\\s*(?:${dNo}|${dd})\\b`, 'i').test(s);
           };
-          const newTodayBeds = Object.values(liveState.byBed).filter(b => b && isTodayTgl(b.tglMasuk));
-          if (newTodayBeds.length > 0) {
-            const prevDateObj = new Date(foundDateObj.getTime() - 86400000);
-            const prevHit = await probeDateTab(prevDateObj);
-            if (prevHit && prevHit.parsed && prevHit.parsed.byBed) {
-              const prevByBed = prevHit.parsed.byBed;
-              newTodayBeds.forEach(b => {
-                const pb = prevByBed[b.bedId];
-                if (!pb) return;
-                const sameTgl = isTodayTgl(pb.tglMasuk);
-                const sameMr = b.mrNo && b.mrNo !== '-' && pb.mrNo === b.mrNo;
-                const sameName = b.name && pb.name && b.name.toLowerCase() === pb.name.toLowerCase();
-                const hasPrevMalam = !!(pb.notes && pb.notes.malam && pb.notes.malam.trim());
-                if (hasPrevMalam && (sameTgl || sameMr || sameName)) {
-                  // Pasien sudah tercatat di kolom MALAM tab kemarin -> bukan pasien baru hari ini (dan bukan Baru Malam hari ini)
-                  b.alreadyInPrevDay = true;
-                  b.prevMalamNote = pb.notes.malam;
-                }
-              });
-            }
+          const prevDateObj = new Date(foundDateObj.getTime() - 86400000);
+          const prevIso = `${prevDateObj.getFullYear()}-${String(prevDateObj.getMonth() + 1).padStart(2, '0')}-${String(prevDateObj.getDate()).padStart(2, '0')}`;
+          const prevHit = await probeDateTab(prevDateObj);
+          if (prevHit && prevHit.parsed && prevHit.parsed.byBed) {
+            const prevByBed = prevHit.parsed.byBed;
+            liveState.prevDay = {
+              tabName: prevHit.tabName,
+              tabDateIso: prevIso,
+              byBed: prevByBed,
+              dischargedByBed: prevHit.parsed.dischargedByBed || {}
+            };
+            const newTodayBeds = Object.values(liveState.byBed).filter(b => b && isTodayTgl(b.tglMasuk, b.tglMasukIso));
+            newTodayBeds.forEach(b => {
+              const pb = prevByBed[b.bedId];
+              if (!pb) return;
+              const sameTgl = isTodayTgl(pb.tglMasuk, pb.tglMasukIso);
+              const sameMr = b.mrNo && b.mrNo !== '-' && pb.mrNo === b.mrNo;
+              const sameName = b.name && pb.name && b.name.toLowerCase() === pb.name.toLowerCase();
+              const hasPrevMalam = !!(pb.notes && pb.notes.malam && pb.notes.malam.trim());
+              if (hasPrevMalam && (sameTgl || sameMr || sameName)) {
+                // Pasien sudah tercatat di kolom MALAM tab kemarin -> bukan pasien baru hari ini (dan bukan Baru Malam hari ini)
+                b.alreadyInPrevDay = true;
+                b.prevMalamNote = pb.notes.malam;
+              }
+            });
           }
         }
       } catch (prevErr) {}
@@ -569,7 +633,7 @@
       } catch (uiErr) {}
       try {
         if (window.KakapRelasional && typeof window.KakapRelasional.syncLiveSheetPatients === 'function') {
-          window.KakapRelasional.syncLiveSheetPatients(liveState.byBed, liveState.dominantColName, liveState.bookingByBed);
+          window.KakapRelasional.syncLiveSheetPatients(liveState.byBed, liveState.dominantColName, liveState.bookingByBed, liveState.tabDateIso);
         }
         if (window.KakapRelasional && typeof window.KakapRelasional.renderMainTab === 'function') {
           window.KakapRelasional.renderMainTab();
