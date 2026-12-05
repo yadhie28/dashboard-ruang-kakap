@@ -44,13 +44,13 @@
         "2026-12-04",
         "2026-12-05"
       ],
-      "totalObservations": 1281,
+      "totalObservations": 1283,
       "observationsIncludedCount": 134,
-      "observationsExcludedCount": 1147,
-      "totalUniquePatients": 240,
+      "observationsExcludedCount": 1149,
+      "totalUniquePatients": 242,
       "uniqueIncludedCount": 17,
-      "uniqueExcludedCount": 223,
-      "uniqueCoveragePct": 7.1,
+      "uniqueExcludedCount": 225,
+      "uniqueCoveragePct": 7.0,
       "perCpSummary": {
         "CP-MAMMAE-001": {
           "templateId": "CP-MAMMAE-001",
@@ -405,7 +405,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 141,
+          "count": 143,
           "patients": [
             {
               "mrNo": "0026****",
@@ -2268,9 +2268,27 @@
                 "2026-12-05"
               ],
               "diagnosis": "-"
+            },
+            {
+              "mrNo": "0030****",
+              "name": "Tn. S***",
+              "bed": "7.1",
+              "datesSeen": [
+                "2026-12-05"
+              ],
+              "diagnosis": "Hematemesus melena ec Susp PSCBA"
+            },
+            {
+              "mrNo": "0027****",
+              "name": "Sdr. C*** T***",
+              "bed": "7.4",
+              "datesSeen": [
+                "2026-12-05"
+              ],
+              "diagnosis": "Periodik Paralisis Hipokalemia berat"
             }
           ],
-          "pct": 63.2
+          "pct": 63.6
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -3067,7 +3085,7 @@
               "diagnosis": "CKD st5"
             }
           ],
-          "pct": 27.4
+          "pct": 27.1
         },
         "STROKE_SEQUELE_LAMA": {
           "category": "STROKE_SEQUELE_LAMA",
@@ -3352,7 +3370,7 @@
               "diagnosis": "Susp Sepsis Febris Ulkus decubitus Stroke sequale DM tipe II HT Hipokalemia | ISK Ulkus dekubitus Stroke sequale DM tipe II HT Hipokalemia"
             }
           ],
-          "pct": 9.0
+          "pct": 8.9
         }
       },
       "dailyBreakdown": [
@@ -3582,10 +3600,10 @@
         },
         {
           "date": "2026-12-05",
-          "total": 36,
+          "total": 38,
           "included": 4,
-          "excluded": 32,
-          "coveragePct": 11.1
+          "excluded": 34,
+          "coveragePct": 10.5
         }
       ],
       "uniquePatientsList": [
@@ -11040,6 +11058,58 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00309750",
+          "mrNo": "-",
+          "name": "Tn. S***",
+          "bedLatest": "7.1",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "admissionDate": "2026-12-05",
+          "datesSeen": [
+            "2026-12-05"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Hematemesus melena ec Susp PSCBA"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "diagnosisSpreadsheet": "Hematemesus melena ec Susp PSCBA",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00279061",
+          "mrNo": "-",
+          "name": "Sdr. C*** T***",
+          "bedLatest": "7.4",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "admissionDate": "2026-12-05",
+          "datesSeen": [
+            "2026-12-05"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Periodik Paralisis Hipokalemia berat"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "diagnosisSpreadsheet": "Periodik Paralisis Hipokalemia berat",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ],
       "includedPatients": [
@@ -18496,14 +18566,66 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00309750",
+          "mrNo": "-",
+          "name": "Tn. S***",
+          "bedLatest": "7.1",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "admissionDate": "2026-12-05",
+          "datesSeen": [
+            "2026-12-05"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Hematemesus melena ec Susp PSCBA"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "diagnosisSpreadsheet": "Hematemesus melena ec Susp PSCBA",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00279061",
+          "mrNo": "-",
+          "name": "Sdr. C*** T***",
+          "bedLatest": "7.4",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "admissionDate": "2026-12-05",
+          "datesSeen": [
+            "2026-12-05"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Periodik Paralisis Hipokalemia berat"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "diagnosisSpreadsheet": "Periodik Paralisis Hipokalemia berat",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     },
     "today": {
-      "totalInpatients": 36,
+      "totalInpatients": 38,
       "denominatorIncluded": 4,
-      "totalExcluded": 32,
-      "wardCoveragePct": 11.1,
+      "totalExcluded": 34,
+      "wardCoveragePct": 10.5,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 4,
@@ -18873,6 +18995,20 @@
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
+          "bed": "7.1",
+          "name": "Tn. S***",
+          "mrNo": "0030****",
+          "diagnosis": "Hematemesus melena ec Susp PSCBA",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "los": 1,
+          "gender": "L",
+          "age": "",
+          "admissionDate": "2026-12-05",
+          "date": "2026-12-05",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
           "bed": "7.2",
           "name": "Tn. I***",
           "mrNo": "0030****",
@@ -18885,6 +19021,20 @@
           "date": "2026-12-05",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+        },
+        {
+          "bed": "7.4",
+          "name": "Sdr. C*** T***",
+          "mrNo": "0027****",
+          "diagnosis": "Periodik Paralisis Hipokalemia berat",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "los": 1,
+          "gender": "L",
+          "age": "",
+          "admissionDate": "2026-12-05",
+          "date": "2026-12-05",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "8.2",
@@ -19029,9 +19179,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 1281,
+      "totalRecords": 1283,
       "uniqueIncludedCount": 17,
-      "totalExcludedRecords": 1147,
+      "totalExcludedRecords": 1149,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 14,
@@ -26493,6 +26643,58 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00309750",
+          "mrNo": "-",
+          "name": "Tn. S***",
+          "bedLatest": "7.1",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "admissionDate": "2026-12-05",
+          "datesSeen": [
+            "2026-12-05"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Hematemesus melena ec Susp PSCBA"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "diagnosisSpreadsheet": "Hematemesus melena ec Susp PSCBA",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "00279061",
+          "mrNo": "-",
+          "name": "Sdr. C*** T***",
+          "bedLatest": "7.4",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "admissionDate": "2026-12-05",
+          "datesSeen": [
+            "2026-12-05"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Periodik Paralisis Hipokalemia berat"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "diagnosisSpreadsheet": "Periodik Paralisis Hipokalemia berat",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     }
@@ -32107,8 +32309,8 @@
         "Sheet 2026-12-04",
         "Sheet 2026-12-05"
       ],
-      "totalUniqueInpatients": 240,
-      "totalObservations": 1281
+      "totalUniqueInpatients": 242,
+      "totalObservations": 1283
     },
     "realSummary": {
       "denominator": 17,
@@ -34616,7 +34818,7 @@
         "date": "2026-12-05",
         "sheetTab": "Tab 2026-12-05",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 243,
+        "totalInpatients": 245,
         "denominator": 17,
         "nominator": 0,
         "complianceRatePct": null,
