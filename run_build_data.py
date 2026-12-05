@@ -510,18 +510,8 @@ def parse_patient_block(row_cells, current_room, current_iso_date, xf_to_color):
                 discharge_type = 'blpl'
                 status_color = 'green'
                 status = 'Pulang BLPL'
-        elif re.search(r'\b(MENINGGAL|EXPIRED|DOA|WAFAT|TUTUP USIA)\b', combined_notes_u):
-            discharge_type = 'meninggal'
-            status_color = 'red'
-            status = 'Meninggal'
-        elif re.search(r'\b(TTD\s*APS\s*\(\+\)|APS\s*,\s*TTD\s*APS|PULANG\s*APS|ATAS\s*PERMINTAAN\s*SENDIRI|SUDAH\s*APS)\b', combined_notes_u):
-            discharge_type = 'aps'
-            status_color = 'orange'
-            status = 'Pulang APS'
-        elif re.search(r'\b(BLPL\s*=+>|BLPL\s+JAM\s*\d|BLPL\s+\d{1,2}[:.]\d{2}|SUDAH\s*PULANG|PULANG\s*BLPL|SUDAH\s*BLPL)\b', combined_notes_u):
-            discharge_type = 'blpl'
-            status_color = 'green'
-            status = 'Pulang BLPL'
+        # Tanpa arsiran (warna netral) = pasien masih dirawat atau bed kosong. Teks catatan saja TIDAK cukup
+        # untuk menyatakan pulang/pindah/meninggal.
 
     is_discharged = discharge_type is not None
     if is_discharged:
@@ -1228,22 +1218,97 @@ def build_data(download=False):
         iso_empty = 1 if (iso_patient and not _is_occ_active(iso_patient)) else 0
         free_total = TOTAL_BEDS - occ_total
 
+        # Sensus per kamar: tiap kamar Kakap 1-10 WAJIB 4 bed (Isolasi 1 bed) = 41 bed.
+        # Tanpa arsiran pada sel bed -> tidak ada perubahan sensus di bed itu (terisi tetap terisi, kosong tetap kosong).
+        rooms_census = {}
+        for p in patients:
+            rn = re.sub(r"\s*\(.*?\)", "", str(p.get("room") or "-")).strip() or "-"
+            rc = rooms_census.setdefault(rn, {"kapasitas": 4 if rn.upper().startswith("KAKAP") else 1,
+                                              "jumlahBed": 0, "terisi": 0, "kosong": 0, "booking": 0,
+                                              "bedKosong": [], "bedBooking": [],
+                                              "keluarBerarsir": {"blpl": 0, "aps": 0, "pindah": 0, "meninggal": 0}})
+            rc["jumlahBed"] += 1
+            if p.get("isDischargedToday") and p.get("dischargeType") in rc["keluarBerarsir"]:
+                rc["keluarBerarsir"][p["dischargeType"]] += 1
+            if _is_occ_active(p):
+                rc["terisi"] += 1
+            elif p.get("isBooking"):
+                rc["booking"] += 1
+                rc["kosong"] += 1
+                rc["bedKosong"].append(str(p.get("bed")))
+                rc["bedBooking"].append(str(p.get("bed")))
+            else:
+                rc["kosong"] += 1
+                rc["bedKosong"].append(str(p.get("bed")))
+        qa_sensus = []
+        for rn, rc in rooms_census.items():
+            if rc["jumlahBed"] != rc["kapasitas"]:
+                qa_sensus.append(f"{rn}: jumlah bed {rc['jumlahBed']} != {rc['kapasitas']}")
+        if sum(rc["jumlahBed"] for rc in rooms_census.values()) != TOTAL_BEDS:
+            qa_sensus.append(f"Total bed {sum(rc['jumlahBed'] for rc in rooms_census.values())} != {TOTAL_BEDS}")
+        if sum(rc["terisi"] for rc in rooms_census.values()) != occ_total:
+            qa_sensus.append("Jumlah terisi per kamar tidak sama dengan total terisi")
+        for _msg in qa_sensus:
+            print(f"[WARN][QA-SENSUS] {iso_d}: {_msg}")
+        day_data["sensus"]["perKamar"] = rooms_census
+        day_data["sensus"]["qaSensus"] = qa_sensus
+
         s = day_data["sensus"]
-        s["pulangBlpl"] = {"pagi": day_blpl, "sore": 0, "malam": 0, "total": day_blpl}
-        s["pulangAps"] = {"pagi": day_aps, "sore": 0, "malam": 0, "total": day_aps}
+        # SUMBER KEBENARAN = blok SENSUS pada tab spreadsheet itu sendiri (kolom H/I/J per shift).
+        # Hitungan turunan (selisih pasien antar hari) HANYA fallback bila blok sensus kosong/tidak terbaca,
+        # agar angka Pulang/Pindah/Meninggal tidak salah hitung berulang.
+        sheet_has_sensus = any(
+            sum(int(s[k].get(sh) or 0) for sh in ("pagi", "sore", "malam")) > 0
+            for k in ("pasienAwal", "total")
+        )
+        # Pulang/Pindah/Meninggal VALID hanya bila sel pasien berarsir (isDischargedToday). Angka teks sensus diabaikan.
+        def _shift_of(p):
+            n = p.get("notes") or {}
+            if str(n.get("malam") or "").strip(): return "malam"
+            if str(n.get("sore") or "").strip(): return "sore"
+            return "pagi"
+        shaded = {"blpl": {"pagi": 0, "sore": 0, "malam": 0}, "aps": {"pagi": 0, "sore": 0, "malam": 0},
+                  "pindah": {"pagi": 0, "sore": 0, "malam": 0}, "meninggal": {"pagi": 0, "sore": 0, "malam": 0}}
+        for p in patients:
+            dt = p.get("dischargeType") if p.get("isDischargedToday") else None
+            if dt in shaded and p.get("isDischargedToday"):
+                shaded[dt][_shift_of(p)] += 1
+        for sh in ("pagi", "sore", "malam"):
+            s["pulang"][sh] = shaded["blpl"][sh] + shaded["aps"][sh]
+            s["pindah"][sh] = shaded["pindah"][sh]
+            s["meninggal"][sh] = shaded["meninggal"][sh]
+        day_blpl, day_aps = sum(shaded["blpl"].values()), sum(shaded["aps"].values())
+        day_pindah, day_meninggal = sum(shaded["pindah"].values()), sum(shaded["meninggal"].values())
+        if sheet_has_sensus:
+            sheet_pulang = {sh: int(s["pulang"].get(sh) or 0) for sh in ("pagi", "sore", "malam")}
+            pulang_total = sum(sheet_pulang.values())
+            aps_total = min(day_aps, pulang_total)
+            s["pulangBlpl"] = {"pagi": max(0, sheet_pulang["pagi"] - aps_total), "sore": sheet_pulang["sore"], "malam": sheet_pulang["malam"], "total": pulang_total - aps_total}
+            s["pulangAps"] = {"pagi": min(aps_total, sheet_pulang["pagi"]), "sore": 0, "malam": 0, "total": aps_total}
+            s["sumberSensus"] = "spreadsheet+arsiran"
+        else:
+            s["pulangBlpl"] = {"pagi": day_blpl, "sore": 0, "malam": 0, "total": day_blpl}
+            s["pulangAps"] = {"pagi": day_aps, "sore": 0, "malam": 0, "total": day_aps}
+            s["sumberSensus"] = "turunan"
         for sh in ["pagi", "sore", "malam"]:
-            s["pasienAwal"][sh] = prev_occ if sh == "pagi" else occ_total
-            s["pasienBaru"][sh] = day_baru if sh == "pagi" else 0
-            s["pulang"][sh] = (day_blpl + day_aps) if sh == "pagi" else 0
-            s["pindah"][sh] = day_pindah if sh == "pagi" else 0
-            s["meninggal"][sh] = day_meninggal if sh == "pagi" else 0
-            s["total"][sh] = occ_total
-            s["bedKosong"][sh] = free_total
+            if not sheet_has_sensus:
+                s["pasienAwal"][sh] = prev_occ if sh == "pagi" else occ_total
+                s["pasienBaru"][sh] = day_baru if sh == "pagi" else 0
+                s["total"][sh] = occ_total
+            # SATU SUMBER: sensus per kamar (day_data["sensus"]["perKamar"])
+            _pk = day_data["sensus"].get("perKamar") or {}
+            def _room_no(rn):
+                m = re.search(r"(\d+)", rn)
+                return int(m.group(1)) if m and rn.upper().startswith("KAKAP") else None
+            _pria = sum(v["kosong"] for rn, v in _pk.items() if _room_no(rn) in (1, 5, 6, 7, 9))
+            _wanita = sum(v["kosong"] for rn, v in _pk.items() if _room_no(rn) in (2, 3, 4, 8, 10))
+            _iso = sum(v["kosong"] for rn, v in _pk.items() if rn.upper().startswith("ISOLASI"))
+            s["bedKosong"][sh] = _pria + _wanita + _iso
             s["bedKosongDetail"][sh] = {
-                "total": free_total,
-                "pria": male_empty,
-                "wanita": female_empty,
-                "isolasi": iso_empty
+                "total": _pria + _wanita + _iso,
+                "pria": _pria,
+                "wanita": _wanita,
+                "isolasi": _iso
             }
 
         day_data["summary"]["occupied"] = occ_total

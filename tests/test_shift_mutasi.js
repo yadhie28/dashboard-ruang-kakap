@@ -213,7 +213,8 @@ test('7. Tab hari ini (SABTU 05/12/2026) yang sel A1-nya lupa diganti (masih "Ju
   assert.strictEqual(parsed.isStaleHeaderDate, true, 'Harus menandai isStaleHeaderDate=true');
   assert.ok(parsed.byBed['4.4'], 'Bed 4.4 aktif di 5 Des harus tetap berada di byBed');
   assert.strictEqual(parsed.dischargedByBed['4.4'], undefined, 'Bed 4.4 tidak pulang pada 5 Des');
-  assert.ok(parsed.dischargedByBed['3.3'] && parsed.dischargedByBed['3.3'].type === 'meninggal', 'Bed 3.3 meninggal pagi 5 Des terdeteksi');
+  // Aturan sensus: pulang/pindah/meninggal valid HANYA bila sel berarsir. Teks catatan saja (tanpa arsiran) tidak cukup.
+  assert.strictEqual(parsed.dischargedByBed['3.3'], undefined, 'Teks "meninggal" tanpa arsiran TIDAK dihitung sebagai keluar');
 });
 
 test('8. Fallback tab pertama (template Contoh atau tab lain dengan fingerprint sama) tetap ditolak oleh parseGvizTable', () => {

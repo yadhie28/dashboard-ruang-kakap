@@ -1165,6 +1165,24 @@ function getCurrentShiftKey() {
   return 'pagi';
 }
 
+// Sensus bed kosong dari satu sumber: sensus.perKamar (4 bed/kamar, hasil build dari arsiran spreadsheet)
+function freeBedFromPerKamar(sensus) {
+  const pk = sensus && sensus.perKamar;
+  if (!pk || typeof pk !== 'object') return null;
+  const roomNo = (rn) => { const m = /^KAKAP\s+(\d+)/i.exec(rn); return m ? parseInt(m[1], 10) : null; };
+  const out = { total: 0, pria: 0, wanita: 0, isolasi: 0, booking: 0, bedsPria: [], bedsWanita: [] };
+  Object.entries(pk).forEach(([rn, v]) => {
+    const n = roomNo(rn);
+    const ids = (v.bedKosong || []).filter(b => !(v.bedBooking || []).includes(b));
+    if (/^ISOLASI/i.test(rn)) { out.isolasi += v.kosong || 0; }
+    else if ([1, 5, 6, 7, 9].includes(n)) { out.pria += v.kosong || 0; out.bedsPria.push(...ids); }
+    else if ([2, 3, 4, 8, 10].includes(n)) { out.wanita += v.kosong || 0; out.bedsWanita.push(...ids); }
+    out.booking += v.booking || 0;
+  });
+  out.total = out.pria + out.wanita + out.isolasi;
+  return out;
+}
+
 // Update Free Bed Summary Bar
 function updateFreeBedSummaryBar(dayData) {
   const bar = document.getElementById('freeBedSummaryBar');
@@ -1178,7 +1196,8 @@ function updateFreeBedSummaryBar(dayData) {
   bar.style.display = 'flex';
 
   const shiftKey = getCurrentShiftKey();
-  const detail = sensus.bedKosongDetail && sensus.bedKosongDetail[shiftKey];
+  const pkFree = freeBedFromPerKamar(sensus);
+  const detail = pkFree || (sensus.bedKosongDetail && sensus.bedKosongDetail[shiftKey]);
   const total = detail ? detail.total : (sensus.bedKosong && sensus.bedKosong[shiftKey]) || 0;
   const pria = detail ? detail.pria : 0;
   const wanita = detail ? detail.wanita : 0;
@@ -5721,6 +5740,12 @@ function computeClientSideKakapCensus(shiftKey = 'pagi') {
     const det = (sensus.bedKosongDetail && sensus.bedKosongDetail[shKey]) || {};
     const cnt = (sensus.bedKosong && sensus.bedKosong[shKey]) !== undefined ? sensus.bedKosong[shKey] : 0;
     const isoVal = String((sensus.isolasi && sensus.isolasi[shKey]) || '').toUpperCase();
+
+    const pkf = freeBedFromPerKamar(sensus);
+    if (pkf) {
+      const pr = pkf.bedsPria.length, wn = pkf.bedsWanita.length; // tanpa bed booking
+      return { total: pr + wn + pkf.isolasi, pria: pr, wanita: wn, isolasi: pkf.isolasi, bookingCount: pkf.booking };
+    }
 
     if (txt === '0' || (cnt === 0 && (txt.includes('0') || txt === ''))) {
       return { total: 0, pria: 0, wanita: 0, isolasi: 0, bookingCount: 0 };

@@ -361,6 +361,9 @@
       } else if (/\b(BLPL\s*=+>|BLPL\s+JAM\s*\d|BLPL\s+\d{1,2}[:.]\d{2}|SUDAH\s*PULANG|PULANG\s*BLPL|SUDAH\s*BLPL)/i.test(noteUpper)) {
         liveDischargeType = 'blpl';
       }
+      // Tanpa arsiran sel spreadsheet = pasien masih dirawat / bed kosong. Teks catatan TIDAK cukup untuk
+      // menyatakan pulang/pindah/meninggal; status keluar hanya valid dari sel berarsir (direkonsiliasi lewat dashboard_data.json).
+      liveDischargeType = null;
       if (liveDischargeType) {
         dischargedByBed[bedId] = {
           bedId,

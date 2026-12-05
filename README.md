@@ -79,4 +79,4 @@ node tests/test_shift_mutasi.js
 node tests/test_tugas_pasien.js
 ```
 
-Hak cipta &copy; 2026 Ns. Rusmulyadi, S.Kep., M.A.R.S. — Ruang Kakap RSUD dr. Soedarso Pontianak.
+Hak cipta &copy; 2026 yadhie28 — Ruang Kakap RSUD dr. Soedarso Pontianak.
