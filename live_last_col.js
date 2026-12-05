@@ -518,57 +518,7 @@
           const yyyy = String(foundDateObj.getFullYear());
           const foundIso = `${yyyy}-${mm}-${dd}`;
           if (sheetToday.date === foundIso) {
-            const getFirstToken = (s) => {
-              const cleaned = String(s || '')
-                .replace(/^(?:tn|ny|nn|an|by|sdr|sdri|bpk|ibu)\.?\s+/i, '')
-                .replace(/(?:no\.?\s*mr|mr|rm)\s*[:.]?\s*[0-9]+/ig, '')
-                .trim()
-                .toLowerCase();
-              const m = cleaned.match(/[a-z]+/);
-              return m ? m[0] : '';
-            };
-            const normDateIso = (s) => {
-              const str = String(s || '').trim();
-              const mIso = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
-              if (mIso) return `${mIso[1]}-${mIso[2]}-${mIso[3]}`;
-              const mDmy = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
-              if (mDmy) return `${mDmy[3].length === 2 ? '20' + mDmy[3] : mDmy[3]}-${String(mDmy[2]).padStart(2, '0')}-${String(mDmy[1]).padStart(2, '0')}`;
-              return '';
-            };
-            sheetToday.patients.forEach(p => {
-              if (!p || !p.isDischargedToday) return;
-              const bid = String(p.bed || '').trim().toUpperCase();
-              const liveRec = liveState.byBed[bid];
-              if (!liveRec) return;
-              // Jangan hapus pasien BARU yang baru masuk menempati bed kosong setelah pasien sebelumnya pulang/meninggal di shift sebelumnya!
-              const pAdmIso = normDateIso(p.admissionDate);
-              const lAdmIso = liveRec.tglMasukIso || normDateIso(liveRec.tglMasuk);
-              const isLiveNewerReplacement = Boolean(
-                (lAdmIso && lAdmIso === foundIso && pAdmIso && pAdmIso !== foundIso) ||
-                (!(liveRec.notes && liveRec.notes.pagi && liveRec.notes.pagi.trim()) &&
-                  ((liveRec.notes && liveRec.notes.malam && liveRec.notes.malam.trim()) || (liveRec.notes && liveRec.notes.sore && liveRec.notes.sore.trim())) &&
-                  p.notes && p.notes.pagi && String(p.notes.pagi).trim())
-              );
-              if (isLiveNewerReplacement) return;
-              const pTok = getFirstToken(p.name);
-              const lTok = getFirstToken(liveRec.name);
-              const sameInitial = Boolean(pTok && lTok && pTok[0] === lTok[0]);
-              const sameAdm = Boolean(pAdmIso && lAdmIso && pAdmIso === lAdmIso);
-              if (sameAdm || sameInitial) {
-                const dtype = String(p.dischargeColor || '').toUpperCase() === 'FFEAD1DC'
-                  ? 'blpl'
-                  : (p.dischargeType || 'blpl');
-                liveState.dischargedByBed[bid] = {
-                  bedId: bid,
-                  type: dtype,
-                  name: liveRec.name,
-                  colName: liveRec.colName || 'PAGI',
-                  text: liveRec.text || '',
-                  notes: liveRec.notes || null
-                };
-                delete liveState.byBed[bid];
-              }
-            });
+            reconcileDischargedFromDashboard(liveState.byBed, liveState.dischargedByBed, sheetToday.patients, foundIso);
             liveState.orderedBeds = Object.values(liveState.byBed)
               .filter(b => b.text)
               .sort((a, b) => a.bedNum - b.bedNum);
@@ -906,6 +856,61 @@
     });
   }
 
+  function reconcileDischargedFromDashboard(byBed, dischargedByBed, sheetPatients, foundIso) {
+    if (!byBed || !Array.isArray(sheetPatients) || !foundIso) return;
+    const getFirstToken = (s) => {
+      const cleaned = String(s || '')
+        .replace(/^(?:tn|ny|nn|an|by|sdr|sdri|bpk|ibu)\.?\s+/i, '')
+        .replace(/(?:no\.?\s*mr|mr|rm)\s*[:.]?\s*[0-9]+/ig, '')
+        .trim()
+        .toLowerCase();
+      const m = cleaned.match(/[a-z]+/);
+      return m ? m[0] : '';
+    };
+    const normDateIso = (s) => {
+      const str = String(s || '').trim();
+      const mIso = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (mIso) return `${mIso[1]}-${mIso[2]}-${mIso[3]}`;
+      const mDmy = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+      if (mDmy) return `${mDmy[3].length === 2 ? '20' + mDmy[3] : mDmy[3]}-${String(mDmy[2]).padStart(2, '0')}-${String(mDmy[1]).padStart(2, '0')}`;
+      return '';
+    };
+    sheetPatients.forEach(p => {
+      if (!p || !p.isDischargedToday) return;
+      const bid = String(p.bed || '').trim().toUpperCase();
+      const liveRec = byBed[bid];
+      if (!liveRec) return;
+      // Jangan hapus pasien BARU yang baru masuk menempati bed kosong setelah pasien sebelumnya pulang/meninggal di shift sebelumnya
+      const pAdmIso = normDateIso(p.admissionDate);
+      const lAdmIso = liveRec.tglMasukIso || normDateIso(liveRec.tglMasuk);
+      const isLiveNewerReplacement = Boolean(
+        (lAdmIso && lAdmIso === foundIso && pAdmIso && pAdmIso !== foundIso) ||
+        (!(liveRec.notes && liveRec.notes.pagi && liveRec.notes.pagi.trim()) &&
+          ((liveRec.notes && liveRec.notes.malam && liveRec.notes.malam.trim()) || (liveRec.notes && liveRec.notes.sore && liveRec.notes.sore.trim())) &&
+          p.notes && p.notes.pagi && String(p.notes.pagi).trim())
+      );
+      if (isLiveNewerReplacement) return;
+      const pTok = getFirstToken(p.name);
+      const lTok = getFirstToken(liveRec.name);
+      const sameInitial = Boolean(pTok && lTok && pTok[0] === lTok[0]);
+      const sameAdm = Boolean(pAdmIso && lAdmIso && pAdmIso === lAdmIso);
+      if (sameAdm || sameInitial) {
+        const dtype = String(p.dischargeColor || '').toUpperCase() === 'FFEAD1DC'
+          ? 'blpl'
+          : (p.dischargeType || 'blpl');
+        dischargedByBed[bid] = {
+          bedId: bid,
+          type: dtype,
+          name: liveRec.name,
+          colName: liveRec.colName || 'PAGI',
+          text: liveRec.text || '',
+          notes: liveRec.notes || null
+        };
+        delete byBed[bid];
+      }
+    });
+  }
+
   function pruneDischargedBeds(bedIdSet) {
     if (!bedIdSet || !bedIdSet.size || !liveState.byBed) return false;
     let removed = false;
@@ -928,6 +933,7 @@
     init,
     refresh,
     pruneDischargedBeds,
+    reconcileDischargedFromDashboard,
     getForBed,
     copyOne,
     copyAll,

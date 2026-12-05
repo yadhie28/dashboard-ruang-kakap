@@ -7698,3 +7698,121 @@ textarea:disabled,
     text-align: center;
   }
 }
+
+/* ============================================================================
+   APPLE DESIGN & MOBILE-NATIVE POLISH (Fluid Motion + Touch Ergonomics)
+   ============================================================================ */
+:root {
+  --ease-out-fluid: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Hilangkan kilatan tap abu/biru bawaan browser seluler; umpan balik digantikan :active */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hilangkan jeda tap 300ms dan cegah seleksi teks tak sengaja saat menahan tombol */
+button,
+a,
+[role="button"],
+.btn,
+.nav-tab,
+.rel-subtab,
+.bed-card,
+.rel-bed-card {
+  touch-action: manipulation;
+}
+
+button,
+.btn,
+.nav-tab,
+.rel-subtab {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Umpan balik sentuhan instan pada pointer-down (composite-only transform, 110ms ease-out) */
+.btn,
+.nav-tab,
+.rel-subtab,
+.bed-card,
+.rel-bed-card {
+  transition: transform 140ms var(--ease-out-fluid), box-shadow 180ms var(--ease-out-fluid), background-color 150ms ease, border-color 150ms ease;
+}
+
+.btn:active:not(:disabled),
+.nav-tab:active,
+.rel-subtab:active {
+  transform: scale(0.97);
+  transition: transform 100ms var(--ease-out-fluid);
+}
+
+.bed-card:active,
+.rel-bed-card:active {
+  transform: scale(0.985);
+  transition: transform 100ms var(--ease-out-fluid);
+}
+
+/* Cegah sticky hover state pada perangkat sentuh */
+@media (hover: none) {
+  .bed-card:hover,
+  .rel-bed-card:hover,
+  .btn:hover,
+  .kpi-card:hover {
+    transform: none;
+  }
+}
+
+/* Cegah iOS Safari auto-zoom saat perawat mengetik di input/select/textarea pada ponsel */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* Cegah scroll chaining dari modal/panel ke halaman belakang */
+.modal-dialog,
+.modal-body {
+  overscroll-behavior: contain;
+}
+
+/* Animasi masuk modal yang halus (muncul dari scale 0.96, bukan 0) */
+@keyframes kakapModalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-overlay[style*="flex"] .modal-dialog,
+.modal-overlay.active .modal-dialog {
+  animation: kakapModalEnter 220ms var(--ease-drawer) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .nav-tab,
+  .rel-subtab,
+  .bed-card,
+  .rel-bed-card {
+    transition: none !important;
+  }
+  .btn:active:not(:disabled),
+  .nav-tab:active,
+  .rel-subtab:active,
+  .bed-card:active,
+  .rel-bed-card:active {
+    transform: none !important;
+  }
+  .modal-overlay[style*="flex"] .modal-dialog,
+  .modal-overlay.active .modal-dialog {
+    animation: none !important;
+  }
+}
