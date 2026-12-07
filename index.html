@@ -194,6 +194,13 @@
           </svg>
           <span>Pengukur Kepatuhan CP</span>
         </button>
+        <button class="tab-btn" data-tab="tabPpiMutu" id="btnTabPpiMutu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+          <span>PPI &amp; Mutu (INM)</span>
+        </button>
         <button class="tab-btn" data-tab="tabELogbook3S" id="btnTabELogbook3S">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
@@ -618,6 +625,8 @@
         </div>
       </div>
 
+      <!-- Banner Ringkas Verifikasi SIMRS (257 Episode / 219 Keluar / 27 Meninggal) -->
+      <div id="bjSimrsVerifyBanner" style="margin-bottom:1.15rem;"></div>
 
       <!-- 4 PARAMETER EFISIENSI: 4 DIAGRAM TERPISAH & VARIATIF DIBANDINGKAN STANDAR DEPKES (POSISI ATAS) -->
       <div class="param-benchmark-suite">
@@ -1833,6 +1842,15 @@
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- TAB: SURVEILANS PPI, INDIKATOR NASIONAL MUTU (INM) & INTEGRASI SIMRS -->
+    <section id="tabPpiMutu" class="tab-content">
+      <div id="ppiMutuRoot" class="ppi-mutu-root">
+        <div class="analytics-card" style="text-align:center;padding:32px;color:var(--text-muted);">
+          Memuat data Surveilans PPI &amp; Indikator Nasional Mutu (INM) Ruang Kakap...
+        </div>
       </div>
     </section>
 

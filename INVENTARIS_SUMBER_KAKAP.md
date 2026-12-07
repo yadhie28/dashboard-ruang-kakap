@@ -6,6 +6,7 @@
 
 | Komponen / Elemen Dashboard | Status | Sumber / Rumus / Tindakan |
 |---|---|---|
+| **Integrasi SIMRS Rawat Inap Soedarso (`http://192.168.234.100/rawatinap/`)** | **(A/B — Audit 7 Des 2026)** | Ekstraksi *read-only* 257 episode Ruang Kakap (38 aktif + 219 keluar: 173 BLPL, 11 APS, 8 Pindah, 27 Meninggal [`<48j=4`, `>=48j=23`]), Diagnosa ICD-10/ICD-9 resmi (186 exact + 46 fallback), 4 modul PPI (Hand Hygiene 100,0% [866/866], APD 94,34% [100/106], HAIs Aktif 19 IV Line [18 ≥4 hari] / HAIs Lama 218 pasien [0 HAIs]), 3 kasus Lab Kritis (100% terkonfirmasi, 0/3 ≤30 mnt), & audit bukti klinis CP berbasis `simrs_enrichment.json` (0 PII plaintext, identitas penuh terenkripsi AES-256-CTR di `clinicalVault`). |
 | Kapasitas 41 TT (Tim I: bed 1–20 + isolasi 41 = 21 bed; Tim II: bed 21–40 = 20 bed; 4 bed/kamar, tanpa ekstra bed; pemisahan Pria/Wanita; 3 shift WIB; standar Kemenkes) | **(C)** | Fakta tetap yang benar (penyebut BOR = 41 TT) |
 | Data pasien (Bed, Tgl Masuk, Nama/No. RM, Jaminan, DPJP, Diagnosa, Catatan Shift) | **(A)** | Tab harian Google Sheets `Laporan_Kakap Nov_2026` (identitas di balik login portal perawat) |
 | Hari Perawatan (1.155 HP), Jumlah Hari (30 hari: 3 Nov – 2 Des 2026), Pasien Unik (228), Pasien Keluar (202: BLPL 136, APS 31, Pindah 0, Meninggal 35 [>48j: 31]) | **(B)** | Dihitung dari sensus harian & status keluar nyata |

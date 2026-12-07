@@ -19,10 +19,32 @@ Fitur Inti:
 import os
 import json
 import re
+import hashlib
 from datetime import datetime, timedelta
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 TEMPLATES_JSON_PATH = os.path.join(CURRENT_DIR, "cp_master_templates.json")
+SIMRS_ENRICHMENT_PATH = os.path.join(CURRENT_DIR, "simrs_enrichment.json")
+
+
+def _simrs_hash_mr(mr):
+    d = re.sub(r"\D", "", str(mr or ""))
+    n = d.zfill(8) if len(d) >= 5 else d
+    if not n:
+        return ""
+    return hashlib.sha256(f"KAKAP_MR:{n}".encode("utf-8")).hexdigest()[:16]
+
+
+def _simrs_hash_name(name):
+    s = str(name or "").strip().lower()
+    s = re.sub(r"\b(?:mr|no\.?\s*mr)\s*[:.]?\s*\d+", "", s)
+    s = re.sub(r"\b00\d{6}\b", "", s)
+    s = re.sub(r"^(tn\.|ny\.|an\.|by\.|sdr\.|sdri\.|nn\.)\s*", "", s)
+    s = re.sub(r"[^a-z0-9\s]", " ", s)
+    n = re.sub(r"\s+", " ", s).strip()
+    if not n:
+        return ""
+    return hashlib.sha256(f"KAKAP_NM:{n}".encode("utf-8")).hexdigest()[:16]
 
 # ==============================================================================
 # 1. DEFINISI 12 DOMAIN STANDAR MUTU KLINIS
@@ -609,6 +631,7 @@ def calculate_patient_compliance(enrollment, template):
     total_terlaksana = 0
     total_na_justified = 0
     total_tidak_terlaksana = 0
+    total_belum_diaudit = 0
 
     critical_bundle_passed = True
     critical_items_count = 0
@@ -621,9 +644,7 @@ def calculate_patient_compliance(enrollment, template):
         item_id = item["id"]
         ppa = item.get("ppa", "LAINNYA")
         dom = item.get("domainCode", "UMUM")
-        is_kritis = item.get("isKritis", False)
-        bobot = float(item.get("bobot", 1.0))
-        tipe = item.get("tipe", "WAJIB")
+        is_kritis = bool(item.get("isKritis", item.get("isCritical", False)))
 
         if ppa not in ppa_stats:
             ppa_stats[ppa] = {"wajib": 0, "terlaksana": 0, "na": 0}
@@ -635,13 +656,15 @@ def calculate_patient_compliance(enrollment, template):
                 continue  # Lewati jika pasien sudah keluar dari CP sebelum hari ini
 
             key = f"{item_id}_d{day}"
-            status = executions.get(key, "TERLAKSANA")  # default terlaksana jika simulasi patuh
+            status = executions.get(key, "BELUM_DIAUDIT")
 
-            # Jika ini grup eksklusif, evaluasi per grup
             # Cek apakah ada varian
             var_match = next((v for v in variances if v.get("itemId") == item_id and v.get("hariKe") == day), None)
 
-            if status == "N/A":
+            if status == "BELUM_DIAUDIT":
+                total_wajib_scheduled += 1
+                total_belum_diaudit += 1
+            elif status == "N/A":
                 # N/A dinilai terjustifikasi jika memiliki varian berjustifikasi / indikasi khusus
                 is_justified = var_match.get("isJustified", True) if var_match else True
                 if is_justified:
@@ -677,12 +700,29 @@ def calculate_patient_compliance(enrollment, template):
             if is_kritis:
                 critical_items_count += 1
 
-    # Rumus Kepatuhan Mentah: Terlaksana / Wajib
-    raw_denom = total_wajib_scheduled
-    raw_score = round((total_terlaksana / raw_denom * 100), 1) if raw_denom > 0 else 100.0
+    total_audited = total_terlaksana + total_tidak_terlaksana + total_na_justified
+    if total_audited == 0:
+        return {
+            "totalWajibScheduled": total_wajib_scheduled,
+            "totalTerlaksana": 0,
+            "totalNaJustified": 0,
+            "totalTidakTerlaksana": 0,
+            "totalBelumDiaudit": total_belum_diaudit,
+            "rawScore": None,
+            "adjScore": None,
+            "criticalBundlePassed": False,
+            "criticalItemsFailed": [],
+            "mutuCategory": "BELUM_DIAUDIT",
+            "ppaSummary": {},
+            "domainSummary": {}
+        }
 
-    # Rumus Kepatuhan Adjusted: Terlaksana / (Wajib - N/A Terjustifikasi)
-    adj_denom = total_wajib_scheduled - total_na_justified
+    # Rumus Kepatuhan Mentah: Terlaksana / Item Diaudit (termasuk N/A)
+    raw_denom = total_audited
+    raw_score = round((total_terlaksana / raw_denom * 100), 1) if raw_denom > 0 else 0.0
+
+    # Rumus Kepatuhan Adjusted: Terlaksana / (Item Diaudit - N/A Terjustifikasi)
+    adj_denom = total_audited - total_na_justified
     adj_score = round((total_terlaksana / adj_denom * 100), 1) if adj_denom > 0 else 100.0
 
     # Kategori Ambang Mutu
@@ -693,10 +733,12 @@ def calculate_patient_compliance(enrollment, template):
     else:
         mutu_category = "MERAH"  # Substandar / Wajib Audit
 
-    # Hitung persentase per PPA
+    # Hitung persentase per PPA (hanya pada item diaudit)
     ppa_summary = {}
     for p, val in ppa_stats.items():
         v_adj_den = val["wajib"]
+        if v_adj_den == 0 and val["na"] == 0:
+            continue
         pct = round((val["terlaksana"] / v_adj_den * 100), 1) if v_adj_den > 0 else 100.0
         ppa_summary[p] = {
             "terlaksana": val["terlaksana"],
@@ -705,10 +747,12 @@ def calculate_patient_compliance(enrollment, template):
             "compliancePct": pct
         }
 
-    # Hitung persentase per Domain
+    # Hitung persentase per Domain (hanya pada item diaudit)
     domain_summary = {}
     for d, val in domain_stats.items():
         d_adj_den = val["wajib"]
+        if d_adj_den == 0 and val["na"] == 0:
+            continue
         pct = round((val["terlaksana"] / d_adj_den * 100), 1) if d_adj_den > 0 else 100.0
         domain_summary[d] = {
             "terlaksana": val["terlaksana"],
@@ -722,6 +766,7 @@ def calculate_patient_compliance(enrollment, template):
         "totalTerlaksana": total_terlaksana,
         "totalNaJustified": total_na_justified,
         "totalTidakTerlaksana": total_tidak_terlaksana,
+        "totalBelumDiaudit": total_belum_diaudit,
         "rawScore": raw_score,
         "adjScore": adj_score,
         "criticalBundlePassed": critical_bundle_passed,
@@ -878,15 +923,25 @@ def evaluate_full_aspect_compliance(episode, template):
         deviations.append(f"LOS melebihi target ({los_real} hari > {target_los} hari)")
     if aspek_diag["isCompliant"] is False:
         deviations.append(f"Diagnostik substandar ({aspek_diag['score']}%)")
+    elif aspek_diag["isCompliant"] is None:
+        deviations.append("Diagnostik belum diaudit")
     if aspek_terapi["isCompliant"] is False:
         deviations.append(f"Terapi belum lengkap ({aspek_terapi['score']}%)")
-    if not aspek_kep["isCompliant"]:
+    elif aspek_terapi["isCompliant"] is None:
+        deviations.append("Terapi belum diaudit")
+    if aspek_kep["isCompliant"] is False:
         deviations.append(f"Asuhan keperawatan/medis belum lengkap ({aspek_kep['score']}%)")
-    if not aspek_gizi["isCompliant"]:
+    elif aspek_kep["isCompliant"] is None:
+        deviations.append("Asuhan keperawatan/medis belum diaudit")
+    if aspek_gizi["isCompliant"] is False:
         deviations.append(f"Asuhan gizi belum terpenuhi ({aspek_gizi['score']}%)")
-    if not aspek_edu["isCompliant"]:
+    elif aspek_gizi["isCompliant"] is None:
+        deviations.append("Asuhan gizi belum diaudit")
+    if aspek_edu["isCompliant"] is False:
         deviations.append(f"Edukasi/discharge belum lengkap ({aspek_edu['score']}%)")
-    if not bundle_ok:
+    elif aspek_edu["isCompliant"] is None:
+        deviations.append("Edukasi/discharge belum diaudit")
+    if audited_aspects_count > 1 and not bundle_ok:
         deviations.append("Item kritis mandatory CP terlewat")
         
     return {
@@ -972,12 +1027,11 @@ def classify_exclusion_category(reason):
     return 'NON_CP_DIAGNOSA_LAIN', 'Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)', '#dc2626'
 
 
-def screen_spreadsheet_patients(recent_days=None, today_data=None, templates=None):
+def screen_spreadsheet_patients(recent_days=None, today_data=None, templates=None, simrs_enrichment=None):
     """
     Melakukan audit penapisan seluruh data pasien dari spreadsheet Ruang Kakap
-    dari tab awal (3 November 2026) hingga tab terakhir yang tersedia.
-    Menghitung agregasi populasi unik per Pasien / Nomor Rekam Medis (No. RM)
-    dan observasi harian rawat inap.
+    dari tab awal (3 November 2026) hingga tab terakhir yang tersedia, dan
+    menyinkronkan temuan diagnosa ICD-10 / bukti audit SIMRS bila tersedia.
     """
     if not recent_days and not today_data:
         dash_path = os.path.join(CURRENT_DIR, "dashboard_data.json")
@@ -1094,6 +1148,84 @@ def screen_spreadsheet_patients(recent_days=None, today_data=None, templates=Non
             "coveragePct": cov_day
         })
 
+    # Integrasi penapisan & bukti ICD-10 resmi SIMRS (menambah kandidat yang tepat & mengeksplisitkan eksklusi)
+    if simrs_enrichment:
+        cp_audits = simrs_enrichment.get("cpAudits", []) or []
+        cp_exclusions = simrs_enrichment.get("cpExclusions", []) or []
+        cp_by_mr = {c.get("mrHash"): c for c in cp_audits if c.get("mrHash")}
+        cp_by_nm = {c.get("nameHash"): c for c in cp_audits if c.get("nameHash")}
+        exc_by_mr = {c.get("mrHash"): c for c in cp_exclusions if c.get("mrHash")}
+        exc_by_nm = {c.get("nameHash"): c for c in cp_exclusions if c.get("nameHash")}
+
+        matched_simrs_ids = set()
+        # Urutkan agar entri dengan No. RM valid (8 digit) diproses lebih dulu
+        ordered_pts = sorted(
+            unique_map.values(),
+            key=lambda x: 0 if re.match(r'^00\d{5,6}$', re.sub(r'\D', '', str(x.get("mrNo") or ""))) else 1
+        )
+        for pt in ordered_pts:
+            mh = _simrs_hash_mr(pt.get("mrNo"))
+            nh = _simrs_hash_name(pt.get("name"))
+            if mh:
+                pt["mrHash"] = mh
+            if nh:
+                pt["nameHash"] = nh
+
+            sim_cp = cp_by_mr.get(mh) or cp_by_nm.get(nh)
+            sim_exc = exc_by_mr.get(mh) or exc_by_nm.get(nh)
+            if sim_cp:
+                ep_sid = sim_cp.get("episodeId")
+                if ep_sid in matched_simrs_ids:
+                    pt["status"] = "EXCLUDED"
+                    pt["cpId"] = None
+                    pt["cpNama"] = None
+                    pt["reason"] = "Duplikasi Pasien Unik (sudah terhitung pada entri No. RM utama)"
+                    continue
+                matched_simrs_ids.add(ep_sid)
+                pt["status"] = "INCLUDED"
+                pt["cpId"] = sim_cp.get("templateId")
+                pt["cpNama"] = sim_cp.get("cpNama") or (tmpl_map[sim_cp.get("templateId")]["nama"] if sim_cp.get("templateId") in tmpl_map else None)
+                pt["reason"] = sim_cp.get("inclusionReason") or pt["reason"]
+                pt["losLatest"] = sim_cp.get("losRuangan") or pt.get("losLatest", 1)
+                pt["simrsAudit"] = sim_cp
+                if sim_cp.get("mrHash"):
+                    pt["mrHash"] = sim_cp["mrHash"]
+                if sim_cp.get("diagnosisOfficial") and sim_cp["diagnosisOfficial"] != "-":
+                    pt["diagnosisOfficial"] = sim_cp["diagnosisOfficial"]
+            elif sim_exc and mh not in cp_by_mr:
+                pt["status"] = "EXCLUDED"
+                pt["cpId"] = None
+                pt["cpNama"] = None
+                pt["reason"] = sim_exc.get("reason") or pt["reason"]
+
+        # Tambahkan episode CP SIMRS yang belum tercatat di spreadsheet (jika ada)
+        for sim_cp in cp_audits:
+            if sim_cp.get("episodeId") in matched_simrs_ids:
+                continue
+            key_s = sim_cp.get("mrHash") or sim_cp.get("episodeId")
+            unique_map[key_s] = {
+                "key": key_s,
+                "mrNo": sim_cp.get("mrMasked", "-"),
+                "name": sim_cp.get("nameMasked", "-"),
+                "mrHash": sim_cp.get("mrHash", ""),
+                "nameHash": sim_cp.get("nameHash", ""),
+                "bedLatest": sim_cp.get("bed", "-"),
+                "doctor": sim_cp.get("dpjp", "-"),
+                "admissionDate": sim_cp.get("tglMasukIso") or (rd_keys[-1] if rd_keys else "-"),
+                "datesSeen": [sim_cp.get("tglKeluarIso") or sim_cp.get("tglMasukIso") or (rd_keys[-1] if rd_keys else "-")],
+                "daysInWard": sim_cp.get("losRuangan") or 1,
+                "diagnoses": [sim_cp.get("diagnosisOfficial") or "-"],
+                "status": "INCLUDED",
+                "cpId": sim_cp.get("templateId"),
+                "cpNama": sim_cp.get("cpNama"),
+                "reason": sim_cp.get("inclusionReason"),
+                "losLatest": sim_cp.get("losRuangan") or 1,
+                "gender": "-",
+                "age": "",
+                "simrsAudit": sim_cp,
+                "diagnosisOfficial": sim_cp.get("diagnosisOfficial"),
+            }
+
     # Klasifikasikan kategori eksklusi untuk seluruh pasien unik eksklusi
     for pt in unique_map.values():
         pt["diagnosisSpreadsheet"] = " | ".join(pt["diagnoses"]) if pt["diagnoses"] else "-"
@@ -1170,6 +1302,17 @@ def screen_spreadsheet_patients(recent_days=None, today_data=None, templates=Non
 
         diag = (p.get("diagnosis") or "").strip()
         cpid, cpname, reason = match_clinical_pathway_diagnosis(diag)
+        if simrs_enrichment:
+            mh_t = _simrs_hash_mr(raw_mr)
+            nh_t = _simrs_hash_name(raw_name)
+            sim_cp_t = next((c for c in simrs_enrichment.get("cpAudits", []) if (mh_t and c.get("mrHash") == mh_t) or (nh_t and c.get("nameHash") == nh_t)), None)
+            sim_exc_t = next((c for c in simrs_enrichment.get("cpExclusions", []) if (mh_t and c.get("mrHash") == mh_t) or (nh_t and c.get("nameHash") == nh_t)), None)
+            if sim_cp_t:
+                cpid = sim_cp_t.get("templateId")
+                cpname = sim_cp_t.get("cpNama")
+                reason = sim_cp_t.get("inclusionReason") or reason
+            elif sim_exc_t:
+                cpid, cpname, reason = None, None, sim_exc_t.get("reason") or reason
 
         los_val = 1
         try:
@@ -1248,9 +1391,8 @@ def screen_spreadsheet_patients(recent_days=None, today_data=None, templates=Non
 
 def build_real_patient_episodes(included_patients, templates, latest_date=None):
     """
-    Mengonversi data pasien asli dari spreadsheet yang lolos kriteria inklusi CP
-    menjadi episode audit mutu yang dapat dinilai langsung dalam checklist.
-    TIDAK mengarang centang pelaksanaan (executions kosong sampai diaudit).
+    Mengonversi data pasien asli dari spreadsheet/SIMRS yang lolos kriteria inklusi CP
+    menjadi episode audit mutu berbasis bukti klinis SIMRS (atau belum diaudit jika belum tersedia).
     """
     real_episodes = []
     tmpl_dict = {t["id"]: t for t in templates}
@@ -1260,41 +1402,72 @@ def build_real_patient_episodes(included_patients, templates, latest_date=None):
         if not tmpl:
             continue
 
-        bed = p.get("bed") or p.get("bedLatest") or "-"
+        sim = p.get("simrsAudit")
+        bed = (sim.get("bed") if sim else None) or p.get("bed") or p.get("bedLatest") or "-"
         dt = p.get("date") or (p.get("datesSeen")[-1] if p.get("datesSeen") else (latest_date or ""))
-        ep_id = f"EP-REAL-{bed}-{str(dt).replace('-', '')}"
-        current_los = int(p.get("los") or p.get("losLatest") or 1)
+        ep_id = sim.get("episodeId") if sim else f"EP-REAL-{bed}-{str(dt).replace('-', '')}"
         std_days = tmpl["jumlahHariStandar"]
-        hari_terakhir = min(current_los, std_days)
 
-        # Kosong (jujur belum diaudit di checklist) sampai auditor mengisi manual
-        executions = {}
-        is_active_today = bool(latest_date and str(dt) == str(latest_date))
+        if sim:
+            current_los = int(sim.get("losRuangan") or p.get("losLatest") or 1)
+            hari_terakhir = int(sim.get("hariTerakhirCp") or min(current_los, std_days))
+            executions = dict(sim.get("executions") or {})
+            variances = list(sim.get("variances") or [])
+            status_enr = sim.get("statusEnrollment") or ("AKTIF" if latest_date and str(dt) == str(latest_date) else "SELESAI")
+            tgl_masuk = sim.get("tglMasukIso") or p.get("admissionDate") or str(dt)
+            tgl_keluar = sim.get("tglKeluarIso")
+            cara_keluar = sim.get("caraKeluar")
+            icd10_codes = sim.get("icd10Codes") or []
+            diag_official = sim.get("diagnosisOfficial") or p.get("diagnosisSpreadsheet") or "-"
+            audit_src = sim.get("auditSource") or "SIMRS_TERVERIFIKASI"
+            sim_ev = sim.get("simrsEvidence")
+            mr_hash = sim.get("mrHash") or p.get("mrHash") or _simrs_hash_mr(p.get("mrNo"))
+        else:
+            current_los = int(p.get("los") or p.get("losLatest") or 1)
+            hari_terakhir = min(current_los, std_days)
+            executions = {}
+            variances = []
+            is_active_today = bool(latest_date and str(dt) == str(latest_date))
+            status_enr = "AKTIF" if is_active_today else "SELESAI"
+            tgl_masuk = p.get("admissionDate") or str(dt)
+            tgl_keluar = None if is_active_today else str(dt)
+            cara_keluar = None
+            icd10_codes = []
+            diag_official = p.get("diagnosisSpreadsheet") or p.get("diagnosis") or "-"
+            audit_src = "MENUNGGU_AUDIT_SIMRS"
+            sim_ev = None
+            mr_hash = p.get("mrHash") or _simrs_hash_mr(p.get("mrNo"))
 
         ep = {
             "episodeId": ep_id,
             "mrNo": p.get("mrNo") or "-",
+            "mrHash": mr_hash,
             "namaPasien": p.get("name") or "-",
             "gender": p.get("gender") or "-",
             "usia": p.get("age"),
             "ruangRawat": f"Ruang Kakap ({bed})",
-            "dpjp": p.get("doctor") or "-",
+            "dpjp": (sim.get("dpjp") if sim and sim.get("dpjp") != "-" else None) or p.get("doctor") or "-",
             "templateId": p.get("cpId"),
             "cpNama": p.get("cpNama") or tmpl["nama"],
             "caseProfile": "PASIEN_RIIL_BANGSAL",
-            "statusEnrollment": "AKTIF" if is_active_today else "SELESAI",
-            "alasanKeluar": None,
+            "statusEnrollment": status_enr,
+            "alasanKeluar": cara_keluar,
             "hariTerakhirCp": hari_terakhir,
             "targetLos": tmpl["losTarget"],
             "realLos": current_los,
-            "tglMasuk": p.get("admissionDate") or str(dt),
-            "tglKeluar": None if is_active_today else str(dt),
+            "losTotal": sim.get("losTotal") if sim else current_los,
+            "tglMasuk": tgl_masuk,
+            "tglKeluar": tgl_keluar,
             "executions": executions,
-            "variances": [],
+            "variances": variances,
             "isRealPatient": True,
             "denominatorStatus": "INCLUDED",
             "inclusionReason": p.get("reason") or p.get("inclusionReason") or "Sesuai kriteria inklusi diagnosa CP",
-            "diagnosisSpreadsheet": p.get("diagnosisSpreadsheet") or p.get("diagnosis") or "-"
+            "diagnosisSpreadsheet": p.get("diagnosisSpreadsheet") or p.get("diagnosis") or "-",
+            "diagnosisOfficial": diag_official,
+            "icd10Codes": icd10_codes,
+            "auditSource": audit_src,
+            "simrsEvidence": sim_ev,
         }
         ep["compliance"] = calculate_patient_compliance(ep, tmpl)
         ep["aspectCompliance"] = evaluate_full_aspect_compliance(ep, tmpl)
@@ -1321,9 +1494,11 @@ def compute_cp_analytics(episodes, templates, screening=None):
     if total_episodes == 0:
         return {}
 
-    overall_raw_sum = sum(e["compliance"]["rawScore"] for e in episodes)
-    overall_adj_sum = sum(e["compliance"]["adjScore"] for e in episodes)
-    overall_bundle_passed = sum(1 for e in episodes if e["compliance"]["criticalBundlePassed"])
+    audited_episodes = [e for e in episodes if e["compliance"].get("rawScore") is not None]
+    audited_count = len(audited_episodes)
+    overall_raw_sum = sum(e["compliance"]["rawScore"] for e in audited_episodes)
+    overall_adj_sum = sum(e["compliance"]["adjScore"] for e in audited_episodes)
+    overall_bundle_passed = sum(1 for e in audited_episodes if e["compliance"]["criticalBundlePassed"])
     
     # Pareto Varian
     variance_counts = {
@@ -1342,6 +1517,7 @@ def compute_cp_analytics(episodes, templates, screening=None):
             all_variances_list.append({
                 "episodeId": ep["episodeId"],
                 "mrNo": ep["mrNo"],
+                "mrHash": ep.get("mrHash", ""),
                 "namaPasien": ep["namaPasien"],
                 "cpNama": ep["cpNama"],
                 "hariKe": v.get("hariKe"),
@@ -1359,12 +1535,20 @@ def compute_cp_analytics(episodes, templates, screening=None):
         if not cp_eps:
             continue
 
-        raw_avg = round(sum(e["compliance"]["rawScore"] for e in cp_eps) / len(cp_eps), 1)
-        adj_avg = round(sum(e["compliance"]["adjScore"] for e in cp_eps) / len(cp_eps), 1)
-        bundle_pct = round(sum(1 for e in cp_eps if e["compliance"]["criticalBundlePassed"]) / len(cp_eps) * 100, 1)
+        cp_audited = [e for e in cp_eps if e["compliance"].get("rawScore") is not None]
+        raw_avg = round(sum(e["compliance"]["rawScore"] for e in cp_audited) / len(cp_audited), 1) if cp_audited else None
+        adj_avg = round(sum(e["compliance"]["adjScore"] for e in cp_audited) / len(cp_audited), 1) if cp_audited else None
+        bundle_pct = round(sum(1 for e in cp_audited if e["compliance"]["criticalBundlePassed"]) / len(cp_audited) * 100, 1) if cp_audited else None
         avg_real_los = round(sum(e["realLos"] for e in cp_eps) / len(cp_eps), 1)
 
-        mutu_cat = "HIJAU" if adj_avg >= 80.0 and bundle_pct >= 80.0 else ("KUNING" if adj_avg >= 70.0 else "MERAH")
+        if adj_avg is None:
+            mutu_cat = "BELUM_DIAUDIT"
+        elif adj_avg >= 80.0 and (bundle_pct or 0.0) >= 80.0:
+            mutu_cat = "HIJAU"
+        elif adj_avg >= 70.0:
+            mutu_cat = "KUNING"
+        else:
+            mutu_cat = "MERAH"
 
         real_today_denom = 0
         real_hist_denom = 0
@@ -1380,6 +1564,7 @@ def compute_cp_analytics(episodes, templates, screening=None):
             "losTarget": tmpl["losTarget"],
             "avgRealLos": avg_real_los,
             "totalEpisodes": len(cp_eps),
+            "auditedEpisodes": len(cp_audited),
             "realInpatientActive": real_today_denom,
             "realInpatientHistorical": real_hist_denom,
             "rawAvg": raw_avg,
@@ -1391,7 +1576,7 @@ def compute_cp_analytics(episodes, templates, screening=None):
 
     # PPA Aggregate
     ppa_totals = {}
-    for ep in episodes:
+    for ep in audited_episodes:
         for ppa, stats in ep["compliance"]["ppaSummary"].items():
             if ppa not in ppa_totals:
                 ppa_totals[ppa] = {"wajib": 0, "terlaksana": 0}
@@ -1400,7 +1585,7 @@ def compute_cp_analytics(episodes, templates, screening=None):
 
     ppa_radar = []
     for ppa, vals in ppa_totals.items():
-        pct = round(vals["terlaksana"] / vals["wajib"] * 100, 1) if vals["wajib"] > 0 else 100.0
+        pct = round(vals["terlaksana"] / vals["wajib"] * 100, 1) if vals["wajib"] > 0 else 0.0
         ppa_radar.append({
             "ppa": ppa,
             "compliancePct": pct,
@@ -1411,9 +1596,10 @@ def compute_cp_analytics(episodes, templates, screening=None):
     return {
         "summary": {
             "totalEpisodes": total_episodes,
-            "overallRawScore": round(overall_raw_sum / total_episodes, 1),
-            "overallAdjScore": round(overall_adj_sum / total_episodes, 1),
-            "overallBundlePct": round(overall_bundle_passed / total_episodes * 100, 1),
+            "auditedEpisodes": audited_count,
+            "overallRawScore": round(overall_raw_sum / audited_count, 1) if audited_count else None,
+            "overallAdjScore": round(overall_adj_sum / audited_count, 1) if audited_count else None,
+            "overallBundlePct": round(overall_bundle_passed / audited_count * 100, 1) if audited_count else None,
             "totalVariances": len(all_variances_list)
         },
         "screening": screening or {},
@@ -1437,28 +1623,29 @@ def build_daily_morning_audit(real_episodes, synthetic_episodes, templates, scre
     all_dates = sorted(list(recent_days.keys())) if recent_days else ["2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06"]
     latest_date = all_dates[-1] if all_dates else "2026-11-06"
     
-    # Hitung untuk Pasien Riil Ruang Kakap (Total Seluruh Tab Spreadsheet)
+    # Hitung untuk Pasien Riil Ruang Kakap (Total Seluruh Tab Spreadsheet + SIMRS)
     real_denom = len(real_episodes)
+    audited_real_count = sum(1 for e in real_episodes if e.get("compliance", {}).get("rawScore") is not None)
     real_nom = sum(1 for e in real_episodes if e.get("aspectCompliance", {}).get("isNominator", False))
     real_non_nom = real_denom - real_nom
-    real_pct = round((real_nom / real_denom * 100), 1) if real_denom > 0 else 100.0
+    real_pct = round((real_nom / real_denom * 100), 1) if (real_denom > 0 and audited_real_count > 0) else None
     
     # Aspek aggregat real
     real_aspects_agg = {}
     aspect_keys = ["los", "diagnostik", "terapi", "keperawatan", "nutrisi", "discharge"]
     aspect_labels = {
-        "los": ("LOS", "Kontrol Lama Rawat (LOS Control)", "LOS Pasien ≤ Target LOS Dokumen CP (7 Hari)"),
-        "diagnostik": ("PEN", "Pemeriksaan Diagnostik & Penunjang", "Pemeriksaan Lab (GDS, Urin, Renal) & Radiologi/USG Lengkap"),
-        "terapi": ("OBT", "Terapi Medikamentosa & Farmasi", "Regulasi Insulin, Antihipertensi, Terapi Cairan & Medikasi Wajib"),
-        "keperawatan": ("KEP", "Asuhan Medis & Keperawatan", "Visite DPJP Harian & Balans Cairan 24 Jam Terpantau Lengkap"),
-        "nutrisi": ("GIZ", "Asesmen & Edukasi Diet Nutrisi", "Konsultasi Diet Khusus Ginjal & DM pada Hari 1-2"),
-        "discharge": ("EDU", "Edukasi & Discharge Planning", "Edukasi Obat Pulang, Manajemen Hipoglikemia & Kesiapan Pulang")
+        "los": ("LOS", "Kontrol Lama Rawat (LOS Control)", "LOS Ruangan ≤ Target LOS Dokumen CP"),
+        "diagnostik": ("PEN", "Pemeriksaan Diagnostik & Penunjang", "Pemeriksaan Lab (GDS/Renal/Elektrolit/HIV) & Radiologi Lengkap"),
+        "terapi": ("OBT", "Terapi Medikamentosa & Farmasi", "Terapi Obat Utama + Rekonsiliasi Obat Apoteker"),
+        "keperawatan": ("KEP", "Asuhan Medis & Keperawatan", "Visite DPJP Harian & Dokumentasi CPPT Keperawatan (Balans/EWS)"),
+        "nutrisi": ("GIZ", "Asesmen & Edukasi Diet Nutrisi", "Skrining Gizi Malnutrisi & Asuhan Gizi CPPT Terdokumentasi"),
+        "discharge": ("EDU", "Edukasi & Discharge Planning", "Form Informasi & Edukasi Terintegrasi + E-Resume Pemulangan")
     }
     
     for k in aspect_keys:
         code, name, std = aspect_labels[k]
-        comp_count = sum(1 for e in real_episodes if e.get("aspectCompliance", {}).get("aspects", {}).get(k, {}).get("isCompliant", False))
-        pct = round((comp_count / real_denom * 100), 1) if real_denom > 0 else 100.0
+        comp_count = sum(1 for e in real_episodes if e.get("aspectCompliance", {}).get("aspects", {}).get(k, {}).get("isCompliant") is True)
+        pct = round((comp_count / real_denom * 100), 1) if real_denom > 0 else 0.0
         real_aspects_agg[k] = {
             "code": code,
             "label": name,
@@ -1473,29 +1660,46 @@ def build_daily_morning_audit(real_episodes, synthetic_episodes, templates, scre
     patient_audits = []
     for e in real_episodes:
         asp = e.get("aspectCompliance", {})
+        comp_obj = e.get("compliance", {})
         patient_audits.append({
             "episodeId": e.get("episodeId"),
             "mrNo": e.get("mrNo"),
+            "mrHash": e.get("mrHash", ""),
             "name": e.get("namaPasien"),
             "bed": e.get("ruangRawat"),
             "dpjp": e.get("dpjp"),
             "cpId": e.get("templateId"),
             "cpNama": e.get("cpNama"),
             "realLos": e.get("realLos"),
+            "losTotal": e.get("losTotal", e.get("realLos")),
             "targetLos": e.get("targetLos"),
             "tglMasuk": e.get("tglMasuk"),
+            "tglKeluar": e.get("tglKeluar"),
+            "caraKeluar": e.get("alasanKeluar"),
             "statusEnrollment": e.get("statusEnrollment"),
+            "auditSource": e.get("auditSource", "SIMRS_TERVERIFIKASI"),
+            "icd10Codes": e.get("icd10Codes", []),
+            "diagnosisOfficial": e.get("diagnosisOfficial", "-"),
+            "simrsEvidence": e.get("simrsEvidence"),
+            "rawScore": comp_obj.get("rawScore"),
+            "adjScore": comp_obj.get("adjScore"),
             "isNominator": asp.get("isNominator", False),
             "nominatorBadgeText": asp.get("nominatorBadgeText", "NOMINATOR (SESUAI SELURUH ASPEK)"),
-            "aspectsScorePct": asp.get("aspectsScorePct", 100.0),
-            "compliantAspectsCount": asp.get("compliantAspectsCount", 6),
+            "aspectsScorePct": asp.get("aspectsScorePct", 0.0),
+            "compliantAspectsCount": asp.get("compliantAspectsCount", 0),
             "totalAspects": asp.get("totalAspects", 6),
             "aspects": asp.get("aspects", {}),
             "deviations": asp.get("deviations", []),
             "summaryText": asp.get("summaryText", "")
         })
         
-    # Riwayat Tren Audit Pagi Harian — 100% dihitung dinamis dari tab spreadsheet asli
+    # Riwayat Tren Audit Pagi Harian — dihitung dinamis dari episode real teraudit
+    ep_by_mrhash = {}
+    for e in real_episodes:
+        mh = e.get("mrHash") or _simrs_hash_mr(e.get("mrNo"))
+        if mh:
+            ep_by_mrhash[mh] = e
+
     morning_trend = []
     if recent_days:
         seen_by_date = {}
@@ -1506,36 +1710,51 @@ def build_daily_morning_audit(real_episodes, synthetic_episodes, templates, scre
                 if p.get("isEmpty"):
                     continue
                 mr = re.sub(r'\D', '', str(p.get("mrNo") or "")).strip()
+                mh = _simrs_hash_mr(mr) if len(mr) >= 5 else ""
                 pk = f"MR:{mr}" if len(mr) >= 5 else f"NM:{str(p.get('name') or '').strip().lower()}"
                 seen_by_date[pk] = True
-                cp_id, _, _ = match_clinical_pathway_diagnosis(p.get("diagnosis", ""))
-                if cp_id:
-                    inc_by_date[pk] = cp_id
+                if mh and mh in ep_by_mrhash:
+                    inc_by_date[pk] = ep_by_mrhash[mh]
+                else:
+                    cp_id, _, _ = match_clinical_pathway_diagnosis(p.get("diagnosis", ""))
+                    if cp_id and pk not in inc_by_date:
+                        inc_by_date[pk] = None
+
             denom_d = len(inc_by_date)
+            nom_d = sum(1 for ep_ref in inc_by_date.values() if ep_ref and ep_ref.get("aspectCompliance", {}).get("isNominator"))
+            audited_list = [ep_ref for ep_ref in inc_by_date.values() if ep_ref and ep_ref.get("aspectCompliance")]
+            avg_asp_d = round(sum(ep_ref["aspectCompliance"]["aspectsScorePct"] for ep_ref in audited_list) / len(audited_list), 1) if audited_list else None
+            comp_rate_d = round((nom_d / denom_d * 100), 1) if (denom_d > 0 and audited_list) else None
+
             morning_trend.append({
                 "date": d_iso,
                 "sheetTab": f"Tab {d_iso}",
                 "morningRunTime": "07:00 WIB",
                 "totalInpatients": len(seen_by_date),
                 "denominator": denom_d,
-                "nominator": 0,
-                "complianceRatePct": None,
-                "aspectCompliancePct": None,
+                "nominator": nom_d,
+                "complianceRatePct": comp_rate_d,
+                "aspectCompliancePct": avg_asp_d,
                 "pts": []
             })
+
+    mutu_status_str = "MENUNGGU AUDIT CHECKLIST"
+    if audited_real_count > 0 and real_pct is not None:
+        mutu_status_str = "MEMENUHI STANDAR MUTU PARIPURNA (≥ 80%)" if real_pct >= 80.0 else "SUBSTANDAR (< 80%) — PERLU INTERVENSI"
 
     return {
         "metadata": {
             "schedule": "Sekali Sehari Setiap Pagi Hari (Pukul 07:00 WIB)",
             "auditTimestamp": f"{latest_date} 07:00:00 WIB",
             "latestDate": latest_date,
-            "runMode": "DAILY_MORNING_AUTOMATED",
-            "spreadsheetScope": f"Total Kumulatif Seluruh Tab Spreadsheet Sensus Ruang Kakap ({all_dates[0]} s/d {all_dates[-1]})" if all_dates else "Belum ada data",
+            "runMode": "DAILY_MORNING_SIMRS_VERIFIED",
+            "spreadsheetScope": f"Total Kumulatif Spreadsheet & SIMRS ({all_dates[0]} s/d {all_dates[-1]})" if all_dates else "Belum ada data",
             "spreadsheetRange": f"{all_dates[0]} s/d {all_dates[-1]}" if all_dates else "-",
             "totalTabs": len(all_dates),
             "tabsList": [f"Sheet {d}" for d in all_dates],
             "totalUniqueInpatients": screening.get("allTabs", {}).get("totalUniquePatients", 0),
-            "totalObservations": screening.get("allTabs", {}).get("totalObservations", 0)
+            "totalObservations": screening.get("allTabs", {}).get("totalObservations", 0),
+            "auditedWithSimrs": audited_real_count
         },
         "realSummary": {
             "denominator": real_denom,
@@ -1543,10 +1762,10 @@ def build_daily_morning_audit(real_episodes, synthetic_episodes, templates, scre
             "nominator": real_nom,
             "nominatorLabel": "Pasien Sesuai CP Seluruh Aspek (Nominator)",
             "nonNominator": real_non_nom,
-            "complianceRatePct": real_pct if real_nom > 0 else None,
+            "complianceRatePct": real_pct,
             "formula": "Kepatuhan CP (%) = (Pasien Patuh Seluruh Aspek [Nominator] ÷ Pasien Inklusi CP [Denominator]) × 100%",
             "mutuTarget": 80.0,
-            "mutuStatus": ("MEMENUHI STANDAR MUTU PARIPURNA (≥ 80%)" if real_pct >= 80.0 else "SUBSTANDAR") if real_nom > 0 else "MENUNGGU AUDIT CHECKLIST",
+            "mutuStatus": mutu_status_str,
             "aspects": real_aspects_agg
         },
         "patientAudits": patient_audits,
@@ -1554,9 +1773,16 @@ def build_daily_morning_audit(real_episodes, synthetic_episodes, templates, scre
     }
 
 
-def run_engine(recent_days=None, today_data=None):
+def run_engine(recent_days=None, today_data=None, simrs_enrichment=None):
+    if simrs_enrichment is None and os.path.exists(SIMRS_ENRICHMENT_PATH):
+        try:
+            with open(SIMRS_ENRICHMENT_PATH, "r", encoding="utf-8") as sf:
+                simrs_enrichment = json.load(sf)
+        except Exception as e:
+            print(f"[WARN] Could not load simrs_enrichment.json: {e}")
+
     templates = load_master_templates()
-    screening = screen_spreadsheet_patients(recent_days=recent_days, today_data=today_data, templates=templates)
+    screening = screen_spreadsheet_patients(recent_days=recent_days, today_data=today_data, templates=templates, simrs_enrichment=simrs_enrichment)
     all_dates = sorted(list(recent_days.keys())) if recent_days else []
     latest_date = all_dates[-1] if all_dates else None
 

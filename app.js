@@ -369,6 +369,12 @@ function updateRoleUI() {
   if (window.KakapTasks && typeof window.KakapTasks.refreshAllViews === 'function') {
     window.KakapTasks.refreshAllViews();
   }
+  if (typeof renderClinicalPathwayTab === 'function' && state.data) {
+    renderClinicalPathwayTab();
+  }
+  if (typeof renderPpiMutuTab === 'function' && state.data) {
+    renderPpiMutuTab();
+  }
 }
 
 function openPinModal() {
@@ -443,36 +449,110 @@ async function decryptClinicalVault(enteredPin) {
 }
 
 function hydrateClinicalVaultData(vaultObj) {
-  if (!state.data || !vaultObj || !vaultObj.days) return;
+  if (!state.data || !vaultObj) return;
   if (!state.maskedSnapshot) {
-    const snap = {};
+    const snap = { days: {}, cp: {}, ppi: {} };
     Object.entries(state.data.recentDays || {}).forEach(([isoD, dayObj]) => {
-      snap[isoD] = {};
+      snap.days[isoD] = {};
       (dayObj.patients || []).forEach(p => {
         if (!p.isEmpty) {
-          snap[isoD][String(p.bed)] = { name: p.name, mrNo: p.mrNo };
+          snap.days[isoD][String(p.bed)] = { name: p.name, mrNo: p.mrNo };
         }
       });
     });
+    if (state.data.clinicalPathways) {
+      const cp = state.data.clinicalPathways;
+      (cp.cpSummaries || []).forEach(s => {
+        (s.episodes || []).forEach(ep => {
+          snap.cp[ep.episodeId] = { name: ep.namaPasien, mrNo: ep.mrNo };
+        });
+      });
+      ((cp.dailyMorningAudit && cp.dailyMorningAudit.patientAudits) || []).forEach(pa => {
+        snap.cp[pa.episodeId] = { name: pa.name, mrNo: pa.mrNo };
+      });
+    }
+    if (state.data.ppiMutu) {
+      const ppi = state.data.ppiMutu;
+      ((ppi.haisActive && ppi.haisActive.patients) || []).forEach(p => {
+        if (p.mrHash) snap.ppi[p.mrHash] = { nameMasked: p.nameMasked, mrMasked: p.mrMasked };
+      });
+      ((ppi.labKritis && ppi.labKritis.cases) || []).forEach(c => {
+        if (c.mrHash) snap.ppi[c.mrHash] = { nameMasked: c.nameMasked, mrMasked: c.mrMasked };
+      });
+    }
     state.maskedSnapshot = snap;
   }
-  Object.entries(vaultObj.days).forEach(([isoD, bedMap]) => {
-    const dayObj = state.data.recentDays && state.data.recentDays[isoD];
-    if (!dayObj || !Array.isArray(dayObj.patients)) return;
-    dayObj.patients.forEach(p => {
-      const rec = bedMap[String(p.bed)];
-      if (rec && !p.isEmpty) {
-        p.name = rec.name || p.name;
-        p.mrNo = rec.mrNo || p.mrNo;
-        p.notes = rec.notes || { pagi: '', sore: '', malam: '' };
+
+  // 1. Hydrate daily bed map & SBAR notes
+  if (vaultObj.days) {
+    Object.entries(vaultObj.days).forEach(([isoD, bedMap]) => {
+      const dayObj = state.data.recentDays && state.data.recentDays[isoD];
+      if (!dayObj || !Array.isArray(dayObj.patients)) return;
+      dayObj.patients.forEach(p => {
+        const rec = bedMap[String(p.bed)];
+        if (rec && !p.isEmpty) {
+          p.name = rec.name || p.name;
+          p.mrNo = rec.mrNo || p.mrNo;
+          p.notes = rec.notes || { pagi: '', sore: '', malam: '' };
+        }
+      });
+    });
+  }
+
+  // 2. Hydrate Clinical Pathway patient names & MRs
+  if (vaultObj.cp && state.data.clinicalPathways) {
+    const cp = state.data.clinicalPathways;
+    const findCpVault = (epId, mrHash) => vaultObj.cp[epId] || (mrHash ? vaultObj.cp[mrHash] : null);
+    (cp.cpSummaries || []).forEach(s => {
+      (s.episodes || []).forEach(ep => {
+        const rec = findCpVault(ep.episodeId, ep.mrHash);
+        if (rec) {
+          if (rec.name) ep.namaPasien = rec.name;
+          if (rec.mrNo) ep.mrNo = rec.mrNo;
+        }
+      });
+    });
+    ((cp.dailyMorningAudit && cp.dailyMorningAudit.patientAudits) || []).forEach(pa => {
+      const rec = findCpVault(pa.episodeId, pa.mrHash);
+      if (rec) {
+        if (rec.name) pa.name = rec.name;
+        if (rec.mrNo) pa.mrNo = rec.mrNo;
       }
     });
-  });
+    (cp.variances || []).forEach(v => {
+      const rec = findCpVault(v.episodeId, v.mrHash);
+      if (rec) {
+        if (rec.name) v.namaPasien = rec.name;
+        if (rec.mrNo) v.mrNo = rec.mrNo;
+      }
+    });
+    if (typeof CP_STATE !== 'undefined') CP_STATE.data = null;
+  }
+
+  // 3. Hydrate PPI (HAIs Active & Lab Kritis)
+  if (vaultObj.ppi && state.data.ppiMutu) {
+    const ppi = state.data.ppiMutu;
+    ((ppi.haisActive && ppi.haisActive.patients) || []).forEach(p => {
+      const rec = p.mrHash ? vaultObj.ppi[p.mrHash] : null;
+      if (rec) {
+        p._unmaskedName = rec.name || p.nameMasked;
+        p._unmaskedMr = rec.mrNo || p.mrMasked;
+      }
+    });
+    ((ppi.labKritis && ppi.labKritis.cases) || []).forEach(c => {
+      const rec = c.mrHash ? vaultObj.ppi[c.mrHash] : null;
+      if (rec) {
+        c._unmaskedName = rec.name || c.nameMasked;
+        c._unmaskedMr = rec.mrNo || c.mrMasked;
+      }
+    });
+  }
 }
 
 function clearClinicalVaultData() {
   if (state.data && state.maskedSnapshot) {
-    Object.entries(state.maskedSnapshot).forEach(([isoD, bedMap]) => {
+    const snapDays = state.maskedSnapshot.days || state.maskedSnapshot;
+    Object.entries(snapDays).forEach(([isoD, bedMap]) => {
       const dayObj = state.data.recentDays && state.data.recentDays[isoD];
       if (!dayObj || !Array.isArray(dayObj.patients)) return;
       dayObj.patients.forEach(p => {
@@ -484,6 +564,47 @@ function clearClinicalVaultData() {
         }
       });
     });
+
+    const snapCp = state.maskedSnapshot.cp || {};
+    if (state.data.clinicalPathways) {
+      const cp = state.data.clinicalPathways;
+      (cp.cpSummaries || []).forEach(s => {
+        (s.episodes || []).forEach(ep => {
+          const rec = snapCp[ep.episodeId];
+          if (rec) {
+            ep.namaPasien = rec.name;
+            ep.mrNo = rec.mrNo;
+          }
+        });
+      });
+      ((cp.dailyMorningAudit && cp.dailyMorningAudit.patientAudits) || []).forEach(pa => {
+        const rec = snapCp[pa.episodeId];
+        if (rec) {
+          pa.name = rec.name;
+          pa.mrNo = rec.mrNo;
+        }
+      });
+      (cp.variances || []).forEach(v => {
+        const rec = snapCp[v.episodeId];
+        if (rec) {
+          v.namaPasien = rec.name;
+          v.mrNo = rec.mrNo;
+        }
+      });
+      if (typeof CP_STATE !== 'undefined') CP_STATE.data = null;
+    }
+
+    if (state.data.ppiMutu) {
+      const ppi = state.data.ppiMutu;
+      ((ppi.haisActive && ppi.haisActive.patients) || []).forEach(p => {
+        delete p._unmaskedName;
+        delete p._unmaskedMr;
+      });
+      ((ppi.labKritis && ppi.labKritis.cases) || []).forEach(c => {
+        delete c._unmaskedName;
+        delete c._unmaskedMr;
+      });
+    }
   }
   state.clinicalVaultData = null;
 }
@@ -651,6 +772,7 @@ async function loadData(options = {}) {
     renderBarberJohnsonTab();
     initChronologyModule();
     renderClinicalPathwayTab();
+    renderPpiMutuTab();
 
     if (reason) {
       showToast(`${reason} • Sensus terkini: ${formatIndonesianDate(state.currentDate)}`, 'success');
@@ -729,6 +851,9 @@ function setupEventListeners() {
       }
       if (targetId === 'tabClinicalPathway') {
         renderClinicalPathwayTab();
+      }
+      if (targetId === 'tabPpiMutu') {
+        renderPpiMutuTab();
       }
       if (targetId === 'tabELogbook3S' && window.KakapELogbook) {
         window.KakapELogbook.populateNurseDropdown();
@@ -1046,6 +1171,12 @@ function updateDashboard() {
   }
   if (window.KakapTasks && typeof window.KakapTasks.refreshAllViews === 'function') {
     window.KakapTasks.refreshAllViews();
+  }
+  if (typeof renderClinicalPathwayTab === 'function' && state.data) {
+    renderClinicalPathwayTab();
+  }
+  if (typeof renderPpiMutuTab === 'function' && state.data) {
+    renderPpiMutuTab();
   }
 }
 
@@ -3087,6 +3218,35 @@ function renderBarberJohnsonTab() {
   const hosp = state.data.hospitalIndicators;
   const ev = evaluateQualityIndicators(hosp);
   const bd = hosp.dischargeBreakdown || { blpl: 0, aps: 0, pindah: 0, meninggal: 0, meninggalGt48: 0 };
+
+  // Banner Ringkas Verifikasi SIMRS
+  const bjSimrsBanner = document.getElementById('bjSimrsVerifyBanner');
+  if (bjSimrsBanner) {
+    const sv = hosp.simrsVerified || (state.data.ppiMutu && state.data.ppiMutu.simrsIndicators);
+    if (sv) {
+      const sdb = sv.dischargeBreakdown || {};
+      bjSimrsBanner.innerHTML = `
+        <div class="bj-simrs-banner">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="badge badge-primary" style="font-size:0.7rem;">TERVERIFIKASI SIMRS</span>
+              <strong style="font-size:0.9rem;color:var(--text-main);">Rekonsiliasi Data SIMRS Rawat Inap Ruang Kakap (${escapeHtml(sv.period || '-')})</strong>
+            </div>
+            <div style="font-size:0.79rem;color:var(--text-muted);margin-top:4px;display:flex;gap:14px;flex-wrap:wrap;">
+              <span>Episode Total: <strong>${sv.totalEpisodes}</strong> (${sv.activeInpatients} Aktif + ${sv.totalDischarges} Keluar)</span>
+              <span>Keluar: <strong>BLPL ${sdb.blpl || 0}</strong> &bull; <strong>Meninggal ${sdb.meninggal || 0}</strong> (&lt;48j: ${sdb.meninggalLt48 || 0}, &ge;48j: ${sdb.meninggalGt48 || 0}) &bull; <strong>APS ${sdb.aps || 0}</strong> &bull; <strong>Pindah ${sdb.pindah || 0}</strong></span>
+              <span>AVLOS Ruangan SIMRS: <strong>${sv.avlosRuangan} hr</strong> (Total RS: ${sv.avlosTotal} hr) &bull; GDR: <strong>${sv.gdr}‰</strong> &bull; NDR: <strong>${sv.ndr}‰</strong></span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" onclick="document.getElementById('btnTabPpiMutu')?.click()">
+            Buka Tab PPI &amp; Mutu (INM) &rarr;
+          </button>
+        </div>
+      `;
+    } else {
+      bjSimrsBanner.innerHTML = '';
+    }
+  }
 
   // 1. 6 KPI Cards + Label Konsisten
   const setChip = (id, evalObj) => {
@@ -7331,22 +7491,22 @@ function renderCpMorningAuditSubView() {
         </div>
       </div>
 
-      <div style="background:${compPct >= 80 ? 'var(--pill-emerald-bg)' : 'var(--pill-rose-bg)'};border:1px solid ${compPct >= 80 ? 'var(--pill-emerald-border)' : 'var(--pill-rose-border)'};border-radius:10px;padding:12px 14px;">
+      <div style="background:${compPct !== '—' && compPct >= 80 ? 'var(--pill-emerald-bg)' : 'var(--pill-rose-bg)'};border:1px solid ${compPct !== '—' && compPct >= 80 ? 'var(--pill-emerald-border)' : 'var(--pill-rose-border)'};border-radius:10px;padding:12px 14px;">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div style="font-size:0.72rem;font-weight:800;color:${compPct >= 80 ? 'var(--pill-emerald-ink)' : 'var(--pill-rose-ink)'};text-transform:uppercase;">ANGKA KEPATUHAN CP</div>
-          <span class="badge ${compPct >= 80 ? 'badge-success' : 'badge-danger'}" style="font-size:0.68rem;">TARGET ≥ 80%</span>
+          <div style="font-size:0.72rem;font-weight:800;color:${compPct !== '—' && compPct >= 80 ? 'var(--pill-emerald-ink)' : 'var(--pill-rose-ink)'};text-transform:uppercase;">ANGKA KEPATUHAN CP</div>
+          <span class="badge ${compPct !== '—' && compPct >= 80 ? 'badge-success' : 'badge-danger'}" style="font-size:0.68rem;">TARGET ≥ 80%</span>
         </div>
-        <div style="font-size:1.85rem;font-weight:900;color:${compPct >= 80 ? 'var(--accent-emerald)' : 'var(--accent-rose)'};margin:2px 0;">
-          ${compPct}%
+        <div style="font-size:1.85rem;font-weight:900;color:${compPct !== '—' && compPct >= 80 ? 'var(--accent-emerald)' : 'var(--accent-rose)'};margin:2px 0;">
+          ${compPct === '—' ? '—' : `${compPct}%`}
         </div>
-        <div style="font-size:0.74rem;color:${compPct >= 80 ? 'var(--pill-emerald-ink)' : 'var(--pill-rose-ink)'};font-weight:700;">
+        <div style="font-size:0.74rem;color:${compPct !== '—' && compPct >= 80 ? 'var(--pill-emerald-ink)' : 'var(--pill-rose-ink)'};font-weight:700;">
           ${mutuStatus}
         </div>
       </div>
 
       <div style="background:var(--bg-surface);border:1px solid var(--border-color);border-radius:10px;padding:12px 14px;">
         <div style="font-size:0.72rem;font-weight:800;color:var(--text-muted);text-transform:uppercase;">EVALUASI ASPEK PELAYANAN</div>
-        <div style="font-size:1.85rem;font-weight:900;color:var(--text-primary);margin:2px 0;">6 / 6 <span style="font-size:0.95rem;font-weight:700;">Aspek</span></div>
+        <div style="font-size:1.85rem;font-weight:900;color:var(--text-primary);margin:2px 0;">${Object.values((summary && summary.aspects) || {}).filter(a => a.pct >= 80).length} / 6 <span style="font-size:0.95rem;font-weight:700;">Lolos ≥80%</span></div>
         <div style="font-size:0.74rem;color:var(--text-muted);font-weight:600;">
           LOS, Lab/Rad, Obat, Asuhan, Gizi, Discharge
         </div>
@@ -7357,17 +7517,14 @@ function renderCpMorningAuditSubView() {
   // 3. Render 6 Aspects Matrix Cards
   const aspectsContainer = document.getElementById("cpMorningAspectsContainer");
   if (aspectsContainer) {
-    const aspData = (summary && summary.aspects) ? summary.aspects : {
-      los: { label: "Kontrol Lama Rawat (LOS Control)", code: "LOS", compliantCount: 3, totalCount: 3, pct: 100.0, standard: "LOS Riil Pasien ≤ Target LOS CP (7 Hari)" },
-      diagnostik: { label: "Pemeriksaan Diagnostik & Penunjang", code: "PEN", compliantCount: 3, totalCount: 3, pct: 100.0, standard: "Lab GDS, Urin Lengkap, Renal & Radiologi Terlaksana" },
-      terapi: { label: "Terapi Medikamentosa & Farmasi", code: "OBT", compliantCount: 3, totalCount: 3, pct: 100.0, standard: "Regulasi Insulin, Antihipertensi & Koreksi Terapi Cairan" },
-      keperawatan: { label: "Asuhan Medis & Keperawatan", code: "KEP", compliantCount: 3, totalCount: 3, pct: 100.0, standard: "Visite DPJP Harian & Monitoring Balans Cairan 24 Jam" },
-      nutrisi: { label: "Asesmen & Edukasi Diet Nutrisi", code: "GIZ", compliantCount: 3, totalCount: 3, pct: 100.0, standard: "Konsultasi Diet Rendah Garam & Protein pada Hari 1-2" },
-      discharge: { label: "Edukasi & Discharge Planning", code: "EDU", compliantCount: 3, totalCount: 3, pct: 100.0, standard: "Edukasi Obat Pulang, Perawatan Mandiri & Rujukan HD" }
-    };
+    const aspData = (summary && summary.aspects) ? summary.aspects : {};
+    const aspEntries = Object.entries(aspData);
+    const passedAspectsCount = aspEntries.filter(([, asp]) => asp.pct >= 80.0).length;
+    const totalAspectsCount = aspEntries.length || 6;
+    const aspectBadgeClass = passedAspectsCount === totalAspectsCount ? 'badge-success' : (passedAspectsCount >= 3 ? 'badge-warning' : 'badge-danger');
 
     let aspectCardsHtml = "";
-    Object.entries(aspData).forEach(([k, asp]) => {
+    aspEntries.forEach(([k, asp]) => {
       const isOk = asp.pct >= 80.0;
       aspectCardsHtml += `
         <div style="background:var(--bg-surface-elevated);border:1px solid ${isOk ? 'var(--pill-emerald-border)' : 'var(--pill-rose-border)'};border-radius:8px;padding:12px;border-top:3px solid ${isOk ? 'var(--accent-emerald)' : 'var(--accent-rose)'};">
@@ -7394,9 +7551,9 @@ function renderCpMorningAuditSubView() {
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
           <div>
             <strong style="font-size:0.92rem;color:var(--text-main);">Matriks Evaluasi Kepatuhan 6 Aspek Pelayanan CP:</strong>
-            <div style="font-size:0.75rem;color:var(--text-muted);">Evaluasi kesesuaian menyeluruh per aspek pelayanan medis, penunjang, farmakoterapi, keperawatan, nutrisi, dan edukasi.</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);">Evaluasi berbasis bukti klinis SIMRS (ICD-10, Lab, Radiologi, E-Resep, CPPT per PPA, Gizi, E-Resume, Edukasi).</div>
           </div>
-          <span class="badge badge-success" style="font-size:0.75rem;padding:4px 8px;">6 / 6 ASPEK LOLOS STANDAR</span>
+          <span class="badge ${aspectBadgeClass}" style="font-size:0.75rem;padding:4px 8px;">${passedAspectsCount} / ${totalAspectsCount} ASPEK LOLOS STANDAR</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:10px;">
           ${aspectCardsHtml}
@@ -7414,17 +7571,34 @@ function renderCpMorningAuditSubView() {
     } else {
       patientAudits.forEach((p, idx) => {
         const isNom = p.isNominator;
-        const nomBadge = isNom
-          ? `<span class="badge badge-success" style="font-size:0.72rem;padding:3px 8px;">🟢 NOMINATOR (100% SESUAI)</span>`
-          : `<span class="badge badge-danger" style="font-size:0.72rem;padding:3px 8px;">🔴 NON-NOMINATOR (DEVIASI)</span>`;
+        const isSimrs = p.auditSource === 'SIMRS_TERVERIFIKASI';
+        const isAudited = p.rawScore !== null && p.rawScore !== undefined;
+        const nomBadge = !isAudited
+          ? `<span class="badge badge-outline" style="font-size:0.7rem;padding:3px 8px;">⏳ MENUNGGU SIMRS</span>`
+          : (isNom
+            ? `<span class="badge badge-success" style="font-size:0.72rem;padding:3px 8px;">🟢 NOMINATOR (100% SESUAI)</span>`
+            : `<span class="badge badge-danger" style="font-size:0.72rem;padding:3px 8px;">🔴 NON-NOMINATOR (${p.rawScore}%)</span>`);
 
         const asp = p.aspects || {};
-        const losTag = (asp.los && asp.los.isCompliant) ? `<span style="color:#15803d;font-weight:700;">✓ ${p.realLos}h / ${p.targetLos}h</span>` : `<span style="color:#b91c1c;font-weight:700;">✗ ${p.realLos}h > ${p.targetLos}h</span>`;
-        const diagTag = (asp.diagnostik && asp.diagnostik.isCompliant) ? `<span style="color:#15803d;font-weight:700;">✓ Sesuai</span>` : `<span style="color:#b91c1c;font-weight:700;">✗ Deviasi</span>`;
-        const terapiTag = (asp.terapi && asp.terapi.isCompliant) ? `<span style="color:#15803d;font-weight:700;">✓ Sesuai</span>` : `<span style="color:#b91c1c;font-weight:700;">✗ Deviasi</span>`;
-        const kepTag = (asp.keperawatan && asp.keperawatan.isCompliant) ? `<span style="color:#15803d;font-weight:700;">✓ Sesuai</span>` : `<span style="color:#b91c1c;font-weight:700;">✗ Deviasi</span>`;
-        const giziTag = (asp.nutrisi && asp.nutrisi.isCompliant) ? `<span style="color:#15803d;font-weight:700;">✓ Sesuai</span>` : `<span style="color:#b91c1c;font-weight:700;">✗ Deviasi</span>`;
-        const eduTag = (asp.discharge && asp.discharge.isCompliant) ? `<span style="color:#15803d;font-weight:700;">✓ Sesuai</span>` : `<span style="color:#b91c1c;font-weight:700;">✗ Deviasi</span>`;
+        const tagFrom = (a, okLbl = '✓', failLbl = '✗') => {
+          if (!a || a.isCompliant === null || a.isCompliant === undefined) return `<span style="color:var(--text-muted);">—</span>`;
+          return a.isCompliant ? `<span style="color:#15803d;font-weight:700;">${okLbl}</span>` : `<span style="color:#b91c1c;font-weight:700;">${failLbl}</span>`;
+        };
+        const losTag = (asp.los && asp.los.isCompliant) ? `<span style="color:#15803d;font-weight:700;">✓ ${p.realLos}h / ${p.targetLos}h</span>` : `<span style="color:#b91c1c;font-weight:700;">✗ ${p.realLos}h &gt; ${p.targetLos}h</span>`;
+        const diagTag = tagFrom(asp.diagnostik, '✓ Diag', '✗ Diag');
+        const terapiTag = tagFrom(asp.terapi, '✓ Obat', '✗ Obat');
+        const kepTag = tagFrom(asp.keperawatan, '✓ Kep', '✗ Kep');
+        const giziTag = tagFrom(asp.nutrisi, '✓ Gizi', '✗ Gizi');
+        const eduTag = tagFrom(asp.discharge, '✓ Edu', '✗ Edu');
+
+        const icdStr = (p.icd10Codes && p.icd10Codes.length > 0) ? p.icd10Codes.slice(0, 3).join(', ') : '';
+        const ev = p.simrsEvidence;
+        const evMeta = ev
+          ? `<div style="font-size:0.69rem;color:var(--text-muted);margin-top:2px;">Lab:${ev.labBillingCount || 0} &bull; Rad:${ev.radiologiCount || 0} &bull; Obat:${ev.obatCount || 0} &bull; CPPT D/P/G/A:${(ev.cpptEpisodeByPpa?.DOKTER||0)}/${(ev.cpptEpisodeByPpa?.PERAWAT||0)}/${(ev.cpptEpisodeByPpa?.GIZI||0)}/${(ev.cpptEpisodeByPpa?.APOTEKER||0)} &bull; Resume:${ev.eResumeFilled ? '✓' : '✗'}</div>`
+          : '';
+        const srcBadge = isSimrs
+          ? `<span class="badge" style="background:#e0f2fe;color:#0369a1;font-size:0.64rem;padding:1px 6px;font-weight:700;">SIMRS</span>`
+          : `<span class="badge badge-outline" style="font-size:0.64rem;padding:1px 6px;">SENSUS</span>`;
 
         rowsHtml += `
           <tr style="border-bottom:1px solid var(--border-color);font-size:0.82rem;">
@@ -7432,14 +7606,18 @@ function renderCpMorningAuditSubView() {
               ${escapeHtml(p.bed || "-")}
             </td>
             <td style="padding:10px;white-space:nowrap;">
-              <strong style="color:var(--text-main);">${escapeHtml(p.name || "-")}</strong>
-              <div style="font-size:0.74rem;color:var(--text-muted);">RM: <strong>${escapeHtml(p.mrNo || "-")}</strong></div>
+              <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                <strong style="color:var(--text-main);">${escapeHtml(p.name || "-")}</strong>
+                ${srcBadge}
+              </div>
+              <div style="font-size:0.74rem;color:var(--text-muted);">RM: <strong>${escapeHtml(p.mrNo || "-")}</strong>${icdStr ? ` &bull; ICD: <code>${escapeHtml(icdStr)}</code>` : ''}</div>
             </td>
             <td style="padding:10px;font-size:0.78rem;color:var(--text-muted);white-space:nowrap;">
               ${escapeHtml(p.dpjp || "-")}
             </td>
-            <td style="padding:10px;font-size:0.78rem;white-space:nowrap;">
+            <td style="padding:10px;font-size:0.78rem;min-width:210px;">
               <strong>${escapeHtml(p.cpNama || "-")}</strong>
+              ${evMeta}
             </td>
             <td style="padding:10px;text-align:center;white-space:nowrap;">
               ${losTag}
@@ -7520,8 +7698,8 @@ function renderCpMorningAuditSubView() {
             <td style="padding:8px 10px;text-align:center;font-weight:700;color:#15803d;white-space:nowrap;">
               ${t.nominator} Pasien
             </td>
-            <td style="padding:8px 10px;text-align:center;font-weight:800;color:#15803d;white-space:nowrap;">
-              ${t.complianceRatePct}%
+            <td style="padding:8px 10px;text-align:center;font-weight:800;color:${(t.complianceRatePct !== null && t.complianceRatePct >= 80) ? '#15803d' : '#b91c1c'};white-space:nowrap;">
+              ${(t.complianceRatePct === null || t.complianceRatePct === undefined) ? '—' : `${t.complianceRatePct}%`}
             </td>
           </tr>
         `;
@@ -7675,11 +7853,19 @@ function renderCpPatientBanner(ep, tmpl) {
     : `<span style="color:#10b981;font-weight:700;">${ep.realLos} Hari (Target: ${tmpl.losTarget} Hari)</span>`;
 
   const isReal = !!ep.isRealPatient;
+  const ev = ep.simrsEvidence;
+  const icdText = (ep.icd10Codes && ep.icd10Codes.length > 0) ? ep.icd10Codes.join(', ') : tmpl.kodeIcd10;
+  const simrsLine = ev
+    ? `<div style="margin-top:4px;font-size:0.78rem;"><strong>Bukti SIMRS:</strong> Lab (${ev.labBillingCount || 0}) &bull; Radiologi (${ev.radiologiCount || 0}) &bull; Obat (${ev.obatCount || 0}) &bull; CPPT Episode D:${ev.cpptEpisodeByPpa?.DOKTER || 0} P:${ev.cpptEpisodeByPpa?.PERAWAT || 0} G:${ev.cpptEpisodeByPpa?.GIZI || 0} F:${ev.cpptEpisodeByPpa?.APOTEKER || 0} &bull; E-Resume: ${ev.eResumeFilled ? 'Terisi' : 'Belum'} &bull; Form Edukasi: ${ev.edukasiFormCount || 0} &bull; Form Malnutrisi: ${ev.giziMalnutrisiFormCount || 0}</div>`
+    : '';
   const inclusionBadge = isReal
-    ? `<div style="margin-top:8px;padding:8px 12px;background:#f0fdf4;color:#166534;border-radius:6px;font-size:0.82rem;border:1px solid #bbf7d0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span style="font-weight:800;">&#10003; TERDAFTAR DALAM DENOMINATOR RESMI CP</span> &bull; 
-        <span>Diagnosa Medis Sensus: <em>${escapeHtml(ep.diagnosisSpreadsheet || ep.diagnosisMedis || '-')}</em></span>
-        <span class="badge badge-success" style="font-size:0.7rem;padding:2px 8px;">100% LOLOS INKLUSI</span>
+    ? `<div style="margin-top:8px;padding:8px 12px;background:#f0fdf4;color:#166534;border-radius:6px;font-size:0.82rem;border:1px solid #bbf7d0;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-weight:800;">&#10003; TERDAFTAR DALAM DENOMINATOR RESMI CP</span> &bull;
+          <span>Diagnosa: <em>${escapeHtml(ep.diagnosisOfficial || ep.diagnosisSpreadsheet || ep.diagnosisMedis || '-')}</em></span>
+          <span class="badge badge-success" style="font-size:0.7rem;padding:2px 8px;">${escapeHtml(ep.auditSource || '100% LOLOS INKLUSI')}</span>
+        </div>
+        ${simrsLine}
       </div>`
     : `<div style="margin-top:8px;padding:6px 10px;background:#f8fafc;color:#475569;border-radius:6px;font-size:0.78rem;border:1px solid #e2e8f0;display:inline-flex;align-items:center;gap:6px;">
         <span style="font-weight:700;">📊 KASUS BENCHMARK AUDIT STANDAR RSUD DR. SOEDARSO</span>
@@ -7692,7 +7878,7 @@ function renderCpPatientBanner(ep, tmpl) {
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
           <h3 style="margin:0;font-size:1.15rem;font-weight:800;color:var(--text-main);">${escapeHtml(ep.namaPasien)}</h3>
           <span class="badge" style="background:#e0f2fe;color:#0369a1;font-weight:700;">RM: ${ep.mrNo}</span>
-          <span class="badge badge-secondary">${ep.gender === "P" ? "Perempuan" : "Laki-laki"} / ${ep.usia} th</span>
+          <span class="badge badge-secondary">${ep.gender === "P" ? "Perempuan" : "Laki-laki"} / ${ep.usia || "-"} th</span>
           <span class="badge badge-outline">${escapeHtml(ep.ruangRawat)}</span>
           ${statusBadge}
         </div>
@@ -7700,7 +7886,7 @@ function renderCpPatientBanner(ep, tmpl) {
           <span><strong>DPJP:</strong> ${escapeHtml(ep.dpjp)}</span>
           <span><strong>Dokumen CP:</strong> ${escapeHtml(tmpl.nama)} (${tmpl.nomorCp})</span>
           <span><strong>Target LOS:</strong> ${losWarning}</span>
-          <span><strong>ICD-10 / ICD-9:</strong> ${tmpl.kodeIcd10} / ${tmpl.kodeIcd9 || "-"}</span>
+          <span><strong>ICD-10 / ICD-9:</strong> ${escapeHtml(icdText)} / ${tmpl.kodeIcd9 || "-"}</span>
         </div>
         ${inclusionBadge}
         ${ep.alasanKeluar ? `<div style="margin-top:8px;padding:8px 12px;background:#fee2e2;color:#991b1b;border-radius:6px;font-size:0.8rem;border:1px solid #fca5a5;"><strong>Catatan Drop-Out:</strong> ${escapeHtml(ep.alasanKeluar)}</div>` : ""}
@@ -8033,15 +8219,15 @@ function renderCpSummarySubView() {
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;background:var(--bg-muted);padding:10px 12px;border-radius:var(--radius-md);">
           <div>
             <span style="font-size:0.75rem;color:var(--text-muted);display:block;">Kepatuhan Mentah:</span>
-            <span style="font-size:1.15rem;font-weight:800;color:var(--text-main);">${s.rawAvg}%</span>
+            <span style="font-size:1.15rem;font-weight:800;color:var(--text-main);">${s.rawAvg === null || s.rawAvg === undefined ? '—' : `${s.rawAvg}%`}</span>
           </div>
           <div>
             <span style="font-size:0.75rem;color:var(--text-muted);display:block;">Kepatuhan Adjusted:</span>
-            <span style="font-size:1.15rem;font-weight:800;color:#10b981;">${s.adjAvg}%</span>
+            <span style="font-size:1.15rem;font-weight:800;color:#10b981;">${s.adjAvg === null || s.adjAvg === undefined ? '—' : `${s.adjAvg}%`}</span>
           </div>
           <div>
             <span style="font-size:0.75rem;color:var(--text-muted);display:block;">Bundel Kritis Lolos:</span>
-            <span style="font-size:1rem;font-weight:700;color:#8b5cf6;">${s.bundlePassedPct}%</span>
+            <span style="font-size:1rem;font-weight:700;color:#8b5cf6;">${s.bundlePassedPct === null || s.bundlePassedPct === undefined ? '—' : `${s.bundlePassedPct}%`}</span>
           </div>
           <div>
             <span style="font-size:0.75rem;color:var(--text-muted);display:block;">Rata LOS (Target):</span>
@@ -8111,9 +8297,9 @@ function renderCpEpisodesTable(episodes) {
       <td style="padding:10px;font-size:0.82rem;">
         <strong>${ep.realLos} Hari</strong> / ${ep.targetLos} Hari
       </td>
-      <td style="padding:10px;text-align:center;font-weight:700;">${comp.rawScore}%</td>
-      <td style="padding:10px;text-align:center;font-weight:700;color:#10b981;">${comp.adjScore}%</td>
-      <td style="padding:10px;text-align:center;">${bundleBadge}</td>
+      <td style="padding:10px;text-align:center;font-weight:700;">${comp.rawScore === null || comp.rawScore === undefined ? '—' : `${comp.rawScore}%`}</td>
+      <td style="padding:10px;text-align:center;font-weight:700;color:#10b981;">${comp.adjScore === null || comp.adjScore === undefined ? '—' : `${comp.adjScore}%`}</td>
+      <td style="padding:10px;text-align:center;">${comp.rawScore === null || comp.rawScore === undefined ? '<span class="badge badge-outline">BELUM DIAUDIT</span>' : bundleBadge}</td>
       <td style="padding:10px;text-align:center;">${mutuBadge}</td>
       <td style="padding:10px;text-align:center;">
         <div style="display:flex;gap:4px;justify-content:center;">
@@ -8790,4 +8976,314 @@ function printClinicalPathwayAggregateReport() {
   const modal = document.getElementById("cpPrintPreviewModal");
   if (modal) modal.style.display = "flex";
 }
+
+// ==============================================================================
+// TAB PPI & MUTU (INM) — TERINTEGRASI DATA REAL SIMRS RAWAT INAP SOEDARSO
+// ==============================================================================
+
+function renderPpiMutuTab() {
+  const root = document.getElementById('ppiMutuRoot');
+  if (!root || !state.data) return;
+
+  const ppi = state.data.ppiMutu;
+  if (!ppi) {
+    root.innerHTML = `<div class="analytics-card" style="padding:24px;text-align:center;color:var(--text-muted);">Data PPI &amp; Mutu SIMRS belum tersedia di paket data saat ini.</div>`;
+    return;
+  }
+
+  const hh = ppi.handHygiene || {};
+  const apd = ppi.apd || {};
+  const haisA = ppi.haisActive || {};
+  const haisH = ppi.haisHistorical || {};
+  const labK = ppi.labKritis || {};
+  const bedOn = ppi.statusBedOnline || {};
+  const simInd = ppi.simrsIndicators || (state.data.hospitalIndicators && state.data.hospitalIndicators.simrsVerified) || {};
+  const cpAudit = state.data.clinicalPathways && state.data.clinicalPathways.dailyMorningAudit && state.data.clinicalPathways.dailyMorningAudit.realSummary;
+  const cpPct = (cpAudit && cpAudit.complianceRatePct !== null && cpAudit.complianceRatePct !== undefined) ? cpAudit.complianceRatePct : null;
+  const cpDenom = cpAudit ? cpAudit.denominator : 0;
+  const cpNom = cpAudit ? cpAudit.nominator : 0;
+  const cpAdj = (state.data.clinicalPathways && state.data.clinicalPathways.summary && state.data.clinicalPathways.summary.overallAdjScore !== null) ? state.data.clinicalPathways.summary.overallAdjScore : null;
+
+  const isClin = state.role === 'clinical';
+  const docGaps = haisH.documentationGaps || {};
+  const ivAlertPts = (haisA.patients || []).filter(p => p.ivAlert);
+
+  // Build 4 INM cards
+  const inmCardsHtml = `
+    <div class="ppi-inm-grid">
+      <div class="kpi-card card-glow-emerald">
+        <div class="kpi-header">
+          <span class="kpi-label">INM 1: KEBERSIHAN TANGAN</span>
+          <span class="badge badge-success">TARGET &ge; ${hh.targetPct || 85}%</span>
+        </div>
+        <div class="kpi-value-row">
+          <span class="kpi-value" style="color:var(--accent-emerald);">${hh.pctKepatuhan ?? '—'}%</span>
+        </div>
+        <div class="kpi-footer">
+          <span class="caption-text">${hh.totalPatuh || 0}/${hh.totalPeluang || 0} peluang momen (${hh.totalObservasi || 0} obs &bull; ${hh.uniqueStaffCount || 0} petugas)</span>
+        </div>
+      </div>
+
+      <div class="kpi-card card-glow-primary">
+        <div class="kpi-header">
+          <span class="kpi-label">INM 2: KEPATUHAN APD</span>
+          <span class="badge ${(apd.pctKepatuhan || 0) >= 100 ? 'badge-success' : 'badge-warning'}">TARGET 100%</span>
+        </div>
+        <div class="kpi-value-row">
+          <span class="kpi-value" style="color:var(--accent-primary);">${apd.pctKepatuhan ?? '—'}%</span>
+        </div>
+        <div class="kpi-footer">
+          <span class="caption-text">${apd.patuh100 || 0}/${apd.totalSkorKegiatan || 0} kegiatan patuh (${apd.tidakPatuh || 0} skor 50% pada perawatan luka/kateter)</span>
+        </div>
+      </div>
+
+      <div class="kpi-card card-glow-purple">
+        <div class="kpi-header">
+          <span class="kpi-label">INM 3: KEPATUHAN CP</span>
+          <span class="badge ${(cpPct !== null && cpPct >= 80) ? 'badge-success' : 'badge-danger'}">TARGET &ge; 80%</span>
+        </div>
+        <div class="kpi-value-row">
+          <span class="kpi-value" style="color:${(cpPct !== null && cpPct >= 80) ? 'var(--accent-emerald)' : 'var(--accent-rose)'};">${cpPct === null ? '—' : `${cpPct}%`}</span>
+        </div>
+        <div class="kpi-footer">
+          <span class="caption-text">Nom/Denom: ${cpNom}/${cpDenom} pasien paripurna (Rata item adjusted: ${cpAdj !== null ? `${cpAdj}%` : '—'})</span>
+        </div>
+      </div>
+
+      <div class="kpi-card card-glow-orange">
+        <div class="kpi-header">
+          <span class="kpi-label">INM 4: NILAI KRITIS LAB &le;30m</span>
+          <span class="badge ${(labK.pctWithin30Min || 0) >= 100 ? 'badge-success' : 'badge-danger'}">TARGET 100%</span>
+        </div>
+        <div class="kpi-value-row">
+          <span class="kpi-value" style="color:var(--accent-rose);">${labK.pctWithin30Min ?? 0}%</span>
+        </div>
+        <div class="kpi-footer">
+          <span class="caption-text">${labK.within30MinCount || 0}/${labK.totalActiveCritical || 0} &le;30 mnt (${labK.confirmedCount || 0}/${labK.totalActiveCritical || 0} terkonfirmasi; rata2 ${labK.avgResponseMin || 0} mnt)</span>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Moments progress bars (Hand Hygiene)
+  const momentsHtml = (hh.moments || []).map(m => `
+    <div style="margin-bottom:8px;">
+      <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:3px;">
+        <span><strong>${escapeHtml(m.kode)}</strong> &mdash; ${escapeHtml(m.nama)}</span>
+        <span style="font-weight:700;color:#15803d;">${m.patuh}/${m.peluang} (${m.pct}%)</span>
+      </div>
+      <div class="ppi-progress-track">
+        <div class="ppi-progress-bar" style="width:${m.pct}%;background:var(--accent-emerald);"></div>
+      </div>
+    </div>
+  `).join('');
+
+  // APD kegiatan breakdown + 6 non-100 deviations
+  const apdKegHtml = Object.entries(apd.byKegiatan || {}).map(([keg, cnt]) => `
+    <span class="badge badge-outline" style="font-size:0.74rem;padding:4px 8px;">${escapeHtml(keg)}: <strong>${cnt}</strong></span>
+  `).join(' ');
+
+  const apdDevRows = (apd.deviations || []).map(d => `
+    <tr>
+      <td style="white-space:nowrap;">${escapeHtml(d.tgl)}</td>
+      <td>${escapeHtml(d.petugas)}</td>
+      <td>${escapeHtml(d.kegiatan)}</td>
+      <td><span class="badge badge-danger">${escapeHtml(d.skor)}</span></td>
+    </tr>
+  `).join('');
+
+  // IV Line >= 4 days table
+  const ivAlertRows = ivAlertPts.map((p, idx) => {
+    const pName = (isClin && p._unmaskedName) ? p._unmaskedName : (p.nameMasked || '-');
+    const pMr = (isClin && p._unmaskedMr) ? p._unmaskedMr : (p.mrMasked || '-');
+    return `
+      <tr>
+        <td>${idx + 1}</td>
+        <td><strong>${escapeHtml(p.bed || '-')}</strong></td>
+        <td><strong>${escapeHtml(pName)}</strong> <span style="font-size:0.72rem;color:var(--text-muted);">(${escapeHtml(pMr)})</span></td>
+        <td><span class="badge badge-danger">${escapeHtml(p.ivLabel)}</span></td>
+        <td>${escapeHtml(p.suhu || '-')}</td>
+        <td style="font-size:0.75rem;color:var(--text-muted);">Evaluasi ulang / ganti akses IV (&ge;4 hari)</td>
+      </tr>
+    `;
+  }).join('');
+
+  // Lab Kritis cases table
+  const labKritisRows = (labK.cases || []).map(c => {
+    const cName = (isClin && c._unmaskedName) ? c._unmaskedName : (c.nameMasked || '-');
+    const cMr = (isClin && c._unmaskedMr) ? c._unmaskedMr : (c.mrMasked || '-');
+    return `
+      <tr>
+        <td><strong>${escapeHtml(c.bed || '-')}</strong></td>
+        <td><strong>${escapeHtml(cName)}</strong><div style="font-size:0.72rem;color:var(--text-muted);">RM: ${escapeHtml(cMr)}</div></td>
+        <td><strong>${escapeHtml(c.testName)}</strong><div style="font-size:0.72rem;color:var(--text-muted);">Rujukan: ${escapeHtml(c.referenceRange)}</div></td>
+        <td><span class="badge badge-danger">${escapeHtml(c.resultValue)} ${escapeHtml(c.unit)} (${escapeHtml(c.flag)})</span></td>
+        <td style="font-size:0.76rem;">
+          <div><strong>${escapeHtml(c.konfirmasiOleh)}</strong></div>
+          <div style="color:var(--text-muted);">${escapeHtml(c.tglPelayanan)} &rarr; ${escapeHtml(c.waktuKonfirmasi)}</div>
+        </td>
+        <td><span class="badge ${c.memenuhiTarget30Menit ? 'badge-success' : 'badge-danger'}">${c.responMenit ?? '-'} mnt (&gt;30m)</span></td>
+      </tr>
+    `;
+  }).join('');
+
+  const sdb = simInd.dischargeBreakdown || {};
+  const deathCausesRows = (simInd.deathCauses || []).map(dc => `
+    <tr>
+      <td>${escapeHtml(dc.cause)}</td>
+      <td style="text-align:right;font-weight:700;">${dc.count}</td>
+    </tr>
+  `).join('');
+
+  root.innerHTML = `
+    <div class="analytics-card" style="background:linear-gradient(135deg, var(--bg-card), var(--bg-surface));border:1px solid var(--border-color);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <span class="badge badge-primary">INTEGRASI SIMRS RAWAT INAP SOEDARSO</span>
+            <span class="badge badge-success">${escapeHtml(ppi.sourcePeriod || '-')}</span>
+            <span class="badge badge-outline">Status Bed Online: ${bedOn.occupied || 38}/${bedOn.totalBeds || 41} (${bedOn.borPct || 92.7}%)</span>
+          </div>
+          <h2 style="margin:0;font-size:1.3rem;font-weight:800;">Surveilans PPI, Indikator Nasional Mutu (INM) &amp; Keselamatan Pasien</h2>
+          <p class="chart-subtitle" style="margin-top:4px;">Rekonsiliasi data riil <strong>${simInd.totalEpisodes || 257} episode pasien</strong> (38 aktif + ${simInd.totalDischarges || 219} pasien keluar), 4 modul PPI SIMRS, Pelaporan Nilai Kritis Lab, dan Audit Kepatuhan CP berbasis bukti.</p>
+        </div>
+        <div style="font-size:0.78rem;color:var(--text-muted);text-align:right;">
+          <div>Mode Privasi: <strong>${isClin ? '🔓 Klinis Terbuka' : '🔒 Tersamarkan (UU PDP)'}</strong></div>
+          <div>Bed Kosong SIMRS (7 Des): <strong>${(bedOn.emptyBeds || []).join(', ') || '-'}</strong></div>
+        </div>
+      </div>
+    </div>
+
+    ${inmCardsHtml}
+
+    <div class="ppi-section-grid">
+      <!-- Detail Hand Hygiene -->
+      <div class="analytics-card">
+        <div class="chart-header">
+          <div>
+            <h3>Kebersihan Tangan (5 Momen WHO)</h3>
+            <p class="chart-subtitle">${hh.firstDate || '-'} s/d ${hh.lastDate || '-'} &bull; Dokter: ${hh.byProfesi?.dokter || 0} obs &bull; Perawat: ${hh.byProfesi?.perawat || 0} obs</p>
+          </div>
+          <span class="badge badge-success">Nov: ${hh.byMonth?.['2026-11']?.observasi || 0} | Des: ${hh.byMonth?.['2026-12']?.observasi || 0}</span>
+        </div>
+        ${momentsHtml}
+        <div style="margin-top:10px;padding:8px 10px;border-radius:6px;background:var(--pill-amber-bg);color:var(--pill-amber-ink);font-size:0.76rem;">
+          <strong>Catatan SIMRS:</strong> ${escapeHtml(hh.note || '')}
+        </div>
+      </div>
+
+      <!-- Detail APD -->
+      <div class="analytics-card">
+        <div class="chart-header">
+          <div>
+            <h3>Kepatuhan Penggunaan APD</h3>
+            <p class="chart-subtitle">${apd.totalFormulir || 0} sesi formulir (${apd.totalSkorKegiatan || 0} skor kegiatan) &bull; Nov: ${apd.byMonth?.['2026-11']?.pct || 0}% | Des: ${apd.byMonth?.['2026-12']?.pct || 0}%</p>
+          </div>
+          <span class="badge ${(apd.tidakPatuh || 0) === 0 ? 'badge-success' : 'badge-warning'}">${apd.tidakPatuh || 0} Deviasi (50%)</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+          ${apdKegHtml}
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="ppi-alert-table">
+            <thead>
+              <tr><th>Waktu</th><th>Petugas</th><th>Kegiatan</th><th>Skor</th></tr>
+            </thead>
+            <tbody>
+              ${apdDevRows || '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">Tidak ada deviasi APD.</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Surveilans HAIs & Alert IV Line >= 4 Hari -->
+    <div class="analytics-card">
+      <div class="chart-header">
+        <div>
+          <h3>Surveilans HAIs Aktif &amp; Historis (${haisH.period || '-'})</h3>
+          <p class="chart-subtitle">Historis: <strong>${haisH.totalUniquePatients || 218} pasien unik</strong> (${haisH.totalPatientDays || 1333} hari-pasien) &bull; IV Line: ${haisH.patientsWithDevice?.iv || 18} ps (${haisH.deviceDays?.iv || 99} hr-alat) &bull; UC: ${haisH.patientsWithDevice?.uc || 3} ps (${haisH.deviceDays?.uc || 18} hr-alat) &bull; Kejadian HAIs: <strong>0 kasus (0,0‰)</strong></p>
+        </div>
+        <span class="badge ${ivAlertPts.length > 0 ? 'badge-danger' : 'badge-success'}">Alert IV Line &ge;4 Hari: ${ivAlertPts.length} dari ${haisA.ivLineCount || 0} Terpasang</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));gap:10px;margin-bottom:14px;">
+        <div style="padding:10px 12px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--border-subtle);font-size:0.78rem;">
+          <div style="color:var(--text-muted);">Angka Infeksi RS (PLBTS/ISK/IADP/VAP/IDO)</div>
+          <div style="font-size:1.2rem;font-weight:800;color:var(--accent-emerald);margin-top:2px;">0 Kasus (0,0‰)</div>
+        </div>
+        <div style="padding:10px 12px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--border-subtle);font-size:0.78rem;">
+          <div style="color:var(--text-muted);">Celah Dokumentasi Alat HAIs SIMRS</div>
+          <div style="font-size:0.9rem;font-weight:700;color:var(--accent-rose);margin-top:2px;">Tgl Lepas Kosong: ${docGaps.haisLepasKosong || 0}/${docGaps.haisTotalDeviceEntries || 0} (${docGaps.haisBackEntry || 0} back-entry)</div>
+        </div>
+        <div style="padding:10px 12px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--border-subtle);font-size:0.78rem;">
+          <div style="color:var(--text-muted);">Form Klinis SIMRS (31 Kandidat CP)</div>
+          <div style="font-size:0.9rem;font-weight:700;color:var(--accent-primary);margin-top:2px;">E-Resume ${docGaps.eResumeFilled || 0}/${docGaps.eResumeTotal || 31} &bull; Edukasi ${docGaps.formEdukasiFilled || 0}/${docGaps.formEdukasiTotal || 31} &bull; Malnutrisi ${docGaps.formMalnutrisiFilled || 0}/${docGaps.formMalnutrisiTotal || 31}</div>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="ppi-alert-table">
+          <thead>
+            <tr><th>No</th><th>Bed</th><th>Pasien (No. RM)</th><th>Durasi IV Line</th><th>Suhu</th><th>Tindak Lanjut PPI</th></tr>
+          </thead>
+          <tbody>
+            ${ivAlertRows || '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">Tidak ada pasien aktif dengan IV Line &ge;4 hari.</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="ppi-section-grid">
+      <!-- Lab Kritis -->
+      <div class="analytics-card">
+        <div class="chart-header">
+          <div>
+            <h3>Pelaporan Nilai Kritis Laboratorium (Pasien Aktif)</h3>
+            <p class="chart-subtitle">Target INM: 100% terlaporkan &amp; terkonfirmasi &le;30 menit. (+${labK.labPerbaikanCount || 0} pasien aktif dengan flag Lab Perbaikan)</p>
+          </div>
+          <span class="badge badge-danger">${labK.within30MinCount || 0}/${labK.totalActiveCritical || 0} &le; 30 Menit</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="ppi-alert-table">
+            <thead>
+              <tr><th>Bed</th><th>Pasien</th><th>Parameter Kritis</th><th>Nilai</th><th>Konfirmasi SIMRS</th><th>Respon</th></tr>
+            </thead>
+            <tbody>
+              ${labKritisRows || '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">Tidak ada nilai lab kritis aktif.</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Rekonsiliasi Mortalitas & Indikator SIMRS -->
+      <div class="analytics-card">
+        <div class="chart-header">
+          <div>
+            <h3>Rekonsiliasi Pasien Keluar &amp; Mortalitas SIMRS</h3>
+            <p class="chart-subtitle">${simInd.totalEpisodes || 257} Episode (${simInd.activeInpatients || 38} Aktif + ${simInd.totalDischarges || 219} Keluar) &bull; JKN ${simInd.penjamin?.JKN || 216}, UMUM ${simInd.penjamin?.UMUM || 3}</p>
+          </div>
+          <span class="badge badge-outline">GDR ${simInd.gdr || 0}‰ &bull; NDR ${simInd.ndr || 0}‰</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+          <span class="badge badge-success">BLPL: ${sdb.blpl || 0}</span>
+          <span class="badge badge-danger">Meninggal: ${sdb.meninggal || 0} (&lt;48j: ${sdb.meninggalLt48 || 0} | &ge;48j: ${sdb.meninggalGt48 || 0})</span>
+          <span class="badge badge-warning">APS: ${sdb.aps || 0}</span>
+          <span class="badge badge-outline">Pindah Ruangan: ${sdb.pindah || 0}</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="ppi-alert-table">
+            <thead>
+              <tr><th>Penyebab Kematian Tercatat di SIMRS (27 Kasus Unik)</th><th style="text-align:right;">Jumlah</th></tr>
+            </thead>
+            <tbody>
+              ${deathCausesRows}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 

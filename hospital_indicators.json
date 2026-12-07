@@ -1,55 +1,129 @@
 {
+  "source": "Terverifikasi SIMRS + Sensus Harian",
   "capacity": {
     "tim1": 21,
     "tim2": 20,
     "total": 41
   },
   "availableBeds": 41,
-  "totalDays": 34,
-  "totalHP": 1222,
-  "totalDischarges": 233,
+  "totalDays": 35,
+  "totalHP": 1265,
+  "totalDischarges": 219,
   "sufficientData": true,
   "dischargeBreakdown": {
-    "blpl": 175,
-    "aps": 33,
-    "pindah": 4,
-    "meninggal": 21,
-    "meninggalGt48": 18
+    "blpl": 173,
+    "aps": 11,
+    "pindah": 8,
+    "meninggal": 27,
+    "meninggalLt48": 4,
+    "meninggalGt48": 23
   },
   "overall": {
-    "bor": 87.7,
-    "avlos": 5.24,
-    "toi": 0.7,
-    "bto": 61.0,
-    "btoPeriod": 5.68,
-    "btoAnnual": 61.0,
+    "bor": 88.2,
+    "avlos": 5.78,
+    "toi": 0.8,
+    "bto": 55.7,
+    "btoPeriod": 5.34,
+    "btoAnnual": 55.7,
     "btoUnit": "kali/tahun",
-    "gdr": 90.1,
-    "ndr": 77.3
+    "gdr": 123.3,
+    "ndr": 105.0
   },
   "monthly": [
     {
       "month": "2026-11",
-      "days": 34,
-      "hp": 1222,
-      "hpTim1": 633,
-      "hpTim2": 589,
-      "discharges": 233,
-      "blpl": 175,
-      "aps": 33,
-      "pindah": 4,
-      "deaths": 21,
-      "deathsGt48": 18,
+      "days": 35,
+      "hp": 1265,
+      "hpTim1": 649,
+      "hpTim2": 616,
+      "discharges": 219,
+      "blpl": 173,
+      "aps": 11,
+      "pindah": 8,
+      "deaths": 27,
+      "deathsLt48": 4,
+      "deathsGt48": 23,
       "sufficientData": true,
-      "bor": 87.7,
-      "avlos": 5.24,
-      "toi": 0.7,
-      "bto": 61.0,
-      "btoPeriod": 5.68,
-      "btoAnnual": 61.0,
+      "bor": 88.2,
+      "avlos": 5.78,
+      "toi": 0.8,
+      "bto": 55.7,
+      "btoPeriod": 5.34,
+      "btoAnnual": 55.7,
       "btoUnit": "kali/tahun",
-      "gdr": 90.1,
-      "ndr": 77.3
+      "gdr": 123.3,
+      "ndr": 105.0
     }
-  ]
+  ],
+  "simrsVerified": {
+    "period": "01 Nov – 07 Des 2026",
+    "totalEpisodes": 257,
+    "activeInpatients": 38,
+    "totalDischarges": 219,
+    "dischargeBreakdown": {
+      "blpl": 173,
+      "aps": 11,
+      "pindah": 8,
+      "meninggal": 27,
+      "meninggalLt48": 4,
+      "meninggalGt48": 23
+    },
+    "pindahDetails": {
+      "Pindah Kamar | HCU": 1,
+      "Pindah Kamar | Ruang Arwana": 4,
+      "Pindah Kamar | Ruang ISOLASI PARU": 1,
+      "Pindah Kamar | ICVCU": 1,
+      "Pindah Kamar | Ruang Kerapu": 1
+    },
+    "penjamin": {
+      "JKN": 216,
+      "UMUM": 3
+    },
+    "avlosRuangan": 5.09,
+    "avlosTotal": 6.58,
+    "gdr": 123.3,
+    "ndr": 105.0,
+    "byMonth": {
+      "2026-11": {
+        "discharges": 179,
+        "deaths": 22,
+        "deathsGt48": 19
+      },
+      "2026-12": {
+        "discharges": 40,
+        "deaths": 5,
+        "deathsGt48": 4
+      }
+    },
+    "deathCauses": [
+      {
+        "cause": "CKD",
+        "count": 12
+      },
+      {
+        "cause": "Cardiac Arres",
+        "count": 7
+      },
+      {
+        "cause": "Leukemia Mielositik Akut (AML)",
+        "count": 2
+      },
+      {
+        "cause": "Gagal Nafas / Dysapnoe",
+        "count": 2
+      },
+      {
+        "cause": "Lain-lain",
+        "count": 2
+      },
+      {
+        "cause": "Acute Renal Disease",
+        "count": 1
+      },
+      {
+        "cause": "HCC",
+        "count": 1
+      }
+    ]
+  }
 }

@@ -17,6 +17,8 @@ import xml.etree.ElementTree as ET
 import re
 import json
 import os
+import copy
+import hashlib
 import urllib.request
 from datetime import datetime, date, timedelta, timezone
 from collections import defaultdict
@@ -34,6 +36,28 @@ XLSX_PATH = os.path.join(BASE_DIR, "kakap_data.xlsx")
 DASHBOARD_DATA_JSON = os.path.join(BASE_DIR, "dashboard_data.json")
 HOSPITAL_INDICATORS_JSON = os.path.join(BASE_DIR, "hospital_indicators.json")
 CLINICAL_PATHWAYS_JSON = os.path.join(BASE_DIR, "clinical_pathways.json")
+SIMRS_ENRICHMENT_JSON = os.path.join(BASE_DIR, "simrs_enrichment.json")
+SIMRS_RAW_SNAPSHOT_JSON = os.path.join(BASE_DIR, "simrs_raw_snapshot.json")
+
+
+def _simrs_hash_mr(mr):
+    d = re.sub(r"\D", "", str(mr or ""))
+    n = d.zfill(8) if len(d) >= 5 else d
+    if not n:
+        return ""
+    return hashlib.sha256(f"KAKAP_MR:{n}".encode("utf-8")).hexdigest()[:16]
+
+
+def _simrs_hash_name(name):
+    s = str(name or "").strip().lower()
+    s = re.sub(r"\b(?:mr|no\.?\s*mr)\s*[:.]?\s*\d+", "", s)
+    s = re.sub(r"\b00\d{6}\b", "", s)
+    s = re.sub(r"^(tn\.|ny\.|an\.|by\.|sdr\.|sdri\.|nn\.)\s*", "", s)
+    s = re.sub(r"[^a-z0-9\s]", " ", s)
+    n = re.sub(r"\s+", " ", s).strip()
+    if not n:
+        return ""
+    return hashlib.sha256(f"KAKAP_NM:{n}".encode("utf-8")).hexdigest()[:16]
 
 HEADER_COLORS = {'FF1F4E78', 'FF356854', 'FF38761D', 'FF6AA84F', 'FF073763', 'FF0B5394'}
 IGNORE_COLORS = {'FFFFFFFF', 'FF000000', 'FFF8F9FA', 'FFF6F8F9', 'FFF3F3F3', 'FFEFEFEF', 'FFF2F2F2', 'FFFFFF99', None}
@@ -431,6 +455,12 @@ def parse_patient_block(row_cells, current_room, current_iso_date, xf_to_color):
     if mr_match:
         mr_no = mr_match.group(1)
         clean_name = re.sub(r"(?:NO\.?\s*MR|MR)\s*[:.]?\s*[0-9]+", "", clean_name, flags=re.IGNORECASE).strip()
+    else:
+        bare_mr = re.search(r"\b(00\d{6})\b", clean_name)
+        if bare_mr:
+            mr_no = bare_mr.group(1)
+            clean_name = re.sub(r"\b00\d{6}\b", "", clean_name).strip()
+    clean_name = re.sub(r"(?:NO\.?\s*MR|MR)\s*[:.]?\s*$", "", clean_name, flags=re.IGNORECASE).strip()
 
     age_match = re.search(r"/\s*([0-9]+)\s*(?:th|tahun|yahun)?", clean_name, re.IGNORECASE)
     if age_match:
@@ -1440,16 +1470,93 @@ def build_data(download=False):
     category_list = [{"name": k, "count": v, "pct": round(v / denom_pts * 100, 1)} for k, v in sorted(cat_counts.items(), key=lambda x: x[1], reverse=True)]
     insurance_list = [{"name": k, "count": v, "pct": round(v / denom_pts * 100, 1)} for k, v in sorted(ins_counts.items(), key=lambda x: x[1], reverse=True)]
 
+    # Muat data enrichment SIMRS terverifikasi (bebas PII) & snapshot lokal (bila ada)
+    simrs_enrichment = None
+    if os.path.exists(SIMRS_ENRICHMENT_JSON):
+        try:
+            with open(SIMRS_ENRICHMENT_JSON, "r", encoding="utf-8") as sf:
+                simrs_enrichment = json.load(sf)
+            print(f"[INFO] Loaded {SIMRS_ENRICHMENT_JSON} ({len(simrs_enrichment.get('patientLookup', []))} encounters SIMRS).")
+        except Exception as e:
+            print(f"[WARN] Could not load {SIMRS_ENRICHMENT_JSON}: {e}")
+
+    pii_by_hash = {}
+    pii_by_nmhash = {}
+    if os.path.exists(SIMRS_RAW_SNAPSHOT_JSON):
+        try:
+            with open(SIMRS_RAW_SNAPSHOT_JSON, "r", encoding="utf-8") as rf:
+                raw_snap = json.load(rf)
+                for mh, info in (raw_snap.get("piiByHash") or {}).items():
+                    pii_by_hash[mh] = {"mrNo": info.get("mrNo", ""), "name": info.get("name", "")}
+                    nh_snap = _simrs_hash_name(info.get("name", ""))
+                    if nh_snap:
+                        pii_by_nmhash[nh_snap] = pii_by_hash[mh]
+        except Exception as e:
+            print(f"[WARN] Could not load {SIMRS_RAW_SNAPSHOT_JSON}: {e}")
+
+    # Kumpulkan identitas asli seluruh pasien spreadsheet sebelum masking & perkaya dengan lookup SIMRS
+    simrs_by_mrhash = {}
+    simrs_by_nmhash = {}
+    if simrs_enrichment:
+        for rec in simrs_enrichment.get("patientLookup", []):
+            if rec.get("mrHash"):
+                simrs_by_mrhash[rec["mrHash"]] = rec
+            if rec.get("nameHash"):
+                simrs_by_nmhash[rec["nameHash"]] = rec
+
+    for iso_d in all_dates:
+        day_obj = recent_days[iso_d]
+        for p in day_obj.get("patients", []):
+            if p.get("isEmpty"):
+                continue
+            raw_nm = str(p.get("name") or "").strip()
+            raw_mr = str(p.get("mrNo") or "").strip()
+            mh = _simrs_hash_mr(raw_mr)
+            nh = _simrs_hash_name(raw_nm)
+            if mh and raw_nm and "***" not in raw_nm:
+                pii_by_hash.setdefault(mh, {"mrNo": raw_mr.zfill(8) if len(re.sub(r'\D', '', raw_mr)) >= 5 else raw_mr, "name": raw_nm})
+            if nh and raw_nm and "***" not in raw_nm:
+                pii_by_nmhash.setdefault(nh, {"mrNo": raw_mr, "name": raw_nm})
+            if simrs_enrichment:
+                srec = simrs_by_mrhash.get(mh) or simrs_by_nmhash.get(nh)
+                if srec:
+                    p["mrHash"] = srec.get("mrHash") or mh
+                    p["simrsIcd10"] = srec.get("icd10", [])[:5]
+                    p["simrsLabAlert"] = srec.get("labAlert", "")
+                    p["simrsCaraKeluar"] = srec.get("caraKeluar", "")
+                    p["simrsLosRuangan"] = srec.get("losRuangan")
+                    cur_diag = str(p.get("diagnosis") or "").strip()
+                    if (not cur_diag or cur_diag == "-") and srec.get("diagnosisOfficial"):
+                        p["diagnosis"] = srec["diagnosisOfficial"]
+
     # =========================================================================
-    # INDIKATOR MUTU RUMAH SAKIT (RUMUS STANDAR KEMENKES RI)
+    # INDIKATOR MUTU RUMAH SAKIT (RUMUS STANDAR KEMENKES RI + REKONSILIASI SIMRS)
     # =========================================================================
     total_hp = sum(h["totalOcc"] for h in history)
     total_days = max(1, len(history))
     total_discharges = total_blpl + total_aps + total_pindah + total_meninggal
+    deaths_gt48 = total_meninggal_gt48
+    deaths_lt48 = max(0, total_meninggal - deaths_gt48)
+    ind_source = "Sensus Harian Bangsal"
+
+    # Rekonsiliasi dengan data SIMRS terverifikasi (257 episode, 219 keluar, 27 meninggal, GDR/NDR eksak)
+    simrs_verified_block = None
+    if simrs_enrichment and simrs_enrichment.get("ppiMutu", {}).get("simrsIndicators"):
+        sim_ind = copy.deepcopy(simrs_enrichment["ppiMutu"]["simrsIndicators"])
+        simrs_verified_block = sim_ind
+        db = sim_ind.get("dischargeBreakdown", {})
+        total_blpl = int(db.get("blpl", total_blpl))
+        total_aps = int(db.get("aps", total_aps))
+        total_pindah = int(db.get("pindah", total_pindah))
+        total_meninggal = int(db.get("meninggal", total_meninggal))
+        deaths_gt48 = int(db.get("meninggalGt48", deaths_gt48))
+        deaths_lt48 = int(db.get("meninggalLt48", deaths_lt48))
+        total_discharges = int(sim_ind.get("totalDischarges", total_blpl + total_aps + total_pindah + total_meninggal))
+        ind_source = "Terverifikasi SIMRS + Sensus Harian"
+
     sufficient_data = (total_days >= 30 and total_discharges >= 30)
 
     bor_overall = round((total_hp / (TOTAL_BEDS * total_days)) * 100, 1) if total_days > 0 else 0.0
-    # Gunakan rumus baku Kemenkes (Total HP / Total Pasien Keluar) agar tidak terdistorsi salah ketik tahun masuk (mis. 2016)
     if total_discharges > 0:
         avlos = round(total_hp / total_discharges, 2)
     else:
@@ -1461,7 +1568,6 @@ def build_data(download=False):
     bto_display = bto_annual if sufficient_data else bto_period
     bto_unit = "kali/tahun" if sufficient_data else f"kali/{total_days} hari"
 
-    deaths_gt48 = total_meninggal_gt48
     gdr = round((total_meninggal / total_discharges) * 1000, 1) if (sufficient_data and total_discharges > 0) else None
     ndr = round((deaths_gt48 / total_discharges) * 1000, 1) if (sufficient_data and total_discharges > 0) else None
 
@@ -1477,6 +1583,7 @@ def build_data(download=False):
         "aps": total_aps,
         "pindah": total_pindah,
         "deaths": total_meninggal,
+        "deathsLt48": deaths_lt48,
         "deathsGt48": deaths_gt48,
         "sufficientData": sufficient_data,
         "bor": bor_overall,
@@ -1491,6 +1598,7 @@ def build_data(download=False):
     }
 
     hospital_indicators = {
+        "source": ind_source,
         "capacity": {
             "tim1": TIM1_BEDS,
             "tim2": TIM2_BEDS,
@@ -1506,6 +1614,7 @@ def build_data(download=False):
             "aps": total_aps,
             "pindah": total_pindah,
             "meninggal": total_meninggal,
+            "meninggalLt48": deaths_lt48,
             "meninggalGt48": deaths_gt48
         },
         "overall": {
@@ -1521,6 +1630,8 @@ def build_data(download=False):
         },
         "monthly": [monthly_entry]
     }
+    if simrs_verified_block:
+        hospital_indicators["simrsVerified"] = simrs_verified_block
 
     # Ekstraksi ringkasan jumlah PR/Tugas per bed dari catatan shift Google Sheets hari terbaru
     # HANYA menyimpan angka & nomor bed (TANPA nama pasien dan TANPA isi teks tugas) untuk keamanan UU PDP
@@ -1637,17 +1748,34 @@ def build_data(download=False):
     # Integrasi Clinical Pathway MVP RSUD dr. Soedarso (sebelum data disamarkan agar analisis CP tetap akurat)
     try:
         import cp_mvp_engine
-        cp_analytics = cp_mvp_engine.run_engine(recent_days=recent_days, today_data=today_data)
+        cp_analytics = cp_mvp_engine.run_engine(recent_days=recent_days, today_data=today_data, simrs_enrichment=simrs_enrichment)
         full_output["clinicalPathways"] = cp_analytics
         print("[INFO] cp_mvp_engine berhasil memproses analitik kepatuhan CP.")
     except Exception as e:
         print(f"[WARN] cp_mvp_engine error: {e}")
+
+    if simrs_enrichment:
+        if simrs_enrichment.get("ppiMutu"):
+            full_output["ppiMutu"] = copy.deepcopy(simrs_enrichment["ppiMutu"])
+        if simrs_enrichment.get("metadata"):
+            full_output["simrsMeta"] = copy.deepcopy(simrs_enrichment["metadata"])
 
     # =========================================================================
     # KEAMANAN DATA PASIEN (UU PDP No. 27/2022):
     # Enkripsi identitas penuh & catatan SBAR ke clinicalVault (hanya terbuka dg PIN),
     # lalu samarkan seluruh nama lengkap, No. RM, dan catatan klinis di JSON publik.
     # =========================================================================
+    def _mask_booking_label(lbl):
+        if not isinstance(lbl, str) or not lbl:
+            return lbl
+        masked = re.sub(
+            r"(?:Tn|Ny|Nn|An|By|Sdr)\.\s+[^\n]+",
+            lambda m: mask_patient_name_py(m.group(0)),
+            lbl,
+            flags=re.IGNORECASE,
+        )
+        return re.sub(r"\b00\d{6}\b", lambda m: mask_mr_py(m.group(0)), masked)
+
     vault_days = {}
     for iso_d in all_dates:
         day_obj = recent_days[iso_d]
@@ -1664,9 +1792,16 @@ def build_data(download=False):
                 p["name"] = mask_patient_name_py(p.get("name", ""))
                 p["mrNo"] = mask_mr_py(p.get("mrNo", ""))
                 p["notes"] = {"pagi": "", "sore": "", "malam": ""}
+        for bk_info in (day_obj.get("bookings") or {}).values():
+            if isinstance(bk_info, dict) and bk_info.get("label"):
+                bk_info["label"] = _mask_booking_label(bk_info["label"])
+        for grp_k in ("patients", "tim1", "tim2", "eg2a", "eg2b"):
+            for p in day_obj.get(grp_k) or []:
+                if isinstance(p, dict) and isinstance(p.get("bookingInfo"), dict) and p["bookingInfo"].get("label"):
+                    p["bookingInfo"]["label"] = _mask_booking_label(p["bookingInfo"]["label"])
         vault_days[iso_d] = day_vault
 
-    # Samarkan pula data pasien riil di clinicalPathways (sementara kasus benchmark tetap ditandai DATA CONTOH)
+    # Samarkan pula data pasien riil di clinicalPathways (termasuk namaPasien & episodeId)
     vault_cp = {}
     def mask_cp_obj(obj):
         if isinstance(obj, list):
@@ -1675,23 +1810,36 @@ def build_data(download=False):
         elif isinstance(obj, dict):
             is_bench = bool(obj.get("is_benchmark") or str(obj.get("episode_id", "")).startswith("EP-BENCH"))
             if not is_bench:
-                ep_id = obj.get("episode_id") or obj.get("mr_no") or obj.get("mrNo")
-                raw_name = obj.get("patient_name") or obj.get("name")
-                raw_mr = obj.get("mr_no") or obj.get("mrNo")
-                if ep_id and (raw_name or raw_mr):
-                    if isinstance(raw_name, str) and "***" not in raw_name and any(x in obj for x in ("patient_name", "mr_no", "mrNo")):
-                        vault_cp[str(ep_id)] = {
-                            "name": raw_name,
-                            "mrNo": str(raw_mr or "")
-                        }
-                if "patient_name" in obj and isinstance(obj["patient_name"], str):
-                    obj["patient_name"] = mask_patient_name_py(obj["patient_name"])
-                if "name" in obj and isinstance(obj["name"], str) and ("mr_no" in obj or "mrNo" in obj or "bed" in obj):
-                    obj["name"] = mask_patient_name_py(obj["name"])
-                if "mr_no" in obj and isinstance(obj["mr_no"], str):
-                    obj["mr_no"] = mask_mr_py(obj["mr_no"])
-                if "mrNo" in obj and isinstance(obj["mrNo"], str):
-                    obj["mrNo"] = mask_mr_py(obj["mrNo"])
+                ep_id = obj.get("episodeId") or obj.get("episode_id") or obj.get("mrHash") or obj.get("mrNo") or obj.get("mr_no")
+                mh = obj.get("mrHash") or ""
+                raw_name = obj.get("namaPasien") or obj.get("patient_name") or obj.get("name")
+                raw_mr = obj.get("mrNo") or obj.get("mr_no")
+                # Fallback lookup dari pii_by_hash bila field sudah termasking atau berasal dari enrichment
+                resolved = pii_by_hash.get(mh) or pii_by_hash.get(_simrs_hash_mr(raw_mr))
+                real_nm = resolved["name"] if resolved and resolved.get("name") else (raw_name if isinstance(raw_name, str) and "***" not in raw_name else "")
+                real_mr = resolved["mrNo"] if resolved and resolved.get("mrNo") else (str(raw_mr) if raw_mr and "*" not in str(raw_mr) else "")
+                if (real_nm or real_mr) and (ep_id or mh):
+                    rec_v = {"name": real_nm, "mrNo": real_mr}
+                    if ep_id:
+                        vault_cp[str(ep_id)] = rec_v
+                    if mh:
+                        vault_cp[str(mh)] = rec_v
+
+                for nm_k in ("namaPasien", "patient_name"):
+                    if nm_k in obj and isinstance(obj[nm_k], str) and "***" not in obj[nm_k]:
+                        obj[nm_k] = mask_patient_name_py(obj[nm_k])
+                if "name" in obj and isinstance(obj["name"], str) and ("mr_no" in obj or "mrNo" in obj or "mrHash" in obj or "bed" in obj or "key" in obj or "bedLatest" in obj):
+                    if "***" not in obj["name"]:
+                        obj["name"] = mask_patient_name_py(obj["name"])
+                for mr_k in ("mr_no", "mrNo"):
+                    if mr_k in obj and isinstance(obj[mr_k], str) and "*" not in obj[mr_k]:
+                        obj[mr_k] = mask_mr_py(obj[mr_k])
+                if "key" in obj and isinstance(obj["key"], str) and ("mrNo" in obj or "mr_no" in obj or "mrHash" in obj or "nameHash" in obj or "bedLatest" in obj):
+                    kval = obj["key"]
+                    obj["key"] = obj.get("mrHash") or _simrs_hash_mr(kval) or _simrs_hash_name(kval) or "MASKED"
+                for scr_k in ("name", "namaPasien", "patient_name", "diagnosis", "diagnosisSpreadsheet", "bed"):
+                    if scr_k in obj and isinstance(obj[scr_k], str):
+                        obj[scr_k] = re.sub(r"\b00\d{6}\b", lambda m: mask_mr_py(m.group(0)), obj[scr_k])
             for v in obj.values():
                 if isinstance(v, (dict, list)):
                     mask_cp_obj(v)
@@ -1705,9 +1853,25 @@ def build_data(download=False):
         except Exception as e:
             print(f"[WARN] Could not write masked clinical_pathways.json: {e}")
 
+    # Bangun vault_ppi untuk unmask daftar pasien PPI (HAIs Aktif & Lab Kritis) saat login klinis
+    vault_ppi = {}
+    if "ppiMutu" in full_output:
+        for hpt in full_output["ppiMutu"].get("haisActive", {}).get("patients", []):
+            mh = hpt.get("mrHash")
+            nh = hpt.get("nameHash")
+            resolved = pii_by_hash.get(mh) or pii_by_nmhash.get(nh)
+            if mh and resolved:
+                vault_ppi[mh] = {"name": resolved.get("name", ""), "mrNo": resolved.get("mrNo", "")}
+        for kpt in full_output["ppiMutu"].get("labKritis", {}).get("cases", []):
+            mh = kpt.get("mrHash")
+            nh = kpt.get("nameHash")
+            resolved = pii_by_hash.get(mh) or pii_by_nmhash.get(nh)
+            if mh and resolved:
+                vault_ppi[mh] = {"name": resolved.get("name", ""), "mrNo": resolved.get("mrNo", "")}
+
     clinical_pin = os.getenv("KAKAP_CLINICAL_PIN", "").strip() or "2026"
     full_output["clinicalVault"] = crypto_vault.encrypt_clinical_vault(
-        {"days": vault_days, "cp": vault_cp},
+        {"days": vault_days, "cp": vault_cp, "ppi": vault_ppi},
         clinical_pin
     )
 
