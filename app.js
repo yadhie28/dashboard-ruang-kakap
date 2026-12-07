@@ -9135,6 +9135,95 @@ function renderPpiMutuTab() {
     </tr>
   `).join('');
 
+  const sh = ppi.selimutHijau || null;
+  const fmtShPeriod = (obj) => {
+    if (!obj) return '<span style="color:var(--text-muted);">Tidak dipecah per unit</span>';
+    if (!obj.d) return '<span class="badge badge-outline">0 / 0 (N/A)</span>';
+    const pctStr = obj.pct !== null && obj.pct !== undefined ? `${Number(obj.pct).toFixed(2).replace(/\.00$/, ',0').replace('.', ',')}%` : '-';
+    const ok = obj.pct >= 80;
+    return `<span class="badge ${ok ? 'badge-success' : 'badge-warning'}">${obj.n} / ${obj.d} (${pctStr})</span>`;
+  };
+  const shRows = sh ? (sh.indicators || []).map((ind, idx) => `
+    <tr>
+      <td>${idx + 1}</td>
+      <td><strong>${escapeHtml(ind.name)}</strong><div style="font-size:0.72rem;color:var(--text-muted);">${escapeHtml(ind.simrsComparisonNote || '')}</div></td>
+      <td>${ind.standardPct !== null && ind.standardPct !== undefined ? `${ind.standardPct}%` : '—'}</td>
+      <td>${fmtShPeriod(ind.novDes)}</td>
+      <td>${fmtShPeriod(ind.janOkt)}</td>
+      <td>${ind.rs2026Pct !== null && ind.rs2026Pct !== undefined ? `<strong>${String(ind.rs2026Pct).replace('.', ',')}%</strong>` : '<span style="color:var(--text-muted);">—</span>'}</td>
+      <td style="font-size:0.75rem;color:var(--text-muted);">${escapeHtml(ind.monthsActive || '-')}</td>
+    </tr>
+  `).join('') : '';
+
+  const shBenchTags = sh ? (sh.rsBenchmark || []).map(b => `
+    <span class="badge badge-outline" style="font-size:0.74rem;padding:4px 8px;">${escapeHtml(b.name)}: <strong>${String(b.yearPct).replace('.', ',')}%</strong> <span style="color:var(--text-muted);">(Std ${escapeHtml(b.standard)})</span></span>
+  `).join(' ') : '';
+
+  const shAlertList = sh ? (sh.reconciliationAlerts || []).map(a => `<li>${escapeHtml(a)}</li>`).join('') : '';
+
+  const selimutSectionHtml = sh ? `
+    <div class="analytics-card">
+      <div class="chart-header">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+            <span class="badge badge-success">PORTAL MUTU RSDS &bull; mutursds.id</span>
+            <span class="badge badge-outline">Unit No. ${sh.unitNo || 70}/${sh.totalUnitsMaster || 119}: ${escapeHtml(sh.unitExact || '-')}</span>
+          </div>
+          <h3>Portal Mutu RSDS &mdash; SELIMUT HIJAU (INM Per Ruangan 2026)</h3>
+          <p class="chart-subtitle">${escapeHtml(sh.periodNote || '')}</p>
+        </div>
+        <span class="badge badge-warning">Kakap Nov–Des Aktif: 1/11 Indikator</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:10px;margin-bottom:14px;">
+        <div style="padding:10px 12px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--border-subtle);font-size:0.78rem;">
+          <div style="color:var(--text-muted);">Hasil Kritis Lab Kakap (Nov 2026)</div>
+          <div style="font-size:1.1rem;font-weight:800;color:var(--accent-emerald);margin-top:2px;">4 / 4 (100,0%)</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);">SIMRS aktif 7 Des: ${labK.within30MinCount || 0}/${labK.totalActiveCritical || 0} &le;30 mnt</div>
+        </div>
+        <div style="padding:10px 12px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--border-subtle);font-size:0.78rem;">
+          <div style="color:var(--text-muted);">Indikator Unit Terisi Era Kakap (Nov–Des)</div>
+          <div style="font-size:1.1rem;font-weight:800;color:var(--accent-rose);margin-top:2px;">1 dari 11 Indikator</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);">Identifikasi, Visite DPJP, Jatuh, CP, HH, APD, SBAR: 0/0</div>
+        </div>
+        <div style="padding:10px 12px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--border-subtle);font-size:0.78rem;">
+          <div style="color:var(--text-muted);">Pembanding Capaian RS 2026</div>
+          <div style="font-size:0.95rem;font-weight:800;color:var(--accent-primary);margin-top:2px;">Identifikasi 99,85% &bull; CP 87,94% &bull; Jatuh 99,33%</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);">Hasil Kritis Lab RS: 99,8% &bull; ForNas RS: 97,35%</div>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="ppi-alert-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Indikator INM (SELIMUT HIJAU) &amp; Catatan SIMRS</th>
+              <th>Target</th>
+              <th>Era Kakap (Nov–Des)</th>
+              <th>Era EG2 (Jan–Okt)</th>
+              <th>RS 2026</th>
+              <th>Bulan Terinput</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${shRows}
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+        <strong style="font-size:0.76rem;color:var(--text-muted);">Ringkasan 10 Indikator RS 2026:</strong>
+        ${shBenchTags}
+      </div>
+
+      <div style="margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--pill-amber-bg);color:var(--pill-amber-ink);font-size:0.76rem;">
+        <strong>Rekonsiliasi Lintas Sistem (SIMRS vs SELIMUT HIJAU):</strong>
+        <ul style="margin:4px 0 0 18px;padding:0;">${shAlertList}</ul>
+      </div>
+    </div>
+  ` : '';
+
   root.innerHTML = `
     <div class="analytics-card" style="background:linear-gradient(135deg, var(--bg-card), var(--bg-surface));border:1px solid var(--border-color);">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
@@ -9142,6 +9231,7 @@ function renderPpiMutuTab() {
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
             <span class="badge badge-primary">INTEGRASI SIMRS RAWAT INAP SOEDARSO</span>
             <span class="badge badge-success">${escapeHtml(ppi.sourcePeriod || '-')}</span>
+            ${sh ? '<span class="badge badge-success">SELIMUT HIJAU (mutursds.id)</span>' : ''}
             <span class="badge badge-outline">Status Bed Online: ${bedOn.occupied || 38}/${bedOn.totalBeds || 41} (${bedOn.borPct || 92.7}%)</span>
           </div>
           <h2 style="margin:0;font-size:1.3rem;font-weight:800;">Surveilans PPI, Indikator Nasional Mutu (INM) &amp; Keselamatan Pasien</h2>
@@ -9283,6 +9373,8 @@ function renderPpiMutuTab() {
         </div>
       </div>
     </div>
+
+    ${selimutSectionHtml}
   `;
 }
 
