@@ -48,8 +48,8 @@
         "2026-12-07"
       ],
       "totalObservations": 1355,
-      "observationsIncludedCount": 148,
-      "observationsExcludedCount": 1207,
+      "observationsIncludedCount": 147,
+      "observationsExcludedCount": 1208,
       "totalUniquePatients": 254,
       "uniqueIncludedCount": 27,
       "uniqueExcludedCount": 227,
@@ -437,7 +437,7 @@
                 "2026-12-06",
                 "2026-12-07"
               ],
-              "diagnosis": "HHS dd KAD Obs focal seizure ec electrolite imbalance (hiperkalemia dan hiponatremia) AKI dd CKD",
+              "diagnosis": "HHS dd KAD Obs focal seizure ec electrolite imbalance (hiperkalemia dan hiponatremia) AKI dd CKD | Hiperglikemia ec DM Tipe II Tidak Terkontrol + Penyulit HHS Hiponatremia HT Stg. I",
               "reason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)"
             },
             {
@@ -2387,7 +2387,7 @@
                 "2026-12-06",
                 "2026-12-07"
               ],
-              "diagnosis": "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria"
+              "diagnosis": "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria | Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia"
             },
             {
               "mrNo": "0023****",
@@ -3266,7 +3266,7 @@
               "diagnosis": "CKD st 5 HT emergensi"
             },
             {
-              "mrNo": "-",
+              "mrNo": "0026****",
               "name": "Ny. M***",
               "bed": "ISOLASI",
               "datesSeen": [
@@ -3788,9 +3788,9 @@
         {
           "date": "2026-12-07",
           "total": 37,
-          "included": 6,
-          "excluded": 31,
-          "coveragePct": 16.2
+          "included": 5,
+          "excluded": 32,
+          "coveragePct": 13.5
         }
       ],
       "uniquePatientsList": [
@@ -17609,7 +17609,8 @@
           ],
           "daysInWard": 5,
           "diagnoses": [
-            "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria"
+            "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria",
+            "Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -17620,7 +17621,7 @@
           "age": "50 th",
           "mrHash": "c60d82c3feb1806e",
           "nameHash": "bc054aac79ef9b02",
-          "diagnosisSpreadsheet": "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria",
+          "diagnosisSpreadsheet": "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria | Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -18207,7 +18208,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "HHS dd KAD Obs focal seizure ec electrolite imbalance (hiperkalemia dan hiponatremia) AKI dd CKD"
+            "HHS dd KAD Obs focal seizure ec electrolite imbalance (hiperkalemia dan hiponatremia) AKI dd CKD",
+            "Hiperglikemia ec DM Tipe II Tidak Terkontrol + Penyulit HHS Hiponatremia HT Stg. I"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -18218,7 +18220,7 @@
           "age": "",
           "mrHash": "4e72c653813b5efb",
           "nameHash": "04ee1fc2c6a8253e",
-          "diagnosisSpreadsheet": "HHS dd KAD Obs focal seizure ec electrolite imbalance (hiperkalemia dan hiponatremia) AKI dd CKD"
+          "diagnosisSpreadsheet": "HHS dd KAD Obs focal seizure ec electrolite imbalance (hiperkalemia dan hiponatremia) AKI dd CKD | Hiperglikemia ec DM Tipe II Tidak Terkontrol + Penyulit HHS Hiponatremia HT Stg. I"
         },
         {
           "key": "61342eaf90cc9715",
@@ -18278,8 +18280,8 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
-          "key": "cb7ac1a083096fef",
-          "mrNo": "-",
+          "key": "353027aa674d421d",
+          "mrNo": "0026****",
           "name": "Ny. M***",
           "bedLatest": "ISOLASI",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
@@ -18297,7 +18299,8 @@
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
           "losLatest": 1,
           "gender": "P",
-          "age": "",
+          "age": "51 th",
+          "mrHash": "353027aa674d421d",
           "nameHash": "0faaaac69b0dc910",
           "diagnosisSpreadsheet": "Abdominal pain - Ca cervix - CKD st v on HD - anemia + Imbalance Elektrolit",
           "exclusionCategory": "CKD_NON_DM",
@@ -25474,7 +25477,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "HHS dd KAD Obs focal seizure ec electrolite imbalance (hiperkalemia dan hiponatremia) AKI dd CKD"
+            "HHS dd KAD Obs focal seizure ec electrolite imbalance (hiperkalemia dan hiponatremia) AKI dd CKD",
+            "Hiperglikemia ec DM Tipe II Tidak Terkontrol + Penyulit HHS Hiponatremia HT Stg. I"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -25485,7 +25489,7 @@
           "age": "",
           "mrHash": "4e72c653813b5efb",
           "nameHash": "04ee1fc2c6a8253e",
-          "diagnosisSpreadsheet": "HHS dd KAD Obs focal seizure ec electrolite imbalance (hiperkalemia dan hiponatremia) AKI dd CKD"
+          "diagnosisSpreadsheet": "HHS dd KAD Obs focal seizure ec electrolite imbalance (hiperkalemia dan hiponatremia) AKI dd CKD | Hiperglikemia ec DM Tipe II Tidak Terkontrol + Penyulit HHS Hiponatremia HT Stg. I"
         },
         {
           "key": "6d8afdc848fba0f8",
@@ -32489,7 +32493,8 @@
           ],
           "daysInWard": 5,
           "diagnoses": [
-            "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria"
+            "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria",
+            "Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -32500,7 +32505,7 @@
           "age": "50 th",
           "mrHash": "c60d82c3feb1806e",
           "nameHash": "bc054aac79ef9b02",
-          "diagnosisSpreadsheet": "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria",
+          "diagnosisSpreadsheet": "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria | Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -33106,8 +33111,8 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
-          "key": "cb7ac1a083096fef",
-          "mrNo": "-",
+          "key": "353027aa674d421d",
+          "mrNo": "0026****",
           "name": "Ny. M***",
           "bedLatest": "ISOLASI",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
@@ -33125,7 +33130,8 @@
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
           "losLatest": 1,
           "gender": "P",
-          "age": "",
+          "age": "51 th",
+          "mrHash": "353027aa674d421d",
           "nameHash": "0faaaac69b0dc910",
           "diagnosisSpreadsheet": "Abdominal pain - Ca cervix - CKD st v on HD - anemia + Imbalance Elektrolit",
           "exclusionCategory": "CKD_NON_DM",
@@ -33136,12 +33142,12 @@
     },
     "today": {
       "totalInpatients": 37,
-      "denominatorIncluded": 7,
-      "totalExcluded": 30,
-      "wardCoveragePct": 18.9,
+      "denominatorIncluded": 6,
+      "totalExcluded": 31,
+      "wardCoveragePct": 16.2,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
-        "CP-DMCKD-002": 6,
+        "CP-DMCKD-002": 5,
         "CP-HIV-003": 1,
         "CP-STROKE-NON-004": 0,
         "CP-STROKE-PERD-005": 0
@@ -33226,22 +33232,6 @@
           "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
           "status": "INCLUDED",
           "inclusionReason": "Inklusi SIMRS: DM Tipe II + CKD/DKD (Z48.0, Z48.0, N18.5, Z49.1)"
-        },
-        {
-          "bed": "9.4",
-          "name": "Tn. K*** W***",
-          "mrNo": "0030****",
-          "diagnosis": "HHS dd KAD Obs focal seizure ec electrolite imbalance (hiperkalemia dan hiponatremia) AKI dd CKD",
-          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
-          "los": 2,
-          "gender": "L",
-          "age": "",
-          "admissionDate": "06/12/2026",
-          "date": "2026-12-07",
-          "cpId": "CP-DMCKD-002",
-          "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
-          "status": "INCLUDED",
-          "inclusionReason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)"
         },
         {
           "bed": "10.4",
@@ -33626,6 +33616,20 @@
           "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
         {
+          "bed": "9.4",
+          "name": "Tn. K*** W***",
+          "mrNo": "0030****",
+          "diagnosis": "Hiperglikemia ec DM Tipe II Tidak Terkontrol + Penyulit HHS Hiponatremia HT Stg. I",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "los": 2,
+          "gender": "L",
+          "age": "",
+          "admissionDate": "06/12/2026",
+          "date": "2026-12-07",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+        },
+        {
           "bed": "10.1",
           "name": "Ny. H***",
           "mrNo": "0007****",
@@ -33657,7 +33661,7 @@
           "bed": "10.3",
           "name": "Ny. N*** H***",
           "mrNo": "0030****",
-          "diagnosis": "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria",
+          "diagnosis": "Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia",
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
           "los": 5,
           "gender": "P",
@@ -33670,12 +33674,12 @@
         {
           "bed": "ISOLASI",
           "name": "Ny. M***",
-          "mrNo": "-",
+          "mrNo": "0026****",
           "diagnosis": "Abdominal pain - Ca cervix - CKD st v on HD - anemia + Imbalance Elektrolit",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "los": 1,
           "gender": "P",
-          "age": "",
+          "age": "51 th",
           "admissionDate": "07/12/2026",
           "date": "2026-12-07",
           "status": "EXCLUDED",
@@ -33686,7 +33690,7 @@
     "historical": {
       "totalRecords": 1355,
       "uniqueIncludedCount": 27,
-      "totalExcludedRecords": 1207,
+      "totalExcludedRecords": 1208,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 23,
@@ -40706,7 +40710,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "HHS dd KAD Obs focal seizure ec electrolite imbalance (hiperkalemia dan hiponatremia) AKI dd CKD"
+            "HHS dd KAD Obs focal seizure ec electrolite imbalance (hiperkalemia dan hiponatremia) AKI dd CKD",
+            "Hiperglikemia ec DM Tipe II Tidak Terkontrol + Penyulit HHS Hiponatremia HT Stg. I"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -40717,7 +40722,7 @@
           "age": "",
           "mrHash": "4e72c653813b5efb",
           "nameHash": "04ee1fc2c6a8253e",
-          "diagnosisSpreadsheet": "HHS dd KAD Obs focal seizure ec electrolite imbalance (hiperkalemia dan hiponatremia) AKI dd CKD"
+          "diagnosisSpreadsheet": "HHS dd KAD Obs focal seizure ec electrolite imbalance (hiperkalemia dan hiponatremia) AKI dd CKD | Hiperglikemia ec DM Tipe II Tidak Terkontrol + Penyulit HHS Hiponatremia HT Stg. I"
         },
         {
           "key": "6d8afdc848fba0f8",
@@ -47721,7 +47726,8 @@
           ],
           "daysInWard": 5,
           "diagnoses": [
-            "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria"
+            "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria",
+            "Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -47732,7 +47738,7 @@
           "age": "50 th",
           "mrHash": "c60d82c3feb1806e",
           "nameHash": "bc054aac79ef9b02",
-          "diagnosisSpreadsheet": "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria",
+          "diagnosisSpreadsheet": "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria | Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -48338,8 +48344,8 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
-          "key": "cb7ac1a083096fef",
-          "mrNo": "-",
+          "key": "353027aa674d421d",
+          "mrNo": "0026****",
           "name": "Ny. M***",
           "bedLatest": "ISOLASI",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
@@ -48357,7 +48363,8 @@
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
           "losLatest": 1,
           "gender": "P",
-          "age": "",
+          "age": "51 th",
+          "mrHash": "353027aa674d421d",
           "nameHash": "0faaaac69b0dc910",
           "diagnosisSpreadsheet": "Abdominal pain - Ca cervix - CKD st v on HD - anemia + Imbalance Elektrolit",
           "exclusionCategory": "CKD_NON_DM",
@@ -53449,7 +53456,7 @@
       "avgRealLos": 7.1,
       "totalEpisodes": 23,
       "auditedEpisodes": 21,
-      "realInpatientActive": 6,
+      "realInpatientActive": 5,
       "realInpatientHistorical": 23,
       "rawAvg": 67.1,
       "adjAvg": 72.5,
@@ -63218,8 +63225,8 @@
           "isRealPatient": true,
           "denominatorStatus": "INCLUDED",
           "inclusionReason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)",
-          "diagnosisSpreadsheet": "HHS dd KAD Obs focal seizure ec electrolite imbalance (hiperkalemia dan hiponatremia) AKI dd CKD",
-          "diagnosisOfficial": "HHS dd KAD Obs focal seizure ec electrolite imbalance (hiperkalemia dan hiponatremia) AKI dd CKD",
+          "diagnosisSpreadsheet": "HHS dd KAD Obs focal seizure ec electrolite imbalance (hiperkalemia dan hiponatremia) AKI dd CKD | Hiperglikemia ec DM Tipe II Tidak Terkontrol + Penyulit HHS Hiponatremia HT Stg. I",
+          "diagnosisOfficial": "HHS dd KAD Obs focal seizure ec electrolite imbalance (hiperkalemia dan hiponatremia) AKI dd CKD | Hiperglikemia ec DM Tipe II Tidak Terkontrol + Penyulit HHS Hiponatremia HT Stg. I",
           "icd10Codes": [],
           "auditSource": "MENUNGGU_AUDIT_SIMRS",
           "simrsEvidence": null,
@@ -71379,7 +71386,7 @@
         "statusEnrollment": "AKTIF",
         "auditSource": "MENUNGGU_AUDIT_SIMRS",
         "icd10Codes": [],
-        "diagnosisOfficial": "HHS dd KAD Obs focal seizure ec electrolite imbalance (hiperkalemia dan hiponatremia) AKI dd CKD",
+        "diagnosisOfficial": "HHS dd KAD Obs focal seizure ec electrolite imbalance (hiperkalemia dan hiponatremia) AKI dd CKD | Hiperglikemia ec DM Tipe II Tidak Terkontrol + Penyulit HHS Hiponatremia HT Stg. I",
         "simrsEvidence": null,
         "rawScore": null,
         "adjScore": null,
