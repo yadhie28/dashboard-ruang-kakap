@@ -39,13 +39,23 @@
   ];
 
   const SESSION_KEY = 'kakap_portal_session_v1';
+  const LAST_ACTIVITY_KEY = 'kakap_portal_last_activity_v1';
   const PASSWORDS_KEY = 'kakap_portal_passwords_v1';
+  const IDLE_TIMEOUT_MS = 15 * 60 * 1000; // Standar keamanan stasiun perawat: 15 menit tidak aktif
+  const IDLE_WARN_MS = 14 * 60 * 1000;    // Peringatan 1 menit sebelum keluar otomatis
+  const MAX_LOGIN_ATTEMPTS = 5;
+  const LOCKOUT_MS = 60 * 1000;           // Kunci sementara 60 detik setelah 5x gagal login
   // SHA-256('2026') agar kata sandi awal tidak tertulis langsung sebagai teks biasa
   const DEFAULT_PASS_HASH = 'a8021750a3c427645e78c529a133322457050c0e52328564c0056c24205b6036';
   const DEFAULT_VAULT_CODES = [50, 48, 50, 54]; // kode pembuka brankas bawaan server
 
   let currentUser = null;
   let vaultUnlocked = false;
+  let failedAttempts = 0;
+  let lockoutUntil = 0;
+  let lastActivityWrite = 0;
+  let idleWarned = false;
+  let idleWatcherStarted = false;
 
   async function sha256Hex(str) {
     const data = new TextEncoder().encode(String(str || ''));
@@ -94,10 +104,35 @@
     return String.fromCharCode.apply(null, DEFAULT_VAULT_CODES);
   }
 
+  function getLastActivityAt() {
+    try {
+      const v = Number(sessionStorage.getItem(LAST_ACTIVITY_KEY) || 0);
+      return Number.isFinite(v) ? v : 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  function touchActivity(force) {
+    const now = Date.now();
+    if (!force && now - lastActivityWrite < 5000) return;
+    lastActivityWrite = now;
+    idleWarned = false;
+    try {
+      sessionStorage.setItem(LAST_ACTIVITY_KEY, String(now));
+    } catch (e) {}
+  }
+
   function getSession() {
     try {
-      const raw = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      try { localStorage.removeItem(SESSION_KEY); } catch (_) {}
+      const raw = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
       if (raw && raw.id) {
+        const lastAt = getLastActivityAt();
+        if (lastAt && (Date.now() - lastAt >= IDLE_TIMEOUT_MS)) {
+          clearSession();
+          return null;
+        }
         const found = STAFF_DIRECTORY.find(s => s.id === raw.id);
         if (found) return found;
       }
@@ -107,15 +142,18 @@
 
   function saveSession(user) {
     try {
-      localStorage.setItem(SESSION_KEY, JSON.stringify({
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify({
         id: user.id,
         loginAt: new Date().toISOString()
       }));
+      touchActivity(true);
     } catch (e) {}
   }
 
   function clearSession() {
     try {
+      sessionStorage.removeItem(SESSION_KEY);
+      sessionStorage.removeItem(LAST_ACTIVITY_KEY);
       localStorage.removeItem(SESSION_KEY);
     } catch (e) {}
   }
@@ -168,10 +206,10 @@
     }
     slot.innerHTML = `
       <div class="portal-user-wrap">
-        <div class="portal-user-chip">
+        <div class="portal-user-chip" title="Sesi aman: otomatis keluar jika tidak ada aktivitas selama 15 menit">
           <div>
             <div class="portal-user-name">${escapeHtml(currentUser.shortName)}</div>
-            <div class="portal-user-role">${escapeHtml(currentUser.role)}</div>
+            <div class="portal-user-role">${escapeHtml(currentUser.role)} &bull; Auto-keluar 15m</div>
           </div>
         </div>
         <button type="button" class="btn btn-secondary btn-sm" id="btnPortalSettings" onclick="window.KakapPortalAuth.openSettingsModal()" title="Pengaturan Akun &amp; Ganti Password">
@@ -265,6 +303,15 @@
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (errEl) errEl.style.display = 'none';
+        const nowMs = Date.now();
+        if (lockoutUntil > nowMs) {
+          const waitSec = Math.ceil((lockoutUntil - nowMs) / 1000);
+          if (errEl) {
+            errEl.textContent = `Terlalu banyak percobaan gagal. Coba lagi dalam ${waitSec} detik.`;
+            errEl.style.display = 'block';
+          }
+          return;
+        }
         const userId = selectEl ? selectEl.value : '';
         const pw = pwInput ? pwInput.value.trim() : '';
         const user = STAFF_DIRECTORY.find(s => s.id === userId);
@@ -274,17 +321,31 @@
         }
         const ok = await verifyUserPassword(user.id, pw);
         if (!ok) {
-          if (errEl) { errEl.textContent = 'Password salah. Periksa kembali password Anda.'; errEl.style.display = 'block'; }
+          failedAttempts++;
+          if (failedAttempts >= MAX_LOGIN_ATTEMPTS) {
+            lockoutUntil = Date.now() + LOCKOUT_MS;
+            failedAttempts = 0;
+            if (errEl) {
+              errEl.textContent = 'Terlalu banyak percobaan gagal (5x). Akun dikunci sementara 60 detik.';
+              errEl.style.display = 'block';
+            }
+          } else if (errEl) {
+            const sisa = MAX_LOGIN_ATTEMPTS - failedAttempts;
+            errEl.textContent = `Password salah. Sisa percobaan sebelum kunci sementara: ${sisa}x.`;
+            errEl.style.display = 'block';
+          }
           return;
         }
 
+        failedAttempts = 0;
+        lockoutUntil = 0;
         currentUser = user;
         saveSession(user);
         overlay.style.display = 'none';
         updateHeaderUserUI();
         await unlockDashboardDataForLoggedInUser();
         if (typeof window.showToast === 'function') {
-          window.showToast(`Selamat bertugas, ${user.shortName} (${user.role})!`, 'success');
+          window.showToast(`Selamat bertugas, ${user.shortName} (${user.role})! Sesi keluar otomatis jika 15 menit tidak aktif.`, 'success');
         }
       });
     }
@@ -412,11 +473,44 @@
     openSettingsModal();
   }
 
-  function logout() {
+  function checkIdleTimeout() {
+    if (!currentUser) return;
+    const lastAt = getLastActivityAt();
+    if (!lastAt) {
+      touchActivity(true);
+      return;
+    }
+    const elapsed = Date.now() - lastAt;
+    if (elapsed >= IDLE_TIMEOUT_MS) {
+      logout('idle');
+    } else if (elapsed >= IDLE_WARN_MS && !idleWarned) {
+      idleWarned = true;
+      if (typeof window.showToast === 'function') {
+        window.showToast('⏳ Tidak ada aktivitas. Sesi akan keluar otomatis dalam 1 menit.', 'warning');
+      }
+    }
+  }
+
+  function startIdleWatcher() {
+    if (idleWatcherStarted) return;
+    idleWatcherStarted = true;
+    const onAct = () => { if (currentUser) touchActivity(false); };
+    ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart'].forEach(ev => {
+      document.addEventListener(ev, onAct, { passive: true });
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) checkIdleTimeout();
+    });
+    window.addEventListener('focus', checkIdleTimeout);
+    setInterval(checkIdleTimeout, 15000);
+  }
+
+  function logout(reason) {
     closeSettingsModal();
     clearSession();
     currentUser = null;
     vaultUnlocked = false;
+    idleWarned = false;
     if (typeof window.clearClinicalVaultData === 'function') {
       window.clearClinicalVaultData();
     }
@@ -424,8 +518,20 @@
       window.state.role = 'management';
       if (typeof window.updateRoleUI === 'function') window.updateRoleUI();
     }
+    if (typeof window.initChronologyModule === 'function') {
+      try { window.initChronologyModule(); } catch (_) {}
+    }
+    if (window.KakapTasks && typeof window.KakapTasks.refreshAllViews === 'function') {
+      window.KakapTasks.refreshAllViews();
+    }
+    if (window.KakapRelasional && typeof window.KakapRelasional.renderMainTab === 'function') {
+      window.KakapRelasional.renderMainTab();
+    }
     updateHeaderUserUI();
     renderLoginPortalOverlay();
+    if (reason === 'idle' && typeof window.showToast === 'function') {
+      window.showToast('🔒 Sesi berakhir otomatis karena tidak aktif selama 15 menit. Silakan masuk kembali.', 'warning');
+    }
   }
 
   async function onDataLoaded() {
@@ -435,9 +541,11 @@
   }
 
   function init() {
+    startIdleWatcher();
     currentUser = getSession();
     updateHeaderUserUI();
     if (currentUser) {
+      touchActivity(true);
       hideLoginPortal();
       unlockDashboardDataForLoggedInUser();
     } else {

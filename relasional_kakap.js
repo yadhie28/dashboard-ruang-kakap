@@ -1542,7 +1542,7 @@
                   const unlocked = !!(window.state && window.state.clinicalUnlocked);
                   const bkDesc = unlocked
                     ? esc(bk.text || bk.rawLabel || 'Bed Booking')
-                    : 'Bed dibooking (buka Mode Klinis untuk lihat detail)';
+                    : 'Bed dibooking (masuk Portal Perawat untuk lihat detail)';
                   return `
                     <div class="rel-bed-body" style="margin-top:8px;">
                       <span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:800;background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;">BOOKING • ${esc(bk.colName || 'PAGI')}</span>
@@ -2173,47 +2173,6 @@
     pushCloudAction('lock_census', cenRec);
   }
 
-  function openWaModal() {
-    const st = getEnrichedState();
-    const a = st.analytics;
-    const buildText = (maskNames) => {
-      const lines = [
-        `*📋 LAPORAN TIMBANG TERIMA RELASIONAL — RUANG KAKAP*`,
-        `Tanggal: ${todayWibStr()} | Shift: *${currentShiftWib()}*`,
-        `Terisi: *${a.occupiedCount}/${a.readyBeds}* bed siap pakai (BOR *${a.borReady}%*, Kosong: ${a.emptyReadyBeds}, Rusak: ${a.brokenBeds})`,
-        `Mutasi Hari Ini: Baru ${a.todaySummary.baru} | BLPL ${a.todaySummary.blpl} | APS ${a.todaySummary.aps} | Pindah ${a.todaySummary.pindah} | Meninggal ${a.todaySummary.meninggal}`,
-        ``
-      ];
-      const withP = st.activeEpisodes.filter(p => p.pendingCount > 0);
-      if (withP.length) {
-        lines.push(`*⏳ TUGAS PENDING (${withP.reduce((s, p) => s + p.pendingCount, 0)}):*`);
-        withP.forEach(p => {
-          const nm = maskNames ? p.Inisial_Pasien : p.Nama_Pasien;
-          lines.push(`🛏️ *Bed ${p.Bed_Saat_Ini} — ${nm}* (${p.Penjamin}):`);
-          p.pendingTasks.forEach(t => lines.push(`   • [${t.label}] ${t.desc}`));
-        });
-      } else {
-        lines.push('✅ Tidak ada tugas pending.');
-      }
-      return lines.join('\n');
-    };
-    window.__kakapRelWaBuild = buildText;
-    openModal('💬 Generator Laporan WhatsApp & Cetak PDF', `
-      <div style="display:flex;flex-direction:column;gap:10px;font-size:0.84rem;">
-        <label style="display:flex;align-items:center;gap:6px;font-weight:700;cursor:pointer;">
-          <input type="checkbox" onchange="document.getElementById('relWaText').value = window.__kakapRelWaBuild(this.checked)">
-          🔒 Samarkan Nama Lengkap Pasien (hanya inisial)
-        </label>
-        <textarea id="relWaText" rows="12" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid var(--border-color);font-family:monospace;font-size:0.78rem;"></textarea>
-        <div style="display:flex;gap:8px;">
-          <button type="button" onclick="if(typeof window.safeCopyText==='function'){window.safeCopyText(document.getElementById('relWaText').value,'Laporan WhatsApp berhasil disalin!');}else{navigator.clipboard.writeText(document.getElementById('relWaText').value);}" style="flex:1;padding:9px;border-radius:8px;border:none;background:#16a34a;color:#fff;font-weight:700;cursor:pointer;">📋 Salin ke WhatsApp</button>
-          <button type="button" onclick="window.print()" class="btn btn-secondary">🖨️ Cetak PDF</button>
-        </div>
-      </div>
-    `);
-    document.getElementById('relWaText').value = buildText(false);
-  }
-
   function exportTableCsv(key, fileName) {
     loadDb();
     let rows = db[key] || [];
@@ -2711,7 +2670,7 @@
     openHandoverModal, addChecklistRow, submitHandover,
     completeTask, toggleBed,
     openLockCensusModal, submitLockCensus,
-    openWaModal, closeModal,
+    closeModal,
     exportTableCsv
   };
 })();

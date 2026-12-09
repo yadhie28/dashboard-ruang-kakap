@@ -764,8 +764,8 @@
       return true;
     }
     lbState.pendingActionAfterPin = callback;
-    toast('Verifikasi Kepala Ruang memerlukan PIN Mode Klinis terlebih dahulu.', 'warning');
-    if (typeof window.openPinModal === 'function') window.openPinModal();
+    toast('Verifikasi Kepala Ruang memerlukan login Portal Perawat terlebih dahulu.', 'warning');
+    if (window.KakapPortalAuth && typeof window.KakapPortalAuth.showLoginPortal === 'function') window.KakapPortalAuth.showLoginPortal();
     return false;
   }
 
@@ -984,8 +984,8 @@
 
   function openPrintModal() {
     if (!isClinicalUnlocked()) {
-      toast('Buka Mode Klinis dengan PIN terlebih dahulu untuk mencetak laporan logbook.', 'warning');
-      if (typeof window.openPinModal === 'function') window.openPinModal();
+      toast('Masuk Portal Perawat terlebih dahulu untuk mencetak laporan logbook.', 'warning');
+      if (window.KakapPortalAuth && typeof window.KakapPortalAuth.showLoginPortal === 'function') window.KakapPortalAuth.showLoginPortal();
       return;
     }
     const records = getMonthRecords();
@@ -1089,8 +1089,8 @@
   // =========================================================================
   function exportCsv() {
     if (!isClinicalUnlocked()) {
-      toast('Buka Mode Klinis dengan PIN terlebih dahulu untuk mengunduh CSV logbook.', 'warning');
-      if (typeof window.openPinModal === 'function') window.openPinModal();
+      toast('Masuk Portal Perawat terlebih dahulu untuk mengunduh CSV logbook.', 'warning');
+      if (window.KakapPortalAuth && typeof window.KakapPortalAuth.showLoginPortal === 'function') window.KakapPortalAuth.showLoginPortal();
       return;
     }
     const records = getRecords();

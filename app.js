@@ -139,8 +139,8 @@ window.safeCopyText = safeCopyText;
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   const modalSelectors = [
-    '#patientModal', '#pinModal', '#syncModalBackdrop', '#chronologyEntryModal',
-    '#cpBuilderModal', '#cpNonCpAuditModal', '#cpPrintPreviewModal', '#whatsAppModal',
+    '#patientModal', '#syncModalBackdrop', '#chronologyEntryModal',
+    '#cpBuilderModal', '#cpNonCpAuditModal', '#cpPrintPreviewModal',
     '#lbDetailModal', '#lbCatalogModal', '#cpptTplModal', '#portalSettingsModal'
   ];
   for (const sel of modalSelectors) {
@@ -188,7 +188,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initRoleManagement();
   setupEventListeners();
   initSyncSchedule();
-  initWhatsAppCensus();
   initClinicalPathwayModule();
   if (window.KakapTasks && typeof window.KakapTasks.init === 'function') {
     window.KakapTasks.init();
@@ -380,28 +379,11 @@ function updateRoleUI() {
 function openPinModal() {
   if (window.KakapPortalAuth && typeof window.KakapPortalAuth.showLoginPortal === 'function') {
     window.KakapPortalAuth.showLoginPortal();
-    return;
   }
-  const modal = document.getElementById('pinModal');
-  if (!modal) return;
-  const pinInput = document.getElementById('pinCodeInput');
-  const errorEl = document.getElementById('pinErrorMsg');
-  if (errorEl) errorEl.style.display = 'none';
-  if (pinInput) {
-    pinInput.value = '';
-    pinInput.type = 'password';
-  }
-  modal.style.display = 'flex';
-  setTimeout(() => {
-    if (pinInput) pinInput.focus();
-  }, 100);
 }
 
 function closePinModal() {
-  const modal = document.getElementById('pinModal');
-  if (modal) modal.style.display = 'none';
-  const errorEl = document.getElementById('pinErrorMsg');
-  if (errorEl) errorEl.style.display = 'none';
+  // Mode Klinis digantikan oleh Portal Login Perawat
 }
 
 // Dekripsi Brankas Klinis AES-256-CTR + HMAC-SHA256 (Web Crypto API)
@@ -623,7 +605,7 @@ async function verifyClinicalPin(enteredPin) {
       updateRoleUI();
       try { initChronologyModule(); } catch (_) {}
       closePinModal();
-      showToast('🔓 Mode Klinis Aktif! Identitas pasien & catatan operan SBAR berhasil didekripsi.', 'success');
+      showToast('🔓 Akses Portal Perawat Aktif! Identitas pasien & catatan operan SBAR berhasil didekripsi.', 'success');
       if (state.pendingPatientModal) {
         const targetBed = state.pendingPatientModal.bed;
         state.pendingPatientModal = null;
@@ -664,7 +646,7 @@ function lockToManagementMode() {
   state.pendingPatientModal = null;
   updateRoleUI();
   try { initChronologyModule(); } catch (_) {}
-  showToast('🔒 Mode Klinis dikunci. Data pasien kembali disamarkan.', 'info');
+  showToast('🔒 Sesi Portal Perawat berakhir. Data pasien kembali disamarkan.', 'info');
 }
 
 function updateDataFreshnessBanner() {
@@ -722,11 +704,13 @@ function updateDataFreshnessBanner() {
 async function loadSimrsDailyStatus() {
   try {
     let payload = null;
+    let apiResponded = false;
     const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
     if (isLocalHost) {
       try {
         const apiRes = await fetch('/api/simrs-status?t=' + Date.now(), { cache: 'no-store' });
         if (apiRes.ok) {
+          apiResponded = true;
           const json = await apiRes.json();
           payload = json && json.data ? json.data : null;
         }
@@ -734,7 +718,7 @@ async function loadSimrsDailyStatus() {
         // Fallback ke file statis jika tidak berjalan di server lokal
       }
     }
-    if (!payload && isLocalHost) {
+    if (!payload && isLocalHost && !apiResponded) {
       const fileRes = await fetch('simrs_daily_status.json?t=' + Date.now(), { cache: 'no-store' });
       if (fileRes.ok) {
         payload = await fileRes.json();
@@ -1307,7 +1291,7 @@ function setupEventListeners() {
   if (printHandoverBtn) {
     printHandoverBtn.addEventListener('click', () => {
       if (state.role === 'management') {
-        showToast('Cetak laporan operan jaga shift memerlukan otentikasi Mode Klinis.', 'warning');
+        showToast('Silakan masuk Portal Perawat terlebih dahulu untuk mencetak laporan operan jaga shift.', 'warning');
         openPinModal();
       } else {
         window.print();
@@ -6523,189 +6507,6 @@ Semoga sehat selalu 😊`;
     message
   };
 }
-
-function updateWhatsAppPreview(shiftKey) {
-  KAKAP_WA_CONFIG.activeShift = shiftKey;
-  const data = computeClientSideKakapCensus(shiftKey);
-  const prWaSummary = (window.KakapTasks && typeof window.KakapTasks.getWhatsAppSummaryLines === 'function')
-    ? window.KakapTasks.getWhatsAppSummaryLines()
-    : '';
-  const finalWaMessage = data.message + prWaSummary;
-  const preview = document.getElementById('waMessagePreview');
-  if (preview) {
-    preview.value = finalWaMessage;
-  }
-
-  const dateBadge = document.getElementById('waCurrentDateBadge');
-  if (dateBadge) {
-    dateBadge.textContent = state.currentDate || 'Hari Ini';
-  }
-
-  const directLink = document.getElementById('btnWaOpenDirect');
-  if (directLink) {
-    directLink.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(finalWaMessage)}`;
-  }
-
-  // Update button active state
-  ['pagi', 'sore', 'malam'].forEach(sh => {
-    const btn = document.getElementById(`waShiftBtn${sh.charAt(0).toUpperCase() + sh.slice(1)}`);
-    if (btn) {
-      if (sh === shiftKey) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
-    }
-  });
-
-  const banner = document.getElementById('waDispatchResult');
-  if (banner) banner.style.display = 'none';
-}
-
-function openWhatsAppCensusModal(initialShift = null) {
-  let targetShift = initialShift;
-  if (!targetShift) {
-    const now = new Date();
-    const h = now.getHours();
-    const m = now.getMinutes();
-    const tot = h * 60 + m;
-    if (tot >= 360 && tot < 810) targetShift = 'pagi';
-    else if (tot >= 810 && tot < 1170) targetShift = 'sore';
-    else targetShift = 'malam';
-  }
-
-  updateWhatsAppPreview(targetShift);
-
-  const backdrop = document.getElementById('whatsappModalBackdrop');
-  if (backdrop) {
-    backdrop.style.display = 'flex';
-  }
-}
-
-function closeWhatsAppCensusModal() {
-  const backdrop = document.getElementById('whatsappModalBackdrop');
-  if (backdrop) {
-    backdrop.style.display = 'none';
-  }
-}
-
-async function sendWhatsAppToKaru() {
-  const preview = document.getElementById('waMessagePreview');
-  const message = preview ? preview.value : computeClientSideKakapCensus(KAKAP_WA_CONFIG.activeShift).message;
-  const btn = document.getElementById('btnWaSendGateway');
-  const btnText = document.getElementById('btnWaSendGatewayText');
-  const banner = document.getElementById('waDispatchResult');
-
-  if (btn) btn.disabled = true;
-  if (btnText) btnText.textContent = 'Mengirim...';
-
-  let success = false;
-  let feedback = '';
-
-  // 1. Coba server lokal jika dashboard dijalankan di komputer lokal (token disimpan aman di server, bukan di browser)
-  try {
-    const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-    if (isLocalHost) {
-      const srvRes = await fetch('/api/send-whatsapp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: message,
-          shift: KAKAP_WA_CONFIG.activeShift,
-          date: state.currentDate
-        })
-      });
-      if (srvRes.ok) {
-        const srvJson = await srvRes.json();
-        if (srvJson.status === 'success') {
-          success = true;
-          feedback = 'Terkirim via Server Lokal!';
-        }
-      }
-    } else {
-      feedback = 'Pengiriman otomatis terjadwal berjalan aman lewat GitHub Actions (jam 07.00, 14.00, 20.00 WIB). Untuk kirim manual dari situs ini, klik "Buka WhatsApp Web" atau "Salin Format".';
-    }
-  } catch (err) {
-    feedback = 'Server lokal tidak aktif. Gunakan tombol "Buka WhatsApp Web" atau "Salin Format".';
-  }
-
-  if (btn) btn.disabled = false;
-  if (btnText) btnText.textContent = 'Kirim Otomatis (Server)';
-
-  if (banner) {
-    banner.style.display = 'block';
-    if (success) {
-      banner.style.background = '#dcfce7';
-      banner.style.color = '#15803d';
-      banner.style.border = '1px solid #86efac';
-      banner.innerHTML = `<strong>Berhasil Terkirim!</strong> Pesan laporan sensus masuk ke WhatsApp Kepala Ruang.`;
-      showToast('🎉 Laporan Sensus berhasil terkirim ke WhatsApp Kepala Ruang!', 'success');
-    } else {
-      banner.style.background = '#fffbeb';
-      banner.style.color = '#92400e';
-      banner.style.border = '1px solid #f59e0b';
-      banner.innerHTML = `<strong>Info Pengiriman:</strong> ${escapeHtml(feedback)}`;
-      showToast('Gunakan "Buka WhatsApp Web" atau "Salin Format" untuk mengirim manual.', 'info');
-    }
-  }
-}
-
-function initWhatsAppCensus() {
-  const openModalBtn = document.getElementById('openWhatsAppModalBtn');
-  if (openModalBtn) {
-    openModalBtn.addEventListener('click', () => openWhatsAppCensusModal());
-  }
-
-  const handoverWaBtn = document.getElementById('btnHandoverSendWa');
-  if (handoverWaBtn) {
-    handoverWaBtn.addEventListener('click', () => {
-      openWhatsAppCensusModal(state.activeShift || 'pagi');
-    });
-  }
-
-  const closeModalBtn = document.getElementById('closeWhatsAppModalBtn');
-  if (closeModalBtn) closeModalBtn.addEventListener('click', closeWhatsAppCensusModal);
-
-  const btnClose = document.getElementById('btnWaCloseModal');
-  if (btnClose) btnClose.addEventListener('click', closeWhatsAppCensusModal);
-
-  const backdrop = document.getElementById('whatsappModalBackdrop');
-  if (backdrop) {
-    backdrop.addEventListener('click', (e) => {
-      if (e.target === backdrop) closeWhatsAppCensusModal();
-    });
-  }
-
-  ['pagi', 'sore', 'malam'].forEach(sh => {
-    const btn = document.getElementById(`waShiftBtn${sh.charAt(0).toUpperCase() + sh.slice(1)}`);
-    if (btn) {
-      btn.addEventListener('click', () => updateWhatsAppPreview(sh));
-    }
-  });
-
-  const copyBtn = document.getElementById('btnWaCopyText');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', () => {
-      const preview = document.getElementById('waMessagePreview');
-      if (preview && preview.value) {
-        navigator.clipboard.writeText(preview.value).then(() => {
-          showToast('📋 Format pesan WhatsApp berhasil disalin ke clipboard!', 'success');
-        }).catch(() => {
-          preview.select();
-          document.execCommand('copy');
-          showToast('📋 Format pesan disalin ke clipboard!', 'success');
-        });
-      }
-    });
-  }
-
-  const sendBtn = document.getElementById('btnWaSendGateway');
-  if (sendBtn) {
-    sendBtn.addEventListener('click', sendWhatsAppToKaru);
-  }
-}
-
-
 
 // ==========================================================================
 // MODUL PENGUKUR KEPATUHAN CLINICAL PATHWAY (RSUD DR. SOEDARSO PONTIANAK)

@@ -1369,11 +1369,11 @@
         <div style="padding:20px;border-radius:12px;border:1px solid var(--border-color);background:var(--bg-card);margin-bottom:16px;">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
             <div>
-              <h2 style="margin:0 0 4px 0;font-size:1.25rem;">🔒 Mode Klinis Terkunci — Ringkasan Jumlah Tugas per Bed</h2>
-              <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">Untuk menjaga privasi pasien, saat terkunci hanya nomor bed dan jumlah tugas yang ditampilkan. Buka PIN Mode Klinis untuk melihat nama pasien, rincian tugas, dan kutipan catatan asli.</p>
+              <h2 style="margin:0 0 4px 0;font-size:1.25rem;">🔒 Akses Terkunci — Ringkasan Jumlah Tugas per Bed</h2>
+              <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">Untuk menjaga privasi pasien, saat belum masuk portal hanya nomor bed dan jumlah tugas yang ditampilkan. Masuk Portal Perawat untuk melihat nama pasien, rincian tugas, dan kutipan catatan asli.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary" onclick="if(typeof openPinModal==='function') openPinModal();">🔓 Buka PIN Mode Klinis</button>
+              <button type="button" class="btn btn-primary" onclick="if(window.KakapPortalAuth) window.KakapPortalAuth.showLoginPortal();">🔓 Masuk Portal Perawat</button>
               <button type="button" class="btn btn-secondary" onclick="window.KakapTasks.copyWhatsAppSummary()">📋 Salin Ringkasan Tugas (Tanpa Nama)</button>
             </div>
           </div>
@@ -1692,7 +1692,7 @@
       const cnt = (meta && meta.byBed && meta.byBed[String(pt.bed)]) ? meta.byBed[String(pt.bed)] : 0;
       panel.innerHTML = `
         <div style="font-weight:700;margin-bottom:4px;">📋 Tugas Pasien Ini (Bed ${escapeHtml(pt.bed)})</div>
-        <div style="font-size:0.85rem;color:var(--text-muted);">Terdeteksi <strong>${cnt}</strong> tugas. Buka PIN Mode Klinis untuk melihat rincian tugas dan kutipan catatan asli.</div>
+        <div style="font-size:0.85rem;color:var(--text-muted);">Terdeteksi <strong>${cnt}</strong> tugas. Masuk Portal Perawat untuk melihat rincian tugas dan kutipan catatan asli.</div>
       `;
       return;
     }
