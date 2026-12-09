@@ -51,13 +51,13 @@ simrs_sync_state = {
     "last_message": "Menunggu jadwal tarik pagi SIMRS (07:05 WIB)"
 }
 
-def execute_simrs_sync(trigger_type="scheduled"):
+def execute_simrs_sync(trigger_type="scheduled", username="", password=""):
     if not simrs_sync_lock.acquire(blocking=False):
         return {"success": False, "error": "Sinkronisasi SIMRS sedang berlangsung."}
     simrs_sync_state["is_syncing"] = True
     try:
         import simrs_morning_sync
-        res = simrs_morning_sync.run_sync()
+        res = simrs_morning_sync.run_sync(username=username, password=password)
         today_str = datetime.now(timezone.utc).astimezone(WIB_TZ).strftime("%Y-%m-%d")
         if res.get("success"):
             simrs_sync_state["last_sync_date"] = today_str
@@ -319,14 +319,33 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
                 self.wfile.write(json.dumps({"success": False, "error": "Username dan password SIMRS wajib diisi."}).encode("utf-8"))
                 return
             creds_path = os.path.join(DIRECTORY, ".simrs_credentials.json")
+            # Simpan hanya username (bukan password plaintext) sesuai standar keamanan akun
             with open(creds_path, "w", encoding="utf-8") as cf:
-                json.dump({"username": username, "password": password}, cf, indent=2)
-            result = execute_simrs_sync(trigger_type="manual_login")
+                json.dump({"username": username}, cf, indent=2)
+            result = execute_simrs_sync(trigger_type="manual_login", username=username, password=password)
             status_code = 200 if result.get("success") else (401 if result.get("needs_auth") else 500)
             self.send_response(status_code)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.end_headers()
             self.wfile.write(json.dumps(result, ensure_ascii=False).encode("utf-8"))
+            return
+
+        if self.path == "/api/simrs-logout-clear":
+            removed = []
+            for fname in (".simrs_credentials.json", ".simrs_cookie.txt", "simrs_daily_status.json", "simrs_daily_status.js"):
+                fpath = os.path.join(DIRECTORY, fname)
+                if os.path.exists(fpath):
+                    try:
+                        os.remove(fpath)
+                        removed.append(fname)
+                    except Exception:
+                        pass
+            simrs_sync_state["last_status"] = "idle"
+            simrs_sync_state["last_message"] = "Akun & sesi SIMRS tersimpan telah dihapus."
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(json.dumps({"success": True, "removed": removed}, ensure_ascii=False).encode("utf-8"))
             return
 
         if self.path == "/api/sync":

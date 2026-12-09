@@ -710,7 +710,7 @@ function updateDataFreshnessBanner() {
   const footerEl = document.getElementById('globalDataSourceFooter');
   if (footerText) {
     const uniquePts = meta.totalUniquePatients || (state.data.analytics && state.data.analytics.totalUniquePatients) || '—';
-    footerText.textContent = `Mode Mandiri Ruang Kakap • Arsip sensus lokal (${updatedWib}) • ${totalTabs} hari • ${uniquePts} pasien unik`;
+    footerText.textContent = `Sumber: Google Sheets Laporan_Kakap • tab terakhir ${formattedLatest} • ditarik ${updatedWib} • ${uniquePts} pasien unik (${totalTabs} hari)`;
   }
   if (staleBadge) staleBadge.style.display = 'none';
   if (footerEl) {
@@ -718,8 +718,6 @@ function updateDataFreshnessBanner() {
     footerEl.style.background = 'var(--bg-surface)';
   }
 }
-
-const SIMRS_DAILY_STATUS_FALLBACK = {"fetchedAt": "2026-12-09T05:30:10.946Z", "todayLabel": "9 Desember 2026", "totalPatients": 38, "patients": [{"mrHash": "de9d6517e3b117c1", "nameHash": "7ba6d8df43b302d1", "bed": "10.3", "roomBedRaw": "KAKAP 10 · Kls III · BED 03", "cpptTodayCount": 0, "cpptPagiCount": 0, "cpptTodayTimes": [], "hasCpptPagi": false, "hasAsesmen": true, "hasKebutuhan": true, "hasPerencanaan": true, "materiCount": 4, "hasFormEdukasi": true}, {"mrHash": "c4503d20fd44a047", "nameHash": "0a755de25f03e991", "bed": "7.2", "roomBedRaw": "KAKAP 7 · Kls III · BED 02", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["11:29"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "e5513c4a7e28119c", "nameHash": "76e0b0a6bf9a4f3a", "bed": "2.3", "roomBedRaw": "KAKAP 2 · Kls III · BED 03", "cpptTodayCount": 0, "cpptPagiCount": 0, "cpptTodayTimes": [], "hasCpptPagi": false, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "68aca4372604e95f", "nameHash": "cdd186b358e0216d", "bed": "6.4", "roomBedRaw": "KAKAP 6 · Kls III · BED 04", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["09:47"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "93920ad83ab82f5a", "nameHash": "f17ed68b0b93d8ae", "bed": "8.4", "roomBedRaw": "KAKAP 8 · Kls III · BED 04", "cpptTodayCount": 0, "cpptPagiCount": 0, "cpptTodayTimes": [], "hasCpptPagi": false, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "03e28a5881dced0e", "nameHash": "4fafbf9344e14c42", "bed": "5.1", "roomBedRaw": "KAKAP 5 · Kls III · BED 01", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["10:16"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "b2e542b44930cc8f", "nameHash": "4b3d47b98c916a1f", "bed": "5.2", "roomBedRaw": "KAKAP 5 · Kls III · BED 02", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["11:53"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "b8ef2d79f5d00152", "nameHash": "4c078e99a914a21e", "bed": "4.1", "roomBedRaw": "KAKAP 4 · Kls III · BED 01", "cpptTodayCount": 0, "cpptPagiCount": 0, "cpptTodayTimes": [], "hasCpptPagi": false, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "05ca900eb479783a", "nameHash": "3aaaedbdcde0a921", "bed": "10.2", "roomBedRaw": "KAKAP 10 · Kls III · BED 02", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["09:52"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "d941d76fede6b7b2", "nameHash": "523fa100128b620b", "bed": "8.2", "roomBedRaw": "KAKAP 8 · Kls III · BED 02", "cpptTodayCount": 0, "cpptPagiCount": 0, "cpptTodayTimes": [], "hasCpptPagi": false, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "661db48b68aa3d5e", "nameHash": "cea8ae96b3c5b2cd", "bed": "9.1", "roomBedRaw": "KAKAP 9 · Kls III · BED 01", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["09:58"], "hasCpptPagi": true, "hasAsesmen": true, "hasKebutuhan": true, "hasPerencanaan": true, "materiCount": 3, "hasFormEdukasi": true}, {"mrHash": "f04c79693944ce3f", "nameHash": "0f34b7219fa2a961", "bed": "9.3", "roomBedRaw": "KAKAP 9 · Kls III · BED 03", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["10:01"], "hasCpptPagi": true, "hasAsesmen": true, "hasKebutuhan": true, "hasPerencanaan": true, "materiCount": 5, "hasFormEdukasi": true}, {"mrHash": "0f4fb9070bde57db", "nameHash": "9531ad70c41589d3", "bed": "7.3", "roomBedRaw": "KAKAP 7 · Kls III · BED 03", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["10:09"], "hasCpptPagi": true, "hasAsesmen": true, "hasKebutuhan": true, "hasPerencanaan": true, "materiCount": 4, "hasFormEdukasi": true}, {"mrHash": "f8a0903f5e7000f6", "nameHash": "548d71883f0468c4", "bed": "1.2", "roomBedRaw": "KAKAP 1 · Kls III · BED 02", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["09:53"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "3eef695ac270bfbb", "nameHash": "2018b76ad58a2560", "bed": "2.1", "roomBedRaw": "KAKAP 2 · Kls III · BED 01", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["11:19"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "f9b85881487def67", "nameHash": "fffb9db9a8c2a8b0", "bed": "6.1", "roomBedRaw": "KAKAP 6 · Kls III · BED 01", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["11:07"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "fb0a40a90ffb36f6", "nameHash": "22fc22fd2d7db94e", "bed": "8.1", "roomBedRaw": "KAKAP 8 · Kls III · BED 01", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["08:42"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "2bc54889ce74707d", "nameHash": "11544954c5054b40", "bed": "8.3", "roomBedRaw": "KAKAP 8 · Kls III · BED 03", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["11:26"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "4e72c653813b5efb", "nameHash": "1836304c88ac3c53", "bed": "9.4", "roomBedRaw": "KAKAP 9 · Kls III · BED 04", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["09:57"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "446c6c1567f3f58e", "nameHash": "7f74d82428429466", "bed": "3.2", "roomBedRaw": "KAKAP 3 · Kls III · BED 02", "cpptTodayCount": 0, "cpptPagiCount": 0, "cpptTodayTimes": [], "hasCpptPagi": false, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "61342eaf90cc9715", "nameHash": "0f200d796dd4c088", "bed": "10.1", "roomBedRaw": "KAKAP 10 · Kls III · BED 01", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["10:06"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "4a6443081e8af01e", "nameHash": "9a50625a344a73ca", "bed": "3.1", "roomBedRaw": "KAKAP 3 · Kls III · BED 01", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["10:13"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "51f88fbb5c2deebd", "nameHash": "001c22a7699fcc78", "bed": "3.4", "roomBedRaw": "KAKAP 3 · Kls III · BED 04", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["09:47"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "1ef452fba8eda108", "nameHash": "ee450db847ad28aa", "bed": "7.4", "roomBedRaw": "KAKAP 7 · Kls III · BED 04", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["11:17"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "c2ea14552f7c47ab", "nameHash": "cc3c5427bbc20cb9", "bed": "1.1", "roomBedRaw": "KAKAP 1 · Kls III · BED 01", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["11:09"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "ba2ea3e9325c0a99", "nameHash": "1c8b87d4afee7d2d", "bed": "1.4", "roomBedRaw": "KAKAP 1 · Kls III · BED 04", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["11:02"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "40dc1a9037744a21", "nameHash": "9e2566ef42828767", "bed": "7.1", "roomBedRaw": "KAKAP 7 · Kls III · BED 01", "cpptTodayCount": 0, "cpptPagiCount": 0, "cpptTodayTimes": [], "hasCpptPagi": false, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "751e3c1e41bb56d6", "nameHash": "eaa09f84e3a0ab54", "bed": "1.3", "roomBedRaw": "KAKAP 1 · Kls III · BED 03", "cpptTodayCount": 0, "cpptPagiCount": 0, "cpptTodayTimes": [], "hasCpptPagi": false, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "2964292eda3bacd5", "nameHash": "9aee16a65fc49238", "bed": "2.4", "roomBedRaw": "KAKAP 2 · Kls III · BED 04", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["11:14"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "a408acd25cc67aee", "nameHash": "06e75d5ec9fd1ee2", "bed": "9.2", "roomBedRaw": "KAKAP 9 · Kls III · BED 02", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["10:00"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "ac780bfdbda19b5d", "nameHash": "c618fe1e12bf9ffc", "bed": "5.3", "roomBedRaw": "KAKAP 5 · Kls III · BED 03", "cpptTodayCount": 0, "cpptPagiCount": 0, "cpptTodayTimes": [], "hasCpptPagi": false, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "85dbdaf9c3732caf", "nameHash": "be882e85a7e1969d", "bed": "10.4", "roomBedRaw": "KAKAP 10 · Kls III · BED 04", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["10:09"], "hasCpptPagi": true, "hasAsesmen": true, "hasKebutuhan": true, "hasPerencanaan": true, "materiCount": 3, "hasFormEdukasi": true}, {"mrHash": "91d0cfd4b72f1a8b", "nameHash": "91b529de25fdb826", "bed": "4.4", "roomBedRaw": "KAKAP 4 · Kls III · BED 04", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["11:01"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "1006be08ee2c410e", "nameHash": "f6fa5d564ca82cff", "bed": "3.3", "roomBedRaw": "KAKAP 3 · Kls III · BED 03", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["10:18"], "hasCpptPagi": true, "hasAsesmen": true, "hasKebutuhan": true, "hasPerencanaan": true, "materiCount": 4, "hasFormEdukasi": true}, {"mrHash": "ef1052ae57461db5", "nameHash": "fd0451227d59387b", "bed": "4.3", "roomBedRaw": "KAKAP 4 · Kls III · BED 03", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["10:11"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "233831fd3e781b2c", "nameHash": "a6976b7287eb5dda", "bed": "6.2", "roomBedRaw": "KAKAP 6 · Kls III · BED 02", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["11:05"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "bb1d522b54909a6f", "nameHash": "5801259d611f02aa", "bed": "5.4", "roomBedRaw": "KAKAP 5 · Kls III · BED 04", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["10:56"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}, {"mrHash": "b3d2111f3a294de5", "nameHash": "5cbdef0718ad4ce8", "bed": "4.2", "roomBedRaw": "KAKAP 4 · Kls III · BED 02", "cpptTodayCount": 1, "cpptPagiCount": 1, "cpptTodayTimes": ["11:21"], "hasCpptPagi": true, "hasAsesmen": false, "hasKebutuhan": false, "hasPerencanaan": false, "materiCount": 0, "hasFormEdukasi": false}], "fetchedAtWib": "2026-12-09 12:30:10 WIB", "summary": {"missingCpptPagi": 9, "missingFormEdukasi": 32, "missingBoth": 8}};
 
 async function loadSimrsDailyStatus() {
   try {
@@ -742,13 +740,7 @@ async function loadSimrsDailyStatus() {
         payload = await fileRes.json();
       }
     }
-    if (!payload && state.data && state.data.simrsDailyStatus) {
-      payload = state.data.simrsDailyStatus;
-    }
-    if (!payload && typeof SIMRS_DAILY_STATUS_FALLBACK !== undefined) {
-      payload = SIMRS_DAILY_STATUS_FALLBACK;
-    }
-    if (!payload || !Array.isArray(payload.patients)) return false;
+    if (!payload || !Array.isArray(payload.patients)) { updateSimrsBadgeMenu(); return false; }
 
     const byMrHash = {};
     const byNameHash = {};
@@ -776,9 +768,19 @@ function updateSimrsBadgeMenu() {
   const statusEl = document.getElementById('simrsMenuStatusText');
   const data = state.simrsDailyStatus;
 
+  const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  const btnPull = document.getElementById('btnTriggerSimrsSync');
+  const btnClear = document.getElementById('btnClearSimrsAuth');
+  if (btnPull) btnPull.style.display = isLocalHost ? '' : 'none';
+  if (btnClear) btnClear.style.display = isLocalHost ? '' : 'none';
+
   if (!data) {
-    if (subEl) subEl.textContent = 'Belum ada data';
-    if (statusEl) statusEl.textContent = 'Belum ada data SIMRS. Klik tombol di bawah untuk menarik dari 192.168.234.100/rawatinap/.';
+    if (subEl) subEl.textContent = isLocalHost ? 'Siap tarik lokal' : 'Hanya server lokal';
+    if (statusEl) {
+      statusEl.innerHTML = isLocalHost
+        ? 'Belum ada data SIMRS lokal. Klik tombol di bawah untuk menarik dari <code>192.168.234.100/rawatinap/</code>.'
+        : 'Fitur ini hanya bisa dipakai dari server lokal (<a href="http://localhost:3000" target="_blank" rel="noopener">http://localhost:3000</a>) di jaringan internal RSUD dr. Soedarso karena peramban memblokir permintaan dari HTTPS ke alamat SIMRS HTTP internal.';
+    }
     return;
   }
 
@@ -868,6 +870,29 @@ async function triggerSimrsSyncNow() {
     if (btn) {
       btn.disabled = false;
       btn.textContent = '🔄 Tarik Data SIMRS Terbaru';
+    }
+  }
+}
+
+async function clearSimrsSavedAccount() {
+  const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  if (!isLocalHost) return;
+  try {
+    const res = await fetch('/api/simrs-logout-clear', { method: 'POST' });
+    if (res.ok) {
+      state.simrsDailyStatus = null;
+      state.simrsLookup = null;
+      const authBox = document.getElementById('simrsMenuAuthBox');
+      if (authBox) authBox.style.display = 'none';
+      updateSimrsBadgeMenu();
+      renderBedGrids();
+      if (typeof showToast === 'function') {
+        showToast('Akun, sesi, dan data SIMRS lokal tersimpan telah dihapus.', 'info');
+      }
+    }
+  } catch (err) {
+    if (typeof showToast === 'function') {
+      showToast('Gagal menghapus akun SIMRS tersimpan: ' + err.message, 'error');
     }
   }
 }
@@ -3525,6 +3550,12 @@ function renderBarberJohnsonTab() {
   if (!state.data || !state.data.hospitalIndicators) return;
 
   const hosp = state.data.hospitalIndicators;
+  const trendBadgeEl = document.getElementById('trendMonthRangeBadge');
+  if (trendBadgeEl) {
+    const dr = (state.data.metadata && state.data.metadata.dateRange) ? state.data.metadata.dateRange : '';
+    const td = hosp.totalDays || (state.data.allDates ? state.data.allDates.length : 0);
+    trendBadgeEl.textContent = dr ? `${dr} (${td} hari)` : (td ? `${td} hari` : 'Tidak tersedia');
+  }
   const ev = evaluateQualityIndicators(hosp);
   const bd = hosp.dischargeBreakdown || { blpl: 0, aps: 0, pindah: 0, meninggal: 0, meninggalGt48: 0 };
 

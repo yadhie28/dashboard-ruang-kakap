@@ -17,7 +17,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="index.css?v=20261209-simrs7">
+  <link rel="stylesheet" href="index.css?v=20261209-clean1">
 </head>
 
 <body>
@@ -117,6 +117,9 @@
               <div class="simrs-menu-actions">
                 <button type="button" class="btn btn-sm btn-primary" id="btnTriggerSimrsSync" onclick="triggerSimrsSyncNow()">
                   🔄 Tarik Data SIMRS Terbaru
+                </button>
+                <button type="button" class="btn btn-sm btn-secondary" id="btnClearSimrsAuth" onclick="clearSimrsSavedAccount()">
+                  🗑️ Hapus Akun Tersimpan
                 </button>
                 <a class="btn btn-sm btn-secondary" href="http://192.168.234.100/rawatinap/" target="_blank" rel="noopener">
                   🌐 Buka SIMRS Rawat Inap
@@ -2865,7 +2868,7 @@
         <div id="syncStaticNotice"
           style="display:none;margin:10px 0;padding:8px 12px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--border-color);font-size:0.8rem;color:var(--text-muted);">
           ℹ️ Pada situs GitHub Pages, penarikan langsung dari Google Sheets dijalankan otomatis oleh <strong>GitHub
-            Actions</strong> setiap jam (termasuk jam shift 07.00, 14.00, dan 20.00 WIB). Tombol di bawah akan memuat
+            Actions</strong> 3 kali sehari (07.00, 14.00, dan 20.00 WIB) serta otomatis saat spreadsheet diperbarui. Tombol di bawah akan memuat
           ulang data terbaru yang sudah terbit.
         </div>
 
@@ -3551,9 +3554,9 @@
   <script src="cppt_generator.js?v=20261204-bersih1"></script>
   <script src="portal_auth.js?v=20261204-bersih1"></script>
   <script src="tugas_pasien.js?v=20261204-fix2"></script>
-  <script src="relasional_kakap.js?v=20261209-simrs7"></script>
-  <script src="live_last_col.js?v=20261209-simrs7"></script>
-  <script src="app.js?v=20261209-simrs7"></script>
+  <script src="relasional_kakap.js?v=20261209-clean1"></script>
+  <script src="live_last_col.js?v=20261209-clean1"></script>
+  <script src="app.js?v=20261209-clean1"></script>
 </body>
 
 </html>
