@@ -295,10 +295,36 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
     def do_POST(self):
         if self.path == "/api/simrs-sync":
             result = execute_simrs_sync(trigger_type="manual_web")
-            status_code = 200 if result.get("success") else 500
+            status_code = 200 if result.get("success") else (401 if result.get("needs_auth") else 500)
             self.send_response(status_code)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Cache-Control", "no-cache")
+            self.end_headers()
+            self.wfile.write(json.dumps(result, ensure_ascii=False).encode("utf-8"))
+            return
+
+        if self.path == "/api/simrs-login-sync":
+            content_length = int(self.headers.get("Content-Length", 0))
+            post_data = self.rfile.read(content_length) if content_length > 0 else b"{}"
+            try:
+                body = json.loads(post_data.decode("utf-8"))
+            except Exception:
+                body = {}
+            username = str(body.get("username") or "").strip()
+            password = str(body.get("password") or "").strip()
+            if not username or not password:
+                self.send_response(400)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(json.dumps({"success": False, "error": "Username dan password SIMRS wajib diisi."}).encode("utf-8"))
+                return
+            creds_path = os.path.join(DIRECTORY, ".simrs_credentials.json")
+            with open(creds_path, "w", encoding="utf-8") as cf:
+                json.dump({"username": username, "password": password}, cf, indent=2)
+            result = execute_simrs_sync(trigger_type="manual_login")
+            status_code = 200 if result.get("success") else (401 if result.get("needs_auth") else 500)
+            self.send_response(status_code)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
             self.end_headers()
             self.wfile.write(json.dumps(result, ensure_ascii=False).encode("utf-8"))
             return

@@ -3821,9 +3821,109 @@ body::before {
    SHIFT AUTO-SYNC WIDGET & MODAL (07.00, 14.00, 21.00 WIB)
    ========================================================================== */
 .sync-widget {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.4rem;
+}
+
+.simrs-menu-wrap {
+  position: relative;
+}
+
+.simrs-sync-dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  width: 310px;
+  max-width: calc(100vw - 1.5rem);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg, 0 12px 30px rgba(15, 23, 42, 0.18));
+  padding: 0.85rem;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.simrs-menu-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.simrs-menu-header strong {
+  font-size: 0.84rem;
+  color: var(--text-primary);
+}
+
+.simrs-menu-filter-pill {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #0369a1;
+  background: rgba(14, 165, 233, 0.12);
+  border: 1px solid rgba(14, 165, 233, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 0.2rem 0.45rem;
+}
+
+[data-theme="dark"] .simrs-menu-filter-pill {
+  color: #7dd3fc;
+  background: rgba(14, 165, 233, 0.18);
+}
+
+.simrs-menu-status {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  background: var(--bg-subtle, rgba(148, 163, 184, 0.08));
+  padding: 0.5rem 0.6rem;
+  border-radius: var(--radius-sm);
+}
+
+.simrs-menu-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.simrs-menu-actions .btn {
+  width: 100%;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.simrs-menu-auth-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.simrs-menu-auth-hint {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.simrs-menu-auth-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.simrs-menu-auth-box input {
+  padding: 0.38rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.78rem;
 }
 
 .btn-sync-schedule-pill {

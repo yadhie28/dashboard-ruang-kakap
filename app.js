@@ -760,10 +760,158 @@ async function loadSimrsDailyStatus() {
     });
     state.simrsDailyStatus = payload;
     state.simrsLookup = { byMrHash, byNameHash, byBed };
+    updateSimrsBadgeMenu();
     return true;
   } catch (err) {
     console.warn('[SIMRS] Gagal memuat simrs_daily_status.json:', err);
+    updateSimrsBadgeMenu();
     return false;
+  }
+}
+
+function updateSimrsBadgeMenu() {
+  const tagEl = document.getElementById('simrsBadgeTag');
+  const subEl = document.getElementById('simrsBadgeSub');
+  const dotEl = document.getElementById('simrsBadgeDot');
+  const statusEl = document.getElementById('simrsMenuStatusText');
+  const data = state.simrsDailyStatus;
+
+  if (!data) {
+    if (subEl) subEl.textContent = 'Belum ada data';
+    if (statusEl) statusEl.textContent = 'Belum ada data SIMRS. Klik tombol di bawah untuk menarik dari 192.168.234.100/rawatinap/.';
+    return;
+  }
+
+  const s = data.summary || {};
+  const missCppt = typeof s.missingCpptPagi === 'number' ? s.missingCpptPagi : '-';
+  const missEdu = typeof s.missingFormEdukasi === 'number' ? s.missingFormEdukasi : '-';
+  if (tagEl) tagEl.textContent = 'SIMRS Kakap ▾';
+  if (subEl) subEl.textContent = `CPPT: ${missCppt} • Edukasi: ${missEdu}`;
+  if (dotEl) {
+    dotEl.className = 'sync-live-dot ' + (missCppt === 0 && missEdu === 0 ? 'pulse-emerald' : 'pulse-amber');
+  }
+  if (statusEl) {
+    statusEl.innerHTML = `
+      <div><strong>Terakhir tarik:</strong> ${escapeHtml(data.fetchedAtWib || data.fetchedAt || '-')}</div>
+      <div><strong>Pasien aktif SIMRS:</strong> ${escapeHtml(String(data.totalPatients || 0))} pasien</div>
+      <div>• Belum CPPT pagi Perawat Kakap: <strong>${escapeHtml(String(missCppt))}</strong></div>
+      <div>• Belum Form Edukasi: <strong>${escapeHtml(String(missEdu))}</strong></div>
+    `;
+  }
+}
+
+function initSimrsBadgeMenu() {
+  const btn = document.getElementById('simrsSyncBadgeBtn');
+  const wrap = document.getElementById('simrsSyncMenuWrap');
+  const dd = document.getElementById('simrsSyncDropdown');
+  if (!btn || !wrap || !dd || btn.dataset.wired) return;
+  btn.dataset.wired = '1';
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = dd.style.display !== 'none';
+    dd.style.display = isOpen ? 'none' : 'flex';
+    btn.setAttribute('aria-expanded', String(!isOpen));
+    updateSimrsBadgeMenu();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!wrap.contains(e.target) && dd.style.display !== 'none') {
+      dd.style.display = 'none';
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+
+async function triggerSimrsSyncNow() {
+  const btn = document.getElementById('btnTriggerSimrsSync');
+  const authBox = document.getElementById('simrsMenuAuthBox');
+  const statusEl = document.getElementById('simrsMenuStatusText');
+  const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+
+  if (!isLocalHost) {
+    if (statusEl) {
+      statusEl.innerHTML = `⚠️ Penarikan langsung ke <code>192.168.234.100/rawatinap/</code> hanya bisa dijalankan dari server lokal (<a href="http://localhost:3000" target="_blank" rel="noopener">http://localhost:3000</a>) yang terhubung jaringan RS.`;
+    }
+    if (typeof showToast === 'function') {
+      showToast('Buka dashboard lokal http://localhost:3000 di jaringan RS untuk tarik SIMRS langsung.', 'warning');
+    }
+    return;
+  }
+
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '⏳ Menarik data SIMRS...';
+  }
+  try {
+    const res = await fetch('/api/simrs-sync', { method: 'POST' });
+    const json = await res.json();
+    if (res.ok && json.success) {
+      if (authBox) authBox.style.display = 'none';
+      await loadSimrsDailyStatus();
+      renderBedGrids();
+      if (typeof showToast === 'function') {
+        showToast(`SIMRS diperbarui: ${json.totalPatients} pasien (Belum CPPT Kakap: ${json.summary?.missingCpptPagi ?? '-'}, Belum Edukasi: ${json.summary?.missingFormEdukasi ?? '-'})`, 'success');
+      }
+    } else if (json && json.needs_auth) {
+      if (authBox) authBox.style.display = 'flex';
+      if (statusEl) statusEl.textContent = json.error || 'Sesi SIMRS kedaluwarsa, silakan login.';
+    } else {
+      if (statusEl) statusEl.textContent = 'Gagal tarik SIMRS: ' + ((json && json.error) || 'Kesalahan jaringan');
+      if (typeof showToast === 'function') {
+        showToast((json && json.error) || 'Gagal menarik data SIMRS.', 'error');
+      }
+    }
+  } catch (err) {
+    if (statusEl) statusEl.textContent = 'Gagal menghubungi server lokal: ' + err.message;
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = '🔄 Tarik Data SIMRS Terbaru';
+    }
+  }
+}
+
+async function submitSimrsLoginSync(e) {
+  e.preventDefault();
+  const userEl = document.getElementById('simrsAuthUser');
+  const passEl = document.getElementById('simrsAuthPass');
+  const btnEl = document.getElementById('btnSimrsLoginSync');
+  const authBox = document.getElementById('simrsMenuAuthBox');
+  const statusEl = document.getElementById('simrsMenuStatusText');
+  const username = userEl ? userEl.value.trim() : '';
+  const password = passEl ? passEl.value : '';
+  if (!username || !password) return;
+
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = '⏳ Login & Tarik...';
+  }
+  try {
+    const res = await fetch('/api/simrs-login-sync', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    });
+    const json = await res.json();
+    if (res.ok && json.success) {
+      if (authBox) authBox.style.display = 'none';
+      if (passEl) passEl.value = '';
+      await loadSimrsDailyStatus();
+      renderBedGrids();
+      if (typeof showToast === 'function') {
+        showToast(`Berhasil login & tarik SIMRS (${json.totalPatients} pasien).`, 'success');
+      }
+    } else {
+      if (statusEl) statusEl.textContent = (json && json.error) || 'Login SIMRS gagal.';
+    }
+  } catch (err) {
+    if (statusEl) statusEl.textContent = 'Gagal menghubungi server: ' + err.message;
+  } finally {
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.textContent = 'Login & Tarik Data';
+    }
   }
 }
 
@@ -823,6 +971,7 @@ async function loadData(options = {}) {
       hydrateClinicalVaultData(state.clinicalVaultData);
     }
     state.currentDate = state.data.metadata.latestDate;
+    initSimrsBadgeMenu();
     await loadSimrsDailyStatus();
 
     updateDataFreshnessBanner();

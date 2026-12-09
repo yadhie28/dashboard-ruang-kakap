@@ -17,7 +17,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="index.css?v=20261209-simrs5">
+  <link rel="stylesheet" href="index.css?v=20261209-simrs6">
 </head>
 
 <body>
@@ -86,6 +86,42 @@
             <div class="sync-schedule-text-col">
               <span class="sync-schedule-tag">Mode Mandiri</span>
               <span class="sync-schedule-next">Sensus Lokal &amp; Relasional</span>
+            </div>
+          </div>
+
+          <!-- Badge Menu Tarik Data SIMRS (CPPT Pagi Perawat Kakap & Form Edukasi) -->
+          <div class="simrs-menu-wrap" id="simrsSyncMenuWrap">
+            <button type="button" class="btn-sync-schedule-pill simrs-badge-btn" id="simrsSyncBadgeBtn"
+              aria-expanded="false" aria-controls="simrsSyncDropdown"
+              title="Tarik data SIMRS terbaru (khusus CPPT pagi Perawat Ruang Kakap &amp; Form Edukasi)">
+              <span class="sync-live-dot pulse-emerald" id="simrsBadgeDot"></span>
+              <div class="sync-schedule-text-col">
+                <span class="sync-schedule-tag" id="simrsBadgeTag">SIMRS Kakap ▾</span>
+                <span class="sync-schedule-next" id="simrsBadgeSub">CPPT Perawat &amp; Edukasi</span>
+              </div>
+            </button>
+            <div class="simrs-sync-dropdown" id="simrsSyncDropdown" style="display:none;" role="dialog" aria-label="Menu Tarik Data SIMRS">
+              <div class="simrs-menu-header">
+                <strong>🏥 Tarik Data SIMRS Ruang Kakap</strong>
+                <span class="simrs-menu-filter-pill">Filter: CPPT Pagi Perawat Kakap &bull; Form Edukasi</span>
+              </div>
+              <div class="simrs-menu-status" id="simrsMenuStatusText">Memuat status SIMRS...</div>
+              <div class="simrs-menu-auth-box" id="simrsMenuAuthBox" style="display:none;">
+                <div class="simrs-menu-auth-hint">Sesi SIMRS belum aktif. Masukkan akun SIMRS (tersimpan lokal saja):</div>
+                <form id="simrsLoginSyncForm" onsubmit="submitSimrsLoginSync(event)">
+                  <input type="text" id="simrsAuthUser" placeholder="Username / NIP SIMRS" autocomplete="username" required />
+                  <input type="password" id="simrsAuthPass" placeholder="Password SIMRS" autocomplete="current-password" required />
+                  <button type="submit" class="btn btn-sm btn-primary" id="btnSimrsLoginSync">Login &amp; Tarik Data</button>
+                </form>
+              </div>
+              <div class="simrs-menu-actions">
+                <button type="button" class="btn btn-sm btn-primary" id="btnTriggerSimrsSync" onclick="triggerSimrsSyncNow()">
+                  🔄 Tarik Data SIMRS Terbaru
+                </button>
+                <a class="btn btn-sm btn-secondary" href="http://192.168.234.100/rawatinap/" target="_blank" rel="noopener">
+                  🌐 Buka SIMRS Rawat Inap
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -3515,9 +3551,9 @@
   <script src="cppt_generator.js?v=20261204-bersih1"></script>
   <script src="portal_auth.js?v=20261204-bersih1"></script>
   <script src="tugas_pasien.js?v=20261204-fix2"></script>
-  <script src="relasional_kakap.js?v=20261209-simrs5"></script>
-  <script src="live_last_col.js?v=20261209-simrs5"></script>
-  <script src="app.js?v=20261209-simrs5"></script>
+  <script src="relasional_kakap.js?v=20261209-simrs6"></script>
+  <script src="live_last_col.js?v=20261209-simrs6"></script>
+  <script src="app.js?v=20261209-simrs6"></script>
 </body>
 
 </html>
