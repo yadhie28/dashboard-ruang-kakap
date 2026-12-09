@@ -172,22 +172,35 @@ def fetch_json(opener, url: str, post_data: dict | None = None, timeout: int = 1
     return json.loads(body)
 
 
+def is_cppt_perawat(row: dict) -> bool:
+    """Hanya hitung CPPT Perawat; kecualikan Dokter dan PPA lainnya."""
+    role = str(row.get("JenisPegawai") or "").lower()
+    if not role:
+        return False
+    if any(excl in role for excl in ("dokter", "gizi", "nutri", "apoteker", "farmasi", "fisio")):
+        return False
+    return any(incl in role for incl in ("perawat", "paramedis", "ners", "bidan"))
+
+
 def parse_cppt_today_times(cppt_rows: list, today_label: str) -> tuple[list[str], int]:
-    """Kembalikan (daftar jam HH:MM hari ini, jumlah entri CPPT pagi jam < 14:00)."""
+    """Kembalikan (daftar jam HH:MM hari ini khusus CPPT Perawat, jumlah entri CPPT Perawat pagi)."""
     times_today = []
     pagi_count = 0
     for row in cppt_rows or []:
+        if not is_cppt_perawat(row):
+            continue
         tgl = str(row.get("TglCPPT") or "")
         if today_label.lower() not in tgl.lower():
             continue
+        shif = str(row.get("ShifPerawat") or "").strip().lower()
         m_time = re.search(r"Jam\s*:\s*(\d{1,2}):(\d{2})", tgl, re.IGNORECASE)
         if m_time:
             hh = int(m_time.group(1))
             mm = int(m_time.group(2))
             times_today.append(f"{hh:02d}:{mm:02d}")
-            if hh < 14:
+            if shif == "pagi" or (shif not in ("malam", "sore") and 6 <= hh < 14):
                 pagi_count += 1
-        else:
+        elif shif == "pagi":
             pagi_count += 1
     return times_today, pagi_count
 

@@ -1785,7 +1785,7 @@ function createBedCard(pt, roomDef) {
     const alerts = [];
     const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
     if (!simrsStat.hasCpptPagi) {
-      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT pagi (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Pagi</span>`);
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT Perawat pagi (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Perawat Pagi</span>`);
     }
     if (!simrsStat.hasFormEdukasi) {
       alerts.push(`<span class="simrs-alert-badge simrs-alert-edukasi" title="Belum ada data pengisian Form Edukasi Terintegrasi di SIMRS untuk kunjungan ini">📋 Belum Form Edukasi</span>`);
@@ -1867,7 +1867,7 @@ function createBedCard(pt, roomDef) {
     const alerts = [];
     const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
     if (!simrsStat.hasCpptPagi) {
-      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT pagi (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Pagi</span>`);
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT Perawat pagi (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Perawat Pagi</span>`);
     }
     if (!simrsStat.hasFormEdukasi) {
       alerts.push(`<span class="simrs-alert-badge simrs-alert-edukasi" title="Belum ada data pengisian Form Edukasi Terintegrasi di SIMRS untuk kunjungan ini">📋 Belum Form Edukasi</span>`);
@@ -1909,16 +1909,10 @@ function createBedCard(pt, roomDef) {
       ${lastColHtml}
       ${sdkiHtml}
       ${simrsAlertHtml}
-      ${hasMalam ? '<div class="night-note-badge" title="Instruksi Operan Shift Malam tersedia">🌙 Catatan Malam Terisi</div>' : ''}
       ${tagsHtml ? `<div class="bed-card-tags">${tagsHtml}</div>` : ''}
     </div>
 
     <div class="bed-card-footer">
-      <div class="shift-check-dots">
-        <span class="shift-check-item ${hasPagi ? 'has-notes' : ''} ${state.activeShift === 'pagi' ? 'active-shift' : ''}">Pagi ${hasPagi ? '✓' : '—'}</span>
-        <span class="shift-check-item ${hasSore ? 'has-notes' : ''} ${state.activeShift === 'sore' ? 'active-shift' : ''}">Sore ${hasSore ? '✓' : '—'}</span>
-        <span class="shift-check-item ${hasMalam ? 'has-notes' : ''} ${state.activeShift === 'malam' ? 'active-shift' : ''}">Mlm ${hasMalam ? '✓' : '—'}</span>
-      </div>
       <span class="caption-text">Masuk: ${pt.admissionDate}</span>
     </div>
   `;
@@ -2018,7 +2012,7 @@ function renderHandoverBoard(dataToUse) {
     const alerts = [];
     const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
     if (!simrsStat.hasCpptPagi) {
-      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT pagi (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Pagi</span>`);
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT Perawat pagi (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Perawat Pagi</span>`);
     }
     if (!simrsStat.hasFormEdukasi) {
       alerts.push(`<span class="simrs-alert-badge simrs-alert-edukasi" title="Belum ada data pengisian Form Edukasi Terintegrasi di SIMRS untuk kunjungan ini">📋 Belum Form Edukasi</span>`);
@@ -8362,7 +8356,7 @@ function renderCpSummarySubView() {
     const alerts = [];
     const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
     if (!simrsStat.hasCpptPagi) {
-      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT pagi (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Pagi</span>`);
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT Perawat pagi (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Perawat Pagi</span>`);
     }
     if (!simrsStat.hasFormEdukasi) {
       alerts.push(`<span class="simrs-alert-badge simrs-alert-edukasi" title="Belum ada data pengisian Form Edukasi Terintegrasi di SIMRS untuk kunjungan ini">📋 Belum Form Edukasi</span>`);
@@ -8550,7 +8544,7 @@ function renderCpBuilderSubView() {
     const alerts = [];
     const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
     if (!simrsStat.hasCpptPagi) {
-      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT pagi (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Pagi</span>`);
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT Perawat pagi (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Perawat Pagi</span>`);
     }
     if (!simrsStat.hasFormEdukasi) {
       alerts.push(`<span class="simrs-alert-badge simrs-alert-edukasi" title="Belum ada data pengisian Form Edukasi Terintegrasi di SIMRS untuk kunjungan ini">📋 Belum Form Edukasi</span>`);
