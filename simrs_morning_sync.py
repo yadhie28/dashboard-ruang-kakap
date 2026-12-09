@@ -173,10 +173,11 @@ def fetch_json(opener, url: str, post_data: dict | None = None, timeout: int = 1
     return json.loads(body)
 
 
-def is_cppt_perawat(row: dict) -> bool:
-    """Hanya hitung CPPT Perawat; kecualikan Dokter dan PPA lainnya."""
+def is_cppt_perawat_kakap(row: dict) -> bool:
+    """Hanya hitung CPPT oleh Perawat Ruang Kakap; kecualikan Dokter, PPA lain, dan ruangan lain."""
     role = str(row.get("JenisPegawai") or "").lower()
-    if not role:
+    ruangan = str(row.get("NamaRuangan") or "").lower()
+    if not role or "kakap" not in ruangan:
         return False
     if any(excl in role for excl in ("dokter", "gizi", "nutri", "apoteker", "farmasi", "fisio")):
         return False
@@ -184,11 +185,11 @@ def is_cppt_perawat(row: dict) -> bool:
 
 
 def parse_cppt_today_times(cppt_rows: list, today_label: str) -> tuple[list[str], int]:
-    """Kembalikan (daftar jam HH:MM hari ini khusus CPPT Perawat, jumlah entri CPPT Perawat pagi)."""
+    """Kembalikan (daftar jam HH:MM hari ini khusus CPPT Perawat Ruang Kakap, jumlah entri CPPT pagi)."""
     times_today = []
     pagi_count = 0
     for row in cppt_rows or []:
-        if not is_cppt_perawat(row):
+        if not is_cppt_perawat_kakap(row):
             continue
         tgl = str(row.get("TglCPPT") or "")
         if today_label.lower() not in tgl.lower():
