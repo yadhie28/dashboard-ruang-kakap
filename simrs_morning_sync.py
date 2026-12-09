@@ -20,6 +20,7 @@ from html.parser import HTMLParser
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SIMRS_BASE_URL = os.getenv("SIMRS_BASE_URL", "http://192.168.234.100/rawatinap").rstrip("/")
 OUTPUT_FILE = os.path.join(BASE_DIR, "simrs_daily_status.json")
+OUTPUT_JS_FILE = os.path.join(BASE_DIR, "simrs_daily_status.js")
 CREDENTIALS_FILE = os.path.join(BASE_DIR, ".simrs_credentials.json")
 COOKIE_FILE = os.path.join(BASE_DIR, ".simrs_cookie.txt")
 KD_RUANGAN_KAKAP = "391"
@@ -317,6 +318,11 @@ def run_sync() -> dict:
     with open(tmp_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
     os.replace(tmp_path, OUTPUT_FILE)
+
+    tmp_js_path = OUTPUT_JS_FILE + ".tmp"
+    with open(tmp_js_path, "w", encoding="utf-8") as f:
+        f.write("window.SIMRS_DAILY_STATUS = " + json.dumps(payload, ensure_ascii=False) + ";\n")
+    os.replace(tmp_js_path, OUTPUT_JS_FILE)
 
     return {
         "success": True,

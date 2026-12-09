@@ -734,11 +734,14 @@ async function loadSimrsDailyStatus() {
         // Fallback ke file statis jika tidak berjalan di server lokal
       }
     }
-    if (!payload) {
+    if (!payload && isLocalHost) {
       const fileRes = await fetch('simrs_daily_status.json?t=' + Date.now(), { cache: 'no-store' });
       if (fileRes.ok) {
         payload = await fileRes.json();
       }
+    }
+    if (!payload && window.SIMRS_DAILY_STATUS) {
+      payload = window.SIMRS_DAILY_STATUS;
     }
     if (!payload || !Array.isArray(payload.patients)) return false;
 
