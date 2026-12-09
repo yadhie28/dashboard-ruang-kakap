@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-09T05:11:15.628Z",
+  "fetchedAt": "2026-12-09T05:30:10.946Z",
   "todayLabel": "9 Desember 2026",
   "totalPatients": 38,
   "patients": [
@@ -468,10 +468,12 @@
       "nameHash": "9aee16a65fc49238",
       "bed": "2.4",
       "roomBedRaw": "KAKAP 2 · Kls III · BED 04",
-      "cpptTodayCount": 0,
-      "cpptPagiCount": 0,
-      "cpptTodayTimes": [],
-      "hasCpptPagi": false,
+      "cpptTodayCount": 1,
+      "cpptPagiCount": 1,
+      "cpptTodayTimes": [
+        "11:14"
+      ],
+      "hasCpptPagi": true,
       "hasAsesmen": false,
       "hasKebutuhan": false,
       "hasPerencanaan": false,
@@ -630,10 +632,10 @@
       "hasFormEdukasi": false
     }
   ],
-  "fetchedAtWib": "2026-12-09 12:11:15 WIB",
+  "fetchedAtWib": "2026-12-09 12:30:10 WIB",
   "summary": {
-    "missingCpptPagi": 10,
+    "missingCpptPagi": 9,
     "missingFormEdukasi": 32,
-    "missingBoth": 9
+    "missingBoth": 8
   }
 }
