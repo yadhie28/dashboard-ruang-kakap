@@ -1513,6 +1513,10 @@ def build_data(download=False):
             raw_mr = str(p.get("mrNo") or "").strip()
             mh = _simrs_hash_mr(raw_mr)
             nh = _simrs_hash_name(raw_nm)
+            if mh:
+                p["mrHash"] = mh
+            if nh:
+                p["nameHash"] = nh
             if mh and raw_nm and "***" not in raw_nm:
                 pii_by_hash.setdefault(mh, {"mrNo": raw_mr.zfill(8) if len(re.sub(r'\D', '', raw_mr)) >= 5 else raw_mr, "name": raw_nm})
             if nh and raw_nm and "***" not in raw_nm:

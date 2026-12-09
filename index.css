@@ -1617,6 +1617,48 @@ body::before {
   background: rgba(99, 102, 241, 0.2);
 }
 
+.simrs-alert-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+}
+
+.simrs-alert-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 0.16rem 0.45rem;
+  border-radius: var(--radius-sm);
+  line-height: 1.2;
+}
+
+.simrs-alert-cppt {
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.simrs-alert-edukasi {
+  color: #be123c;
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.32);
+}
+
+[data-theme="dark"] .simrs-alert-cppt {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.2);
+  border-color: rgba(251, 191, 36, 0.38);
+}
+
+[data-theme="dark"] .simrs-alert-edukasi {
+  color: #fda4af;
+  background: rgba(244, 63, 94, 0.2);
+  border-color: rgba(251, 113, 133, 0.38);
+}
+
 .los-pill {
   font-size: 0.7rem;
   font-family: var(--font-mono);

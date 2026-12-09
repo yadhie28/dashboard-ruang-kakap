@@ -14,7 +14,8 @@ import subprocess
 import sys
 import threading
 import time
-from datetime import datetime, timedelta
+import urllib.parse
+from datetime import datetime, timedelta, timezone
 
 DEFAULT_PORT = 3000
 DIRECTORY = os.path.dirname(os.path.abspath(__file__))
@@ -36,6 +37,70 @@ sync_state = {
     "sync_count": 0,
     "history": []
 }
+
+SIMRS_SYNC_FILE = os.path.join(DIRECTORY, "simrs_daily_status.json")
+SIMRS_SYNC_HOUR = int(os.getenv("SIMRS_SYNC_HOUR", "7"))
+SIMRS_SYNC_MINUTE = int(os.getenv("SIMRS_SYNC_MINUTE", "5"))
+WIB_TZ = timezone(timedelta(hours=7))
+
+simrs_sync_lock = threading.Lock()
+simrs_sync_state = {
+    "is_syncing": False,
+    "last_sync_date": None,
+    "last_status": "idle",
+    "last_message": "Menunggu jadwal tarik pagi SIMRS (07:05 WIB)"
+}
+
+def execute_simrs_sync(trigger_type="scheduled"):
+    if not simrs_sync_lock.acquire(blocking=False):
+        return {"success": False, "error": "Sinkronisasi SIMRS sedang berlangsung."}
+    simrs_sync_state["is_syncing"] = True
+    try:
+        import simrs_morning_sync
+        res = simrs_morning_sync.run_sync()
+        today_str = datetime.now(timezone.utc).astimezone(WIB_TZ).strftime("%Y-%m-%d")
+        if res.get("success"):
+            simrs_sync_state["last_sync_date"] = today_str
+            simrs_sync_state["last_status"] = "success"
+            simrs_sync_state["last_message"] = f"Sukses tarik SIMRS ({trigger_type}) pada {res.get('fetchedAtWib')}"
+        else:
+            simrs_sync_state["last_status"] = "error"
+            simrs_sync_state["last_message"] = res.get("error", "Gagal tarik SIMRS")
+        return res
+    except Exception as e:
+        simrs_sync_state["last_status"] = "error"
+        simrs_sync_state["last_message"] = str(e)
+        return {"success": False, "error": str(e)}
+    finally:
+        simrs_sync_state["is_syncing"] = False
+        simrs_sync_lock.release()
+
+def simrs_morning_scheduler_loop():
+    """Tarik data SIMRS (http://192.168.234.100/rawatinap/) otomatis setiap pagi pukul 07:05 WIB."""
+    while True:
+        try:
+            now = datetime.now(timezone.utc).astimezone(WIB_TZ)
+            today_str = now.strftime("%Y-%m-%d")
+            past_target = (now.hour > SIMRS_SYNC_HOUR) or (now.hour == SIMRS_SYNC_HOUR and now.minute >= SIMRS_SYNC_MINUTE)
+            if past_target and simrs_sync_state.get("last_sync_date") != today_str:
+                already_today = False
+                if os.path.exists(SIMRS_SYNC_FILE):
+                    try:
+                        with open(SIMRS_SYNC_FILE, "r", encoding="utf-8") as f:
+                            existing = json.load(f)
+                        if str(existing.get("fetchedAtWib", "")).startswith(today_str):
+                            already_today = True
+                            simrs_sync_state["last_sync_date"] = today_str
+                            simrs_sync_state["last_status"] = "success"
+                            simrs_sync_state["last_message"] = f"Data SIMRS hari ini tersedia ({existing.get('fetchedAtWib')})"
+                    except Exception:
+                        pass
+                if not already_today:
+                    print(f"[SIMRS-AUTO] Menjalankan tarik data pagi SIMRS ({now.strftime('%Y-%m-%d %H:%M WIB')})...")
+                    execute_simrs_sync(trigger_type="auto_pagi")
+        except Exception as e:
+            print(f"[SIMRS-AUTO WARN] {e}")
+        time.sleep(60)
 
 def load_sync_info():
     global sync_state
@@ -161,6 +226,26 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
         super().__init__(*args, directory=DIRECTORY, **kwargs)
 
     def do_GET(self):
+        if self.path.startswith("/api/simrs-status"):
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.end_headers()
+            data = None
+            if os.path.exists(SIMRS_SYNC_FILE):
+                try:
+                    with open(SIMRS_SYNC_FILE, "r", encoding="utf-8") as f:
+                        data = json.load(f)
+                except Exception:
+                    data = None
+            payload = {
+                "data": data,
+                "sync_state": simrs_sync_state,
+                "schedule": f"{SIMRS_SYNC_HOUR:02d}:{SIMRS_SYNC_MINUTE:02d} WIB setiap pagi"
+            }
+            self.wfile.write(json.dumps(payload, ensure_ascii=False).encode("utf-8"))
+            return
+
         if self.path.startswith("/api/sync-schedule"):
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -202,6 +287,16 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_POST(self):
+        if self.path == "/api/simrs-sync":
+            result = execute_simrs_sync(trigger_type="manual_web")
+            status_code = 200 if result.get("success") else 500
+            self.send_response(status_code)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.end_headers()
+            self.wfile.write(json.dumps(result, ensure_ascii=False).encode("utf-8"))
+            return
+
         if self.path == "/api/sync":
             content_length = int(self.headers.get("Content-Length", 0))
             post_data = self.rfile.read(content_length) if content_length > 0 else b"{}"
@@ -274,8 +369,8 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
 
 def run_server():
     load_sync_info()
-    # Pengiriman WA otomatis dan auto-sync terjadwal ditangani 100% oleh Otomatisasi Cloud GitHub Actions
-    # Background scheduler lokal dinonaktifkan agar tidak terjadi pengiriman WA berulang/duplikat.
+    # Penjadwalan lokal khusus tarik data SIMRS pagi (07:05 WIB) karena IP 192.168.234.100 hanya dapat diakses dari jaringan lokal.
+    threading.Thread(target=simrs_morning_scheduler_loop, daemon=True).start()
 
     port = DEFAULT_PORT
     server = None

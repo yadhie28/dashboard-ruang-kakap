@@ -468,6 +468,9 @@
     try {
       localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(db));
     } catch (e) {}
+    if (typeof window.renderBedGrids === 'function') {
+      try { window.renderBedGrids(); } catch (_) {}
+    }
   }
 
   const pushedShiftCloudIds = new Set();
@@ -2649,8 +2652,49 @@
     renderMainTab();
   }
 
+  function getLatestBedPatients() {
+    const st = getEnrichedState();
+    const liveMod = window.KakapLiveLastCol;
+    const out = {};
+    (st.beds || []).forEach((b) => {
+      const bedKey = String(b.Bed_ID || '').trim().toUpperCase();
+      if (!bedKey) return;
+      const isBroken = b.Status_Operasional !== 'Aktif';
+      const pt = b.patient || null;
+      const livePt = (!isBroken && liveMod && typeof liveMod.getForBed === 'function')
+        ? liveMod.getForBed(b.Bed_ID)
+        : null;
+      const hasPatient = !isBroken && Boolean(pt || livePt);
+      const dispName = (livePt && livePt.name) ? livePt.name : (pt ? pt.Nama_Pasien : '');
+      const dispMr = (livePt && livePt.mrNo && livePt.mrNo !== '-') ? livePt.mrNo : (pt ? pt.No_RM : '');
+      const dispPayer = (livePt && livePt.jaminan && livePt.jaminan !== '-') ? normalizePayer(livePt.jaminan) : (pt ? pt.Penjamin : '');
+      const dispDpjp = (livePt && livePt.dpjp && livePt.dpjp !== '-') ? livePt.dpjp : (pt ? pt.DPJP_Utama : '');
+      const dispDx = (livePt && livePt.diagnosa && livePt.diagnosa !== '-') ? livePt.diagnosa : (pt ? pt.Diagnosa_Medis : '');
+      const bedDisplay = b.Bed_ID === 'ISOLASI' ? 'Isolasi' : b.Bed_ID;
+      out[bedKey] = {
+        bed: bedDisplay,
+        room: b.Kode_Kamar || '',
+        isBroken,
+        isEmpty: !hasPatient,
+        status: isBroken ? (b.Alasan_NonAktif || 'Non-aktif') : (hasPatient ? 'Dirawat' : 'Tersedia'),
+        name: hasPatient ? (dispName || 'Pasien Baru') : (isBroken ? 'Bed Non-Aktif' : 'Bed Kosong'),
+        mrNo: hasPatient ? (dispMr || '') : '',
+        insurance: hasPatient ? (dispPayer || '-') : '',
+        doctor: hasPatient ? (dispDpjp || '-') : '',
+        doctorPrimary: hasPatient ? (String(dispDpjp || '-').split('/')[0].trim() || '-') : '',
+        diagnosis: hasPatient ? (dispDx || '-') : '',
+        los: pt ? (pt.los || 0) : 0,
+        admissionDate: pt && pt.Tgl_Jam_Masuk ? String(pt.Tgl_Jam_Masuk).slice(0, 10) : '-',
+        gender: pt && pt.Jenis_Kelamin ? pt.Jenis_Kelamin : (b.Kategori_Gender === 'Laki-laki' ? 'L' : (b.Kategori_Gender === 'Perempuan' ? 'P' : '-')),
+        fromRelasional: true
+      };
+    });
+    return out;
+  }
+
   window.KakapRelasional = {
     renderMainTab,
+    getLatestBedPatients,
     unlockLastShift,
     getShiftMutations: () => { loadDb(); return (db.shiftMutations || []).slice(); },
     getCensusRecords: () => { loadDb(); return (db.census || []).slice(); },

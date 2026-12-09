@@ -630,6 +630,9 @@
         if (window.KakapRelasional && typeof window.KakapRelasional.renderMainTab === 'function') {
           window.KakapRelasional.renderMainTab();
         }
+        if (typeof window.renderBedGrids === 'function' && window.state && window.state.data) {
+          window.renderBedGrids();
+        }
       } catch (uiErr) {}
       if (manual && typeof window.showToast === 'function') {
         window.showToast(`Data kolom terakhir (${liveState.dominantColName}) diperbarui dari tab ${liveState.tabDateLabel}.`, 'success');

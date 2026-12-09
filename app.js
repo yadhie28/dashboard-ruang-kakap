@@ -719,6 +719,55 @@ function updateDataFreshnessBanner() {
   }
 }
 
+async function loadSimrsDailyStatus() {
+  try {
+    let payload = null;
+    try {
+      const apiRes = await fetch('/api/simrs-status?t=' + Date.now(), { cache: 'no-store' });
+      if (apiRes.ok) {
+        const json = await apiRes.json();
+        payload = json && json.data ? json.data : null;
+      }
+    } catch (_) {
+      // Fallback ke file statis jika tidak berjalan di server lokal
+    }
+    if (!payload) {
+      const fileRes = await fetch('simrs_daily_status.json?t=' + Date.now(), { cache: 'no-store' });
+      if (fileRes.ok) {
+        payload = await fileRes.json();
+      }
+    }
+    if (!payload || !Array.isArray(payload.patients)) return false;
+
+    const byMrHash = {};
+    const byNameHash = {};
+    const byBed = {};
+    payload.patients.forEach((rec) => {
+      if (rec.mrHash) byMrHash[rec.mrHash] = rec;
+      if (rec.nameHash) byNameHash[rec.nameHash] = rec;
+      if (rec.bed) byBed[String(rec.bed).trim().toLowerCase()] = rec;
+    });
+    state.simrsDailyStatus = payload;
+    state.simrsLookup = { byMrHash, byNameHash, byBed };
+    return true;
+  } catch (err) {
+    console.warn('[SIMRS] Gagal memuat simrs_daily_status.json:', err);
+    return false;
+  }
+}
+
+function getSimrsDailyStatusForPatient(pt) {
+  const lkp = state.simrsLookup;
+  if (!lkp || !pt || pt.isEmpty) return null;
+  if (pt.mrHash && lkp.byMrHash[pt.mrHash]) return lkp.byMrHash[pt.mrHash];
+  if (pt.nameHash && lkp.byNameHash[pt.nameHash]) return lkp.byNameHash[pt.nameHash];
+  if (pt.bed) {
+    const bedKey = String(pt.bed).trim().toLowerCase();
+    if (lkp.byBed[bedKey]) return lkp.byBed[bedKey];
+  }
+  return null;
+}
+
 // Load Dashboard Data
 async function loadData(options = {}) {
   const { silent = false, onlyIfUpdated = false, reason = '' } = options || {};
@@ -763,6 +812,7 @@ async function loadData(options = {}) {
       hydrateClinicalVaultData(state.clinicalVaultData);
     }
     state.currentDate = state.data.metadata.latestDate;
+    await loadSimrsDailyStatus();
 
     updateDataFreshnessBanner();
     populateDateDropdown();
@@ -870,6 +920,8 @@ function setupEventListeners() {
       }
       if (targetId === 'tabRelasional' && window.KakapRelasional) {
         window.KakapRelasional.renderMainTab();
+      } else if (targetId === 'tabBedMap') {
+        renderBedGrids();
       }
       if (targetId === 'tabHandover' && window.KakapTasks) {
         window.KakapTasks.renderHandoverPanel();
@@ -1530,6 +1582,57 @@ function renderBedGrids(dataToUse) {
     }
   });
 
+  // Sinkronkan pasien pada Denah Bed dengan data update bed terakhir dari Pencatatan Relasional & Analitik Keperawatan
+  const isLatestView = state.data && state.data.metadata && state.currentDate === state.data.metadata.latestDate;
+  if (isLatestView && window.KakapRelasional && typeof window.KakapRelasional.getLatestBedPatients === 'function') {
+    const relMap = window.KakapRelasional.getLatestBedPatients();
+    Object.keys(relMap).forEach((bedKey) => {
+      const rel = relMap[bedKey];
+      const prev = patientsByBed[bedKey];
+      if (rel.isEmpty) {
+        patientsByBed[bedKey] = {
+          bed: rel.bed,
+          room: (prev && prev.room) || rel.room,
+          team: prev ? prev.team : undefined,
+          isEmpty: true,
+          status: rel.status || 'Tersedia',
+          name: rel.name || 'Bed Kosong',
+          notes: {},
+          tags: []
+        };
+      } else {
+        const samePatient = prev && !prev.isEmpty && (
+          (rel.mrNo && prev.mrNo && String(rel.mrNo).replace(/\D/g, '') === String(prev.mrNo).replace(/\D/g, '')) ||
+          (rel.name && prev.name && String(rel.name).trim().toLowerCase() === String(prev.name).trim().toLowerCase())
+        );
+        patientsByBed[bedKey] = Object.assign(
+          {},
+          samePatient ? prev : {},
+          {
+            bed: rel.bed,
+            room: (prev && prev.room) || rel.room,
+            team: prev ? prev.team : undefined,
+            isEmpty: false,
+            status: rel.status || 'Dirawat',
+            name: rel.name,
+            mrNo: rel.mrNo || (samePatient && prev.mrNo) || '',
+            insurance: rel.insurance && rel.insurance !== '-' ? rel.insurance : ((samePatient && prev.insurance) || '-'),
+            doctor: rel.doctor && rel.doctor !== '-' ? rel.doctor : ((samePatient && prev.doctor) || '-'),
+            doctorPrimary: rel.doctorPrimary && rel.doctorPrimary !== '-' ? rel.doctorPrimary : ((samePatient && prev.doctorPrimary) || '-'),
+            diagnosis: rel.diagnosis && rel.diagnosis !== '-' ? rel.diagnosis : ((samePatient && prev.diagnosis) || '-'),
+            los: rel.los || (samePatient && prev.los) || 0,
+            admissionDate: (rel.admissionDate && rel.admissionDate !== '-') ? rel.admissionDate : ((samePatient && prev.admissionDate) || '-'),
+            gender: (rel.gender && rel.gender !== '-') ? rel.gender : ((samePatient && prev.gender) || '-'),
+            mrHash: samePatient ? prev.mrHash : undefined,
+            nameHash: samePatient ? prev.nameHash : undefined,
+            notes: samePatient ? (prev.notes || {}) : {},
+            tags: samePatient ? (prev.tags || []) : []
+          }
+        );
+      }
+    });
+  }
+
   // Ambil Room Notices dari data
   const roomNotices = getRoomNotices(dayData);
 
@@ -1675,7 +1778,24 @@ function createBedCard(pt, roomDef) {
   }
 
   if (pt.isEmpty) {
-    card.innerHTML = `
+    // Notifikasi SIMRS: belum diisi CPPT pagi & belum ada data pengisian form edukasi
+  const simrsStat = getSimrsDailyStatusForPatient(pt);
+  let simrsAlertHtml = '';
+  if (simrsStat) {
+    const alerts = [];
+    const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
+    if (!simrsStat.hasCpptPagi) {
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT pagi (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Pagi</span>`);
+    }
+    if (!simrsStat.hasFormEdukasi) {
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-edukasi" title="Belum ada data pengisian Form Edukasi Terintegrasi di SIMRS untuk kunjungan ini">📋 Belum Form Edukasi</span>`);
+    }
+    if (alerts.length > 0) {
+      simrsAlertHtml = `<div class="simrs-alert-stack">${alerts.join('')}</div>`;
+    }
+  }
+
+  card.innerHTML = `
       <div class="bed-card-header">
         <div style="display:flex; align-items:center; gap:0.35rem;">
           <span class="bed-number-badge">BED ${pt.bed}</span>
@@ -1740,6 +1860,23 @@ function createBedCard(pt, roomDef) {
       </div>`
     : '';
 
+  // Notifikasi SIMRS: belum diisi CPPT pagi & belum ada data pengisian form edukasi
+  const simrsStat = getSimrsDailyStatusForPatient(pt);
+  let simrsAlertHtml = '';
+  if (simrsStat) {
+    const alerts = [];
+    const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
+    if (!simrsStat.hasCpptPagi) {
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT pagi (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Pagi</span>`);
+    }
+    if (!simrsStat.hasFormEdukasi) {
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-edukasi" title="Belum ada data pengisian Form Edukasi Terintegrasi di SIMRS untuk kunjungan ini">📋 Belum Form Edukasi</span>`);
+    }
+    if (alerts.length > 0) {
+      simrsAlertHtml = `<div class="simrs-alert-stack">${alerts.join('')}</div>`;
+    }
+  }
+
   card.innerHTML = `
     <div class="bed-card-header">
       <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
@@ -1771,6 +1908,7 @@ function createBedCard(pt, roomDef) {
 
       ${lastColHtml}
       ${sdkiHtml}
+      ${simrsAlertHtml}
       ${hasMalam ? '<div class="night-note-badge" title="Instruksi Operan Shift Malam tersedia">🌙 Catatan Malam Terisi</div>' : ''}
       ${tagsHtml ? `<div class="bed-card-tags">${tagsHtml}</div>` : ''}
     </div>
@@ -1873,7 +2011,24 @@ function renderHandoverBoard(dataToUse) {
 
     const tagsHtml = (pt.tags || []).map(t => `<span class="tag-badge tag-${t.color}">${t.label}</span>`).join('');
 
-    card.innerHTML = `
+    // Notifikasi SIMRS: belum diisi CPPT pagi & belum ada data pengisian form edukasi
+  const simrsStat = getSimrsDailyStatusForPatient(pt);
+  let simrsAlertHtml = '';
+  if (simrsStat) {
+    const alerts = [];
+    const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
+    if (!simrsStat.hasCpptPagi) {
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT pagi (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Pagi</span>`);
+    }
+    if (!simrsStat.hasFormEdukasi) {
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-edukasi" title="Belum ada data pengisian Form Edukasi Terintegrasi di SIMRS untuk kunjungan ini">📋 Belum Form Edukasi</span>`);
+    }
+    if (alerts.length > 0) {
+      simrsAlertHtml = `<div class="simrs-alert-stack">${alerts.join('')}</div>`;
+    }
+  }
+
+  card.innerHTML = `
       <div class="handover-card-header">
         <div class="handover-patient-main">
           <span class="handover-bed-badge">${pt.room} • BED ${pt.bed}</span>
@@ -8200,7 +8355,24 @@ function renderCpSummarySubView() {
     const card = document.createElement("div");
     card.className = "card";
     card.style = "padding:16px 18px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;justify-content:space-between;";
-    card.innerHTML = `
+    // Notifikasi SIMRS: belum diisi CPPT pagi & belum ada data pengisian form edukasi
+  const simrsStat = getSimrsDailyStatusForPatient(pt);
+  let simrsAlertHtml = '';
+  if (simrsStat) {
+    const alerts = [];
+    const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
+    if (!simrsStat.hasCpptPagi) {
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT pagi (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Pagi</span>`);
+    }
+    if (!simrsStat.hasFormEdukasi) {
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-edukasi" title="Belum ada data pengisian Form Edukasi Terintegrasi di SIMRS untuk kunjungan ini">📋 Belum Form Edukasi</span>`);
+    }
+    if (alerts.length > 0) {
+      simrsAlertHtml = `<div class="simrs-alert-stack">${alerts.join('')}</div>`;
+    }
+  }
+
+  card.innerHTML = `
       <div>
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">
           <div>
@@ -8371,7 +8543,24 @@ function renderCpBuilderSubView() {
     const card = document.createElement("div");
     card.className = "card";
     card.style = "padding:16px 20px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);";
-    card.innerHTML = `
+    // Notifikasi SIMRS: belum diisi CPPT pagi & belum ada data pengisian form edukasi
+  const simrsStat = getSimrsDailyStatusForPatient(pt);
+  let simrsAlertHtml = '';
+  if (simrsStat) {
+    const alerts = [];
+    const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
+    if (!simrsStat.hasCpptPagi) {
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT pagi (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Pagi</span>`);
+    }
+    if (!simrsStat.hasFormEdukasi) {
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-edukasi" title="Belum ada data pengisian Form Edukasi Terintegrasi di SIMRS untuk kunjungan ini">📋 Belum Form Edukasi</span>`);
+    }
+    if (alerts.length > 0) {
+      simrsAlertHtml = `<div class="simrs-alert-stack">${alerts.join('')}</div>`;
+    }
+  }
+
+  card.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
         <div>
           <span class="badge badge-outline">${t.nomorCp} (v${t.versi || '1.0'})</span>
