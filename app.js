@@ -722,14 +722,17 @@ function updateDataFreshnessBanner() {
 async function loadSimrsDailyStatus() {
   try {
     let payload = null;
-    try {
-      const apiRes = await fetch('/api/simrs-status?t=' + Date.now(), { cache: 'no-store' });
-      if (apiRes.ok) {
-        const json = await apiRes.json();
-        payload = json && json.data ? json.data : null;
+    const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    if (isLocalHost) {
+      try {
+        const apiRes = await fetch('/api/simrs-status?t=' + Date.now(), { cache: 'no-store' });
+        if (apiRes.ok) {
+          const json = await apiRes.json();
+          payload = json && json.data ? json.data : null;
+        }
+      } catch (_) {
+        // Fallback ke file statis jika tidak berjalan di server lokal
       }
-    } catch (_) {
-      // Fallback ke file statis jika tidak berjalan di server lokal
     }
     if (!payload) {
       const fileRes = await fetch('simrs_daily_status.json?t=' + Date.now(), { cache: 'no-store' });
