@@ -5,6 +5,8 @@ Menarik daftar pasien aktif, status CPPT pagi hari ini, dan status pengisian For
 lalu menyimpannya ke simrs_daily_status.json (aman UU PDP: hanya hash identitas & nomor bed).
 """
 
+from __future__ import annotations
+
 import hashlib
 import http.cookiejar
 import json
@@ -207,8 +209,12 @@ def parse_cppt_today_times(cppt_rows: list, today_label: str) -> tuple[list[str]
     return times_today, pagi_count
 
 
-def run_sync() -> dict:
+def run_sync(username: str = "", password: str = "") -> dict:
     creds = load_credentials()
+    if username:
+        creds["username"] = username
+    if password:
+        creds["password"] = password
     cookie_jar = http.cookiejar.MozillaCookieJar(COOKIE_FILE)
     if os.path.exists(COOKIE_FILE):
         try:
