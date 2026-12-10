@@ -973,33 +973,17 @@ function evaluateErmCompliance(ermRec) {
   const edu = ermRec.hasFormEdukasi || {};
   const missing = [];
 
-  if (!ec['101']) {
-    missing.push({ label: 'Persetujuan Umum', std: 'PMK 24/2022 & HPK', sev: 'high' });
-  }
-  if (!ec['202'] && !ec['203']) {
-    missing.push({ label: 'Asesmen IGD/Transfer', std: 'STARKES PP/AKP', sev: 'high' });
-  }
-  if (!ec['44'] && !ec['41'] && !ec['42'] && !ec['43']) {
-    missing.push({ label: 'Skrining Gizi', std: 'STARKES PP ≤24j', sev: 'med' });
+  // Khusus kelengkapan e-RM yang diisi oleh Perawat (PMK 24/2022 & STARKES PAP/KE)
+  if ((cp.cpptPerawatTodayCount || 0) === 0) {
+    missing.push({ label: 'CPPT Perawat Hari Ini', std: 'PMK 24/2022 & STARKES PAP', sev: 'high' });
   }
   if (!(edu.asesmen || edu.kebutuhan || edu.perencanaan || (ec['55'] || 0) > 0)) {
     missing.push({ label: 'Form Edukasi', std: 'STARKES KE', sev: 'med' });
   }
-  if (!ec['041']) {
-    missing.push({ label: 'Ringkasan Masuk/Keluar', std: 'PMK 24/2022 & MRMIK', sev: 'med' });
-  }
-  if ((cp.cpptDokterCount || 0) === 0) {
-    missing.push({ label: 'CPPT Dokter/DPJP', std: 'STARKES PAP', sev: 'high' });
-  } else if ((cp.cpptDokterUnverifiedCount || 0) > 0) {
-    missing.push({ label: `Verif DPJP (${cp.cpptDokterUnverifiedCount})`, std: 'STARKES MRMIK', sev: 'med' });
-  }
-  if ((cp.cpptPerawatTodayCount || 0) === 0) {
-    missing.push({ label: 'CPPT Perawat Hari Ini', std: 'STARKES PAP', sev: 'high' });
-  }
 
   return {
-    totalChecks: 7,
-    completedChecks: 7 - missing.length,
+    totalChecks: 2,
+    completedChecks: 2 - missing.length,
     missing,
   };
 }
@@ -2028,9 +2012,9 @@ function createBedCard(pt, roomDef) {
     const alerts = [];
     if (ermComp && ermComp.missing.length > 0) {
       const tip = ermComp.missing.map(m => `${m.label} (${m.std})`).join(' • ');
-      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="e-RM belum lengkap (${ermComp.completedChecks}/${ermComp.totalChecks}): ${escapeHtml(tip)}">📋 e-RM ${ermComp.completedChecks}/${ermComp.totalChecks} • Belum: ${escapeHtml(ermComp.missing.slice(0, 3).map(m => m.label).join(', '))}${ermComp.missing.length > 3 ? ` (+${ermComp.missing.length - 3} lagi)` : ''}</span>`);
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="e-RM Perawat belum lengkap (${ermComp.completedChecks}/${ermComp.totalChecks}): ${escapeHtml(tip)}">📋 e-RM Perawat ${ermComp.completedChecks}/${ermComp.totalChecks} • Belum: ${escapeHtml(ermComp.missing.map(m => m.label).join(', '))}</span>`);
     } else if (ermComp && ermComp.missing.length === 0) {
-      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh 7 item wajib e-RM PMK 24/2022 & STARKES lengkap">✅ e-RM 7/7 Lengkap</span>`);
+      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh item wajib e-RM Perawat (CPPT Perawat Hari Ini & Form Edukasi) lengkap">✅ e-RM Perawat 2/2 Lengkap</span>`);
     } else if (simrsStat) {
       const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
       if (!simrsStat.hasCpptPagi) {
@@ -2118,9 +2102,9 @@ function createBedCard(pt, roomDef) {
     const alerts = [];
     if (ermComp && ermComp.missing.length > 0) {
       const tip = ermComp.missing.map(m => `${m.label} (${m.std})`).join(' • ');
-      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="e-RM belum lengkap (${ermComp.completedChecks}/${ermComp.totalChecks}): ${escapeHtml(tip)}">📋 e-RM ${ermComp.completedChecks}/${ermComp.totalChecks} • Belum: ${escapeHtml(ermComp.missing.slice(0, 3).map(m => m.label).join(', '))}${ermComp.missing.length > 3 ? ` (+${ermComp.missing.length - 3} lagi)` : ''}</span>`);
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="e-RM Perawat belum lengkap (${ermComp.completedChecks}/${ermComp.totalChecks}): ${escapeHtml(tip)}">📋 e-RM Perawat ${ermComp.completedChecks}/${ermComp.totalChecks} • Belum: ${escapeHtml(ermComp.missing.map(m => m.label).join(', '))}</span>`);
     } else if (ermComp && ermComp.missing.length === 0) {
-      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh 7 item wajib e-RM PMK 24/2022 & STARKES lengkap">✅ e-RM 7/7 Lengkap</span>`);
+      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh item wajib e-RM Perawat (CPPT Perawat Hari Ini & Form Edukasi) lengkap">✅ e-RM Perawat 2/2 Lengkap</span>`);
     } else if (simrsStat) {
       const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
       if (!simrsStat.hasCpptPagi) {
@@ -2271,9 +2255,9 @@ function renderHandoverBoard(dataToUse) {
     const alerts = [];
     if (ermComp && ermComp.missing.length > 0) {
       const tip = ermComp.missing.map(m => `${m.label} (${m.std})`).join(' • ');
-      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="e-RM belum lengkap (${ermComp.completedChecks}/${ermComp.totalChecks}): ${escapeHtml(tip)}">📋 e-RM ${ermComp.completedChecks}/${ermComp.totalChecks} • Belum: ${escapeHtml(ermComp.missing.slice(0, 3).map(m => m.label).join(', '))}${ermComp.missing.length > 3 ? ` (+${ermComp.missing.length - 3} lagi)` : ''}</span>`);
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="e-RM Perawat belum lengkap (${ermComp.completedChecks}/${ermComp.totalChecks}): ${escapeHtml(tip)}">📋 e-RM Perawat ${ermComp.completedChecks}/${ermComp.totalChecks} • Belum: ${escapeHtml(ermComp.missing.map(m => m.label).join(', '))}</span>`);
     } else if (ermComp && ermComp.missing.length === 0) {
-      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh 7 item wajib e-RM PMK 24/2022 & STARKES lengkap">✅ e-RM 7/7 Lengkap</span>`);
+      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh item wajib e-RM Perawat (CPPT Perawat Hari Ini & Form Edukasi) lengkap">✅ e-RM Perawat 2/2 Lengkap</span>`);
     } else if (simrsStat) {
       const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
       if (!simrsStat.hasCpptPagi) {
@@ -8446,9 +8430,9 @@ function renderCpSummarySubView() {
     const alerts = [];
     if (ermComp && ermComp.missing.length > 0) {
       const tip = ermComp.missing.map(m => `${m.label} (${m.std})`).join(' • ');
-      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="e-RM belum lengkap (${ermComp.completedChecks}/${ermComp.totalChecks}): ${escapeHtml(tip)}">📋 e-RM ${ermComp.completedChecks}/${ermComp.totalChecks} • Belum: ${escapeHtml(ermComp.missing.slice(0, 3).map(m => m.label).join(', '))}${ermComp.missing.length > 3 ? ` (+${ermComp.missing.length - 3} lagi)` : ''}</span>`);
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="e-RM Perawat belum lengkap (${ermComp.completedChecks}/${ermComp.totalChecks}): ${escapeHtml(tip)}">📋 e-RM Perawat ${ermComp.completedChecks}/${ermComp.totalChecks} • Belum: ${escapeHtml(ermComp.missing.map(m => m.label).join(', '))}</span>`);
     } else if (ermComp && ermComp.missing.length === 0) {
-      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh 7 item wajib e-RM PMK 24/2022 & STARKES lengkap">✅ e-RM 7/7 Lengkap</span>`);
+      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh item wajib e-RM Perawat (CPPT Perawat Hari Ini & Form Edukasi) lengkap">✅ e-RM Perawat 2/2 Lengkap</span>`);
     } else if (simrsStat) {
       const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
       if (!simrsStat.hasCpptPagi) {
@@ -8642,9 +8626,9 @@ function renderCpBuilderSubView() {
     const alerts = [];
     if (ermComp && ermComp.missing.length > 0) {
       const tip = ermComp.missing.map(m => `${m.label} (${m.std})`).join(' • ');
-      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="e-RM belum lengkap (${ermComp.completedChecks}/${ermComp.totalChecks}): ${escapeHtml(tip)}">📋 e-RM ${ermComp.completedChecks}/${ermComp.totalChecks} • Belum: ${escapeHtml(ermComp.missing.slice(0, 3).map(m => m.label).join(', '))}${ermComp.missing.length > 3 ? ` (+${ermComp.missing.length - 3} lagi)` : ''}</span>`);
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="e-RM Perawat belum lengkap (${ermComp.completedChecks}/${ermComp.totalChecks}): ${escapeHtml(tip)}">📋 e-RM Perawat ${ermComp.completedChecks}/${ermComp.totalChecks} • Belum: ${escapeHtml(ermComp.missing.map(m => m.label).join(', '))}</span>`);
     } else if (ermComp && ermComp.missing.length === 0) {
-      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh 7 item wajib e-RM PMK 24/2022 & STARKES lengkap">✅ e-RM 7/7 Lengkap</span>`);
+      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh item wajib e-RM Perawat (CPPT Perawat Hari Ini & Form Edukasi) lengkap">✅ e-RM Perawat 2/2 Lengkap</span>`);
     } else if (simrsStat) {
       const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
       if (!simrsStat.hasCpptPagi) {
