@@ -1568,38 +1568,72 @@ def build_data(download=False):
 
     toi = round(max(0.0, ((TOTAL_BEDS * total_days) - total_hp) / total_discharges), 1) if total_discharges > 0 else 0.0
     bto_period = round(total_discharges / TOTAL_BEDS, 2)
-    bto_annual = round((total_discharges / TOTAL_BEDS) * (365 / total_days), 1) if sufficient_data else None
-    bto_display = bto_annual if sufficient_data else bto_period
-    bto_unit = "kali/tahun" if sufficient_data else f"kali/{total_days} hari"
+    # Jangan pakai proyeksi/ekstrapolasi tahunan jika data belum 1 tahun penuh (365 hari)
+    is_full_year = (total_days >= 365)
+    bto_display = bto_period
+    bto_unit = "kali/tahun" if is_full_year else f"kali/{total_days} hari"
 
     gdr = round((total_meninggal / total_discharges) * 1000, 1) if (sufficient_data and total_discharges > 0) else None
     ndr = round((deaths_gt48 / total_discharges) * 1000, 1) if (sufficient_data and total_discharges > 0) else None
 
-    month_key = all_dates[0][:7] if all_dates else "2026-11"
-    monthly_entry = {
-        "month": month_key,
-        "days": total_days,
-        "hp": total_hp,
-        "hpTim1": sum(h.get("occTim1", 0) for h in history),
-        "hpTim2": sum(h.get("occTim2", 0) for h in history),
-        "discharges": total_discharges,
-        "blpl": total_blpl,
-        "aps": total_aps,
-        "pindah": total_pindah,
-        "deaths": total_meninggal,
-        "deathsLt48": deaths_lt48,
-        "deathsGt48": deaths_gt48,
-        "sufficientData": sufficient_data,
-        "bor": bor_overall,
-        "avlos": avlos,
-        "toi": toi,
-        "bto": bto_display,
-        "btoPeriod": bto_period,
-        "btoAnnual": bto_annual,
-        "btoUnit": bto_unit,
-        "gdr": gdr,
-        "ndr": ndr
-    }
+    # Hitung indikator nyata per bulan (YYYY-MM) dari sensus harian + rincian bulanan SIMRS
+    history_by_month = {}
+    for h in history:
+        mk = h["date"][:7]
+        history_by_month.setdefault(mk, []).append(h)
+
+    simrs_by_month = (simrs_verified_block or {}).get("byMonth", {})
+    monthly_entries = []
+    for mk in sorted(history_by_month.keys()):
+        m_hist = history_by_month[mk]
+        m_days = len(m_hist)
+        m_hp = sum(h["totalOcc"] for h in m_hist)
+        m_hp_t1 = sum(h.get("occTim1", 0) for h in m_hist)
+        m_hp_t2 = sum(h.get("occTim2", 0) for h in m_hist)
+
+        if mk in simrs_by_month:
+            sm = simrs_by_month[mk]
+            m_discharges = int(sm.get("discharges", 0))
+            m_deaths = int(sm.get("deaths", 0))
+            m_deaths_gt48 = int(sm.get("deathsGt48", 0))
+            m_deaths_lt48 = max(0, m_deaths - m_deaths_gt48)
+        else:
+            m_discharges = 0
+            m_deaths = 0
+            for h in m_hist:
+                d_sum = recent_days.get(h["date"], {}).get("summary", {}).get("discharges", {})
+                m_discharges += int(d_sum.get("total", 0))
+                m_deaths += int(d_sum.get("meninggal", 0))
+            m_deaths_gt48 = 0
+            m_deaths_lt48 = m_deaths
+
+        m_bor = round((m_hp / (TOTAL_BEDS * m_days)) * 100, 1) if m_days > 0 else 0.0
+        m_avlos = round(m_hp / m_discharges, 2) if m_discharges > 0 else 0.0
+        m_toi = round(max(0.0, ((TOTAL_BEDS * m_days) - m_hp) / m_discharges), 1) if m_discharges > 0 else 0.0
+        m_bto = round(m_discharges / TOTAL_BEDS, 2)
+        m_gdr = round((m_deaths / m_discharges) * 1000, 1) if m_discharges > 0 else None
+        m_ndr = round((m_deaths_gt48 / m_discharges) * 1000, 1) if m_discharges > 0 else None
+
+        monthly_entries.append({
+            "month": mk,
+            "days": m_days,
+            "hp": m_hp,
+            "hpTim1": m_hp_t1,
+            "hpTim2": m_hp_t2,
+            "discharges": m_discharges,
+            "deaths": m_deaths,
+            "deathsLt48": m_deaths_lt48,
+            "deathsGt48": m_deaths_gt48,
+            "sufficientData": (m_days >= 30 and m_discharges >= 30),
+            "bor": m_bor,
+            "avlos": m_avlos,
+            "toi": m_toi,
+            "bto": m_bto,
+            "btoPeriod": m_bto,
+            "btoUnit": f"kali/{m_days} hari",
+            "gdr": m_gdr,
+            "ndr": m_ndr
+        })
 
     hospital_indicators = {
         "source": ind_source,
@@ -1627,12 +1661,11 @@ def build_data(download=False):
             "toi": toi,
             "bto": bto_display,
             "btoPeriod": bto_period,
-            "btoAnnual": bto_annual,
             "btoUnit": bto_unit,
             "gdr": gdr,
             "ndr": ndr
         },
-        "monthly": [monthly_entry]
+        "monthly": monthly_entries
     }
     if simrs_verified_block:
         hospital_indicators["simrsVerified"] = simrs_verified_block
@@ -1737,13 +1770,13 @@ def build_data(download=False):
             "spreadsheetRange": f"{all_dates[0]} s/d {all_dates[-1]}"
         },
         "monthly": [{
-            "month": month_key,
-            "daysCounted": total_days,
-            "avgOcc": round(total_hp / total_days, 1),
-            "avgOccA": round(sum(h.get("occTim1", 0) for h in history) / total_days, 1),
-            "avgOccB": round(sum(h.get("occTim2", 0) for h in history) / total_days, 1),
-            "avgBor": bor_overall
-        }],
+            "month": me["month"],
+            "daysCounted": me["days"],
+            "avgOcc": round(me["hp"] / me["days"], 1) if me["days"] > 0 else 0.0,
+            "avgOccA": round(me["hpTim1"] / me["days"], 1) if me["days"] > 0 else 0.0,
+            "avgOccB": round(me["hpTim2"] / me["days"], 1) if me["days"] > 0 else 0.0,
+            "avgBor": me["bor"]
+        } for me in monthly_entries],
         "hospitalIndicators": hospital_indicators,
         "recentDays": recent_days,
         "today": today_data

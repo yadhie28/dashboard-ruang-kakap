@@ -3553,12 +3553,15 @@ function evaluateQualityIndicators(hosp) {
   const totalDays = hosp.totalDays || 0;
   const totalDischarges = hosp.totalDischarges || 0;
   const sufficient = Boolean(hosp.sufficientData !== undefined ? hosp.sufficientData : (totalDays >= 30 && totalDischarges >= 30));
+  const isFullYear = totalDays >= 365;
 
   const bor = Number(ov.bor || 0);
   const avlos = Number(ov.avlos || 0);
   const toi = Number(ov.toi || 0);
-  const btoVal = Number(ov.bto || 0);
-  const btoUnit = ov.btoUnit || (sufficient ? 'kali/tahun' : `kali/${totalDays} hari`);
+  const btoVal = isFullYear
+    ? Number(ov.bto || 0)
+    : Number(ov.btoPeriod !== undefined ? ov.btoPeriod : (ov.bto || 0));
+  const btoUnit = isFullYear ? 'kali/tahun' : `kali/${totalDays} hari`;
   const gdr = Number(ov.gdr || 0);
   const ndr = Number(ov.ndr || 0);
 
@@ -3581,8 +3584,8 @@ function evaluateQualityIndicators(hosp) {
       : { label: 'Tinggi', cls: 'chip-warning', pillCls: 'pill-warning', diff: `+${(toi - 3).toFixed(1)} hari di atas batas 3 hari` });
 
   const insuffLabel = `Data belum cukup (${totalDays} hari, ${totalDischarges} pasien keluar)`;
-  const btoEval = !sufficient
-    ? { label: insuffLabel, cls: 'chip-warning', pillCls: 'pill-warning', diff: `Belum diproyeksikan ke setahun (syarat ≥ 30 hari & ≥ 30 pasien keluar)` }
+  const btoEval = !isFullYear
+    ? { label: `Aktual (${totalDays} hr)`, cls: 'chip-secondary', pillCls: 'pill-info', diff: `${totalDischarges} keluar ÷ 41 bed (tanpa proyeksi tahunan)` }
     : (btoVal >= 40 && btoVal <= 50
       ? { label: 'Optimal', cls: 'chip-success', pillCls: 'pill-success', diff: '★ Masuk standar Kemenkes (40–50 kali/th)' }
       : (btoVal < 40
@@ -3608,7 +3611,7 @@ function evaluateQualityIndicators(hosp) {
       ? { label: 'Di Luar Daerah Efisiensi (Hunian Sangat Padat)', cls: 'chip-danger', inZone: false }
       : { label: 'Di Luar Daerah Efisiensi', cls: 'chip-warning', inZone: false });
 
-  return { sufficient, totalDays, totalDischarges, bor, avlos, toi, btoVal, btoUnit, gdr, ndr, borEval, avlosEval, toiEval, btoEval, gdrEval, ndrEval, bjStatus };
+  return { sufficient, isFullYear, totalDays, totalDischarges, bor, avlos, toi, btoVal, btoUnit, gdr, ndr, borEval, avlosEval, toiEval, btoEval, gdrEval, ndrEval, bjStatus };
 }
 
 function renderBarberJohnsonTab() {
@@ -3677,13 +3680,15 @@ function renderBarberJohnsonTab() {
   setChip('bjToiChip', ev.toiEval);
 
   const elBto = document.getElementById('bjValBto');
-  if (elBto) elBto.textContent = ev.sufficient ? `${ev.btoVal}x` : '—';
+  if (elBto) elBto.textContent = `${ev.btoVal}x`;
   setChip('bjBtoChip', ev.btoEval);
+  const elBtoSub = document.getElementById('bjBtoSub');
+  if (elBtoSub) elBtoSub.textContent = ev.isFullYear ? 'Target: 40-50x/th' : `Aktual ${ev.totalDays} hari`;
   const elBtoCap = document.getElementById('bjBtoCaption');
   if (elBtoCap) {
-    elBtoCap.textContent = ev.sufficient
-      ? 'Proyeksi pemakaian 41 tempat tidur per tahun'
-      : `Data belum cukup (${ev.totalDays} hari, ${ev.totalDischarges} pasien keluar) — belum diproyeksikan ke setahun`;
+    elBtoCap.textContent = ev.isFullYear
+      ? 'Frekuensi pemakaian 41 tempat tidur per tahun'
+      : `Perputaran nyata 41 bed selama ${ev.totalDays} hari (${ev.totalDischarges} keluar ÷ 41 bed)`;
   }
 
   const elGdr = document.getElementById('bjValGdr');
@@ -3761,9 +3766,9 @@ function renderBarberJohnsonTab() {
   if (diffBto) diffBto.textContent = ev.btoEval.diff;
   const descBto = document.getElementById('evalDescBto');
   if (descBto) {
-    descBto.textContent = ev.sufficient
+    descBto.textContent = ev.isFullYear
       ? `Perputaran tempat tidur tercatat ${ev.btoVal} kali/tahun pada kapasitas 41 bed (standar Kemenkes: 40–50 kali/tahun).`
-      : `Selama ${ev.totalDays} hari tercatat ${ev.btoVal} kali/bed (${ev.totalDischarges} pasien keluar ÷ 41 bed). Data belum cukup (<30 hari), sehingga belum diproyeksikan ke angka tahunan.`;
+      : `Perputaran tempat tidur nyata selama ${ev.totalDays} hari tercatat ${ev.btoVal} kali/bed (${ev.totalDischarges} pasien keluar ÷ 41 bed). Standar tahunan Kemenkes (40–50 kali/tahun) hanya dievaluasi bila data genap 1 tahun (365 hari).`;
   }
 
   // 3. Analisis & Rekomendasi Manajerial Dinamis (tidak lagi teks tetap)
@@ -4056,7 +4061,9 @@ function showBarberJohnsonPointDetail(m) {
   if (!box) return;
 
   const monthLabel = m.isOverall ? m.month : formatMonthLabel(m.month);
-  const inZone = (m.bor >= 70 && m.bor <= 85 && m.toi >= 1 && m.toi <= 3 && m.avlos >= 3);
+  const inZone = (m.bor >= 60 && m.bor <= 85 && m.toi >= 1 && m.toi <= 3 && m.avlos >= 3 && m.avlos <= 12);
+  const btoShow = (m.days && m.days < 365 && m.btoPeriod !== undefined) ? m.btoPeriod : m.bto;
+  const btoUnitShow = m.btoUnit || (m.days >= 365 ? 'kali/tahun' : `kali/${m.days || '-'} hari`);
 
   box.style.display = 'block';
   box.innerHTML = `
@@ -4083,7 +4090,7 @@ function showBarberJohnsonPointDetail(m) {
       </div>
       <div style="background:var(--bg-surface); padding:0.6rem; border-radius:var(--radius-sm); border:1px solid var(--border-subtle);">
         <span style="font-size:0.68rem; color:var(--text-muted); font-weight:700;">BTO</span>
-        <p style="font-family:var(--font-heading); font-size:1.1rem; font-weight:800; color:#a855f7;">${m.bto} Kali</p>
+        <p style="font-family:var(--font-heading); font-size:1.1rem; font-weight:800; color:#a855f7;">${btoShow} <span style="font-size:0.75rem; font-weight:600;">${btoUnitShow}</span></p>
       </div>
       <div style="background:var(--bg-surface); padding:0.6rem; border-radius:var(--radius-sm); border:1px solid var(--border-subtle);">
         <span style="font-size:0.68rem; color:var(--text-muted); font-weight:700;">GDR</span>
@@ -4384,7 +4391,7 @@ function renderToiDialChart(hosp, isDark) {
   `;
 }
 
-// 4. BTO TARGET MILESTONE (tanpa proyeksi tahunan jika data < 30 hari)
+// 4. BTO TARGET MILESTONE (hanya tampilkan nilai nyata tanpa proyeksi dummy jika < 365 hari)
 function renderBtoMilestoneChart(hosp, isDark) {
   const container = document.getElementById('chartBtoMilestone');
   if (!container) return;
@@ -4392,30 +4399,30 @@ function renderBtoMilestoneChart(hosp, isDark) {
   const ev = evaluateQualityIndicators(hosp);
   const bto = ev.btoVal;
   const totalDays = ev.totalDays || 1;
-  const sufficient = ev.sufficient;
+  const isFullYear = ev.isFullYear;
   const width = 320;
   const height = 185;
 
   const leftPad = 35;
   const plotW = 250;
-  const maxScale = sufficient ? 60 : Math.max(10, Math.ceil(bto * 2));
+  const maxScale = isFullYear ? 60 : Math.max(10, Math.ceil(bto * 2));
   const scale = (val) => leftPad + (Math.min(Math.max(val, 0), maxScale) / maxScale) * plotW;
 
   const x0 = scale(0);
   const xAct = scale(bto);
 
-  if (!sufficient) {
+  if (!isFullYear) {
     container.innerHTML = `
       <svg viewBox="0 0 ${width} ${height}" style="width:100%; max-width:${width}px; height:auto; display:block;">
-        <rect x="${leftPad}" y="22" width="${plotW}" height="18" rx="4" fill="rgba(245, 158, 11, 0.16)" />
-        <text x="${leftPad + plotW / 2}" y="34" fill="#d97706" font-family="var(--font-heading)" font-size="8.8" font-weight="700" text-anchor="middle">DATA BELUM CUKUP (${totalDays} HARI &lt; 30 HARI)</text>
+        <rect x="${leftPad}" y="22" width="${plotW}" height="18" rx="4" fill="rgba(56, 189, 248, 0.16)" />
+        <text x="${leftPad + plotW / 2}" y="34" fill="#0284c7" font-family="var(--font-heading)" font-size="8.8" font-weight="700" text-anchor="middle">NILAI NYATA PERIODE (${totalDays} HARI)</text>
         <rect x="${x0.toFixed(1)}" y="54" width="${plotW}" height="20" rx="6" fill="${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(148,163,184,0.22)'}" />
         <rect x="${x0.toFixed(1)}" y="56" width="${Math.max(8, xAct - x0).toFixed(1)}" height="16" rx="4.5" fill="#9333ea" />
         <text x="${leftPad + plotW / 2}" y="94" fill="var(--text-primary)" font-family="var(--font-heading)" font-size="14" font-weight="800" text-anchor="middle">${bto} kali / bed (${totalDays} hari)</text>
         <g transform="translate(${leftPad}, 108)">
-          <rect x="0" y="0" width="${plotW}" height="46" rx="6" fill="${isDark ? 'rgba(255,255,255,0.04)' : 'rgba(255,251,235,0.95)'}" stroke="#f59e0b" />
-          <text x="${plotW / 2}" y="18" fill="#b45309" font-family="var(--font-heading)" font-size="8.5" font-weight="800" text-anchor="middle">Belum Diproyeksikan ke Standar Tahunan</text>
-          <text x="${plotW / 2}" y="33" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="7.8" text-anchor="middle">Standar Kemenkes 40–50x/tahun dinilai bila data ≥ 30 hari</text>
+          <rect x="0" y="0" width="${plotW}" height="46" rx="6" fill="${isDark ? 'rgba(255,255,255,0.04)' : 'rgba(241,245,249,0.85)'}" stroke="rgba(148,163,184,0.45)" />
+          <text x="${plotW / 2}" y="18" fill="var(--text-primary)" font-family="var(--font-heading)" font-size="8.5" font-weight="800" text-anchor="middle">Tanpa Proyeksi Tahunan (${ev.totalDischarges} keluar ÷ 41 bed)</text>
+          <text x="${plotW / 2}" y="33" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="7.6" text-anchor="middle">Standar Kemenkes 40–50x/th berlaku untuk akumulasi 1 tahun</text>
         </g>
       </svg>
     `;
@@ -4596,12 +4603,14 @@ function renderQualityTrendsChart() {
     // ------------------------------------------------------------------
     // VIEW 2: MORTALITY (GDR & NDR) GROUPED BAR CHART
     // ------------------------------------------------------------------
-    const maxMortality = 70;
+    const maxMortData = Math.max(60, ...monthly.map(m => Math.max(Number(m.gdr || 0), Number(m.ndr || 0))));
+    const maxMortality = Math.ceil(maxMortData / 30) * 30 + 15;
+    const mortStep = maxMortality > 90 ? 30 : 15;
     const syMort = (val) => pad.top + ch - (val / maxMortality) * ch;
 
-    // Grid lines for 0, 15, 30, 45, 60
+    // Grid lines
     let gridSvg = '';
-    for (let val = 0; val <= 60; val += 15) {
+    for (let val = 0; val <= maxMortality; val += mortStep) {
       const y = syMort(val);
       gridSvg += `
         <line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${(pad.left + cw).toFixed(1)}" y2="${y.toFixed(1)}" stroke="${gridLineColor}" stroke-dasharray="2,2" />
@@ -4636,23 +4645,25 @@ function renderQualityTrendsChart() {
       const label = MONTHS_SHORT[monthNum - 1];
 
       // Bar 1: GDR (Rose)
-      const gdrH = Math.max(1, (m.gdr / maxMortality) * ch);
+      const gdrVal = Number(m.gdr || 0);
+      const gdrH = Math.max(1, (gdrVal / maxMortality) * ch);
       const gdrY = pad.top + ch - gdrH;
       const gdrX = cx - barW - 1.5;
 
       // Bar 2: NDR (Amber)
-      const ndrH = Math.max(1, (m.ndr / maxMortality) * ch);
+      const ndrVal = Number(m.ndr || 0);
+      const ndrH = Math.max(1, (ndrVal / maxMortality) * ch);
       const ndrY = pad.top + ch - ndrH;
       const ndrX = cx + 1.5;
 
       barsSvg += `
         <!-- GDR Bar -->
         <rect x="${gdrX.toFixed(1)}" y="${gdrY.toFixed(1)}" width="${barW.toFixed(1)}" height="${gdrH.toFixed(1)}" rx="3" fill="#f43f5e" opacity="0.9" filter="drop-shadow(0 1px 3px rgba(244,63,94,0.3))" />
-        <text x="${(gdrX + barW / 2).toFixed(1)}" y="${(gdrY - 4).toFixed(1)}" fill="#f43f5e" font-family="var(--font-mono)" font-size="9" font-weight="700" text-anchor="middle">${m.gdr.toFixed(0)}</text>
+        <text x="${(gdrX + barW / 2).toFixed(1)}" y="${(gdrY - 4).toFixed(1)}" fill="#f43f5e" font-family="var(--font-mono)" font-size="9" font-weight="700" text-anchor="middle">${gdrVal.toFixed(1)}</text>
 
         <!-- NDR Bar -->
         <rect x="${ndrX.toFixed(1)}" y="${ndrY.toFixed(1)}" width="${barW.toFixed(1)}" height="${ndrH.toFixed(1)}" rx="3" fill="#f59e0b" opacity="0.9" filter="drop-shadow(0 1px 3px rgba(245,158,11,0.3))" />
-        <text x="${(ndrX + barW / 2).toFixed(1)}" y="${(ndrY - 4).toFixed(1)}" fill="#f59e0b" font-family="var(--font-mono)" font-size="9" font-weight="700" text-anchor="middle">${m.ndr.toFixed(0)}</text>
+        <text x="${(ndrX + barW / 2).toFixed(1)}" y="${(ndrY - 4).toFixed(1)}" fill="#f59e0b" font-family="var(--font-mono)" font-size="9" font-weight="700" text-anchor="middle">${ndrVal.toFixed(1)}</text>
       `;
 
       xTicksSvg += `
@@ -4714,7 +4725,7 @@ function renderQualityTrendsChart() {
         </div>
         <div class="trend-tooltip-row">
           <span>BTO (Perputaran Bed):</span>
-          <strong style="color:#9333ea;">${m.bto} kali</strong>
+          <strong style="color:#9333ea;">${m.btoPeriod !== undefined ? m.btoPeriod : m.bto} ${m.btoUnit || `kali/${m.days} hari`}</strong>
         </div>
       `;
     } else {
@@ -4773,10 +4784,14 @@ function renderHospitalIndicatorsTable() {
 
   monthly.forEach(m => {
     const tr = document.createElement('tr');
-    const inZone = (m.bor >= 70 && m.bor <= 85 && m.toi >= 1 && m.toi <= 3 && m.avlos >= 3);
-    const statusChip = inZone 
-      ? '<span class="status-chip chip-success">Efisiensi Tercapai</span>' 
-      : '<span class="status-chip chip-warning">Over-Utilized</span>';
+    const inZone = (m.bor >= 60 && m.bor <= 85 && m.toi >= 1 && m.toi <= 3 && m.avlos >= 3 && m.avlos <= 12);
+    const statusChip = inZone
+      ? '<span class="status-chip chip-success">Dalam Daerah Efisiensi</span>'
+      : (m.bor > 85
+        ? '<span class="status-chip chip-danger">Di Luar Zona (BOR &gt;85%)</span>'
+        : '<span class="status-chip chip-warning">Di Luar Zona Efisiensi</span>');
+    const mBto = (m.days < 365 && m.btoPeriod !== undefined) ? m.btoPeriod : m.bto;
+    const mBtoUnit = m.btoUnit || (m.days >= 365 ? 'kali/tahun' : `kali/${m.days} hr`);
 
     tr.innerHTML = `
       <td><strong>${formatMonthLabel(m.month)}</strong></td>
@@ -4786,9 +4801,9 @@ function renderHospitalIndicatorsTable() {
       <td><strong style="color:var(--accent-primary);">${m.bor}%</strong></td>
       <td>${m.avlos}h</td>
       <td>${m.toi}h</td>
-      <td>${m.bto}x</td>
-      <td>${m.gdr}‰</td>
-      <td>${m.ndr}‰</td>
+      <td>${mBto} <span style="font-size:0.75em;color:var(--text-muted);">${mBtoUnit}</span></td>
+      <td>${m.gdr !== null && m.gdr !== undefined ? `${m.gdr}‰` : '—'}</td>
+      <td>${m.ndr !== null && m.ndr !== undefined ? `${m.ndr}‰` : '—'}</td>
       <td>${statusChip}</td>
     `;
     tbody.appendChild(tr);
@@ -4824,7 +4839,11 @@ function exportIndicatorsToCsv() {
   const headers = ['Bulan', 'Hari', 'Hari Perawatan (HP)', 'Pasien Keluar (D)', 'BOR (%)', 'AVLOS (Hari)', 'TOI (Hari)', 'BTO (Kali)', 'GDR (Permil)', 'NDR (Permil)', 'Status Barber Johnson'];
 
   const rows = monthly.map(m => {
-    const inZone = (m.bor >= 70 && m.bor <= 85 && m.toi >= 1 && m.toi <= 3 && m.avlos >= 3);
+    const inZone = (m.bor >= 60 && m.bor <= 85 && m.toi >= 1 && m.toi <= 3 && m.avlos >= 3 && m.avlos <= 12);
+    const mBto = (m.days < 365 && m.btoPeriod !== undefined) ? m.btoPeriod : m.bto;
+    const statusLabel = inZone
+      ? 'Dalam Daerah Efisiensi'
+      : (m.bor > 85 ? 'Di Luar Zona (BOR >85%)' : 'Di Luar Zona Efisiensi');
     return [
       `"${formatMonthLabel(m.month)}"`,
       m.days,
@@ -4833,10 +4852,10 @@ function exportIndicatorsToCsv() {
       m.bor,
       m.avlos,
       m.toi,
-      m.bto,
-      m.gdr,
-      m.ndr,
-      `"${inZone ? 'Efisiensi Tercapai' : 'Over-Utilized'}"`
+      mBto,
+      m.gdr ?? '',
+      m.ndr ?? '',
+      `"${statusLabel}"`
     ];
   });
 
