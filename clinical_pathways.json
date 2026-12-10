@@ -53,9 +53,9 @@
       "totalObservations": 1472,
       "observationsIncludedCount": 161,
       "observationsExcludedCount": 1311,
-      "totalUniquePatients": 275,
+      "totalUniquePatients": 276,
       "uniqueIncludedCount": 29,
-      "uniqueExcludedCount": 246,
+      "uniqueExcludedCount": 247,
       "uniqueCoveragePct": 10.5,
       "perCpSummary": {
         "CP-MAMMAE-001": {
@@ -496,7 +496,7 @@
           "kodeIcd10": "B20",
           "uniqueCount": 4,
           "pctOfIncluded": 13.8,
-          "pctOfTotal": 1.5,
+          "pctOfTotal": 1.4,
           "patients": [
             {
               "mrNo": "0014****",
@@ -582,7 +582,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 162,
+          "count": 163,
           "patients": [
             {
               "mrNo": "0026****",
@@ -2540,8 +2540,7 @@
                 "2026-12-06",
                 "2026-12-07",
                 "2026-12-08",
-                "2026-12-09",
-                "2026-12-10"
+                "2026-12-09"
               ],
               "diagnosis": "Anemia ec Melaena"
             },
@@ -2718,6 +2717,15 @@
               "diagnosis": "Anemia ec Haematemesis"
             },
             {
+              "mrNo": "****",
+              "name": "Tn. I*** 2***",
+              "bed": "7.3",
+              "datesSeen": [
+                "2026-12-10"
+              ],
+              "diagnosis": "Ca related anemia Ca related trombositopenia leukopenia Adenocarcinoma paru"
+            },
+            {
               "mrNo": "0031****",
               "name": "Tn. K*** K***",
               "bed": "9.4",
@@ -2727,7 +2735,7 @@
               "diagnosis": "Abd pain"
             }
           ],
-          "pct": 65.9
+          "pct": 66.0
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -3531,7 +3539,7 @@
               "diagnosis": "CKD on CAPD Hipertensi Anemia"
             }
           ],
-          "pct": 24.8
+          "pct": 24.7
         },
         "DM_NON_CKD": {
           "category": "DM_NON_CKD",
@@ -18338,10 +18346,9 @@
             "2026-12-06",
             "2026-12-07",
             "2026-12-08",
-            "2026-12-09",
-            "2026-12-10"
+            "2026-12-09"
           ],
-          "daysInWard": 6,
+          "daysInWard": 5,
           "diagnoses": [
             "Anemia ec Melaena"
           ],
@@ -18349,7 +18356,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 5,
+          "losLatest": 4,
           "gender": "L",
           "age": "",
           "mrHash": "1ef452fba8eda108",
@@ -19277,6 +19284,34 @@
           "mrHash": "de9d6517e3b117c1",
           "nameHash": "adb43aeb0bcef735",
           "diagnosisSpreadsheet": "Anemia ec Haematemesis",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "0cd430dee3b69f58",
+          "mrNo": "****",
+          "name": "Tn. I*** 2***",
+          "bedLatest": "7.3",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "10/12/2026",
+          "datesSeen": [
+            "2026-12-10"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Ca related anemia Ca related trombositopenia leukopenia Adenocarcinoma paru"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "67 th",
+          "mrHash": "0cd430dee3b69f58",
+          "nameHash": "85254a586bdc5638",
+          "diagnosisSpreadsheet": "Ca related anemia Ca related trombositopenia leukopenia Adenocarcinoma paru",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -33969,10 +34004,9 @@
             "2026-12-06",
             "2026-12-07",
             "2026-12-08",
-            "2026-12-09",
-            "2026-12-10"
+            "2026-12-09"
           ],
-          "daysInWard": 6,
+          "daysInWard": 5,
           "diagnoses": [
             "Anemia ec Melaena"
           ],
@@ -33980,7 +34014,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 5,
+          "losLatest": 4,
           "gender": "L",
           "age": "",
           "mrHash": "1ef452fba8eda108",
@@ -34804,6 +34838,34 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "0cd430dee3b69f58",
+          "mrNo": "****",
+          "name": "Tn. I*** 2***",
+          "bedLatest": "7.3",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "10/12/2026",
+          "datesSeen": [
+            "2026-12-10"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Ca related anemia Ca related trombositopenia leukopenia Adenocarcinoma paru"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "67 th",
+          "mrHash": "0cd430dee3b69f58",
+          "nameHash": "85254a586bdc5638",
+          "diagnosisSpreadsheet": "Ca related anemia Ca related trombositopenia leukopenia Adenocarcinoma paru",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "0df42fb2377fbfe9",
           "mrNo": "0031****",
           "name": "Tn. K*** K***",
@@ -35210,14 +35272,14 @@
         },
         {
           "bed": "7.3",
-          "name": "Tn. M***",
-          "mrNo": "0030****",
-          "diagnosis": "Anemia ec Melaena",
-          "doctor": "dr. Yustar Mulyadi, Sp.PD",
-          "los": 5,
+          "name": "Tn. I*** 2***",
+          "mrNo": "****",
+          "diagnosis": "Ca related anemia Ca related trombositopenia leukopenia Adenocarcinoma paru",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "los": 1,
           "gender": "L",
-          "age": "",
-          "admissionDate": "06/12/2026",
+          "age": "67 th",
+          "admissionDate": "10/12/2026",
           "date": "2026-12-10",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -49891,10 +49953,9 @@
             "2026-12-06",
             "2026-12-07",
             "2026-12-08",
-            "2026-12-09",
-            "2026-12-10"
+            "2026-12-09"
           ],
-          "daysInWard": 6,
+          "daysInWard": 5,
           "diagnoses": [
             "Anemia ec Melaena"
           ],
@@ -49902,7 +49963,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 5,
+          "losLatest": 4,
           "gender": "L",
           "age": "",
           "mrHash": "1ef452fba8eda108",
@@ -50721,6 +50782,34 @@
           "mrHash": "de9d6517e3b117c1",
           "nameHash": "adb43aeb0bcef735",
           "diagnosisSpreadsheet": "Anemia ec Haematemesis",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "0cd430dee3b69f58",
+          "mrNo": "****",
+          "name": "Tn. I*** 2***",
+          "bedLatest": "7.3",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "10/12/2026",
+          "datesSeen": [
+            "2026-12-10"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Ca related anemia Ca related trombositopenia leukopenia Adenocarcinoma paru"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "67 th",
+          "mrHash": "0cd430dee3b69f58",
+          "nameHash": "85254a586bdc5638",
+          "diagnosisSpreadsheet": "Ca related anemia Ca related trombositopenia leukopenia Adenocarcinoma paru",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -69792,7 +69881,7 @@
         "Sheet 2026-12-09",
         "Sheet 2026-12-10"
       ],
-      "totalUniqueInpatients": 275,
+      "totalUniqueInpatients": 276,
       "totalObservations": 1472,
       "auditedWithSimrs": 24
     },
@@ -75049,7 +75138,7 @@
         "date": "2026-12-10",
         "sheetTab": "Tab 2026-12-10",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 274,
+        "totalInpatients": 275,
         "denominator": 28,
         "nominator": 0,
         "complianceRatePct": 0.0,
