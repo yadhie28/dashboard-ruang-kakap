@@ -11,11 +11,16 @@
 
   const STORAGE_KEY_KHANZA = 'kakap_simrs_khanza_cppt_v1';
   const STORAGE_KEY_BAHMNI = 'kakap_simrs_bahmni_orders_v1';
+  const STORAGE_KEY_SIMRS_EXEC = 'kakap_simrs_cppt_exec_v1';
 
   const state = {
     mode: 'auto', // 'auto' | 'khanza' | 'bahmni' | 'compare'
     khanzaRecords: [],
     bahmniOrders: [],
+    simrsData: null,
+    simrsLoading: false,
+    simrsExecMap: {},
+    simrsFilterRole: 'dokter', // 'dokter' | 'all'
     loaded: false,
     filterSearch: '',
   };
@@ -50,12 +55,32 @@
     try {
       const k = localStorage.getItem(STORAGE_KEY_KHANZA);
       const b = localStorage.getItem(STORAGE_KEY_BAHMNI);
+      const ex = localStorage.getItem(STORAGE_KEY_SIMRS_EXEC);
       if (k) state.khanzaRecords = JSON.parse(k);
       if (b) state.bahmniOrders = JSON.parse(b);
+      if (ex) state.simrsExecMap = JSON.parse(ex);
     } catch {
       state.khanzaRecords = [];
       state.bahmniOrders = [];
+      state.simrsExecMap = {};
     }
+    if (!state.simrsData && !state.simrsLoading) {
+      state.simrsLoading = true;
+      fetch('simrs_cppt_instruksi.json?t=' + Date.now(), { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d && Array.isArray(d.patients)) state.simrsData = d;
+        })
+        .catch(() => {})
+        .finally(() => {
+          state.simrsLoading = false;
+          render();
+        });
+    }
+  }
+
+  function saveSimrsExec() {
+    try { localStorage.setItem(STORAGE_KEY_SIMRS_EXEC, JSON.stringify(state.simrsExecMap)); } catch {}
   }
 
   function saveKhanza() {
@@ -202,6 +227,109 @@
     return pts.map((p) => `<option value="${esc(p.bed)}|${esc(p.name)}">Bed ${esc(p.bed)} — ${esc(p.name)} (${esc(p.dpjp)})</option>`).join('');
   }
 
+  function getSimrsFlatEntries() {
+    const pts = state.simrsData?.patients || [];
+    const activePts = getActivePatients();
+    const byBed = new Map(activePts.map((p) => [p.bed, p]));
+    const rows = [];
+    pts.forEach((p) => {
+      const localPt = byBed.get(p.bed);
+      const displayName = localPt ? localPt.name : `Pasien Bed ${p.bed || '-'}`;
+      (p.cppt || []).forEach((c) => {
+        const isDoc = /dokter/i.test(String(c.jenisPegawai || ''));
+        if (state.simrsFilterRole === 'dokter' && !isDoc) return;
+        const det = c.detail || {};
+        const hay = `${p.bed} ${displayName} ${p.dpjp} ${c.pemeriksa} ${c.jenisPegawai} ${det.planning || ''} ${det.asesmen || ''} ${c.subjekRingkas || ''}`.toLowerCase();
+        if (state.filterSearch.trim() && !hay.includes(state.filterSearch.trim().toLowerCase())) return;
+        rows.push({
+          id: String(c.idCPPT || `${p.bed}_${c.tglCPPT}`),
+          bed: p.bed || '-',
+          patientName: displayName,
+          dpjp: p.dpjp || '-',
+          tglCPPT: c.tglCPPT || '-',
+          pemeriksa: c.pemeriksa || '-',
+          jenisPegawai: c.jenisPegawai || '-',
+          isDoc,
+          statusVerifikasi: Number(c.statusVerifikasi || 0),
+          subjek: det.subjek || c.subjekRingkas || '',
+          objek: det.objek || '',
+          asesmen: det.asesmen || '',
+          planning: det.planning || '',
+          verifikasiText: det.verifikasi || (Number(c.statusVerifikasi) === 1 ? 'SUDAH DI VERIFIKASI' : 'BELUM DI VERIFIKASI'),
+        });
+      });
+    });
+    return rows;
+  }
+
+  function renderSimrsCpptSection() {
+    if (state.simrsLoading && !state.simrsData) {
+      return `<div class="panel-card" style="padding:14px;margin-bottom:14px;color:var(--text-secondary);">Memuat data CPPT &amp; Instruksi Dokter dari SIMRS (simrs_cppt_instruksi.json)...</div>`;
+    }
+    if (!state.simrsData) return '';
+    const rows = getSimrsFlatEntries();
+    const fetchedAt = state.simrsData.fetchedAt ? String(state.simrsData.fetchedAt).slice(0, 16).replace('T', ' ') + ' UTC' : '—';
+    return `
+      <div class="panel-card" style="padding:14px 16px;margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div>
+            <h4 style="margin:0 0 2px;font-size:0.96rem;">Data Nyata SIMRS Rawat Inap (192.168.234.100) — ${state.simrsData.totalPatients || 0} Pasien Aktif</h4>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">Ditarik: ${esc(fetchedAt)} • Menampilkan ${rows.length} entri CPPT (Identitas pasien disamarkan sesuai UU PDP)</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm ${state.simrsFilterRole === 'dokter' ? 'btn-primary' : 'btn-secondary'}" data-simrs-role="dokter">Instruksi Dokter / DPJP</button>
+            <button type="button" class="btn btn-sm ${state.simrsFilterRole === 'all' ? 'btn-primary' : 'btn-secondary'}" data-simrs-role="all">Semua PPA</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;max-height:460px;overflow-y:auto;">
+          <table class="data-table" style="width:100%;font-size:0.82rem;">
+            <thead>
+              <tr>
+                <th>Bed &amp; Waktu</th>
+                <th>PPA / Pemeriksa</th>
+                <th>Ringkasan CPPT &amp; Instruksi Dokter (Planning)</th>
+                <th>Verifikasi SIMRS</th>
+                <th>Tindak Lanjut Perawat</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.length ? rows.map((r) => {
+                const execInfo = state.simrsExecMap[r.id];
+                return `
+                  <tr>
+                    <td style="white-space:nowrap;">
+                      <strong>Bed ${esc(r.bed)}</strong><br>
+                      <span style="font-size:0.76rem;">${esc(r.patientName)}</span><br>
+                      <span style="font-size:0.72rem;color:var(--text-secondary);">${esc(r.tglCPPT)}</span>
+                    </td>
+                    <td>
+                      <span class="badge ${r.isDoc ? 'badge-primary' : 'badge-outline'}">${esc(r.jenisPegawai)}</span><br>
+                      <span style="font-size:0.78rem;font-weight:600;">${esc(r.pemeriksa)}</span>
+                    </td>
+                    <td style="min-width:280px;">
+                      ${r.subjek ? `<div style="font-size:0.78rem;"><strong>S:</strong> ${esc(r.subjek.slice(0, 180))}</div>` : ''}
+                      ${r.asesmen ? `<div style="font-size:0.78rem;"><strong>A:</strong> ${esc(r.asesmen.slice(0, 160))}</div>` : ''}
+                      ${r.planning ? `<div style="margin-top:4px;padding:6px 8px;border-radius:6px;background:var(--bg-muted);border-left:3px solid #0284c7;"><strong>P / Instruksi:</strong> ${esc(r.planning)}</div>` : '<div style="font-size:0.76rem;color:var(--text-secondary);font-style:italic;">(Rincian planning tidak terlampir)</div>'}
+                    </td>
+                    <td>
+                      <span class="badge badge-outline" style="color:${r.statusVerifikasi === 1 ? '#059669' : '#d97706'};">${esc(r.verifikasiText)}</span>
+                    </td>
+                    <td style="white-space:nowrap;">
+                      <div style="display:flex;flex-direction:column;gap:4px;">
+                        <button type="button" class="btn btn-sm ${execInfo ? 'btn-primary' : 'btn-secondary'}" data-simrs-exec="${esc(r.id)}">
+                          ${execInfo ? '✅ Dikerjakan' : '⏳ Tandai Selesai'}
+                        </button>
+                        ${r.planning ? `<button type="button" class="btn btn-sm btn-secondary" data-simrs-to-bahmni="${esc(r.id)}" title="Pindahkan instruksi ini ke Ward Task Matrix (Pola Bahmni)">⚡ Ke Task Matrix</button>` : ''}
+                      </div>
+                    </td>
+                  </tr>`;
+              }).join('') : `<tr><td colspan="5" style="text-align:center;padding:1.2rem;color:var(--text-secondary);">Tidak ada entri CPPT SIMRS yang cocok dengan filter.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
   function renderKhanzaView() {
     const recs = state.khanzaRecords.filter((r) => {
       if (!state.filterSearch.trim()) return true;
@@ -320,7 +448,8 @@
             }).join('') : `<tr><td colspan="6" style="text-align:center;padding:1.5rem;color:var(--text-secondary);">Belum ada catatan CPPT/Instruksi. Klik "Muat Contoh Kasus" atau tambah entri baru.</td></tr>`}
           </tbody>
         </table>
-      </div>`;
+      </div>
+      ${renderSimrsCpptSection()}`;
   }
 
   function renderBahmniView() {
@@ -679,6 +808,53 @@
         const oid = btn.getAttribute('data-bh-del');
         state.bahmniOrders = state.bahmniOrders.filter((o) => o.id !== oid);
         saveBahmni();
+        render();
+      });
+    });
+
+    hub.querySelectorAll('[data-simrs-role]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.simrsFilterRole = btn.getAttribute('data-simrs-role') || 'dokter';
+        render();
+      });
+    });
+
+    hub.querySelectorAll('[data-simrs-exec]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-simrs-exec');
+        if (state.simrsExecMap[id]) delete state.simrsExecMap[id];
+        else state.simrsExecMap[id] = nowWibStr();
+        saveSimrsExec();
+        render();
+      });
+    });
+
+    hub.querySelectorAll('[data-simrs-to-bahmni]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-simrs-to-bahmni');
+        const entry = getSimrsFlatEntries().find((r) => r.id === id);
+        if (!entry) return;
+        const slots = buildScheduleSlots('Tiap Shift').map((lbl, idx) => ({
+          id: 's' + Date.now() + '_' + idx,
+          label: lbl,
+          status: 'Pending',
+          reason: '',
+          at: '',
+        }));
+        state.bahmniOrders.unshift({
+          id: 'bh_simrs_' + Date.now(),
+          createdAt: nowWibStr(),
+          bed: entry.bed,
+          patientName: entry.patientName,
+          kategori: 'Instruksi Dokter (SIMRS)',
+          orderName: entry.planning.slice(0, 220),
+          frekuensi: 'Tiap Shift',
+          catatan: `Dari CPPT ${entry.pemeriksa} (${entry.tglCPPT})`,
+          orderState: 'active',
+          slots,
+        });
+        saveBahmni();
+        state.mode = 'bahmni';
         render();
       });
     });
