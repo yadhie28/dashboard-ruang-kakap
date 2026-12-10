@@ -50,13 +50,13 @@
         "2026-12-09",
         "2026-12-10"
       ],
-      "totalObservations": 1471,
+      "totalObservations": 1472,
       "observationsIncludedCount": 161,
-      "observationsExcludedCount": 1310,
-      "totalUniquePatients": 274,
+      "observationsExcludedCount": 1311,
+      "totalUniquePatients": 275,
       "uniqueIncludedCount": 29,
-      "uniqueExcludedCount": 245,
-      "uniqueCoveragePct": 10.6,
+      "uniqueExcludedCount": 246,
+      "uniqueCoveragePct": 10.5,
       "perCpSummary": {
         "CP-MAMMAE-001": {
           "templateId": "CP-MAMMAE-001",
@@ -582,7 +582,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 161,
+          "count": 162,
           "patients": [
             {
               "mrNo": "0026****",
@@ -2529,7 +2529,7 @@
                 "2026-12-09",
                 "2026-12-10"
               ],
-              "diagnosis": "Hematemesis melena ec Susp PSCBA | Hematemesis Melena ec Susp PSCBA"
+              "diagnosis": "Hematemesis melena ec Susp PSCBA | Hematemesis Melena ec Susp PSCBA | melena ec Susp PSCBA SIRS"
             },
             {
               "mrNo": "0030****",
@@ -2716,9 +2716,18 @@
                 "2026-12-10"
               ],
               "diagnosis": "Anemia ec Haematemesis"
+            },
+            {
+              "mrNo": "0031****",
+              "name": "Tn. K*** K***",
+              "bed": "9.4",
+              "datesSeen": [
+                "2026-12-10"
+              ],
+              "diagnosis": "Abd pain"
             }
           ],
-          "pct": 65.7
+          "pct": 65.9
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -3498,7 +3507,7 @@
                 "2026-12-09",
                 "2026-12-10"
               ],
-              "diagnosis": "CKD on HD susp. CHF Anemia Ascites HT emergensi | /"
+              "diagnosis": "CKD on HD susp. CHF Anemia Ascites HT emergensi"
             },
             {
               "mrNo": "****",
@@ -3522,7 +3531,7 @@
               "diagnosis": "CKD on CAPD Hipertensi Anemia"
             }
           ],
-          "pct": 24.9
+          "pct": 24.8
         },
         "DM_NON_CKD": {
           "category": "DM_NON_CKD",
@@ -3824,7 +3833,7 @@
               "diagnosis": "DM t2 Ulkus diabetikum pedis sn CLTI ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad"
             }
           ],
-          "pct": 9.4
+          "pct": 9.3
         }
       },
       "dailyBreakdown": [
@@ -4089,10 +4098,10 @@
         },
         {
           "date": "2026-12-10",
-          "total": 36,
+          "total": 37,
           "included": 4,
-          "excluded": 32,
-          "coveragePct": 11.1
+          "excluded": 33,
+          "coveragePct": 10.8
         }
       ],
       "uniquePatientsList": [
@@ -18300,7 +18309,8 @@
           "daysInWard": 6,
           "diagnoses": [
             "Hematemesis melena ec Susp PSCBA",
-            "Hematemesis Melena ec Susp PSCBA"
+            "Hematemesis Melena ec Susp PSCBA",
+            "melena ec Susp PSCBA SIRS"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -18311,7 +18321,7 @@
           "age": "",
           "mrHash": "c2ea14552f7c47ab",
           "nameHash": "372f1e8732a7aeda",
-          "diagnosisSpreadsheet": "Hematemesis melena ec Susp PSCBA | Hematemesis Melena ec Susp PSCBA",
+          "diagnosisSpreadsheet": "Hematemesis melena ec Susp PSCBA | Hematemesis Melena ec Susp PSCBA | melena ec Susp PSCBA SIRS",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -18701,8 +18711,7 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "CKD on HD susp. CHF Anemia Ascites HT emergensi",
-            "/"
+            "CKD on HD susp. CHF Anemia Ascites HT emergensi"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -18713,7 +18722,7 @@
           "age": "",
           "mrHash": "b2e542b44930cc8f",
           "nameHash": "2492d4767287ec17",
-          "diagnosisSpreadsheet": "CKD on HD susp. CHF Anemia Ascites HT emergensi | /",
+          "diagnosisSpreadsheet": "CKD on HD susp. CHF Anemia Ascites HT emergensi",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -19268,6 +19277,34 @@
           "mrHash": "de9d6517e3b117c1",
           "nameHash": "adb43aeb0bcef735",
           "diagnosisSpreadsheet": "Anemia ec Haematemesis",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "0df42fb2377fbfe9",
+          "mrNo": "0031****",
+          "name": "Tn. K*** K***",
+          "bedLatest": "9.4",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "10/12/2026",
+          "datesSeen": [
+            "2026-12-10"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Abd pain"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "44 th",
+          "mrHash": "0df42fb2377fbfe9",
+          "nameHash": "cb24ec9b7a06e096",
+          "diagnosisSpreadsheet": "Abd pain",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -33903,7 +33940,8 @@
           "daysInWard": 6,
           "diagnoses": [
             "Hematemesis melena ec Susp PSCBA",
-            "Hematemesis Melena ec Susp PSCBA"
+            "Hematemesis Melena ec Susp PSCBA",
+            "melena ec Susp PSCBA SIRS"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -33914,7 +33952,7 @@
           "age": "",
           "mrHash": "c2ea14552f7c47ab",
           "nameHash": "372f1e8732a7aeda",
-          "diagnosisSpreadsheet": "Hematemesis melena ec Susp PSCBA | Hematemesis Melena ec Susp PSCBA",
+          "diagnosisSpreadsheet": "Hematemesis melena ec Susp PSCBA | Hematemesis Melena ec Susp PSCBA | melena ec Susp PSCBA SIRS",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -34246,8 +34284,7 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "CKD on HD susp. CHF Anemia Ascites HT emergensi",
-            "/"
+            "CKD on HD susp. CHF Anemia Ascites HT emergensi"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -34258,7 +34295,7 @@
           "age": "",
           "mrHash": "b2e542b44930cc8f",
           "nameHash": "2492d4767287ec17",
-          "diagnosisSpreadsheet": "CKD on HD susp. CHF Anemia Ascites HT emergensi | /",
+          "diagnosisSpreadsheet": "CKD on HD susp. CHF Anemia Ascites HT emergensi",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -34765,14 +34802,42 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "0df42fb2377fbfe9",
+          "mrNo": "0031****",
+          "name": "Tn. K*** K***",
+          "bedLatest": "9.4",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "10/12/2026",
+          "datesSeen": [
+            "2026-12-10"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Abd pain"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "44 th",
+          "mrHash": "0df42fb2377fbfe9",
+          "nameHash": "cb24ec9b7a06e096",
+          "diagnosisSpreadsheet": "Abd pain",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     },
     "today": {
-      "totalInpatients": 36,
+      "totalInpatients": 37,
       "denominatorIncluded": 5,
-      "totalExcluded": 31,
-      "wardCoveragePct": 13.9,
+      "totalExcluded": 32,
+      "wardCoveragePct": 13.5,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 5,
@@ -34867,7 +34932,7 @@
           "bed": "1.1",
           "name": "Tn. S*** A*** N***",
           "mrNo": "0021****",
-          "diagnosis": "/",
+          "diagnosis": "CKD on HD susp. CHF Anemia Ascites HT emergensi",
           "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
           "los": 3,
           "gender": "L",
@@ -34875,7 +34940,7 @@
           "admissionDate": "08/12/2026",
           "date": "2026-12-10",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
         {
           "bed": "1.2",
@@ -35119,7 +35184,7 @@
           "bed": "7.1",
           "name": "Tn. S***",
           "mrNo": "0030****",
-          "diagnosis": "Hematemesis Melena ec Susp PSCBA",
+          "diagnosis": "melena ec Susp PSCBA SIRS",
           "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
           "los": 6,
           "gender": "L",
@@ -35256,6 +35321,20 @@
           "exclusionReason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
         {
+          "bed": "9.4",
+          "name": "Tn. K*** K***",
+          "mrNo": "0031****",
+          "diagnosis": "Abd pain",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "los": 1,
+          "gender": "L",
+          "age": "44 th",
+          "admissionDate": "10/12/2026",
+          "date": "2026-12-10",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
           "bed": "10.1",
           "name": "Ny. H*** P*** t*** m*** d*** i*** a*** k*** r*** a***",
           "mrNo": "0007****",
@@ -35300,9 +35379,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 1471,
+      "totalRecords": 1472,
       "uniqueIncludedCount": 29,
-      "totalExcludedRecords": 1310,
+      "totalExcludedRecords": 1311,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 25,
@@ -49783,7 +49862,8 @@
           "daysInWard": 6,
           "diagnoses": [
             "Hematemesis melena ec Susp PSCBA",
-            "Hematemesis Melena ec Susp PSCBA"
+            "Hematemesis Melena ec Susp PSCBA",
+            "melena ec Susp PSCBA SIRS"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -49794,7 +49874,7 @@
           "age": "",
           "mrHash": "c2ea14552f7c47ab",
           "nameHash": "372f1e8732a7aeda",
-          "diagnosisSpreadsheet": "Hematemesis melena ec Susp PSCBA | Hematemesis Melena ec Susp PSCBA",
+          "diagnosisSpreadsheet": "Hematemesis melena ec Susp PSCBA | Hematemesis Melena ec Susp PSCBA | melena ec Susp PSCBA SIRS",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -50126,8 +50206,7 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "CKD on HD susp. CHF Anemia Ascites HT emergensi",
-            "/"
+            "CKD on HD susp. CHF Anemia Ascites HT emergensi"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -50138,7 +50217,7 @@
           "age": "",
           "mrHash": "b2e542b44930cc8f",
           "nameHash": "2492d4767287ec17",
-          "diagnosisSpreadsheet": "CKD on HD susp. CHF Anemia Ascites HT emergensi | /",
+          "diagnosisSpreadsheet": "CKD on HD susp. CHF Anemia Ascites HT emergensi",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -50642,6 +50721,34 @@
           "mrHash": "de9d6517e3b117c1",
           "nameHash": "adb43aeb0bcef735",
           "diagnosisSpreadsheet": "Anemia ec Haematemesis",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "0df42fb2377fbfe9",
+          "mrNo": "0031****",
+          "name": "Tn. K*** K***",
+          "bedLatest": "9.4",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "10/12/2026",
+          "datesSeen": [
+            "2026-12-10"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Abd pain"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "44 th",
+          "mrHash": "0df42fb2377fbfe9",
+          "nameHash": "cb24ec9b7a06e096",
+          "diagnosisSpreadsheet": "Abd pain",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -69685,8 +69792,8 @@
         "Sheet 2026-12-09",
         "Sheet 2026-12-10"
       ],
-      "totalUniqueInpatients": 274,
-      "totalObservations": 1471,
+      "totalUniqueInpatients": 275,
+      "totalObservations": 1472,
       "auditedWithSimrs": 24
     },
     "realSummary": {
@@ -74942,7 +75049,7 @@
         "date": "2026-12-10",
         "sheetTab": "Tab 2026-12-10",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 273,
+        "totalInpatients": 274,
         "denominator": 28,
         "nominator": 0,
         "complianceRatePct": 0.0,
