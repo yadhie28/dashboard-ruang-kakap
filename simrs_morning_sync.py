@@ -157,6 +157,7 @@ def try_login(opener, username: str, password: str) -> bool:
     pass_field = next((k for k in payload if "pass" in k.lower() or "sandi" in k.lower()), "password")
     payload[user_field] = username
     payload[pass_field] = password
+    payload["KdRuangan"] = KD_RUANGAN_KAKAP
 
     encoded = urllib.parse.urlencode(payload).encode("utf-8")
     post_req = urllib.request.Request(action_url, data=encoded, method="POST")

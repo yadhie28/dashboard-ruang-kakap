@@ -1,13 +1,63 @@
 {
-  "fetchedAt": "2026-12-10T04:07:12.952Z",
-  "totalPatients": 35,
+  "fetchedAt": "2026-12-10T07:05:45.234589Z",
+  "fetchedAtWib": "2026-12-10 14:05:12 WIB",
+  "sensusDate": "2026-12-10",
+  "totalPatients": 33,
   "patients": [
     {
       "bed": "",
-      "mrHash": "0df42fb2377fbfe9",
-      "nameHash": "5d5fc013349ad81c",
-      "dpjp": "MUHARDANI IQBAL, DR., M.KED (PD), SP.PD",
+      "simrsBed": "",
+      "matchedBy": "unmatched",
+      "bedMismatch": false,
+      "mrHash": "11735fad752fa872",
+      "nameHash": "70a1dfbfb5c1bd66",
+      "dpjp": "",
       "cppt": [
+        {
+          "idCPPT": "2612101240",
+          "tglCPPT": "Kamis, 10 Desember 2026 Jam : 10:46",
+          "pemeriksa": "IVAN LUMBAN TORUAN, DR, SP.PD- KHOM.",
+          "jenisPegawai": "Dokter Spesialis Penyakit Dalam",
+          "namaRuangan": "Poliklinik Hematologi dan Onkologi",
+          "statusVerifikasi": 0,
+          "sudahInstruksi": false,
+          "subjekRingkas": "Kontrol post kemo",
+          "detail": {
+            "subjek": "Kontrol post kemo",
+            "objek": "CT SCAN THORAX 6/7/2026 :Kesan : Tumor hilus paru kiri , paru kiri lobus superior dengan perluasan seperti tersebut diatas disertai atelektasis paru kiri dan effusi pleura kiri , Limfadenopati hilus subcarina , paratracheal kanan kiri uk. terbesar +/- 2,8 cm Nodul kelenjar adrenal kanan kiri ec metastasis NO. FNAB . 26. 0358 : ADENOCARCINOMA",
+            "asesmen": "Adenocarcinoma paru; Pneumonia atypical; Ca related anemia; trombositopenia; leukopenia",
+            "planning": "MRS Pro tranfusi prc 2 unit, tc 12 unit",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
+        }
+      ]
+    },
+    {
+      "bed": "9.4",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
+      "mrHash": "0df42fb2377fbfe9",
+      "nameHash": "cb24ec9b7a06e096",
+      "dpjp": "",
+      "cppt": [
+        {
+          "idCPPT": "2612101542",
+          "tglCPPT": "Kamis, 10 Desember 2026 Jam : 11:57",
+          "pemeriksa": "DIPO WIBISONO,S.KEP, NS.",
+          "jenisPegawai": "Paramedis Rawat Inap",
+          "namaRuangan": "Ruang Kakap",
+          "statusVerifikasi": 0,
+          "sudahInstruksi": false,
+          "subjekRingkas": "Nyeri perut",
+          "detail": {
+            "subjek": "Nyeri perut",
+            "objek": "K/u lemah",
+            "asesmen": "Nyeri",
+            "planning": "Manajemen nyeri",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
+        },
         {
           "idCPPT": "2612092743",
           "tglCPPT": "Rabu, 9 Desember 2026 Jam : 22:13",
@@ -21,7 +71,7 @@
             "subjek": "",
             "objek": "",
             "asesmen": "",
-            "planning": "memberikan\nInf kidmin 1fls/24 jam\nDrip peinloss 400mg/8 jam\nInj. Omz 40mg/12 jam\nRebamipide 3x100mg\nKetorenal 3x1",
+            "planning": "memberikan\r\nInf kidmin 1fls/24 jam\r\nDrip peinloss 400mg/8 jam\r\nInj. Omz 40mg/12 jam\r\nRebamipide 3x100mg\r\nKetorenal 3x1",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
         },
@@ -33,12 +83,12 @@
           "namaRuangan": "Gawat Darurat",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Nyeri perut kanan bawah menjalar ke pinggang. Nyeri hilang timbul. Mual - muntah - Demam -. Riw nyeri sebelumnya -",
+          "subjekRingkas": "Nyeri perut kanan bawah menjalar ke pinggang. Nyeri hilang timbul. Mual - muntah - Demam -. Riw nyeri sebelumnya - ",
           "detail": {
             "subjek": "Nyeri perut kanan bawah menjalar ke pinggang. Nyeri hilang timbul. Mual - muntah - Demam -. Riw nyeri sebelumnya -",
-            "objek": "Mata : Conj anemis -, S ikterik -. \nJantung : S1-2 reguler, murmur - gallop -. \nParu : ves +/+ rh -/- wh -/-. \nAbd : soepel, NT + kanan bawah, rovsing -, Bu +. \nExt : akral hangat, CRT <2 dtk",
+            "objek": "Mata : Conj anemis -, S ikterik -. \r\nJantung : S1-2 reguler, murmur - gallop -. \r\nParu : ves +/+ rh -/- wh -/-. \r\nAbd : soepel, NT + kanan bawah, rovsing -, Bu +. \r\nExt : akral hangat, CRT <2 dtk",
             "asesmen": "Abd pain",
-            "planning": "IVFD RL 20 tpm \nCek lab dan urine",
+            "planning": "IVFD RL 20 tpm \r\nCek lab dan urine",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
         },
@@ -52,16 +102,16 @@
           "sudahInstruksi": false,
           "subjekRingkas": ""
         }
-      ],
-      "simrsBed": "2.1",
-      "matchedBy": "unmatched",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "1.3",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "2a8e2ad19c385032",
-      "nameHash": "8696b00347692734",
-      "dpjp": "MUHARDANI IQBAL, DR., M.KED (PD), SP.PD",
+      "nameHash": "636e43217578f86e",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100350",
@@ -71,12 +121,12 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "BAB sudah 3 hari belum \r\nBuang angin hanya 1x sehari \r\nPerut terasa keras sudah dua bulan \r\nNyeri perut masih dirasakan",
+          "subjekRingkas": "BAB sudah 3 hari belum \r\nBuang angin hanya 1x sehari \r\nPerut terasa keras sudah dua bulan \r\nNyeri perut masih dirasakan \r\n",
           "detail": {
-            "subjek": "BAB sudah 3 hari belum \nBuang angin hanya 1x sehari \nPerut terasa keras sudah dua bulan \nNyeri perut masih dirasakan",
-            "objek": "Keadaan Umum : TSS\nKesadaran : Compos mentis\nTD : 120/76  mmHg\nS : 36,7 °C \nRR : 20x/mnt\nN : 84 x/mnt\nSpO2: 97%\n\nStatus Generalisata\nMata: CA (-/-), SI (+/+)\nMulut: Sianosis (-)\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\nCor: s1s2 reg m(-), g(-)\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\nAbd: Defans muskular, BU(+), NT (-)\nExt: Akral hangat, CRT &lt;2s, Edema (+/+) pedis, nyeri (-)",
+            "subjek": "BAB sudah 3 hari belum \r\nBuang angin hanya 1x sehari \r\nPerut terasa keras sudah dua bulan \r\nNyeri perut masih dirasakan",
+            "objek": "Keadaan Umum : TSS\r\nKesadaran : Compos mentis\r\nTD : 120/76 mmHg\r\nS : 36,7 °C \r\nRR : 20x/mnt\r\nN : 84 x/mnt\r\nSpO2: 97%\r\nStatus Generalisata\r\nMata: CA (-/-), SI (+/+)\r\nMulut: Sianosis (-)\r\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\r\nCor: s1s2 reg m(-), g(-)\r\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\r\nAbd: Defans muskular, BU(+), NT (-)\r\nExt: Akral hangat, CRT &amp;lt;2s, Edema (+/+) pedis, nyeri (-)",
             "asesmen": "Susp hepatoma",
-            "planning": "Inf. NaCl 15 tpm \nInfus aminoleban\nInj. Cefotaxime 3x1 gr iv \nInj. Omeprazole 1x40 mg iv\nLesichol 1x300 mg po \nKSR 1x600 mg po \nCurcuma 3x1 po \nUDCA 3x1 po \nSucralfat syr 3x10CC",
+            "planning": "Inf. NaCl 15 tpm \r\nInfus aminoleban\r\nInj. Cefotaxime 3x1 gr iv \r\nInj. Omeprazole 1x40 mg iv\r\nLesichol 1x300 mg po \r\nKSR 1x600 mg po \r\nCurcuma 3x1 po \r\nUDCA 3x1 po \r\nSucralfat syr 3x10CC",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
         },
@@ -88,7 +138,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Mengeluh lemah,nyeri perut",
+          "subjekRingkas": "Mengeluh lemah,nyeri perut ",
           "detail": {
             "subjek": "Mengeluh lemah,nyeri perut",
             "objek": "Ku lemah",
@@ -117,16 +167,16 @@
           "sudahInstruksi": false,
           "subjekRingkas": ""
         }
-      ],
-      "simrsBed": "1.4",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "7.4",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "475019406807cb5f",
-      "nameHash": "9daa6c68469c03bd",
-      "dpjp": "IVAN LUMBAN TORUAN, DR, SP.PD- KHOM.",
+      "nameHash": "c81c91440c504bc5",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100621",
@@ -136,7 +186,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Pasien mengatakan tubuh terasa lemah dan pusing",
+          "subjekRingkas": "Pasien mengatakan tubuh terasa lemah dan pusing ",
           "detail": {
             "subjek": "Pasien mengatakan tubuh terasa lemah dan pusing",
             "objek": "Tampak anemis",
@@ -158,7 +208,7 @@
             "subjek": "",
             "objek": "",
             "asesmen": "",
-            "planning": "memberikan terapi \ntranfusi no. bag. 48/A61T6399/10 GOL B +",
+            "planning": "memberikan terapi \r\ntranfusi no. bag. 48/A61T6399/10 GOL B +",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
         },
@@ -183,22 +233,22 @@
           "subjekRingkas": "pucat dan lemas sejak 3 hari smrs. pasien tampak lesu dan tidak bertenaga. pasien Ca buli relaps; Ca related anemia; Leukopenia; Hipokalemia rencana perbaikan kondisi sebelum memulai kemo",
           "detail": {
             "subjek": "pucat dan lemas sejak 3 hari smrs. pasien tampak lesu dan tidak bertenaga. pasien Ca buli relaps; Ca related anemia; Leukopenia; Hipokalemia rencana perbaikan kondisi sebelum memulai kemo",
-            "objek": "O:\nku: lemah, cm\nTD:117/83\nN:91\nrr:26\nT:36,5\nSpO2: 98% tanpa O2\nmata: ca-/-, SI-/-\nleher: jvp dbn\nthorak: cor s1 s2 tunggal reg, g(-) m(-)\npulmo sdv+/+, rh-/-, wh-/-\nabdomen : flat, soepel, bu (+)normal, NT (+) epigastric\nekstremitas: akral hangat, crt<2 dtk, edema -/-",
+            "objek": "O:\r\nku: lemah, cm\r\nTD:117/83\r\nN:91\r\nrr:26\r\nT:36,5\r\nSpO2: 98% tanpa O2\r\nmata: ca-/-, SI-/-\r\nleher: jvp dbn\r\nthorak: cor s1 s2 tunggal reg, g(-) m(-)\r\npulmo sdv+/+, rh-/-, wh-/-\r\nabdomen : flat, soepel, bu (+)normal, NT (+) epigastric\r\nekstremitas: akral hangat, crt<2 dtk, edema -/-",
             "asesmen": "Ca buli relaps; Ca related anemia; Leukopenia; Hipokalemia",
-            "planning": "tranfusi prc 1 kolf + inj epodion 1:10.000 iu\ntranfusi tc 12 kolf\ninj leucogen 300 mg\npo: rebozet 1x50 mg\nasam folat 1x5 mg",
+            "planning": "tranfusi prc 1 kolf + inj epodion 1:10.000 iu\r\ntranfusi tc 12 kolf\r\ninj leucogen 300 mg\r\npo: rebozet 1x50 mg\r\nasam folat 1x5 mg",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
         }
-      ],
-      "simrsBed": "2.2",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "6.1",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "881cb6eb7bf539c2",
-      "nameHash": "b5dd3f03075c96f1",
-      "dpjp": "MUHARDANI IQBAL, DR., M.KED (PD), SP.PD",
+      "nameHash": "77caf871ca376566",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100672",
@@ -208,7 +258,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Pasien mengatakan kadang-kadang masih batuk dan pilek",
+          "subjekRingkas": "Pasien mengatakan kadang-kadang masih batuk dan pilek ",
           "detail": {
             "subjek": "Pasien mengatakan kadang-kadang masih batuk dan pilek",
             "objek": "K/u baik",
@@ -227,10 +277,10 @@
           "sudahInstruksi": false,
           "subjekRingkas": "Batuk (+) berdahak sudah 3 hari \r\nDemam terakhir 2 hari yang lalu \r\nPegal seluruh tubuh masih dirasakan \r\nPilek (+) \r\nSudah 3 hari belum BAB \r\n\r\nRiw. operasi app 2020",
           "detail": {
-            "subjek": "Batuk (+) berdahak sudah 3 hari \nDemam terakhir 2 hari yang lalu \nPegal seluruh tubuh masih dirasakan \nPilek (+) \nSudah 3 hari belum BAB \n\nRiw. operasi app 2020",
-            "objek": "Keadaan Umum : TSS\nKesadaran : Compos mentis\nTD : 107/71 mmHg\nS : 36,7 °C \nRR : 20x/mnt\nN : 104 x/mnt\nSpO2: 97%\n\nStatus Generalisata\nMata: CA (-/-), SI (-/-)\nMulut: Sianosis (-)\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\nCor: s1s2 reg m(-), g(-)\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\nAbd: Soepl, BU(+) meningkat, NT (+) epigastrium\nExt: Akral hangat, CRT &lt;2s, Edema (-)",
+            "subjek": "Batuk (+) berdahak sudah 3 hari \r\nDemam terakhir 2 hari yang lalu \r\nPegal seluruh tubuh masih dirasakan \r\nPilek (+) \r\nSudah 3 hari belum BAB \r\nRiw. operasi app 2020",
+            "objek": "Keadaan Umum : TSS\r\nKesadaran : Compos mentis\r\nTD : 107/71 mmHg\r\nS : 36,7 °C \r\nRR : 20x/mnt\r\nN : 104 x/mnt\r\nSpO2: 97%\r\nStatus Generalisata\r\nMata: CA (-/-), SI (-/-)\r\nMulut: Sianosis (-)\r\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\r\nCor: s1s2 reg m(-), g(-)\r\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\r\nAbd: Soepl, BU(+) meningkat, NT (+) epigastrium\r\nExt: Akral hangat, CRT &amp;lt;2s, Edema (-)",
             "asesmen": "Febris viral infection dd chikungunya",
-            "planning": "RL 20 tpm\nInj. Cefazolin 1gr/8 jam \nDrip painloss 400 mg / 12 jam \nInj. Paracetamol 3x1 k/p demam \nInj. Ranitidin 2x1 amp",
+            "planning": "RL 20 tpm\r\nInj. Cefazolin 1gr/8 jam \r\nDrip painloss 400 mg / 12 jam \r\nInj. Paracetamol 3x1 k/p demam \r\nInj. Ranitidin 2x1 amp",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
         },
@@ -252,18 +302,25 @@
           "namaRuangan": "Gawat Darurat",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "S// pasien mengeluh demam naik turun sejak minggu lalu, sat ini demam sudah tidak\r\nngilu2 dan terasa kaku2 seluruh tubuh"
+          "subjekRingkas": "\r\nS// pasien mengeluh demam naik turun sejak minggu lalu, sat ini demam sudah tidak\r\nngilu2 dan terasa kaku2 seluruh tubuh\r\n\r\n",
+          "detail": {
+            "subjek": "S// pasien mengeluh demam naik turun sejak minggu lalu, sat ini demam sudah tidak\r\nngilu2 dan terasa kaku2 seluruh tubuh",
+            "objek": "O//\r\nTekanan Darah : 116/71 MmHg\r\nNadi : 111 /menit\r\nPernapasan : 24 /menit\r\nSuhu : 38 0C\r\nCa -/- si -/-\r\nCor S1,2 reg murmur- gallop -\r\nPulmo sdv +/+ ronkhi -/- wheezing -/-\r\nAbd bu + supel, nyeri uluhati (+)\r\nExt hangar",
+            "asesmen": "A//\r\nFebris viral infection dd chikungunya",
+            "planning": "P//\r\nInf. rl 20 tpm\r\nInj. parasetamol 3x1 kp demam\r\ninj. ranitidine 2x1amp",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
         }
-      ],
-      "simrsBed": "6.3",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "2.4",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "c8afde0c303bcd59",
-      "nameHash": "7f28218ee26d01b3",
-      "dpjp": "DANAR ANGGRAHINI. K.D., DR. SP.PD. KGH. FINASIM.",
+      "nameHash": "afc55203679e62b3",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100635",
@@ -292,9 +349,9 @@
           "sudahInstruksi": false,
           "subjekRingkas": "Ku lemah\r\nSesak -",
           "detail": {
-            "subjek": "Ku lemah\nSesak -",
-            "objek": "TEKANAN DARAH\t:\t145/81 MmHg\tSUHU\t:\t36.2 0C\nPERNAFASAN\t:\t20 / Menit\tBERAT / TINGGI BADAN\t:\t000/000 gram/cm\nNADI\t:\t93 / Menit\n\nLab 10/12\nHb 9.6\nLeu 6.27\nTro 127 \nUr 153.8\nCr 6.63\nAs. Urat 9.8\neGFR 7",
-            "asesmen": "CKD stg V\nDM\nHT",
+            "subjek": "Ku lemah\r\nSesak -",
+            "objek": "TEKANAN DARAH : 145/81 MmHg SUHU : 36.2 0C\r\nPERNAFASAN : 20 / Menit BERAT / TINGGI BADAN : 000/000 gram/cm\r\nNADI : 93 / Menit\r\nLab 10/12\r\nHb 9.6\r\nLeu 6.27\r\nTro 127 \r\nUr 153.8\r\nCr 6.63\r\nAs. Urat 9.8\r\neGFR 7",
+            "asesmen": "CKD stg V\r\nDM\r\nHT",
             "planning": "",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
@@ -307,18 +364,25 @@
           "namaRuangan": "Poliklinik Ginjal Dan Hipertensi",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Konsul ulang\r\nHD terakhir hari Jumat (27/11)\r\n2 minggu tidak hd karena tidak dapat tempat"
+          "subjekRingkas": "Konsul ulang\r\nHD terakhir hari Jumat (27/11)\r\n2 minggu tidak hd karena tidak dapat tempat",
+          "detail": {
+            "subjek": "Konsul ulang\r\nHD terakhir hari Jumat (27/11)\r\n2 minggu tidak hd karena tidak dapat tempat",
+            "objek": "TD: 149/71 \r\nN: 61",
+            "asesmen": "CKD stg V \r\nDM \r\nHT",
+            "planning": "Cek Ur Cr ulang, as urat, darah rutin\r\nBila ureum >100 cr> 5 -> rawat inap utk HD\r\nObat masih ada",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
         }
-      ],
-      "simrsBed": "4.4",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "10.3",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "de9d6517e3b117c1",
-      "nameHash": "a551d66c2645cf1d",
-      "dpjp": "MUHARDANI IQBAL, DR., M.KED (PD), SP.PD",
+      "nameHash": "adb43aeb0bcef735",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100366",
@@ -328,12 +392,12 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Dada masih terasa nyeri \r\nSudah 3 hari belum BAB \r\n\r\nMuntah darah (-) \r\nMimisan (-)",
+          "subjekRingkas": "Dada masih terasa nyeri \r\nSudah 3 hari belum BAB \r\n\r\nMuntah darah (-) \r\nMimisan (-) \r\n\r\n",
           "detail": {
-            "subjek": "Dada masih terasa nyeri \nSudah 3 hari belum BAB \n\nMuntah darah (-) \nMimisan (-)",
-            "objek": "Keadaan Umum : TSS\nKesadaran : Compos mentis\nTD : 98/57 mmHg\nS : 36,6 °C \nRR : 20x/mnt\nN : 68 x/mnt\nSpO2: 97%\n\nStatus Generalisata\nMata: CA (-/-), SI (-/-)\nMulut: Sianosis (-)\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\nCor: s1s2 reg m(-), g(-)\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\nAbd: Soepl, BU(+), NT (-)\nExt: Akral hangat, CRT &amp;amp;amp;lt;2s, Edema (-)\n\nLab 08/12/2026 \nAlbumin 3.42 g/dL (L)\n\nHematologi Rutin\nHemoglobin: 4.3 g/dL (LL)\nEritrosit: 1.57 10^6/µL (L)\nHematokrit: 12.8 Vol% (LL)\nPCT: 0.160 % (L)\nEosinofil: 1.9 % (L)\nMonosit: 12.2 % (H)\n\nKIMIA KLINIK\nGlukosa Darah Sewaktu: 118 mg/dL\nUreum: 49.8 mg/dL\nCreatinin: 0.91 mg/dL\nSGPT (ALT): 17.4 U/L\nSGOT (AST): 18.8 U/L\neGFR: 67 mL/min/1.73 m^2 (L)\n\nMORFOLOGI DARAH TEPI\nHb: 4.3 g/dL\nLekosit: 6.23 10^3/µL\nTrombosit: 158 10^3/µL\nHematokrit: 12.8 %\nEritrosit: Normokromik normositik , sel polikromasia (+), normoblast (-)\nLekosit: Kesan jumlah normal, didominasi oleh neutrophil segmen. Imatur granulosit (-), atipikal limfosit (-), blast (-)\nTrombosit: Kesan jumlah normal, giant platelet (-)\nKesan: Anemia ec. susp. penyakit kronik dd/ paska perdarahan.\n\nPaket Elektrolit\nNatrium (Na): 134.10 mmol/L (L)\nKalium (K): 2.92 mmol/L (L)\nKlorida (Cl): 98.73 mmol/L\nKalsium (Ca Ion): 0.93 mmol/L (L)",
+            "subjek": "Dada masih terasa nyeri \r\nSudah 3 hari belum BAB \r\nMuntah darah (-) \r\nMimisan (-)",
+            "objek": "Keadaan Umum : TSS\r\nKesadaran : Compos mentis\r\nTD : 98/57 mmHg\r\nS : 36,6 °C \r\nRR : 20x/mnt\r\nN : 68 x/mnt\r\nSpO2: 97%\r\nStatus Generalisata\r\nMata: CA (-/-), SI (-/-)\r\nMulut: Sianosis (-)\r\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\r\nCor: s1s2 reg m(-), g(-)\r\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\r\nAbd: Soepl, BU(+), NT (-)\r\nExt: Akral hangat, CRT &amp;amp;amp;amp;lt;2s, Edema (-)\r\nLab 08/12/2026 \r\nAlbumin 3.42 g/dL (L)\r\nHematologi Rutin\r\nHemoglobin: 4.3 g/dL (LL)\r\nEritrosit: 1.57 10^6/µL (L)\r\nHematokrit: 12.8 Vol% (LL)\r\nPCT: 0.160 % (L)\r\nEosinofil: 1.9 % (L)\r\nMonosit: 12.2 % (H)\r\nKIMIA KLINIK\r\nGlukosa Darah Sewaktu: 118 mg/dL\r\nUreum: 49.8 mg/dL\r\nCreatinin: 0.91 mg/dL\r\nSGPT (ALT): 17.4 U/L\r\nSGOT (AST): 18.8 U/L\r\neGFR: 67 mL/min/1.73 m^2 (L)\r\nMORFOLOGI DARAH TEPI\r\nHb: 4.3 g/dL\r\nLekosit: 6.23 10^3/µL\r\nTrombosit: 158 10^3/µL\r\nHematokrit: 12.8 %\r\nEritrosit: Normokromik normositik , sel polikromasia (+), normoblast (-)\r\nLekosit: Kesan jumlah normal, didominasi oleh neutrophil segmen. Imatur granulosit (-), atipikal limfosit (-), blast (-)\r\nTrombosit: Kesan jumlah normal, giant platelet (-)\r\nKesan: Anemia ec. susp. penyakit kronik dd/ paska perdarahan.\r\nPaket Elektrolit\r\nNatrium (Na): 134.10 mmol/L (L)\r\nKalium (K): 2.92 mmol/L (L)\r\nKlorida (Cl): 98.73 mmol/L\r\nKalsium (Ca Ion): 0.93 mmol/L (L)",
             "asesmen": "Anemia ec Haematemesis",
-            "planning": "Inf RL 20 tpm\nInj. Kalnex 500 mg/8 jam \nInj Omerprazole 2x1 \nSucralfat syr 3x15 ml po \nKSR 3x600 mg po \n\nRencana transfusi 4 kolf prc \nSisa 2 kolf\nPost med furosemide 1 amp",
+            "planning": "Inf RL 20 tpm\r\nInj. Kalnex 500 mg/8 jam \r\nInj Omerprazole 2x1 \r\nSucralfat syr 3x15 ml po \r\nKSR 3x600 mg po \r\nRencana transfusi 4 kolf prc \r\nSisa 2 kolf\r\nPost med furosemide 1 amp",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
         },
@@ -362,7 +426,14 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Pasien datang dengan keluhan muntah darah berwarna gelap (+) saat 2 hari yang lalu\r\nPasien juga mengeluhkan nyeri didada bagian kiri seperti terbakar dan tertusuk-tusuk\r\nMual masih dirasakan hari ini, muntah (-), bab darah (-), mimisan (-)"
+          "subjekRingkas": "Pasien datang dengan keluhan muntah darah berwarna gelap (+) saat 2 hari yang lalu\r\nPasien juga mengeluhkan nyeri didada bagian kiri seperti terbakar dan tertusuk-tusuk\r\nMual masih dirasakan hari ini, muntah (-), bab darah (-), mimisan (-) \r\n",
+          "detail": {
+            "subjek": "Pasien datang dengan keluhan muntah darah berwarna gelap (+) saat 2 hari yang lalu\r\nPasien juga mengeluhkan nyeri didada bagian kiri seperti terbakar dan tertusuk-tusuk\r\nMual masih dirasakan hari ini, muntah (-), bab darah (-), mimisan (-)",
+            "objek": "Keadaan Umum : TSS\r\nKesadaran : Compos mentis\r\nTD : 104/60 mmHg\r\nS : 36,7 °C \r\nRR : 20x/mnt\r\nN : 81 x/mnt\r\nSpO2: 97%\r\nStatus Generalisata\r\nMata: CA (-/-), SI (-/-)\r\nMulut: Sianosis (-)\r\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\r\nCor: s1s2 reg m(-), g(-)\r\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\r\nAbd: Soepl, BU(+), NT (-)\r\nExt: Akral hangat, CRT kurang dari 2s, Edema (-)",
+            "asesmen": "Anemia ec Haematemesis",
+            "planning": "Rencana transfusi 4 kolf prc \r\nSisa 3 kolf, 1 kolf sudah masuk di IGD \r\nPost med furosemide 1 amp",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
         },
         {
           "idCPPT": "2612090018",
@@ -374,16 +445,16 @@
           "sudahInstruksi": false,
           "subjekRingkas": ""
         }
-      ],
-      "simrsBed": "10.3",
-      "matchedBy": "mrHash",
-      "bedMismatch": false
+      ]
     },
     {
       "bed": "7.2",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "c4503d20fd44a047",
-      "nameHash": "621c5042fe92d890",
-      "dpjp": "DANAR ANGGRAHINI. K.D., DR. SP.PD. KGH. FINASIM.",
+      "nameHash": "e32f5fd91a093cb0",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100589",
@@ -412,9 +483,9 @@
           "sudahInstruksi": false,
           "subjekRingkas": "Sesak +\r\nMual +\r\nBadan lemas",
           "detail": {
-            "subjek": "Sesak +\nMual +\nBadan lemas",
-            "objek": "TEKANAN DARAH\t:\t145/81 MmHg\tSUHU\t:\t36.5 0C\nPERNAFASAN\t:\t27 / Menit\tBERAT / TINGGI BADAN\t:\t55/160 gram/cm\nNADI\t:\t92 / Menit\n\nLab 8/12\nHb 7.9\nLeu 16.58\nTro 346 \nGDS 45\nUr 250.2\nCr 17.89\nAlb 2.99\neGFR 3\nNa 131.30 \nK 6.49\nCl 95.94\nCa Ion 0.90",
-            "asesmen": "CKD on CAPD \nHipertensi \nAnemia renal",
+            "subjek": "Sesak +\r\nMual +\r\nBadan lemas",
+            "objek": "TEKANAN DARAH : 145/81 MmHg SUHU : 36.5 0C\r\nPERNAFASAN : 27 / Menit BERAT / TINGGI BADAN : 55/160 gram/cm\r\nNADI : 92 / Menit\r\nLab 8/12\r\nHb 7.9\r\nLeu 16.58\r\nTro 346 \r\nGDS 45\r\nUr 250.2\r\nCr 17.89\r\nAlb 2.99\r\neGFR 3\r\nNa 131.30 \r\nK 6.49\r\nCl 95.94\r\nCa Ion 0.90",
+            "asesmen": "CKD on CAPD \r\nHipertensi \r\nAnemia renal",
             "planning": "",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
@@ -439,16 +510,16 @@
           "sudahInstruksi": false,
           "subjekRingkas": ""
         }
-      ],
-      "simrsBed": "7.2",
-      "matchedBy": "mrHash",
-      "bedMismatch": false
+      ]
     },
     {
       "bed": "2.3",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "e5513c4a7e28119c",
-      "nameHash": "dbb799722aea8190",
-      "dpjp": "MUHARDANI IQBAL, DR., M.KED (PD), SP.PD",
+      "nameHash": "d37728a6dbdc1d6e",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100623",
@@ -475,12 +546,12 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Lebih banyak sendawa \r\nPerut masih nyeri \r\nMual (+) \r\nBegah (+) \r\nSulit tidur\r\n\r\nRiw. Op Adenocarcinoma rectum  tahun 2020 di RS Antonius\r\nSep 2025 pernah transfusi 3 kolf",
+          "subjekRingkas": "Lebih banyak sendawa \r\nPerut masih nyeri \r\nMual (+) \r\nBegah (+) \r\nSulit tidur\r\n\r\nRiw. Op Adenocarcinoma rectum  tahun 2020 di RS Antonius\r\nSep 2025 pernah transfusi 3 kolf ",
           "detail": {
-            "subjek": "Lebih banyak sendawa \nPerut masih nyeri \nMual (+) \nBegah (+) \nSulit tidur\n\nRiw. Op Adenocarcinoma rectum  tahun 2020 di RS Antonius\nSep 2025 pernah transfusi 3 kolf",
-            "objek": "Keadaan Umum : TSS\nKesadaran : Compos mentis\nTD : 161/84  mmHg\nS : 36,8 °C \nRR : 20x/mnt\nN : 88 x/mnt\nSpO2: 99%\n\nStatus Generalisata\nMata: CA (-/-), SI (-/-)\nMulut: Sianosis (-)\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (+)\nCor: s1s2 reg m(-), g(+)\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\nAbd: Soepl, BU(+), NT (-)\nExt: Akral hangat, CRT &amp;lt;2s, Edema (-)",
+            "subjek": "Lebih banyak sendawa \r\nPerut masih nyeri \r\nMual (+) \r\nBegah (+) \r\nSulit tidur\r\nRiw. Op Adenocarcinoma rectum tahun 2020 di RS Antonius\r\nSep 2025 pernah transfusi 3 kolf",
+            "objek": "Keadaan Umum : TSS\r\nKesadaran : Compos mentis\r\nTD : 161/84 mmHg\r\nS : 36,8 °C \r\nRR : 20x/mnt\r\nN : 88 x/mnt\r\nSpO2: 99%\r\nStatus Generalisata\r\nMata: CA (-/-), SI (-/-)\r\nMulut: Sianosis (-)\r\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (+)\r\nCor: s1s2 reg m(-), g(+)\r\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\r\nAbd: Soepl, BU(+), NT (-)\r\nExt: Akral hangat, CRT &amp;amp;lt;2s, Edema (-)",
             "asesmen": "Melena ec susp PSCBA",
-            "planning": "NaCl 0,9% 20 tpm \nInf. PCT 3x1 gr iv \nInj. Omeprazole 1x40 mg iv \nInj. Ondansetron 3x4 mg iv \nInj. As. Tranexamat 3x500 mg iv \nRibemipide 3x100 mg po \n\nPost transfusi 2 kolf PRC",
+            "planning": "NaCl 0,9% 20 tpm \r\nInf. PCT 3x1 gr iv \r\nInj. Omeprazole 1x40 mg iv \r\nInj. Ondansetron 3x4 mg iv \r\nInj. As. Tranexamat 3x500 mg iv \r\nRibemipide 3x100 mg po \r\nPost transfusi 2 kolf PRC",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
         },
@@ -502,18 +573,25 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Pasien mengeluhkan mual dan muntah disertai nyeri ulu hati yang sudah dirasakan selama 2 minggu \r\nSulit tidur (+) \r\nTerakhir kemarin muntah sebanyak 5-6x hanya air\r\nHari ini mual masih dirasakan, muntah (-), nyeri ulu hati (-) \r\n\r\nRiw. operasi usus tahun 2020 di RS Antonius, Sep 2025 pernah transfusi 3 kolf"
+          "subjekRingkas": "Pasien mengeluhkan mual dan muntah disertai nyeri ulu hati yang sudah dirasakan selama 2 minggu \r\nSulit tidur (+) \r\nTerakhir kemarin muntah sebanyak 5-6x hanya air\r\nHari ini mual masih dirasakan, muntah (-), nyeri ulu hati (-) \r\n\r\nRiw. operasi usus tahun 2020 di RS Antonius, Sep 2025 pernah transfusi 3 kolf ",
+          "detail": {
+            "subjek": "Pasien mengeluhkan mual dan muntah disertai nyeri ulu hati yang sudah dirasakan selama 2 minggu \r\nSulit tidur (+) \r\nTerakhir kemarin muntah sebanyak 5-6x hanya air\r\nHari ini mual masih dirasakan, muntah (-), nyeri ulu hati (-) \r\nRiw. operasi usus tahun 2020 di RS Antonius, Sep 2025 pernah transfusi 3 kolf",
+            "objek": "Keadaan Umum : TSS\r\nKesadaran : Compos mentis\r\nTD : 129/66 mmHg\r\nS : 36,5 °C \r\nRR : 20x/mnt\r\nN : 80 x/mnt\r\nSpO2: 99%\r\nStatus Generalisata\r\nMata: CA (+/+), SI (-/-)\r\nMulut: Sianosis (-)\r\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\r\nCor: s1s2 reg m(-), g(-)\r\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\r\nAbd: Soepl, BU(+), NT (-)\r\nExt: Akral hangat, CRT kurang dari 2s, Edema (-)",
+            "asesmen": "Melena ec susp PSCBA",
+            "planning": "Ribemipide 3x100 mg",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
         }
-      ],
-      "simrsBed": "2.3",
-      "matchedBy": "mrHash",
-      "bedMismatch": false
+      ]
     },
     {
       "bed": "9.1",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "68aca4372604e95f",
-      "nameHash": "ff2d69b172219e46",
-      "dpjp": "R. SONY YUSUF WIBISONO, DR, SP.PD.,KGH",
+      "nameHash": "84697e9bd775550a",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100503",
@@ -540,11 +618,11 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Kedua kaki terasa kesemutan",
+          "subjekRingkas": "Kedua kaki terasa kesemutan \r\n",
           "detail": {
             "subjek": "Kedua kaki terasa kesemutan",
-            "objek": "Keadaan Umum : TSS\nKesadaran : Compos mentis\nTD : 138/88  mmHg\nS : 36,5 °C \nRR : 20x/mnt\nN : 77 x/mnt\nSpO2: 99%\n\nStatus Generalisata\nMata: CA (-/-), SI (-/-)\nMulut: Sianosis (-)\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\nCor: s1s2 reg m(-), g(-)\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\nAbd: Soepl, BU(+), NT (-)\nExt: Akral hangat, CRR kurang dari 2s, Edema (-/-)",
-            "asesmen": "DM2 \nHHS\nBPH\nAKI post Renal",
+            "objek": "Keadaan Umum : TSS\r\nKesadaran : Compos mentis\r\nTD : 138/88 mmHg\r\nS : 36,5 °C \r\nRR : 20x/mnt\r\nN : 77 x/mnt\r\nSpO2: 99%\r\nStatus Generalisata\r\nMata: CA (-/-), SI (-/-)\r\nMulut: Sianosis (-)\r\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\r\nCor: s1s2 reg m(-), g(-)\r\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\r\nAbd: Soepl, BU(+), NT (-)\r\nExt: Akral hangat, CRR kurang dari 2s, Edema (-/-)",
+            "asesmen": "DM2 \r\nHHS\r\nBPH\r\nAKI post Renal",
             "planning": "",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
@@ -557,7 +635,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Mengeluh lemah,nyeri kadang-kadang"
+          "subjekRingkas": "Mengeluh lemah,nyeri kadang-kadang "
         },
         {
           "idCPPT": "2612090369",
@@ -567,18 +645,25 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Sudah satu tahun menggunakan urine kateter \r\nNyeri dibagian perut tengah \r\nBatuk terkadang (+)"
+          "subjekRingkas": "Sudah satu tahun menggunakan urine kateter \r\nNyeri dibagian perut tengah \r\nBatuk terkadang (+) \r\n",
+          "detail": {
+            "subjek": "Sudah satu tahun menggunakan urine kateter \r\nNyeri dibagian perut tengah \r\nBatuk terkadang (+)",
+            "objek": "Keadaan Umum : TSS\r\nKesadaran : Compos mentis\r\nTD : 119/73 mmHg\r\nS : 36,5 °C \r\nRR : 20x/mnt\r\nN : 85 x/mnt\r\nSpO2: 99%\r\nStatus Generalisata\r\nMata: CA (-/-), SI (-/-)\r\nMulut: Sianosis (-)\r\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\r\nCor: s1s2 reg m(-), g(-)\r\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\r\nAbd: Soepl, BU(+), NT (+) Suprapubic, umibilical, epigastrik\r\nExt: Akral hangat, CRR kurang dari 2s, Edema (+/-) minimal",
+            "asesmen": "DM2 \r\nHHS\r\nBPH\r\nAKI post Renal",
+            "planning": "Novorapid 20 U sc tiap 2 jam, target GDS di bawah 180 mg/dl---Lapor\r\nLevemir 1x 10 U sc\r\nGuyur NS 500 ml\r\nUSG Ginjal dan Buli",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
         }
-      ],
-      "simrsBed": "6.4",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "9.3",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "93920ad83ab82f5a",
-      "nameHash": "51a6e8a6d5758d23",
-      "dpjp": "AMANDA T. HARDIGALOEH, DR., SP.PD (K) KEMD-FINASIM",
+      "nameHash": "fdfeeac4cd41aeee",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100521",
@@ -608,9 +693,9 @@
           "subjekRingkas": "ps luka sejak 1 bulan, berbau, dalam. awalnya melepuh, FR neuropati. dm lama dengan metformin. tdk merokok. demam -, makan kurang",
           "detail": {
             "subjek": "ps luka sejak 1 bulan, berbau, dalam. awalnya melepuh, FR neuropati. dm lama dengan metformin. tdk merokok. demam -, makan kurang",
-            "objek": "cr 2\ngds 260\n\nekg baik\nro baik\nro pedis : fraktur dd/ osteomielitis ?",
-            "asesmen": "ulkus pedis susp osteomielitis\ndm tipe 2\naki\nsusp pad",
-            "planning": "IVFD loading NS 3 kolf lanjut 20 tpm\ndiet nasi dm 1900 kkal\nresfar 2x6 cc dalam ns 100 cc (5 gr) selama 3 hari\nceftri 1x2 gr\nmetronidazole 3x500 mg iv\npanto 1x40 mg iv\nranitidin stop\nsansulin log g 1x10 u sk malam\napidra 3x6 bila gd diatas 200\nketorolac stop -- pct 3x2 tab\n\nr/ CTA 10/12\nKIE\nraber BTKV\nwound care\ncek ur cr tgl 11",
+            "objek": "cr 2\r\ngds 260\r\nekg baik\r\nro baik\r\nro pedis : fraktur dd/ osteomielitis ?",
+            "asesmen": "ulkus pedis susp osteomielitis\r\ndm tipe 2\r\naki\r\nsusp pad",
+            "planning": "IVFD loading NS 3 kolf lanjut 20 tpm\r\ndiet nasi dm 1900 kkal\r\nresfar 2x6 cc dalam ns 100 cc (5 gr) selama 3 hari\r\nceftri 1x2 gr\r\nmetronidazole 3x500 mg iv\r\npanto 1x40 mg iv\r\nranitidin stop\r\nsansulin log g 1x10 u sk malam\r\napidra 3x6 bila gd diatas 200\r\nketorolac stop -- pct 3x2 tab\r\nr/ CTA 10/12\r\nKIE\r\nraber BTKV\r\nwound care\r\ncek ur cr tgl 11",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
         },
@@ -634,16 +719,16 @@
           "sudahInstruksi": false,
           "subjekRingkas": ""
         }
-      ],
-      "simrsBed": "8.4",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "5.4",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "03e28a5881dced0e",
-      "nameHash": "09556ea7aec4c18f",
-      "dpjp": "DENNY KRYSTIAN TANDI OSE, DR, SP.B-KBD.",
+      "nameHash": "b50690a71d1ebaf3",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100658",
@@ -653,10 +738,10 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Pasien mengatakan nyeri perut",
+          "subjekRingkas": "Pasien mengatakan nyeri perut ",
           "detail": {
             "subjek": "Pasien mengatakan nyeri perut",
-            "objek": "K/u lemah \nPasien tampak meringis",
+            "objek": "K/u lemah \r\nPasien tampak meringis",
             "asesmen": "Nyeri",
             "planning": "Manajemen nyeri",
             "verifikasi": "BELUM DI VERIFIKASI"
@@ -670,12 +755,12 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Pusing (+) sudah berkurang\r\n\r\nRiw. tiroid sudah lama tidak kontrol",
+          "subjekRingkas": "Pusing (+) sudah berkurang\r\n\r\nRiw. tiroid sudah lama tidak kontrol\r\n",
           "detail": {
-            "subjek": "Pusing (+) sudah berkurang\n\nRiw. tiroid sudah lama tidak kontrol",
-            "objek": "Keadaan Umum : TSS\nKesadaran : Compos mentis\nTD : 103/71  mmHg\nS : 36,8 °C \nRR : 20x/mnt\nN : 117 x/mnt\nSpO2: 99%\n\nStatus Generalisata\nMata: CA (-/-), SI (+/+)\nMulut: Sianosis (-)\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\nCor: s1s2 reg m(-), g(+)\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\nAbd: Soepl, BU(+), NT (-)\nExt: Akral hangat, CRT kurang dari 2s, Edema (-)\n\n08/12/2026 \nAlbumin 2.24 g/dL (L)\n\nHemoglobin: 8.9 g/dL (L)\nEritrosit: 3.40 10^6/µL (L)\nHematokrit: 25.2 Vol% (L)\nLeukosit: 11.36 10^3/µL (H)\nTrombosit: 118 10^3/µL (L)\nMCV: 74.1 fL (L)\nMPV: 11.5 fL (H)\nP-LCR: 39.2 % (H)\nPCT: 0.140 % (L)\nEosinofil: 0.4 % (L)\nNeutrofil: 90.5 % (H)\nLimfosit: 7.9 % (L)\nMonosit: 1.1 % (L)\n\nGlukosa Darah Sewaktu: 47 mg/dL (LL)\nUreum: 32.5 mg/dL\nCreatinin: 0.35 mg/dL (L)\nBilirubin Total: 12.16 mg/dL (H)\nBilirubin Direk: 8.92 mg/dL (H)\nBilirubin Indirek: 3.24 mg/dL (H)\nSGPT (ALT): 29.8 U/L\nSGOT (AST): 97.3 U/L (H)\neGFR: 129 mL/min/1.73 m^2\n\nPaket Elektrolit\nNatrium (Na): 139.64 mmol/L\nKalium (K): 3.23 mmol/L (L)\nKlorida (Cl): 110.68 mmol/L (H)\nKalsium (Ca Ion): 1.09 mmol/L (L)",
-            "asesmen": "Anemia \nHipoalbuminemia\nSusp. ikterus obstruktif ec susp choledocolithasis \nAbdominal pain",
-            "planning": "Post tranfusi 1 kolf\nPost transfusi albumin  1 fls",
+            "subjek": "Pusing (+) sudah berkurang\r\nRiw. tiroid sudah lama tidak kontrol",
+            "objek": "Keadaan Umum : TSS\r\nKesadaran : Compos mentis\r\nTD : 103/71 mmHg\r\nS : 36,8 °C \r\nRR : 20x/mnt\r\nN : 117 x/mnt\r\nSpO2: 99%\r\nStatus Generalisata\r\nMata: CA (-/-), SI (+/+)\r\nMulut: Sianosis (-)\r\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\r\nCor: s1s2 reg m(-), g(+)\r\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\r\nAbd: Soepl, BU(+), NT (-)\r\nExt: Akral hangat, CRT kurang dari 2s, Edema (-)\r\n08/12/2026 \r\nAlbumin 2.24 g/dL (L)\r\nHemoglobin: 8.9 g/dL (L)\r\nEritrosit: 3.40 10^6/µL (L)\r\nHematokrit: 25.2 Vol% (L)\r\nLeukosit: 11.36 10^3/µL (H)\r\nTrombosit: 118 10^3/µL (L)\r\nMCV: 74.1 fL (L)\r\nMPV: 11.5 fL (H)\r\nP-LCR: 39.2 % (H)\r\nPCT: 0.140 % (L)\r\nEosinofil: 0.4 % (L)\r\nNeutrofil: 90.5 % (H)\r\nLimfosit: 7.9 % (L)\r\nMonosit: 1.1 % (L)\r\nGlukosa Darah Sewaktu: 47 mg/dL (LL)\r\nUreum: 32.5 mg/dL\r\nCreatinin: 0.35 mg/dL (L)\r\nBilirubin Total: 12.16 mg/dL (H)\r\nBilirubin Direk: 8.92 mg/dL (H)\r\nBilirubin Indirek: 3.24 mg/dL (H)\r\nSGPT (ALT): 29.8 U/L\r\nSGOT (AST): 97.3 U/L (H)\r\neGFR: 129 mL/min/1.73 m^2\r\nPaket Elektrolit\r\nNatrium (Na): 139.64 mmol/L\r\nKalium (K): 3.23 mmol/L (L)\r\nKlorida (Cl): 110.68 mmol/L (H)\r\nKalsium (Ca Ion): 1.09 mmol/L (L)",
+            "asesmen": "Anemia \r\nHipoalbuminemia\r\nSusp. ikterus obstruktif ec susp choledocolithasis \r\nAbdominal pain",
+            "planning": "Post tranfusi 1 kolf\r\nPost transfusi albumin 1 fls",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
         },
@@ -687,7 +772,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "K/u lemah"
+          "subjekRingkas": "K/u lemah "
         },
         {
           "idCPPT": "2612090360",
@@ -697,18 +782,25 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Pusing (+)"
+          "subjekRingkas": "Pusing (+) ",
+          "detail": {
+            "subjek": "Pusing (+)",
+            "objek": "Keadaan Umum : TSS\r\nKesadaran : Compos mentis\r\nTD : 103/67 mmHg\r\nS : 36,8 °C \r\nRR : 20x/mnt\r\nN : 153 x/mnt\r\nSpO2: 99%\r\nStatus Generalisata\r\nMata: CA (-/-), SI (-/-)\r\nMulut: Sianosis (-)\r\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (+)\r\nCor: s1s2 reg m(-), g(+)\r\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\r\nAbd: Soepl, BU(+), NT (-)\r\nExt: Akral hangat, CRT &amp;amp;lt;2s, Edema (-)",
+            "asesmen": "Susp. ikterus obstruktif ec susp choledocolithasis \r\nAbdominal pain",
+            "planning": "Tranfusi 1 kolf\r\nTransfusi albumin 1 fls",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
         }
-      ],
-      "simrsBed": "5.1",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "1.1",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "b2e542b44930cc8f",
-      "nameHash": "0baf49fbe4ee212e",
-      "dpjp": "DANAR ANGGRAHINI. K.D., DR. SP.PD. KGH. FINASIM.",
+      "nameHash": "2492d4767287ec17",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100508",
@@ -718,7 +810,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Keluhan sesak berkurang Perut membesar",
+          "subjekRingkas": "Keluhan sesak berkurang Perut membesar\r\n",
           "detail": {
             "subjek": "Keluhan sesak berkurang Perut membesar",
             "objek": "Keadaan umum lemah",
@@ -737,9 +829,9 @@
           "sudahInstruksi": false,
           "subjekRingkas": "Perut kembung mulai berkurang\r\nSesak -",
           "detail": {
-            "subjek": "Perut kembung mulai berkurang\nSesak -",
-            "objek": "TEKANAN DARAH\t:\t166/80 MmHg\tSUHU\t:\t36,6 0C\nPERNAFASAN\t:\t22 / Menit\tBERAT / TINGGI BADAN\t:\t0/0 gram/cm\nNADI\t:\t70 / Menit\n\nLab 7/12\nHb 8.8\nLeu 4.42\nTro 146\nUr 128.8\nCr 12.05\neGFR 4",
-            "asesmen": "Asites pro Pungsi\nCKD stg V on HD \nAnemia renal",
+            "subjek": "Perut kembung mulai berkurang\r\nSesak -",
+            "objek": "TEKANAN DARAH : 166/80 MmHg SUHU : 36,6 0C\r\nPERNAFASAN : 22 / Menit BERAT / TINGGI BADAN : 0/0 gram/cm\r\nNADI : 70 / Menit\r\nLab 7/12\r\nHb 8.8\r\nLeu 4.42\r\nTro 146\r\nUr 128.8\r\nCr 12.05\r\neGFR 4",
+            "asesmen": "Asites pro Pungsi\r\nCKD stg V on HD \r\nAnemia renal",
             "planning": "",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
@@ -762,18 +854,25 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Perut kembung dan membesar"
+          "subjekRingkas": "Perut kembung dan membesar",
+          "detail": {
+            "subjek": "Perut kembung dan membesar",
+            "objek": "Lab 7/12\r\nHb 8.8\r\nLeu 4.42\r\nTro 146",
+            "asesmen": "Asites pro Pungsi\r\nCKD stg V on HD \r\nAnemia renal",
+            "planning": "Pungsi di HD hari ini\r\nHD, intra HD transfusi 1 prc",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
         }
-      ],
-      "simrsBed": "5.2",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "2.2",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "b8ef2d79f5d00152",
-      "nameHash": "81946e7868f2b2c8",
-      "dpjp": "IVAN LUMBAN TORUAN, DR, SP.PD- KHOM.",
+      "nameHash": "6898ff87c39a424a",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100607",
@@ -803,9 +902,9 @@
           "subjekRingkas": "tidak ada keluhan",
           "detail": {
             "subjek": "tidak ada keluhan",
-            "objek": "TD: 119/56 mmHg\nHR: 70 x/m",
-            "asesmen": "AIHA\nCHF",
-            "planning": "Foto Thorax\nEKG\ncek Lipid Profile, Elektrolit, Ur/Cr, Asam Urat, OT/PT\nTranfusi PRC HB > 10",
+            "objek": "TD: 119/56 mmHg\r\nHR: 70 x/m",
+            "asesmen": "AIHA\r\nCHF",
+            "planning": "Foto Thorax\r\nEKG\r\ncek Lipid Profile, Elektrolit, Ur/Cr, Asam Urat, OT/PT\r\nTranfusi PRC HB &gt; 10",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
         },
@@ -827,18 +926,25 @@
           "namaRuangan": "Poliklinik Hematologi dan Onkologi",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Kontrol rutin dgn anemia hemolitik"
+          "subjekRingkas": "Kontrol rutin dgn anemia hemolitik",
+          "detail": {
+            "subjek": "Kontrol rutin dgn anemia hemolitik",
+            "objek": "Coomb test positif\r\nHb 10",
+            "asesmen": "Anemia Hemolitik; CHF; Dyspepsia; Neuropati perifer;",
+            "planning": "MRS Pro tranfusi prc 3 unit.Obat di poli Mychopen 2x360mg, Lupred 1x5mg (bulan 1), bisoprolol 1x1.25mg, spironolakton 1x25mg, Lansoprazole 1x30mg, ambroxol syr 3x10ml",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
         }
-      ],
-      "simrsBed": "4.1",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "9.2",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "05ca900eb479783a",
-      "nameHash": "ee39e9a3cb7bf0e9",
-      "dpjp": "IVAN LUMBAN TORUAN, DR, SP.PD- KHOM.",
+      "nameHash": "085d20600700e85e",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100511",
@@ -868,9 +974,9 @@
           "subjekRingkas": "nyeri lutut bilateral",
           "detail": {
             "subjek": "nyeri lutut bilateral",
-            "objek": "TD: 111/71 mmHg\nHR: 96 x/m",
-            "asesmen": "Ca related anemia\nNeutropenia\nTrmbositopenia\nAML",
-            "planning": "Tranfusi PRC HB > 10\nTranfusi TC PLT > 75rb\nTarget tercapai Rajal, Kontrol Poli HO, rencana kemoterapi Cytarabine",
+            "objek": "TD: 111/71 mmHg\r\nHR: 96 x/m",
+            "asesmen": "Ca related anemia\r\nNeutropenia\r\nTrmbositopenia\r\nAML",
+            "planning": "Tranfusi PRC HB &gt; 10\r\nTranfusi TC PLT &gt; 75rb\r\nTarget tercapai Rajal, Kontrol Poli HO, rencana kemoterapi Cytarabine",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
         },
@@ -892,18 +998,25 @@
           "namaRuangan": "Poliklinik Hematologi dan Onkologi",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Kontrol tiap bulan dgn AML"
+          "subjekRingkas": "Kontrol tiap bulan dgn AML",
+          "detail": {
+            "subjek": "Kontrol tiap bulan dgn AML",
+            "objek": "4/11/26 BMP\r\nKESIMPULAN Kepadatan sel hiperselular, partikel (+) Kesan aktivitas granulopoiesis meningkat,\r\neritropoiesis dan trombopoiesis tertekan. Dijumpai peningkatan sel-sel blas\r\nmorfologi monoblas sebesar 46% dan promonosit sebesar 34.8% Tidak dijumpai\r\nsel-sel non-hematopoietik.\r\nKESAN Acute monocytic leukemia - FAB AML-M5b.",
+            "asesmen": "AML M5b; anemia; trombositopoenia",
+            "planning": "MRS Pro persiapan kemo, Tranfusi prc 4 unit, tc 12 unit",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
         }
-      ],
-      "simrsBed": "10.2",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "2.1",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "d941d76fede6b7b2",
-      "nameHash": "2ea550f94cd0f6be",
-      "dpjp": "DANAR ANGGRAHINI. K.D., DR. SP.PD. KGH. FINASIM.",
+      "nameHash": "29b4079d9716e7e4",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100566",
@@ -913,7 +1026,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Sesak berkurang",
+          "subjekRingkas": "Sesak berkurang ",
           "detail": {
             "subjek": "Sesak berkurang",
             "objek": "RR: 24x/m",
@@ -932,9 +1045,9 @@
           "sudahInstruksi": false,
           "subjekRingkas": "Sesak napas berkurang\r\nBatuk berdahak +",
           "detail": {
-            "subjek": "Sesak napas berkurang\nBatuk berdahak +",
-            "objek": "TEKANAN DARAH\t:\t132/87 MmHg\tSUHU\t:\t36.6 0C\nPERNAFASAN\t:\t22 / Menit\tBERAT / TINGGI BADAN\t:\t0.0/0 gram/cm\nNADI\t:\t92 / Menit\n\nLab 4/12------------6/12-----------9/12\nHb 11.8\nLeu 20.15\nTro 424\nGDS 72\nUr 44.4\nCr 0.45\nSGPT 2.3\nSGOT 4.0\nAlb 1.69---------------2.66\neGFR 101\nNa 129.51\nK 4.66\nCl 100.00\nCa Ion 1.05\npH------------------------------------7.33\npCO2--------------------------------42.0\npO2---------------------------------127\nHCO3-------------------------------22.1\n\nCRP Kuantitatif: positif",
-            "asesmen": "Sepsis\nSusp Pneumonia\nAsidosis metabolik\nHipoalbuminemia\nHiponatremia",
+            "subjek": "Sesak napas berkurang\r\nBatuk berdahak +",
+            "objek": "TEKANAN DARAH : 132/87 MmHg SUHU : 36.6 0C\r\nPERNAFASAN : 22 / Menit BERAT / TINGGI BADAN : 0.0/0 gram/cm\r\nNADI : 92 / Menit\r\nLab 4/12------------6/12-----------9/12\r\nHb 11.8\r\nLeu 20.15\r\nTro 424\r\nGDS 72\r\nUr 44.4\r\nCr 0.45\r\nSGPT 2.3\r\nSGOT 4.0\r\nAlb 1.69---------------2.66\r\neGFR 101\r\nNa 129.51\r\nK 4.66\r\nCl 100.00\r\nCa Ion 1.05\r\npH------------------------------------7.33\r\npCO2--------------------------------42.0\r\npO2---------------------------------127\r\nHCO3-------------------------------22.1\r\nCRP Kuantitatif: positif",
+            "asesmen": "Sepsis\r\nSusp Pneumonia\r\nAsidosis metabolik\r\nHipoalbuminemia\r\nHiponatremia",
             "planning": "",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
@@ -947,7 +1060,14 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "sesak (+)\r\nbatuk sesekali\r\nTerpasang NGT untuk Makan dan Minum"
+          "subjekRingkas": "sesak (+)\r\nbatuk sesekali\r\nTerpasang NGT untuk Makan dan Minum\r\n",
+          "detail": {
+            "subjek": "sesak (+)\r\nbatuk sesekali\r\nTerpasang NGT untuk Makan dan Minum",
+            "objek": "TD: 157/51 mmHg\r\nHR: 84 x/m\r\nT: 36,4C\r\nSpO2: 99% dengan Oksigen 3 lpm via Nasal canule",
+            "asesmen": "susp. tumor paru Hipoalbuminemia berat sepsis Hiponatremia",
+            "planning": "Pasien dikonsulkan curiga tumor paru?\r\nGambaran Foto Thorax: Tanda Keganasan paru tidak dijumpai, Penumonia, dd TB Paru\r\nTunggu Hasil CT scan thorax + kontras (Tanggal 07/12/2026)\r\nCek LED I,II \r\nCek TCM",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
         },
         {
           "idCPPT": "2612091863",
@@ -959,16 +1079,16 @@
           "sudahInstruksi": false,
           "subjekRingkas": "Sesak"
         }
-      ],
-      "simrsBed": "8.2",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "4.2",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "661db48b68aa3d5e",
-      "nameHash": "1734d6e6a0809fad",
-      "dpjp": "DECKY ANDREA, DR, SP.PD",
+      "nameHash": "0f93174818719fbe",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100796",
@@ -995,13 +1115,13 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 1,
           "sudahInstruksi": false,
-          "subjekRingkas": "Tidur sudah bisa dibantu obat \r\nKejang (-)  \r\nSulit makan (+) sudah mulai mau\r\nGelisah (+) \r\nMasih ngelantur (+)",
+          "subjekRingkas": "Tidur sudah bisa dibantu obat \r\nKejang (-)  \r\nSulit makan (+) sudah mulai mau\r\nGelisah (+) \r\nMasih ngelantur (+) \r\n",
           "detail": {
-            "subjek": "Tidur sudah bisa dibantu obat \nKejang (-)  \nSulit makan (+) sudah mulai mau\nGelisah (+) \nMasih ngelantur (+)",
-            "objek": "Keadaan Umum : TSS\nKesadaran : Compos mentis\nTD : 95/58  mmHg\nS : 36,5 °C \nRR : 20x/mnt\nN : 100 x/mnt\nSpO2: 99%\nStatus Generalisata\nMata: CA (-/-), SI (-/-)\nMulut: Sianosis (-)\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\nCor: s1s2 reg m(-), g(-)\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\nAbd: Soepl, BU(+), NT (-)\nExt: Akral hangat, CRT kurang dari 2s, Edema (-)\n\n6/12/2026 \nUreum H 65.3 mg/dL \nNatrium (Na) H 145.74 mmol/L == 136.10 mmol/L (09/12/2026)",
-            "asesmen": "Hipernatremia \nAKI \nGangguan psikotik dgn epilepsi \nAnoreksia \nDispepsia",
-            "planning": "IVF D5 500/8 jam \nOmeprazole 1x40 mg \nOndancentron 3x4 mg iv \n\nrawat jalan\nlansoprazole 1x 30 mg",
-            "verifikasi": ""
+            "subjek": "Tidur sudah bisa dibantu obat \r\nKejang (-) \r\nSulit makan (+) sudah mulai mau\r\nGelisah (+) \r\nMasih ngelantur (+)",
+            "objek": "Keadaan Umum : TSS\r\nKesadaran : Compos mentis\r\nTD : 95/58 mmHg\r\nS : 36,5 °C \r\nRR : 20x/mnt\r\nN : 100 x/mnt\r\nSpO2: 99%\r\nStatus Generalisata\r\nMata: CA (-/-), SI (-/-)\r\nMulut: Sianosis (-)\r\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\r\nCor: s1s2 reg m(-), g(-)\r\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\r\nAbd: Soepl, BU(+), NT (-)\r\nExt: Akral hangat, CRT kurang dari 2s, Edema (-)\r\n6/12/2026 \r\nUreum H 65.3 mg/dL \r\nNatrium (Na) H 145.74 mmol/L == 136.10 mmol/L (09/12/2026)",
+            "asesmen": "Hipernatremia \r\nAKI \r\nGangguan psikotik dgn epilepsi \r\nAnoreksia \r\nDispepsia",
+            "planning": "IVF D5 500/8 jam \r\nOmeprazole 1x40 mg \r\nOndancentron 3x4 mg iv \r\nrawat jalan\r\nlansoprazole 1x 30 mg",
+            "verifikasi": "BELUM DI VERIFIKASI"
           }
         },
         {
@@ -1012,7 +1132,14 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": ", badan terasa lemas.\r\nkelemahan pada tubuh (-) , kaku tangan dan kaki  (-), muntah menyemprot (-), nyeri kepala (+), penurunan kesadaran (+), gangguan bicara ( -), kejang ( -). Dengan keluhan Nyeri leher hingga ke kepala.(+) menggigil(+) sulit buang air besar(+)"
+          "subjekRingkas": ", badan terasa lemas.\r\nkelemahan pada tubuh (-) , kaku tangan dan kaki  (-), muntah menyemprot (-), nyeri kepala (+), penurunan kesadaran (+), gangguan bicara ( -), kejang ( -). Dengan keluhan Nyeri leher hingga ke kepala.(+) menggigil(+) sulit buang air besar(+)\r\n",
+          "detail": {
+            "subjek": ", badan terasa lemas.\r\nkelemahan pada tubuh (-) , kaku tangan dan kaki (-), muntah menyemprot (-), nyeri kepala (+), penurunan kesadaran (+), gangguan bicara ( -), kejang ( -). Dengan keluhan Nyeri leher hingga ke kepala.(+) menggigil(+) sulit buang air besar(+)",
+            "objek": "KU : Tampak Sakit \r\nTD : 107/77\r\nHr: 99x/menit\r\nSpO2: 97%\r\nRR: 19x/menit\r\nKesadaran : E4V5M6 Compos mentis\r\nNervus Craniales : Dalam Batas Normal\r\nPemeriksaan neurologis \r\nGerakan: -/- // -/-\r\nKekuatan : \r\nekstremitas atas 5555/5555, ekstremitas bawah 5555/5555\r\nTonus: N/N // N/N\r\nKlonus: -/-\r\nAtrofi: -/- // -/-\r\nReflek fisiologis:\r\nB: +2/+2\r\nT: +2/+2\r\nP: +2/+2\r\nA: +2/+2\r\nReflek patologis: \r\nH: -/-\r\nT: -/-\r\nB: -/-\r\nC: -/-",
+            "asesmen": "gangguan psikotik dgn epilepsi anoreksia dispepsia",
+            "planning": "Lanjutkan terapi\r\nblol sesuai dpjp\r\nusul konsul poli saraf lewat rajal",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
         },
         {
           "idCPPT": "2612090915",
@@ -1022,19 +1149,36 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "K/u lemah tidak nafsu makan"
+          "subjekRingkas": "K/u lemah tidak nafsu makan "
         }
-      ],
-      "simrsBed": "9.1",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "4.3",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "f04c79693944ce3f",
-      "nameHash": "c7e21633c1061c39",
-      "dpjp": "DANAR ANGGRAHINI. K.D., DR. SP.PD. KGH. FINASIM.",
+      "nameHash": "67999016e0fc61c9",
+      "dpjp": "",
       "cppt": [
+        {
+          "idCPPT": "2612101756",
+          "tglCPPT": "Kamis, 10 Desember 2026 Jam : 12:52",
+          "pemeriksa": "RETNO MUSTIKANINGSIH, DR, M.KES. SP.K.",
+          "jenisPegawai": "Dokter Spesialis Kulit dan Kelamin",
+          "namaRuangan": "Ruang Kakap",
+          "statusVerifikasi": 0,
+          "sudahInstruksi": false,
+          "subjekRingkas": "Pasien menggeluh gatal diseluruh badan 3 hari yang lalu berbentuk bintik bintik hitam, lesi sekitar pantat paha dan kemaluan area selangkangan",
+          "detail": {
+            "subjek": "Pasien menggeluh gatal diseluruh badan 3 hari yang lalu berbentuk bintik bintik hitam, lesi sekitar pantat paha dan kemaluan area selangkangan",
+            "objek": "TEKANAN DARAH : 137/71 MmHg SUHU : 36,1 0C\r\nPERNAFASAN : 20 / Menit BERAT / TINGGI BADAN : 0000/0000 gram/cm\r\nNADI : 89 / Menit KESADARAN : Compos Mentis\r\n papul eritem multipel tersebar total",
+            "asesmen": "Skabies",
+            "planning": "skabimit\r\npermetrim semalam habiskan \r\nseterisin 1x1\r\nMetyl 2x4mg\r\ndesoximetason 2x1",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
+        },
         {
           "idCPPT": "2612100831",
           "tglCPPT": "Kamis, 10 Desember 2026 Jam : 09:22",
@@ -1043,7 +1187,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Gatal-gatal diseluruh tubuh",
+          "subjekRingkas": "Gatal-gatal diseluruh tubuh ",
           "detail": {
             "subjek": "Gatal-gatal diseluruh tubuh",
             "objek": "Urtikaria(+)",
@@ -1062,9 +1206,9 @@
           "sudahInstruksi": false,
           "subjekRingkas": "Ku lemah\r\nNyeri perut masih dirasakan",
           "detail": {
-            "subjek": "Ku lemah\nNyeri perut masih dirasakan",
-            "objek": "TEKANAN DARAH\t:\t137/71 MmHg\tSUHU\t:\t36,1 0C\nPERNAFASAN\t:\t20 / Menit\tBERAT / TINGGI BADAN\t:\t0000/0000 gram/cm\nNADI\t:\t89 / Menit\n\nLab 4/12————9/12\nHb 14.3\nLeu 20.92\nTro 239\nGDS 189\nUr 45.6\nCr 2.24\neGFR 26\nGDS—————— 142\nHBA1C—————10.0\n\nAnti Salmonella: 6",
-            "asesmen": "Susp. Pankreatitis akut\nDM Tipe 2",
+            "subjek": "Ku lemah\r\nNyeri perut masih dirasakan",
+            "objek": "TEKANAN DARAH : 137/71 MmHg SUHU : 36,1 0C\r\nPERNAFASAN : 20 / Menit BERAT / TINGGI BADAN : 0000/0000 gram/cm\r\nNADI : 89 / Menit\r\nLab 4/12————9/12\r\nHb 14.3\r\nLeu 20.92\r\nTro 239\r\nGDS 189\r\nUr 45.6\r\nCr 2.24\r\neGFR 26\r\nGDS—————— 142\r\nHBA1C—————10.0\r\nAnti Salmonella: 6",
+            "asesmen": "Susp. Pankreatitis akut\r\nDM Tipe 2",
             "planning": "",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
@@ -1077,28 +1221,18 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Pasien mengatakan masih lemah dan demam"
-        },
-        {
-          "idCPPT": "2612090332",
-          "tglCPPT": "Rabu, 9 Desember 2026 Jam : 06:22",
-          "pemeriksa": "DANAR ANGGRAHINI. K.D., DR. SP.PD. KGH. FINASIM.",
-          "jenisPegawai": "Dokter Spesialis Penyakit Dalam",
-          "namaRuangan": "Ruang Kakap",
-          "statusVerifikasi": 0,
-          "sudahInstruksi": false,
-          "subjekRingkas": "Ku lemah\r\nNyeri perut +"
+          "subjekRingkas": "Pasien mengatakan masih lemah dan demam "
         }
-      ],
-      "simrsBed": "9.3",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
-      "bed": "",
+      "bed": "4.4",
+      "simrsBed": "",
+      "matchedBy": "nameHash",
+      "bedMismatch": true,
       "mrHash": "0f4fb9070bde57db",
-      "nameHash": "f7db9d6a8a06a580",
-      "dpjp": "YUSTAR MULYADI, DR, SP.PD",
+      "nameHash": "3b5c05e9c7a46556",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100913",
@@ -1125,7 +1259,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "K/u lemah",
+          "subjekRingkas": "K/u lemah ",
           "detail": {
             "subjek": "K/u lemah",
             "objek": "Pasien mengatakan masih lemah",
@@ -1162,25 +1296,25 @@
           "namaRuangan": "Gawat Darurat",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "•\tOs  dtg rumah dg keluhan Nyeri ulu hati disertai melena sejak pagi ini. \r\nOs sakit sdh beberapa hari,  2 hari ini hanya mampu berbaring di tempat tidru. \r\n•\tRiwayat melena sebelumnya disangkal. Sering komnsumsi obat2 byeri  utk sendi+. \r\n•\tRiwayat Ht dan DM disangkal .",
+          "subjekRingkas": "•\tOs  dtg rumah dg keluhan Nyeri ulu hati disertai melena sejak pagi ini. \r\nOs sakit sdh beberapa hari,  2 hari ini hanya mampu berbaring di tempat tidru. \r\n•\tRiwayat melena sebelumnya disangkal. Sering komnsumsi obat2 byeri  utk sendi+. \r\n•\tRiwayat Ht dan DM disangkal . \r\n",
           "detail": {
-            "subjek": "•\tOs  dtg rumah dg keluhan Nyeri ulu hati disertai melena sejak pagi ini. \nOs sakit sdh beberapa hari,  2 hari ini hanya mampu berbaring di tempat tidru. \n•\tRiwayat melena sebelumnya disangkal. Sering komnsumsi obat2 byeri  utk sendi+. \n•\tRiwayat Ht dan DM disangkal .",
-            "objek": "Cm  KU VAS 4-5\nTD  86/49 MmHg\nHR 116  bpm\nRr 22 spo2 97% roomair\nT  36.8\n\nanemis +\nTdk ikterik\nJVP tdk    meningkat\nParu kanan :  ves \nparu Kiri  : ves \nSj 1 2 reg  apek dbn\nAbd Nt epig + Bu Normal, H/L ttb\nAkral hangat\nEdem tungkai -/-",
-            "asesmen": "Melena ec PSCBA \nHipotensi et Anemia\nAKI dd CKD",
-            "planning": "Infus Nacl 0.9 % 20 tpm\nInj Lansoprazole 2 vial sljtnya 2x1 vial\nInj Ondancentron 2x8 mg iv\nSukralfate 3x 10 ml\nPlan tranfusi PRC 1000 cc\nKetorenal 3x1 \nUlang ur cr 3 hari yad. \nEKG",
+            "subjek": "• Os dtg rumah dg keluhan Nyeri ulu hati disertai melena sejak pagi ini. \r\nOs sakit sdh beberapa hari, 2 hari ini hanya mampu berbaring di tempat tidru. \r\n• Riwayat melena sebelumnya disangkal. Sering komnsumsi obat2 byeri utk sendi+. \r\n• Riwayat Ht dan DM disangkal .",
+            "objek": "Cm KU VAS 4-5\r\nTD 86/49 MmHg\r\nHR 116 bpm\r\nRr 22 spo2 97% roomair\r\nT 36.8\r\nanemis +\r\nTdk ikterik\r\nJVP tdk meningkat\r\nParu kanan : ves \r\nparu Kiri : ves \r\nSj 1 2 reg apek dbn\r\nAbd Nt epig + Bu Normal, H/L ttb\r\nAkral hangat\r\nEdem tungkai -/-",
+            "asesmen": "Melena ec PSCBA \r\nHipotensi et Anemia\r\nAKI dd CKD",
+            "planning": "Infus Nacl 0.9 % 20 tpm\r\nInj Lansoprazole 2 vial sljtnya 2x1 vial\r\nInj Ondancentron 2x8 mg iv\r\nSukralfate 3x 10 ml\r\nPlan tranfusi PRC 1000 cc\r\nKetorenal 3x1 \r\nUlang ur cr 3 hari yad. \r\nEKG",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
         }
-      ],
-      "simrsBed": "7.3",
-      "matchedBy": "unmatched",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "4.1",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "f8a0903f5e7000f6",
-      "nameHash": "183038aa988e0ff5",
-      "dpjp": "IVAN LUMBAN TORUAN, DR, SP.PD- KHOM.",
+      "nameHash": "107d83a195ed159b",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100779",
@@ -1209,10 +1343,10 @@
           "sudahInstruksi": false,
           "subjekRingkas": "ptekie &amp; purpura (+)\r\nnyeri lutut kiri",
           "detail": {
-            "subjek": "ptekie & purpura (+)\nnyeri lutut kiri",
-            "objek": "TD: 119/71 mmHg\nHR: 76 x/m",
+            "subjek": "ptekie &amp; purpura (+)\r\nnyeri lutut kiri",
+            "objek": "TD: 119/71 mmHg\r\nHR: 76 x/m",
             "asesmen": "ITP",
-            "planning": "Foto thorax\nUSG Whole Abdomen\nCek HBSAG, Anti HCV, Anti HIV\nCek ANA IF, CRP\nTranfusi TC/Tromboaparesis (Target s/d PLT > 20rb)",
+            "planning": "Foto thorax\r\nUSG Whole Abdomen\r\nCek HBSAG, Anti HCV, Anti HIV\r\nCek ANA IF, CRP\r\nTranfusi TC/Tromboaparesis (Target s/d PLT &gt; 20rb)",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
         },
@@ -1224,7 +1358,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Pasien mengatakan masih lemah"
+          "subjekRingkas": "Pasien mengatakan masih lemah "
         },
         {
           "idCPPT": "2612081537",
@@ -1236,16 +1370,16 @@
           "sudahInstruksi": false,
           "subjekRingkas": "pasien mengeluh badan lemah"
         }
-      ],
-      "simrsBed": "1.2",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "6.4",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "f9b85881487def67",
-      "nameHash": "2a17744d5e41f1a5",
-      "dpjp": "DARMAWAN,DR., M.KES.,SP.PD-KGH.FINASIM",
+      "nameHash": "d4ea4a4d1cdb2db2",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100700",
@@ -1255,7 +1389,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Pasien mengatakan lemah berkurang",
+          "subjekRingkas": "Pasien mengatakan lemah berkurang ",
           "detail": {
             "subjek": "Pasien mengatakan lemah berkurang",
             "objek": "K/u lemah",
@@ -1274,9 +1408,9 @@
           "sudahInstruksi": false,
           "subjekRingkas": "Mual sudah berkurang, muntah (-) \r\nPerut kembung masih dirasakan\r\nBAB cair (-)",
           "detail": {
-            "subjek": "Mual sudah berkurang, muntah (-) \nPerut kembung masih dirasakan\nBAB cair (-)",
-            "objek": "KU: TSS \nKes: CM \nTekanan Darah : 148/86 MmHg \nNadi : 88 /menit \nPernapasan : 20 /menit \nSuhu : 36.6 0C \nSpO2: 98% on room air\n\nPemeriksaan Generalisata \nMata: ca-/-, si -/- \nLeher: jvp normal \nThorak: cor s1 s2 tunggal reg, g(-) m(-) \nPulmo sdv+/+, rh-/-, wh-/- \nAbdomen : Kembung, bu (+), NT (-) \nEkstremitas: akral hangat, crt kurang dari 2 dtk, edema (+/+) \n\n07/12/2026 \nNatrium (Na): 127.77 mmol/L (L)\nKalium (K): 3.17 mmol/L (L)\nKlorida (Cl): 95.94 mmol/L (L)\nKalsium (Ca Ion): 1.09 mmol/L (L)\n\n06/12/2026 \nHematologi Rutin\nHemoglobin: 10.5 g/dL (L)\nEritrosit: 3.80 10^6/µL\nHematokrit: 30.3 Vol% (L)\nLeukosit: 23.23 10^3/µL (H)\nTrombosit: 245 10^3/µL\nMCV: 79.7 fL (L)\nMCH: 27.6 pg\nMCHC: 34.7 g/dL\nRDW-CV: 13 %\nRDW-SD: 38.5 fL\nPDW: 11.3 fL\nMPV: 10.4 fL\nP-LCR: 27.4 % (H)\nPCT: 0.250 %\n\nDiff Count\nBasofil: 0.4 %\nEosinofil: 3.2 %\nNeutrofil: 82.1 % (H)\nLimfosit: 7.0 % (L)\nMonosit: 7.3 %\nIG: 5.5 %\nNRBC: 0.0 %\n\nKIMIA KLINIK\nGlukosa Darah Sewaktu: 125 mg/dL\nUreum: 93.4 mg/dL (H)\nCreatinin: 5.21 mg/dL (H)\neGFR: 9 mL/min/1.73 m^2 (L)\n\nPaket Elektrolit\nNatrium (Na): 121.45 mmol/L (L)\nKalium (K): 3.30 mmol/L (L)\nKlorida (Cl): 88.30 mmol/L (L)\nKalsium (Ca Ion): 1.07 mmol/L (L)",
-            "asesmen": "GEA + Vomitus riw. post PCNL (Selasa, 1/12/2026) \nAKI dd/ CKD \nHiponatremia \nHipokalemia",
+            "subjek": "Mual sudah berkurang, muntah (-) \r\nPerut kembung masih dirasakan\r\nBAB cair (-)",
+            "objek": "KU: TSS \r\nKes: CM \r\nTekanan Darah : 148/86 MmHg \r\nNadi : 88 /menit \r\nPernapasan : 20 /menit \r\nSuhu : 36.6 0C \r\nSpO2: 98% on room air\r\nPemeriksaan Generalisata \r\nMata: ca-/-, si -/- \r\nLeher: jvp normal \r\nThorak: cor s1 s2 tunggal reg, g(-) m(-) \r\nPulmo sdv+/+, rh-/-, wh-/- \r\nAbdomen : Kembung, bu (+), NT (-) \r\nEkstremitas: akral hangat, crt kurang dari 2 dtk, edema (+/+) \r\n07/12/2026 \r\nNatrium (Na): 127.77 mmol/L (L)\r\nKalium (K): 3.17 mmol/L (L)\r\nKlorida (Cl): 95.94 mmol/L (L)\r\nKalsium (Ca Ion): 1.09 mmol/L (L)\r\n06/12/2026 \r\nHematologi Rutin\r\nHemoglobin: 10.5 g/dL (L)\r\nEritrosit: 3.80 10^6/µL\r\nHematokrit: 30.3 Vol% (L)\r\nLeukosit: 23.23 10^3/µL (H)\r\nTrombosit: 245 10^3/µL\r\nMCV: 79.7 fL (L)\r\nMCH: 27.6 pg\r\nMCHC: 34.7 g/dL\r\nRDW-CV: 13 %\r\nRDW-SD: 38.5 fL\r\nPDW: 11.3 fL\r\nMPV: 10.4 fL\r\nP-LCR: 27.4 % (H)\r\nPCT: 0.250 %\r\nDiff Count\r\nBasofil: 0.4 %\r\nEosinofil: 3.2 %\r\nNeutrofil: 82.1 % (H)\r\nLimfosit: 7.0 % (L)\r\nMonosit: 7.3 %\r\nIG: 5.5 %\r\nNRBC: 0.0 %\r\nKIMIA KLINIK\r\nGlukosa Darah Sewaktu: 125 mg/dL\r\nUreum: 93.4 mg/dL (H)\r\nCreatinin: 5.21 mg/dL (H)\r\neGFR: 9 mL/min/1.73 m^2 (L)\r\nPaket Elektrolit\r\nNatrium (Na): 121.45 mmol/L (L)\r\nKalium (K): 3.30 mmol/L (L)\r\nKlorida (Cl): 88.30 mmol/L (L)\r\nKalsium (Ca Ion): 1.07 mmol/L (L)",
+            "asesmen": "GEA + Vomitus riw. post PCNL (Selasa, 1/12/2026) \r\nAKI dd/ CKD \r\nHiponatremia \r\nHipokalemia",
             "planning": "",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
@@ -1301,16 +1435,16 @@
           "sudahInstruksi": false,
           "subjekRingkas": "Mengatakan masih lemah"
         }
-      ],
-      "simrsBed": "6.1",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "8.3",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "fb0a40a90ffb36f6",
-      "nameHash": "496089c4063bc476",
-      "dpjp": "YUSTAR MULYADI, DR, SP.PD",
+      "nameHash": "5971d5c8c838cfa6",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100684",
@@ -1383,98 +1517,16 @@
             "verifikasi": "BELUM DI VERIFIKASI"
           }
         }
-      ],
-      "simrsBed": "8.1",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
-    },
-    {
-      "bed": "8.2",
-      "mrHash": "2bc54889ce74707d",
-      "nameHash": "299fe8d9888c8273",
-      "dpjp": "YUSTAR MULYADI, DR, SP.PD",
-      "cppt": [
-        {
-          "idCPPT": "2612100666",
-          "tglCPPT": "Kamis, 10 Desember 2026 Jam : 08:57",
-          "pemeriksa": "STEPANNY RENO PARASIANT",
-          "jenisPegawai": "Paramedis Rawat Inap",
-          "namaRuangan": "Ruang Kakap",
-          "statusVerifikasi": 0,
-          "sudahInstruksi": false,
-          "subjekRingkas": "Pasien mengatakan nyeri perut",
-          "detail": {
-            "subjek": "Pasien mengatakan nyeri perut",
-            "objek": "Skala nyeri 1-3",
-            "asesmen": "Nyeri",
-            "planning": "Manajemen nyeri",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
-        },
-        {
-          "idCPPT": "2612091510",
-          "tglCPPT": "Rabu, 9 Desember 2026 Jam : 11:26",
-          "pemeriksa": "NUR RAHMAH TIANAWATI, A.Md.Kep",
-          "jenisPegawai": "Paramedis Rawat Inap",
-          "namaRuangan": "Ruang Kakap",
-          "statusVerifikasi": 0,
-          "sudahInstruksi": false,
-          "subjekRingkas": "nyeri ulu hati",
-          "detail": {
-            "subjek": "nyeri ulu hati",
-            "objek": "ku lemah",
-            "asesmen": "nyeri ulu hati",
-            "planning": "manajemen nyeri",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
-        },
-        {
-          "idCPPT": "2612080826",
-          "tglCPPT": "Selasa, 8 Desember 2026 Jam : 09:26",
-          "pemeriksa": "RUQAYYAH",
-          "jenisPegawai": "Paramedis Rawat Inap",
-          "namaRuangan": "Ruang Kakap",
-          "statusVerifikasi": 0,
-          "sudahInstruksi": false,
-          "subjekRingkas": "Nyeri ulu hati"
-        },
-        {
-          "idCPPT": "2612071429",
-          "tglCPPT": "Senin, 7 Desember 2026 Jam : 11:00",
-          "pemeriksa": "LITA SAHARA, A.MD. KEP",
-          "jenisPegawai": "Paramedis Rawat Inap",
-          "namaRuangan": "Ruang Kakap",
-          "statusVerifikasi": 0,
-          "sudahInstruksi": false,
-          "subjekRingkas": "Nyeri ulu hati"
-        },
-        {
-          "idCPPT": "2612051341",
-          "tglCPPT": "Sabtu, 5 Desember 2026 Jam : 17:49",
-          "pemeriksa": "UMMU SAADAH LUBIS, DR",
-          "jenisPegawai": "Dokter Umum",
-          "namaRuangan": "Gawat Darurat",
-          "statusVerifikasi": 0,
-          "sudahInstruksi": false,
-          "subjekRingkas": "nyeri ulu hati sudah 1 minggu, mual dan muntah isi air - air, sudah berobat di rs untan",
-          "detail": {
-            "subjek": "nyeri ulu hati sudah 1 minggu, mual dan muntah isi air - air, sudah berobat di rs untan",
-            "objek": "mata: ca-/-, SI +/+\nthorak: cor s1 s2 tunggal reg, g(-) m(-)\npulmo sdv+/+, rh-/-, wh-/-\nabdomen : flat, soepel, bu (+)normal, NT (+) epigastrium dan kanan atas \nekstremitas: akral hangat, crt<2 dtk, edema -/-",
-            "asesmen": "abdominal pain ec gastritis",
-            "planning": "inf rl 20 tpm \ninj. scopma 2x1 jika nyeri perut \ninj. omz 1x40mg\ninj. ondancemtron 3x4 mg \npo sukralfat syr 3x10 ml",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
-        }
-      ],
-      "simrsBed": "8.3",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "10.1",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "61342eaf90cc9715",
-      "nameHash": "abf3d5b1ce198588",
-      "dpjp": "DANAR ANGGRAHINI. K.D., DR. SP.PD. KGH. FINASIM.",
+      "nameHash": "2855e459100606f5",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100533",
@@ -1503,9 +1555,9 @@
           "sudahInstruksi": false,
           "subjekRingkas": "Sesak napas berkurang\r\nBadan masih terasa lemas",
           "detail": {
-            "subjek": "Sesak napas berkurang\nBadan masih terasa lemas",
-            "objek": "TEKANAN DARAH\t:\t139/98 MmHg\tSUHU\t:\t36,5 0C\nPERNAFASAN\t:\t22 / Menit\tBERAT / TINGGI BADAN\t:\t0/0 gram/cm\nNADI\t:\t86 / Menit\n\nLab 3/12———5/12————8/12\nHb 9.3–———9.0\nLeu 8.66–——11.34\nTro 351———375\nGDS————-151\nUr 21.3———681—————63.0\nCr 0.65———6.97—————9.51\neGFR––———7——————5\nNa—-–———136.18\nK––—––——-3.60\nCl–––—––—-100.32\nCa ion–––—–1.05\nAlbumin–––—3.49",
-            "asesmen": "Asesmen CKD st V on HD rutin\nEPA\nAnemia renal\nHT Urgensi\nSIRS",
+            "subjek": "Sesak napas berkurang\r\nBadan masih terasa lemas",
+            "objek": "TEKANAN DARAH : 139/98 MmHg SUHU : 36,5 0C\r\nPERNAFASAN : 22 / Menit BERAT / TINGGI BADAN : 0/0 gram/cm\r\nNADI : 86 / Menit\r\nLab 3/12———5/12————8/12\r\nHb 9.3–———9.0\r\nLeu 8.66–——11.34\r\nTro 351———375\r\nGDS————-151\r\nUr 21.3———681—————63.0\r\nCr 0.65———6.97—————9.51\r\neGFR––———7——————5\r\nNa—-–———136.18\r\nK––—––——-3.60\r\nCl–––—––—-100.32\r\nCa ion–––—–1.05\r\nAlbumin–––—3.49",
+            "asesmen": "Asesmen CKD st V on HD rutin\r\nEPA\r\nAnemia renal\r\nHT Urgensi\r\nSIRS",
             "planning": "",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
@@ -1528,18 +1580,25 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Sesak napas berkurang\r\nBadan lemas"
+          "subjekRingkas": "Sesak napas berkurang\r\nBadan lemas",
+          "detail": {
+            "subjek": "Sesak napas berkurang\r\nBadan lemas",
+            "objek": "TEKANAN DARAH : 148/102 MmHg SUHU : 36,6 0C\r\nPERNAFASAN : 22 / Menit BERAT / TINGGI BADAN : 0/0 gram/cm\r\nNADI : 78 / Menit\r\nLab 3/12———5/12\r\nHb 9.3–———9.0\r\nLeu 8.66–——11.34\r\nTro 351———375\r\nGDS————-151\r\nUr 21.3———681\r\nCr 0.65———6.97\r\neGFR––———7\r\nNa—-–———136.18\r\nK––—––——-3.60\r\nCl–––—––—-100.32\r\nCa ion–––—–1.05\r\nAlbumin–––—3.49",
+            "asesmen": "Asesmen CKD st V on HD rutin\r\nEPA\r\nAnemia renal\r\nHT Urgensi\r\nSIRS",
+            "planning": "Kamis HD ulang\r\noff Nicardipin",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
         }
-      ],
-      "simrsBed": "10.1",
-      "matchedBy": "mrHash",
-      "bedMismatch": false
+      ]
     },
     {
       "bed": "5.2",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "4a6443081e8af01e",
-      "nameHash": "69699e1c99b2b116",
-      "dpjp": "DARMAWAN,DR., M.KES.,SP.PD-KGH.FINASIM",
+      "nameHash": "b5ed2c8a6b399246",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100642",
@@ -1549,7 +1608,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Pasien mengatakan sesak berkurang",
+          "subjekRingkas": "Pasien mengatakan sesak berkurang ",
           "detail": {
             "subjek": "Pasien mengatakan sesak berkurang",
             "objek": "K/u lemah",
@@ -1566,10 +1625,10 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Tidak ada keluhan",
+          "subjekRingkas": "Tidak ada keluhan ",
           "detail": {
             "subjek": "Tidak ada keluhan",
-            "objek": "KU: TSS \nKes: CM \nTekanan Darah : 117/68 MmHg \nNadi : 67 /menit \nPernapasan : 20 /menit \nSuhu : 36.6 0C \nSpO2: 98% on room air\n\nPemeriksaan Generalisata \nMata: ca-/-, si -/- \nLeher: jvp normal \nThorak: cor s1 s2 tunggal reg, g(-) m(-) \nPulmo sdv+/+, rh-/-, wh-/- \nAbdomen : soepel, bu (+), NT (-), terpadang WSD \nEkstremitas: akral hangat, crt kurang dari 2 dtk \n\n(05/12/2026)\nHematologi Rutin\nHemoglobin: 11.0 g/dL (L)\nEritrosit: 3.80 10^6/µL\nHematokrit: 28.3 Vol% (L)\nLeukosit: 13.53 10^3/µL (H)\nTrombosit: 365 10^3/µL\nMCV: 74.5 fL (L)\nMCH: 28.9 pg\nMCHC: 38.9 g/dL (H)\nRDW-CV: 14 %\nRDW-SD: 37.8 fL\nPDW: 10.0 fL\nMPV: 9.6 fL\nP-LCR: 23.4 %\nPCT: 0.350 %\n\nDiff Count\nBasofil: 0.6 %\nEosinofil: 1.4 % (L)\nNeutrofil: 76.8 % (H)\nLimfosit: 16.3 % (L)\nMonosit: 4.9 %\nIG: 0.4 %\nNRBC: 0.1 %\n\nKIMIA KLINIK\nGlukosa Darah Sewaktu: 269 mg/dL (H)\nUreum: 118.6 mg/dL (H)\nCreatinin: 1.57 mg/dL (H)\nAlbumin: 2.87 g/dL (L)\neGFR: 40 mL/min/1.73 m^2 (L)\n\nPaket Elektrolit\nNatrium (Na): 137.86 mmol/L\nKalium (K): 3.39 mmol/L (L)\nKlorida (Cl): 98.73 mmol/L\nKalsium (Ca Ion): 1.01 mmol/L (L)\n\n(07/12/2026)\nKIMIA KLINIK\nGlukosa Darah Sewaktu: 268 mg/dL (H)\nUreum: 93.6 mg/dL (H)\nCreatinin: 1.37 mg/dL (H)\neGFR: 48 mL/min/1.73 m^2 (L)",
+            "objek": "KU: TSS \r\nKes: CM \r\nTekanan Darah : 117/68 MmHg \r\nNadi : 67 /menit \r\nPernapasan : 20 /menit \r\nSuhu : 36.6 0C \r\nSpO2: 98% on room air\r\nPemeriksaan Generalisata \r\nMata: ca-/-, si -/- \r\nLeher: jvp normal \r\nThorak: cor s1 s2 tunggal reg, g(-) m(-) \r\nPulmo sdv+/+, rh-/-, wh-/- \r\nAbdomen : soepel, bu (+), NT (-), terpadang WSD \r\nEkstremitas: akral hangat, crt kurang dari 2 dtk \r\n(05/12/2026)\r\nHematologi Rutin\r\nHemoglobin: 11.0 g/dL (L)\r\nEritrosit: 3.80 10^6/µL\r\nHematokrit: 28.3 Vol% (L)\r\nLeukosit: 13.53 10^3/µL (H)\r\nTrombosit: 365 10^3/µL\r\nMCV: 74.5 fL (L)\r\nMCH: 28.9 pg\r\nMCHC: 38.9 g/dL (H)\r\nRDW-CV: 14 %\r\nRDW-SD: 37.8 fL\r\nPDW: 10.0 fL\r\nMPV: 9.6 fL\r\nP-LCR: 23.4 %\r\nPCT: 0.350 %\r\nDiff Count\r\nBasofil: 0.6 %\r\nEosinofil: 1.4 % (L)\r\nNeutrofil: 76.8 % (H)\r\nLimfosit: 16.3 % (L)\r\nMonosit: 4.9 %\r\nIG: 0.4 %\r\nNRBC: 0.1 %\r\nKIMIA KLINIK\r\nGlukosa Darah Sewaktu: 269 mg/dL (H)\r\nUreum: 118.6 mg/dL (H)\r\nCreatinin: 1.57 mg/dL (H)\r\nAlbumin: 2.87 g/dL (L)\r\neGFR: 40 mL/min/1.73 m^2 (L)\r\nPaket Elektrolit\r\nNatrium (Na): 137.86 mmol/L\r\nKalium (K): 3.39 mmol/L (L)\r\nKlorida (Cl): 98.73 mmol/L\r\nKalsium (Ca Ion): 1.01 mmol/L (L)\r\n(07/12/2026)\r\nKIMIA KLINIK\r\nGlukosa Darah Sewaktu: 268 mg/dL (H)\r\nUreum: 93.6 mg/dL (H)\r\nCreatinin: 1.37 mg/dL (H)\r\neGFR: 48 mL/min/1.73 m^2 (L)",
             "asesmen": "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87)",
             "planning": "",
             "verifikasi": "BELUM DI VERIFIKASI"
@@ -1583,7 +1642,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "K/u lemah"
+          "subjekRingkas": "K/u lemah "
         },
         {
           "idCPPT": "2612080567",
@@ -1593,18 +1652,18 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Mengeluh lemah,nyeri ulu hati berkurang"
+          "subjekRingkas": "Mengeluh lemah,nyeri ulu hati berkurang\r\n"
         }
-      ],
-      "simrsBed": "3.1",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "3.3",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "51f88fbb5c2deebd",
-      "nameHash": "695522db0067f4c6",
-      "dpjp": "YUSTAR MULYADI, DR, SP.PD",
+      "nameHash": "60aaceedce852b88",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100631",
@@ -1614,7 +1673,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Nyeri perut berkurang",
+          "subjekRingkas": "Nyeri perut berkurang ",
           "detail": {
             "subjek": "Nyeri perut berkurang",
             "objek": "Skala nyeri 1-3",
@@ -1631,7 +1690,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Pasien mengatakan nyeri",
+          "subjekRingkas": "Pasien mengatakan nyeri ",
           "detail": {
             "subjek": "Pasien mengatakan nyeri",
             "objek": "K/u lemah tampak meringis",
@@ -1670,105 +1729,23 @@
           "sudahInstruksi": false,
           "subjekRingkas": "ALERGI RANITIDIN----------------------------\r\nNyeri perut sejak 6 jam SMRS. Mual (+)\r\nBAB dbn. demam disangkal.\r\nriw DM, terapi rutin dg insulin novorapid 3x8ui dan levemir 1x12ui\r\npasien sudah pernah USG abdomen tgl 13-11-26 = kesan tidak ada kelainan.",
           "detail": {
-            "subjek": "ALERGI RANITIDIN----------------------------\nNyeri perut sejak 6 jam SMRS. Mual (+)\nBAB dbn. demam disangkal.\nriw DM, terapi rutin dg insulin novorapid 3x8ui dan levemir 1x12ui\npasien sudah pernah USG abdomen tgl 13-11-26 = kesan tidak ada kelainan.",
-            "objek": "TD 146/85\nHR 97\nRR 20\nSuhu 36.9\nthorax :\n1. pulmo : sdv +/+ rh -/- wh -/-\n2. cor : BJ I II reg m (-) g (-)\nabd : supel BU (+) nyeri tekan abd kuadran atas kanan dan kiri, nyeri tekan epigastrium (+)\next : akral hangat +/+ nadi a. dorsalis pedis +/+ kuat angkat ,  oedem -/-",
-            "asesmen": "HHS\nKolik abdomen\nGastropati DM\nDM",
-            "planning": "inf RL 20 tpm, ganti Nacl\nloading Nacl 500cc, cek GDS ulang post loading.\npasang DC\ndrip peinloss 3x800mg\ninj omeprazol 2x1\ninj ondansentron 3x4mg\nsukralfat syr 3x2cth\ndrip insulin 2unit/jam, cek GDS per 2 jam",
+            "subjek": "ALERGI RANITIDIN----------------------------\r\nNyeri perut sejak 6 jam SMRS. Mual (+)\r\nBAB dbn. demam disangkal.\r\nriw DM, terapi rutin dg insulin novorapid 3x8ui dan levemir 1x12ui\r\npasien sudah pernah USG abdomen tgl 13-11-26 = kesan tidak ada kelainan.",
+            "objek": "TD 146/85\r\nHR 97\r\nRR 20\r\nSuhu 36.9\r\nthorax :\r\n1. pulmo : sdv +/+ rh -/- wh -/-\r\n2. cor : BJ I II reg m (-) g (-)\r\nabd : supel BU (+) nyeri tekan abd kuadran atas kanan dan kiri, nyeri tekan epigastrium (+)\r\next : akral hangat +/+ nadi a. dorsalis pedis +/+ kuat angkat , oedem -/-",
+            "asesmen": "HHS\r\nKolik abdomen\r\nGastropati DM\r\nDM",
+            "planning": "inf RL 20 tpm, ganti Nacl\r\nloading Nacl 500cc, cek GDS ulang post loading.\r\npasang DC\r\ndrip peinloss 3x800mg\r\ninj omeprazol 2x1\r\ninj ondansentron 3x4mg\r\nsukralfat syr 3x2cth\r\ndrip insulin 2unit/jam, cek GDS per 2 jam",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
         }
-      ],
-      "simrsBed": "3.4",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
-    },
-    {
-      "bed": "7.3",
-      "mrHash": "1ef452fba8eda108",
-      "nameHash": "c82062c85334776e",
-      "dpjp": "YUSTAR MULYADI, DR, SP.PD",
-      "cppt": [
-        {
-          "idCPPT": "2612100599",
-          "tglCPPT": "Kamis, 10 Desember 2026 Jam : 08:41",
-          "pemeriksa": "STEPANNY RENO PARASIANT",
-          "jenisPegawai": "Paramedis Rawat Inap",
-          "namaRuangan": "Ruang Kakap",
-          "statusVerifikasi": 0,
-          "sudahInstruksi": false,
-          "subjekRingkas": "Pasien mengatakan tubuh terasa lemah",
-          "detail": {
-            "subjek": "Pasien mengatakan tubuh terasa lemah",
-            "objek": "Adl dbantu keluarga",
-            "asesmen": "Kelemahan fisik",
-            "planning": "Manajemen aktifity",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
-        },
-        {
-          "idCPPT": "2612091447",
-          "tglCPPT": "Rabu, 9 Desember 2026 Jam : 11:17",
-          "pemeriksa": "NUR RAHMAH TIANAWATI, A.Md.Kep",
-          "jenisPegawai": "Paramedis Rawat Inap",
-          "namaRuangan": "Ruang Kakap",
-          "statusVerifikasi": 0,
-          "sudahInstruksi": false,
-          "subjekRingkas": "badan lemah",
-          "detail": {
-            "subjek": "badan lemah",
-            "objek": "ku lemah",
-            "asesmen": "intoleransi aktivitas",
-            "planning": "manajemen ADL",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
-        },
-        {
-          "idCPPT": "2612080725",
-          "tglCPPT": "Selasa, 8 Desember 2026 Jam : 09:07",
-          "pemeriksa": "RUQAYYAH",
-          "jenisPegawai": "Paramedis Rawat Inap",
-          "namaRuangan": "Ruang Kakap",
-          "statusVerifikasi": 0,
-          "sudahInstruksi": false,
-          "subjekRingkas": "Aktivitas di tempat tidur, terkadang masih lemah"
-        },
-        {
-          "idCPPT": "2612071365",
-          "tglCPPT": "Senin, 7 Desember 2026 Jam : 10:45",
-          "pemeriksa": "LITA SAHARA, A.MD. KEP",
-          "jenisPegawai": "Paramedis Rawat Inap",
-          "namaRuangan": "Ruang Kakap",
-          "statusVerifikasi": 0,
-          "sudahInstruksi": false,
-          "subjekRingkas": "Bab hitam berkurang, nyeri perut"
-        },
-        {
-          "idCPPT": "2612050662",
-          "tglCPPT": "Sabtu, 5 Desember 2026 Jam : 10:43",
-          "pemeriksa": "NISHA YULITA, DR.",
-          "jenisPegawai": "Dokter Umum",
-          "namaRuangan": "Gawat Darurat",
-          "statusVerifikasi": 0,
-          "sudahInstruksi": false,
-          "subjekRingkas": "S//\r\npasien Riwayat bab hitam 2 minggu yang lalu, 1 mnggu terakhir sudah tidak bab hitam\r\nbadan terasa lemas , nafsu makan menurun\r\nRiwayat minum obat antinyeri disangkal pasien",
-          "detail": {
-            "subjek": "S//\npasien Riwayat bab hitam 2 minggu yang lalu, 1 mnggu terakhir sudah tidak bab hitam\nbadan terasa lemas , nafsu makan menurun\nRiwayat minum obat antinyeri disangkal pasien",
-            "objek": "O//\nTekanan Darah : 165/72 MmHg\nNadi : 75 /menit\nPernapasan : 20 /menit\nSuhu : 36.4 0C\n\nCa +/+ si -/-\nCor S1,2 reg murmur- gallop -\nPulmo sdv +/+ ronkhi -/- wheezing -/-\nAbd bu + supel, hepatomegaly - splenomegaly -\nExt hangat",
-            "asesmen": "A//\nAnemia ec Melaena",
-            "planning": "P//\nInf. RL 20tpm\nInj. omeprazole 2x1amp\ntranfusi PRC 3x250 cc",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
-        }
-      ],
-      "simrsBed": "7.4",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "7.1",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "c2ea14552f7c47ab",
-      "nameHash": "8016a06b46ae44a2",
-      "dpjp": "DANAR ANGGRAHINI. K.D., DR. SP.PD. KGH. FINASIM.",
+      "nameHash": "372f1e8732a7aeda",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100556",
@@ -1798,8 +1775,8 @@
           "subjekRingkas": "Belum ada BAB hitam pagi ini",
           "detail": {
             "subjek": "Belum ada BAB hitam pagi ini",
-            "objek": "TEKANAN DARAH\t:\t134/86 MmHg\tSUHU\t:\t36.6 0C\nPERNAFASAN\t:\t22 / Menit\tBERAT / TINGGI BADAN\t:\t0/0 gram/cm\nNADI\t:\t86 / Menit\n\nLab 4/12————9/12\nHb 12.0\nLeu 20.77\nTro 255\nGDS 143\nUr 46.4\nCr 0.77\neGFR 106\nNa 137.90\nK 4.33\nCl 106.89\nCa ion 1.12\nGDS——————83\n\nSerologi (9/12)\nHIV: non-reaktif\nHbsag: non-reaktif",
-            "asesmen": "Asesmen melena ec Susp PSCBA\nSIRS",
+            "objek": "TEKANAN DARAH : 134/86 MmHg SUHU : 36.6 0C\r\nPERNAFASAN : 22 / Menit BERAT / TINGGI BADAN : 0/0 gram/cm\r\nNADI : 86 / Menit\r\nLab 4/12————9/12\r\nHb 12.0\r\nLeu 20.77\r\nTro 255\r\nGDS 143\r\nUr 46.4\r\nCr 0.77\r\neGFR 106\r\nNa 137.90\r\nK 4.33\r\nCl 106.89\r\nCa ion 1.12\r\nGDS——————83\r\nSerologi (9/12)\r\nHIV: non-reaktif\r\nHbsag: non-reaktif",
+            "asesmen": "Asesmen melena ec Susp PSCBA\r\nSIRS",
             "planning": "",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
@@ -1822,18 +1799,25 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "BAB hitam +\r\nNyeri ulu hati berkurang"
+          "subjekRingkas": "BAB hitam +\r\nNyeri ulu hati berkurang",
+          "detail": {
+            "subjek": "BAB hitam +\r\nNyeri ulu hati berkurang",
+            "objek": "TEKANAN DARAH : 140/85 MmHg SUHU : 36.6 0C\r\nPERNAFASAN : 22 / Menit BERAT / TINGGI BADAN : 0/0 gram/cm\r\nNADI : 83 / Menit\r\nLab 4/12\r\nHb 12.0\r\nLeu 20.77\r\nTro 255\r\nGDS 143\r\nUr 46.4\r\nCr 0.77\r\neGFR 106\r\nNa 137.90\r\nK 4.33\r\nCl 106.89\r\nCa ion 1.12",
+            "asesmen": "Asesmen melena ec Susp PSCBA\r\nSIRS",
+            "planning": "Konsul dr. Yustar, Sp.PD-KGEH untuk endoskopi",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
         }
-      ],
-      "simrsBed": "1.1",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "8.4",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "40dc1a9037744a21",
-      "nameHash": "7362d160ee411e25",
-      "dpjp": "R. SONY YUSUF WIBISONO, DR, SP.PD.,KGH",
+      "nameHash": "e83fd08a129fdbcf",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100290",
@@ -1843,11 +1827,11 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Nyeri  punggung \r\nNyeri kepala (+) \r\nMual (+)",
+          "subjekRingkas": "Nyeri  punggung \r\nNyeri kepala (+) \r\nMual (+) \r\n",
           "detail": {
-            "subjek": "Nyeri  punggung \nNyeri kepala (+) \nMual (+)",
-            "objek": "Keadaan Umum : TSS\nKesadaran : Compos mentis\nTD : 136/78mmHg\nS : 36,6 °C \nRR : 20x/mnt\nN : 53 x/mnt\nSpO2: 99%\n\nStatus Generalisata\nMata: CA (-/-), SI (-/-)\nMulut: Sianosis (-)\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\nCor: s1s2 reg m(-), g(-)\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\nAbd: Soepl, BU(+), NT (-)  \nExt: Akral hangat, CRT kurang dari 2s, Edema (-)\n\nHasil Laboratorium (07/12/2026)\n// Hemoglobin: 10.9 g/dL (L)\n// Hematokrit: 32.9 Vol% (L)\n// Trombosit: 139 10^3/µL (L)\n// P-LCR: 13.9 % (L)\n// PCT: 0.120 % (L)\n// Eosinofil: 6.1 % (H)\n// Limfosit: 17.9 % (L)\n\nHasil Laboratorium (04/12/2026)\nHemoglobin L 6.9 g/dL \n// Eritrosit L 2.54 10^6/µL\n// Hematokrit LL 20.5 Vol% \n// P-LCR L 14.6 % \n// PCT L 0.140 % \n// Eosinofil H 5.7 % \n// Ureum H 187.2 mg/dL \n// Creatinin H 6.11 mg/dL \n// eGFR L 8 mL/min/1.73 m^2",
-            "asesmen": "CKD5- NHD\nAnemia ( severe, 6)",
+            "subjek": "Nyeri punggung \r\nNyeri kepala (+) \r\nMual (+)",
+            "objek": "Keadaan Umum : TSS\r\nKesadaran : Compos mentis\r\nTD : 136/78mmHg\r\nS : 36,6 °C \r\nRR : 20x/mnt\r\nN : 53 x/mnt\r\nSpO2: 99%\r\nStatus Generalisata\r\nMata: CA (-/-), SI (-/-)\r\nMulut: Sianosis (-)\r\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\r\nCor: s1s2 reg m(-), g(-)\r\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\r\nAbd: Soepl, BU(+), NT (-) \r\nExt: Akral hangat, CRT kurang dari 2s, Edema (-)\r\nHasil Laboratorium (07/12/2026)\r\n// Hemoglobin: 10.9 g/dL (L)\r\n// Hematokrit: 32.9 Vol% (L)\r\n// Trombosit: 139 10^3/µL (L)\r\n// P-LCR: 13.9 % (L)\r\n// PCT: 0.120 % (L)\r\n// Eosinofil: 6.1 % (H)\r\n// Limfosit: 17.9 % (L)\r\nHasil Laboratorium (04/12/2026)\r\nHemoglobin L 6.9 g/dL \r\n// Eritrosit L 2.54 10^6/µL\r\n// Hematokrit LL 20.5 Vol% \r\n// P-LCR L 14.6 % \r\n// PCT L 0.140 % \r\n// Eosinofil H 5.7 % \r\n// Ureum H 187.2 mg/dL \r\n// Creatinin H 6.11 mg/dL \r\n// eGFR L 8 mL/min/1.73 m^2",
+            "asesmen": "CKD5- NHD\r\nAnemia ( severe, 6)",
             "planning": "",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
@@ -1860,12 +1844,12 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Nyeri perut masih dirasakan hingga ke punggung",
+          "subjekRingkas": "Nyeri perut masih dirasakan hingga ke punggung ",
           "detail": {
             "subjek": "Nyeri perut masih dirasakan hingga ke punggung",
-            "objek": "Keadaan Umum : TSS\nKesadaran : Compos mentis\nTD : 129/77 mmHg\nS : 36,2 °C \nRR : 20x/mnt\nN : 52 x/mnt\nSpO2: 99%\nStatus Generalisata\nMata: CA (-/-), SI (-/-)\nMulut: Sianosis (-)\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\nCor: s1s2 reg m(-), g(-)\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\nAbd: Soepl, BU(+), NT (+) lumbal kiri \nExt: Akral hangat, CRT &amp;amp;lt;2s, Edema (-)\n\nHasil Laboratorium (07/12/2026)\n// Hemoglobin: 10.9 g/dL (L)\n// Hematokrit: 32.9 Vol% (L)\n// Trombosit: 139 10^3/µL (L)\n// P-LCR: 13.9 % (L)\n// PCT: 0.120 % (L)\n// Eosinofil: 6.1 % (H)\n// Limfosit: 17.9 % (L)\n\nHasil Laboratorium (04/12/2026)\nHemoglobin L 6.9 g/dL \n// Eritrosit L 2.54 10^6/µL\n// Hematokrit LL 20.5 Vol% \n// P-LCR L 14.6 % \n// PCT L 0.140 % \n// Eosinofil H 5.7 % \n// Ureum H 187.2 mg/dL \n// Creatinin H 6.11 mg/dL \n// eGFR L 8 mL/min/1.73 m^2",
-            "asesmen": "CKD5- NHD\nAnemia ( severe, 6)",
-            "planning": "HD  ulang kamis 10/ 12/ 26\nHD = 3 jam\nqb 180/ qd = 500\nUF 500 cc\nMini Heparin\nNa= 140\nSuhu= 36\n-----Ny Dewi\nPost HD KU Baik ==lanjut HD rawat jalan",
+            "objek": "Keadaan Umum : TSS\r\nKesadaran : Compos mentis\r\nTD : 129/77 mmHg\r\nS : 36,2 °C \r\nRR : 20x/mnt\r\nN : 52 x/mnt\r\nSpO2: 99%\r\nStatus Generalisata\r\nMata: CA (-/-), SI (-/-)\r\nMulut: Sianosis (-)\r\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\r\nCor: s1s2 reg m(-), g(-)\r\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\r\nAbd: Soepl, BU(+), NT (+) lumbal kiri \r\nExt: Akral hangat, CRT &amp;amp;amp;lt;2s, Edema (-)\r\nHasil Laboratorium (07/12/2026)\r\n// Hemoglobin: 10.9 g/dL (L)\r\n// Hematokrit: 32.9 Vol% (L)\r\n// Trombosit: 139 10^3/µL (L)\r\n// P-LCR: 13.9 % (L)\r\n// PCT: 0.120 % (L)\r\n// Eosinofil: 6.1 % (H)\r\n// Limfosit: 17.9 % (L)\r\nHasil Laboratorium (04/12/2026)\r\nHemoglobin L 6.9 g/dL \r\n// Eritrosit L 2.54 10^6/µL\r\n// Hematokrit LL 20.5 Vol% \r\n// P-LCR L 14.6 % \r\n// PCT L 0.140 % \r\n// Eosinofil H 5.7 % \r\n// Ureum H 187.2 mg/dL \r\n// Creatinin H 6.11 mg/dL \r\n// eGFR L 8 mL/min/1.73 m^2",
+            "asesmen": "CKD5- NHD\r\nAnemia ( severe, 6)",
+            "planning": "HD ulang kamis 10/ 12/ 26\r\nHD = 3 jam\r\nqb 180/ qd = 500\r\nUF 500 cc\r\nMini Heparin\r\nNa= 140\r\nSuhu= 36\r\n-----Ny Dewi\r\nPost HD KU Baik ==lanjut HD rawat jalan",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
         },
@@ -1887,18 +1871,25 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Nyeri perut (+)"
+          "subjekRingkas": "Nyeri perut (+) \r\n",
+          "detail": {
+            "subjek": "Nyeri perut (+)",
+            "objek": "Keadaan Umum : TSS\r\nKesadaran : Compos mentis\r\nTD : 115/68 mmHg\r\nS : 36,4 °C \r\nRR : 20x/mnt\r\nN : 40 x/mnt\r\nSpO2: 99%\r\nStatus Generalisata\r\nMata: CA (-/-), SI (-/-)\r\nMulut: Sianosis (-)\r\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\r\nCor: s1s2 reg m(-), g(-)\r\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\r\nAbd: Soepl, BU(+), NT (+) lumbal kiri \r\nExt: Akral hangat, CRT &amp;lt;2s, Edema (-)\r\nHasil Laboratorium (07/12/2026)\r\n// Hemoglobin: 10.9 g/dL (L)\r\n// Hematokrit: 32.9 Vol% (L)\r\n// Trombosit: 139 10^3/µL (L)\r\n// P-LCR: 13.9 % (L)\r\n// PCT: 0.120 % (L)\r\n// Eosinofil: 6.1 % (H)\r\n// Limfosit: 17.9 % (L)\r\nHasil Laboratorium (04/12/2026)\r\nHemoglobin L 6.9 g/dL \r\n// Eritrosit L 2.54 10^6/µL\r\n// Hematokrit LL 20.5 Vol% \r\n// P-LCR L 14.6 % \r\n// PCT L 0.140 % \r\n// Eosinofil H 5.7 % \r\n// Ureum H 187.2 mg/dL \r\n// Creatinin H 6.11 mg/dL \r\n// eGFR L 8 mL/min/1.73 m^2",
+            "asesmen": "CKD5- NHD\r\nAnemia ( severe, 6)",
+            "planning": "",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
         }
-      ],
-      "simrsBed": "7.1",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "3.1",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "751e3c1e41bb56d6",
-      "nameHash": "756bec9a25514f6b",
-      "dpjp": "DANAR ANGGRAHINI. K.D., DR. SP.PD. KGH. FINASIM.",
+      "nameHash": "b6c11440e8123aad",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100595",
@@ -1927,9 +1918,9 @@
           "sudahInstruksi": false,
           "subjekRingkas": "Badan terasa lemah\r\nMual berkurang",
           "detail": {
-            "subjek": "Badan terasa lemah\nMual berkurang",
-            "objek": "TEKANAN DARAH\t:\t130/88 MmHg\tSUHU\t:\t36.2 0C\nPERNAFASAN\t:\t20 / Menit\tBERAT / TINGGI BADAN\t:\t0/0 gram/cm\nNADI\t:\t87 / Menit\n\nLab 4/12———5/12———8/12\nHb 8.3——————————8,6\nLeu 13.26————————13.50\nTro 292—————————187\nGDS 91\nUr 212.2———180.2———--16.26\nCr 14.84———13.99————148.6\neGFR 3——— 3——————2\nAlb 3.86\nNa 134.09—-132.47\nK 5.46——— 5.39\nCl 104.82——99.67\nCa ion 1.10—-1.04",
-            "asesmen": "Asesmen Sindrom uremikum\nCKD st V pro HD inisiasi\nAnemia renal\nHT\nHiperkalemia",
+            "subjek": "Badan terasa lemah\r\nMual berkurang",
+            "objek": "TEKANAN DARAH : 130/88 MmHg SUHU : 36.2 0C\r\nPERNAFASAN : 20 / Menit BERAT / TINGGI BADAN : 0/0 gram/cm\r\nNADI : 87 / Menit\r\nLab 4/12———5/12———8/12\r\nHb 8.3——————————8,6\r\nLeu 13.26————————13.50\r\nTro 292—————————187\r\nGDS 91\r\nUr 212.2———180.2———--16.26\r\nCr 14.84———13.99————148.6\r\neGFR 3——— 3——————2\r\nAlb 3.86\r\nNa 134.09—-132.47\r\nK 5.46——— 5.39\r\nCl 104.82——99.67\r\nCa ion 1.10—-1.04",
+            "asesmen": "Asesmen Sindrom uremikum\r\nCKD st V pro HD inisiasi\r\nAnemia renal\r\nHT\r\nHiperkalemia",
             "planning": "",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
@@ -1952,18 +1943,25 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Badan terasa lemah\r\nMual +"
+          "subjekRingkas": "Badan terasa lemah\r\nMual +",
+          "detail": {
+            "subjek": "Badan terasa lemah\r\nMual +",
+            "objek": "TEKANAN DARAH : 132/87 MmHg SUHU : 36.2 0C\r\nPERNAFASAN : 20 / Menit BERAT / TINGGI BADAN : 0/0 gram/cm\r\nNADI : 84 / Menit\r\nLab 4/12———5/12———8/12\r\nHb 8.3——————————8,6\r\nLeu 13.26————————13.50 \r\nTro 292—————————187\r\nGDS 91\r\nUr 212.2———180.2———--16.26\r\nCr 14.84———13.99————148.6\r\neGFR 3——— 3——————2\r\nAlb 3.86\r\nNa 134.09—-132.47\r\nK 5.46——— 5.39\r\nCl 104.82——99.67\r\nCa ion 1.10—-1.04",
+            "asesmen": "Asesmen Sindrom uremikum\r\nCKD st V pro HD inisiasi\r\nAnemia renal\r\nHT\r\nHiperkalemia",
+            "planning": "Planning HD hari ini\r\nintra HD masukkan 1 kantong PRC",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
         }
-      ],
-      "simrsBed": "1.3",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "1.4",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "2964292eda3bacd5",
-      "nameHash": "91f7dd11243fb90c",
-      "dpjp": "RETNO MUSTIKANINGSIH, DR, M.KES. SP.K.",
+      "nameHash": "1aa33cb9caf97a79",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100702",
@@ -1973,12 +1971,12 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Gatal pada daerah luka, gelisah (+), meracau (+)",
+          "subjekRingkas": "Gatal pada daerah luka, gelisah (+), meracau (+), Halusinasi berlebihan",
           "detail": {
-            "subjek": "Gatal pada daerah luka, gelisah (+), meracau (+)",
+            "subjek": "Gatal pada daerah luka, gelisah (+), meracau (+), Halusinasi berlebihan",
             "objek": "pada area frontal parietal tampak ulkus bentuk tidak teratur erosi dan eksoriasi",
-            "asesmen": "Herpes zoster facialis dengan infeksi sekunder\nMenunggu hasil ct scan suspek TIA",
-            "planning": "Terapi lanjut\nJangan digaruk",
+            "asesmen": "Herpes zoster facialis dengan infeksi sekunder\r\nMenunggu hasil ct scan suspek TIA",
+            "planning": "Terapi lanjut\r\nJangan digaruk\r\nkonsul jiwa",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
         },
@@ -1990,7 +1988,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Lemah, gatal di kepala",
+          "subjekRingkas": "Lemah, gatal di kepala ",
           "detail": {
             "subjek": "Lemah, gatal di kepala",
             "objek": "Ku lemah",
@@ -2007,7 +2005,14 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Pasien tidur sambil ngomong sendiri, gerakan tangan kadang tidak terkontrol. kelemahan pada tubuh (-) , kaku tangan dan kaki  (-), muntah menyemprot (-), nyeri kepala (-), penurunan kesadaran (- ), gangguan bicara (-), kejang (-)."
+          "subjekRingkas": "Pasien tidur sambil ngomong sendiri, gerakan tangan kadang tidak terkontrol. kelemahan pada tubuh (-) , kaku tangan dan kaki  (-), muntah menyemprot (-), nyeri kepala (-), penurunan kesadaran (- ), gangguan bicara (-), kejang (-). ",
+          "detail": {
+            "subjek": "Pasien tidur sambil ngomong sendiri, gerakan tangan kadang tidak terkontrol. kelemahan pada tubuh (-) , kaku tangan dan kaki (-), muntah menyemprot (-), nyeri kepala (-), penurunan kesadaran (- ), gangguan bicara (-), kejang (-).",
+            "objek": "KU : Tampak Sakit Sedang\r\nTD : 168/106\r\nHr: 95x/menit\r\nSpO2: 94%\r\nRR: 20 \r\nKesadaran : Compos Mentis\r\nNervus Craniales : Dalam Batas Normal\r\nPemeriksaan neurologis\r\nGerakan: +/+ // +/+\r\nKekuatan : \r\nekstremitas atas 5555/5555, ekstremitas bawah 5555/5555\r\nTonus: N/N // N/N\r\nKlonus: -/-\r\nAtrofi: -/- // -/-\r\nReflek fisiologis:\r\nB: +2/+2\r\nT: +2/+2\r\nP: +2/+2\r\nA: +2/+2\r\nReflek patologis: \r\nH: -/-\r\nT: -/-\r\nB: -/-\r\nC: -/-",
+            "asesmen": "Herpes Zoster dengan Infeksi Sekunder",
+            "planning": "Terapi lanjut",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
         },
         {
           "idCPPT": "2612091744",
@@ -2019,16 +2024,16 @@
           "sudahInstruksi": false,
           "subjekRingkas": "Gatal dikepala"
         }
-      ],
-      "simrsBed": "2.4",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "10.2",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "a408acd25cc67aee",
-      "nameHash": "e2aa3bd3e3cede2f",
-      "dpjp": "DARMAWAN,DR., M.KES.,SP.PD-KGH.FINASIM",
+      "nameHash": "2504c1abc5574bfe",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100536",
@@ -2058,7 +2063,7 @@
           "subjekRingkas": "Pasien tampak lemah",
           "detail": {
             "subjek": "Pasien tampak lemah",
-            "objek": "\\KU: TSS \nKes: CM \nTekanan Darah : 133/78 MmHg \nNadi : 74 /menit \nPernapasan : 20 /menit \nSuhu : 36.7 0C \nSpO2: 98% on room air\n\nPemeriksaan Generalisata \nMata: ca-/-, si -/- \nLeher: jvp normal \nThorak: cor s1 s2 tunggal reg, g(-) m(-) \nPulmo sdv+/+, rh-/-, wh-/- \nAbdomen : soepel, bu (+), NT (-) \nEkstremitas: akral hangat, crt kurang dari 2 dtk \n\n06/12/2026 \nHematologi Rutin\nHemoglobin: 8.7 g/dL (L)\nEritrosit: 3.84 10^6/µL\nHematokrit: 26.9 Vol% (L)\nLeukosit: 11.78 10^3/µL (H)\nTrombosit: 300 10^3/µL\nMCV: 70.1 fL (L)\nMCH: 22.7 pg (L)\nMCHC: 32.3 g/dL\nRDW-CV: *0000 %\nRDW-SD: *0000 fL\nPDW: 10.4 fL\nMPV: 9.1 fL\nP-LCR: 18.9 %\nPCT: 0.270 %\n\nDiff Count\nBasofil: 0.4 %\nEosinofil: 3.9 %\nNeutrofil: 81.4 % (H)\nLimfosit: 6.2 % (L)\nMonosit: 8.1 % (H)\nIG: 0.3 %\nNRBC: 0.1 %\n\n31/11/2026 \nHematologi Rutin\nHemoglobin: 3.3 g/dL (LL)\nEritrosit: 2.17 10^6/µL (L)\nHematokrit: 12.4 Vol% (LL)\nLeukosit: 12.98 10^3/µL (H)\nTrombosit: 476 10^3/µL (H)\nMCV: 57.1 fL (L)\nMCH: 15.2 pg (L)\nMCHC: 26.6 g/dL (L)\nRDW-CV: 19 %\nRDW-SD: 37.8 fL\nPDW: 7.4 fL (L)\nMPV: 8.3 fL\nP-LCR: 11.6 % (L)\nPCT: 0.400 %\n\nDiff Count\nBasofil: 0.2 %\nEosinofil: 9.8 % (H)\nNeutrofil: 71.2 % (H)\nLimfosit: 12.9 % (L)\nMonosit: 5.9 %\nIG: 0.5 %\nNRBC: 4.0 % (H)\n\nKIMIA KLINIK\nGlukosa Darah Sewaktu: 99 mg/dL\nUreum: 35.2 mg/dL\nCreatinin: 1.13 mg/dL (H)\neGFR: 55 mL/min/1.73 m^2 (L)\n\nPaket Elektrolit\nNatrium (Na): 140.36 mmol/L\nKalium (K): 3.52 mmol/L\nKlorida (Cl): 106.47 mmol/L (H)\nKalsium (Ca Ion): 1.16 mmol/L",
+            "objek": "\\KU: TSS \r\nKes: CM \r\nTekanan Darah : 133/78 MmHg \r\nNadi : 74 /menit \r\nPernapasan : 20 /menit \r\nSuhu : 36.7 0C \r\nSpO2: 98% on room air\r\nPemeriksaan Generalisata \r\nMata: ca-/-, si -/- \r\nLeher: jvp normal \r\nThorak: cor s1 s2 tunggal reg, g(-) m(-) \r\nPulmo sdv+/+, rh-/-, wh-/- \r\nAbdomen : soepel, bu (+), NT (-) \r\nEkstremitas: akral hangat, crt kurang dari 2 dtk \r\n06/12/2026 \r\nHematologi Rutin\r\nHemoglobin: 8.7 g/dL (L)\r\nEritrosit: 3.84 10^6/µL\r\nHematokrit: 26.9 Vol% (L)\r\nLeukosit: 11.78 10^3/µL (H)\r\nTrombosit: 300 10^3/µL\r\nMCV: 70.1 fL (L)\r\nMCH: 22.7 pg (L)\r\nMCHC: 32.3 g/dL\r\nRDW-CV: *0000 %\r\nRDW-SD: *0000 fL\r\nPDW: 10.4 fL\r\nMPV: 9.1 fL\r\nP-LCR: 18.9 %\r\nPCT: 0.270 %\r\nDiff Count\r\nBasofil: 0.4 %\r\nEosinofil: 3.9 %\r\nNeutrofil: 81.4 % (H)\r\nLimfosit: 6.2 % (L)\r\nMonosit: 8.1 % (H)\r\nIG: 0.3 %\r\nNRBC: 0.1 %\r\n31/11/2026 \r\nHematologi Rutin\r\nHemoglobin: 3.3 g/dL (LL)\r\nEritrosit: 2.17 10^6/µL (L)\r\nHematokrit: 12.4 Vol% (LL)\r\nLeukosit: 12.98 10^3/µL (H)\r\nTrombosit: 476 10^3/µL (H)\r\nMCV: 57.1 fL (L)\r\nMCH: 15.2 pg (L)\r\nMCHC: 26.6 g/dL (L)\r\nRDW-CV: 19 %\r\nRDW-SD: 37.8 fL\r\nPDW: 7.4 fL (L)\r\nMPV: 8.3 fL\r\nP-LCR: 11.6 % (L)\r\nPCT: 0.400 %\r\nDiff Count\r\nBasofil: 0.2 %\r\nEosinofil: 9.8 % (H)\r\nNeutrofil: 71.2 % (H)\r\nLimfosit: 12.9 % (L)\r\nMonosit: 5.9 %\r\nIG: 0.5 %\r\nNRBC: 4.0 % (H)\r\nKIMIA KLINIK\r\nGlukosa Darah Sewaktu: 99 mg/dL\r\nUreum: 35.2 mg/dL\r\nCreatinin: 1.13 mg/dL (H)\r\neGFR: 55 mL/min/1.73 m^2 (L)\r\nPaket Elektrolit\r\nNatrium (Na): 140.36 mmol/L\r\nKalium (K): 3.52 mmol/L\r\nKlorida (Cl): 106.47 mmol/L (H)\r\nKalsium (Ca Ion): 1.16 mmol/L",
             "asesmen": "Anemia hematemesis sindrom geriatri",
             "planning": "",
             "verifikasi": "BELUM DI VERIFIKASI"
@@ -2072,7 +2077,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Mengeluh lemah"
+          "subjekRingkas": "Mengeluh lemah "
         },
         {
           "idCPPT": "2612080932",
@@ -2084,16 +2089,16 @@
           "sudahInstruksi": false,
           "subjekRingkas": "os mengatakan lemah"
         }
-      ],
-      "simrsBed": "9.2",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "10.4",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "85dbdaf9c3732caf",
-      "nameHash": "85663de488bd20a5",
-      "dpjp": "R. SONY YUSUF WIBISONO, DR, SP.PD.,KGH",
+      "nameHash": "1056f102ffee83d1",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100542",
@@ -2120,11 +2125,11 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Tidak ada keluhan \r\nBAB sudah ada tapi sedikit, keras (+)",
+          "subjekRingkas": "Tidak ada keluhan \r\nBAB sudah ada tapi sedikit, keras (+) \r\n",
           "detail": {
-            "subjek": "Tidak ada keluhan \nBAB sudah ada tapi sedikit, keras (+)",
-            "objek": "Keadaan Umum : TSS\nKesadaran : Compos mentis\nTD : 156/84 mmHg\nS : 36,5 °C \nRR : 20x/mnt\nN : 82 x/mnt\nSpO2: 99%\n\nStatus Generalisata\nMata: CA (-/-), SI (-/-)\nMulut: Sianosis (-)\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\nCor: s1s2 reg m(-), g(-)\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-), Redup (+/-)\nAbd: Soepl, BU(+), NT (-)\nExt: Akral hangat, CRT kurang dari 2s, Edema (-)\n\nLab (6/12/2026)\n// Glukosa Darah Sewaktu H 292 mg/dL\n\nLab (4/12/2026)\nHemoglobin L 9.4 g/dL \n// Eritrosit L 3.45 10^6/µL \n// Hematokrit L 28.1 Vol% \n// Leukosit H 14.70 10^3/µL \n// P-LCR H 26.7 % \n// Eosinofil L 1.0 % \n// Neutrofil H 82.9 % \n// Limfosit L 10.1 % \n// Glukosa Darah Sewaktu H 309 mg/dL \n// Ureum H 61.4 mg/dL \n// Creatinin H 5.55 mg/dL\n// Asam Urat 3.9 mg/dL \n// eGFR L 9 mL/min/1.73 m^2 \n// Natrium (Na) L 132.14 mmol/L \n// Kalium (K) L 2.74 mmol/L\n// Klorida (Cl) L 94.18 mmol/L \n// Kalsium (Ca Ion) L 1.02 mmol/L",
-            "asesmen": "CKD on HD\n// HT Renal\n// DM2\n//Hiponatremi\n//Hipokalmi \n//Dispepsia",
+            "subjek": "Tidak ada keluhan \r\nBAB sudah ada tapi sedikit, keras (+)",
+            "objek": "Keadaan Umum : TSS\r\nKesadaran : Compos mentis\r\nTD : 156/84 mmHg\r\nS : 36,5 °C \r\nRR : 20x/mnt\r\nN : 82 x/mnt\r\nSpO2: 99%\r\nStatus Generalisata\r\nMata: CA (-/-), SI (-/-)\r\nMulut: Sianosis (-)\r\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\r\nCor: s1s2 reg m(-), g(-)\r\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-), Redup (+/-)\r\nAbd: Soepl, BU(+), NT (-)\r\nExt: Akral hangat, CRT kurang dari 2s, Edema (-)\r\nLab (6/12/2026)\r\n// Glukosa Darah Sewaktu H 292 mg/dL\r\nLab (4/12/2026)\r\nHemoglobin L 9.4 g/dL \r\n// Eritrosit L 3.45 10^6/µL \r\n// Hematokrit L 28.1 Vol% \r\n// Leukosit H 14.70 10^3/µL \r\n// P-LCR H 26.7 % \r\n// Eosinofil L 1.0 % \r\n// Neutrofil H 82.9 % \r\n// Limfosit L 10.1 % \r\n// Glukosa Darah Sewaktu H 309 mg/dL \r\n// Ureum H 61.4 mg/dL \r\n// Creatinin H 5.55 mg/dL\r\n// Asam Urat 3.9 mg/dL \r\n// eGFR L 9 mL/min/1.73 m^2 \r\n// Natrium (Na) L 132.14 mmol/L \r\n// Kalium (K) L 2.74 mmol/L\r\n// Klorida (Cl) L 94.18 mmol/L \r\n// Kalsium (Ca Ion) L 1.02 mmol/L",
+            "asesmen": "CKD on HD\r\n// HT Renal\r\n// DM2\r\n//Hiponatremi\r\n//Hipokalmi \r\n//Dispepsia",
             "planning": "",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
@@ -2147,90 +2152,25 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Pinggang kanan nyeri hilang timbul \r\nPerut dirasakan kembung"
+          "subjekRingkas": "Pinggang kanan nyeri hilang timbul \r\nPerut dirasakan kembung \r\n",
+          "detail": {
+            "subjek": "Pinggang kanan nyeri hilang timbul \r\nPerut dirasakan kembung",
+            "objek": "Keadaan Umum : TSS\r\nKesadaran : Compos mentis\r\nTD : 170/91 mmHg\r\nS : 36,7 °C \r\nRR : 20x/mnt\r\nN : 88 x/mnt\r\nSpO2: 99%\r\nStatus Generalisata\r\nMata: CA (-/-), SI (-/-)\r\nMulut: Sianosis (-)\r\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\r\nCor: s1s2 reg m(-), g(-)\r\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-), Redup (+/-)\r\nAbd: Soepl, BU(+), NT (-)\r\nExt: Akral hangat, CRT kurang dari 2s, Edema (-)\r\nLab (6/12/2026)\r\n// Glukosa Darah Sewaktu H 292 mg/dL\r\nLab (4/12/2026)\r\nHemoglobin L 9.4 g/dL \r\n// Eritrosit L 3.45 10^6/µL \r\n// Hematokrit L 28.1 Vol% \r\n// Leukosit H 14.70 10^3/µL \r\n// P-LCR H 26.7 % \r\n// Eosinofil L 1.0 % \r\n// Neutrofil H 82.9 % \r\n// Limfosit L 10.1 % \r\n// Glukosa Darah Sewaktu H 309 mg/dL \r\n// Ureum H 61.4 mg/dL \r\n// Creatinin H 5.55 mg/dL\r\n// Asam Urat 3.9 mg/dL \r\n// eGFR L 9 mL/min/1.73 m^2 \r\n// Natrium (Na) L 132.14 mmol/L \r\n// Kalium (K) L 2.74 mmol/L\r\n// Klorida (Cl) L 94.18 mmol/L \r\n// Kalsium (Ca Ion) L 1.02 mmol/L",
+            "asesmen": "CKD on HD\r\n// HT Renal\r\n// DM2\r\n//Hiponatremi\r\n//Hipokalmi \r\n//Dispepsia",
+            "planning": "HD rutin sesuai jadwal",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
         }
-      ],
-      "simrsBed": "10.4",
-      "matchedBy": "mrHash",
-      "bedMismatch": false
-    },
-    {
-      "bed": "3.4",
-      "mrHash": "1006be08ee2c410e",
-      "nameHash": "db02593c2a81ef00",
-      "dpjp": "DARMAWAN,DR., M.KES.,SP.PD-KGH.FINASIM",
-      "cppt": [
-        {
-          "idCPPT": "2612100757",
-          "tglCPPT": "Kamis, 10 Desember 2026 Jam : 08:48",
-          "pemeriksa": "Khairunnisa S.Kep Ners",
-          "jenisPegawai": "Paramedis Rawat Inap",
-          "namaRuangan": "Ruang Kakap",
-          "statusVerifikasi": 0,
-          "sudahInstruksi": false,
-          "subjekRingkas": "Oedem seluruh tubuh(+)",
-          "detail": {
-            "subjek": "Oedem seluruh tubuh(+)",
-            "objek": "Oedem(+)",
-            "asesmen": "Kelebihan volume cairan",
-            "planning": "Manajemen cairan",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
-        },
-        {
-          "idCPPT": "2612091061",
-          "tglCPPT": "Rabu, 9 Desember 2026 Jam : 10:18",
-          "pemeriksa": "BERNADO",
-          "jenisPegawai": "Paramedis Rawat Inap",
-          "namaRuangan": "Ruang Kakap",
-          "statusVerifikasi": 0,
-          "sudahInstruksi": false,
-          "subjekRingkas": "Pasien mengatakan sudah enakan",
-          "detail": {
-            "subjek": "Pasien mengatakan sudah enakan",
-            "objek": "K/u baik",
-            "asesmen": "Perubahan perfusi Perifer",
-            "planning": "Manajemen perfusi",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
-        },
-        {
-          "idCPPT": "2612091595",
-          "tglCPPT": "Rabu, 9 Desember 2026 Jam : 08:40",
-          "pemeriksa": "DARMAWAN,DR., M.KES.,SP.PD-KGH.FINASIM",
-          "jenisPegawai": "Dokter Spesialis Penyakit Dalam",
-          "namaRuangan": "Ruang Kakap",
-          "statusVerifikasi": 0,
-          "sudahInstruksi": false,
-          "subjekRingkas": "Tubuh dirasakan sudah membaik",
-          "detail": {
-            "subjek": "Tubuh dirasakan sudah membaik",
-            "objek": "Keadaan Umum : TSS\nKesadaran : Compos mentis\nTD : 162/81 mmHg\nS : 36,5 °C \nRR : 22x/mnt\nN : 73 x/mnt\nSpO2: 99%\n\nStatus Generalisata\nMata: CA (-/-), SI (-/-)\nMulut: Sianosis (-)\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-)\nCor: s1s2 reg m(-), g(-)\nPulmo: SNDV (+/+), Rh (-/-), Wh (-/-)\nAbd: Soepl, BU(+), NT (-)\nExt: Akral hangat, CRT kurang dari 2s, Edema (+/+) minimal \n\n(06/12/2026) \nGlukosa Darah Sewaktu 148 mg/dL\n\n(05/12/2026) \nGlukosa Darah Sewaktu: 204 mg/dL (H)\nUreum: 88.6 mg/dL (H)\nCreatinin: 2.38 mg/dL (H)\neGFR: 26 mL/min/1.73 m^2 (L)\n\n(04/12/2026)\nKIMIA KLINIK\nGlukosa Darah Sewaktu: 223 mg/dL (H)\nAlbumin: 2.49 g/dL (L)\n\nURINALISA\nWarna: Kuning Muda\nKekeruhan: Keruh ()\nBJ / Berat Jenis: 1.010\npH: 8\nProtein: Positif (3+) ()\nGlukosa: Negatif\nKeton: Positif (1+) ()\nBilirubin: Negatif\nBlood: Negatif\nUrobilinogen: Positif (1+) ()\nLeukosit: Positif (3+) ()\nNitrit: Negatif\nSedimen\nEritrosit: 0-1 /LPB\nLeukosit: Penuh /LPB ()\nSel Epitel Bulat: 0-1 /LPK\nSel Epitel Gepeng: 2-4\nKristal: (-) Negatif\nSilinder: (+) Granula Kasar\nBakteri: POSITIP\n\n(01/12/2026)\nHemoglobin: 8.5 g/dL (L)\nEritrosit: 4.56 10^6/µL\nHematokrit: 27.2 Vol% (L)\nLeukosit: 13.48 10^3/µL (H)\nTrombosit: 489 10^3/µL (H)\nMCV: 59.6 fL (L)\nMCH: 18.6 pg (L)\nMCHC: 31.3 g/dL (L)\nRDW-CV: 17 %\nRDW-SD: 35.0 fL\nPDW: 13.6 fL\nMPV: 10.4 fL\nP-LCR: 30.4 % (H)\nPCT: 0.510 % (H)\n\nDiff Count\nBasofil: 0.4 %\nEosinofil: 0.5 % (L)\nNeutrofil: 89.1 % (H)\nLimfosit: 7.8 % (L)\nMonosit: 2.2 %\nIG: 0.5 %\nNRBC: 0.0 %\n\nKARDIOLOGI MARKER\nTroponin I (Kuantitatif): 0.03 ng/mL\n\nKIMIA KLINIK\nGlukosa Darah Sewaktu: 102 mg/dL\nUreum: 94.2 mg/dL (H)",
-            "asesmen": "Obs. vomitus \nVertigo perifer dd/ sentral \nCHF \nEfusi pleura sinistra \nAnemia \nHipoalbuminemia",
-            "planning": "Besok BLPL",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
-        },
-        {
-          "idCPPT": "2612080841",
-          "tglCPPT": "Selasa, 8 Desember 2026 Jam : 08:30",
-          "pemeriksa": "DARMAWAN,DR., M.KES.,SP.PD-KGH.FINASIM",
-          "jenisPegawai": "Dokter Spesialis Penyakit Dalam",
-          "namaRuangan": "Ruang Kakap",
-          "statusVerifikasi": 0,
-          "sudahInstruksi": false,
-          "subjekRingkas": "Pasien tampak lemah \r\nPusing terkadang dirasakan \r\nSesak terkadang"
-        }
-      ],
-      "simrsBed": "3.3",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "5.1",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "ef1052ae57461db5",
-      "nameHash": "2beab0fde88969f8",
-      "dpjp": "DARMAWAN,DR., M.KES.,SP.PD-KGH.FINASIM",
+      "nameHash": "b52c160865725a9e",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100617",
@@ -2240,7 +2180,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Pasien mengatakan nyeri perut",
+          "subjekRingkas": "Pasien mengatakan nyeri perut ",
           "detail": {
             "subjek": "Pasien mengatakan nyeri perut",
             "objek": "K/u lemah",
@@ -2257,10 +2197,10 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Perut masihi terasa nyeri",
+          "subjekRingkas": "Perut masihi terasa nyeri ",
           "detail": {
             "subjek": "Perut masihi terasa nyeri",
-            "objek": "KU: TSS \nKes: CM \nTekanan Darah : 112/71 MmHg \nNadi : 82 /menit \nPernapasan : 22 /menit \nSuhu : 36.6 0C \nSpO2: 98% on room air\n\nPemeriksaan Generalisata \nMata: ca+/+, si -/- \nLeher: jvp normal \nThorak: cor s1 s2 tunggal reg, g(-) m(-) \nPulmo sdv+/+, rh-/-, wh-/- \nAbdomen : soepel, bu (+), NT (-) \nEkstremitas: akral hangat, crt kurang dari 2 dtk \n\n(05/12/2026) \nHemoglobin: 8.5 g/dL (L)\nEritrosit: 3.21 10^6/µL (L)\nHematokrit: 24.1 Vol% (L)\nLeukosit: 7.02 10^3/µL\nTrombosit: 269 10^3/µL\nMCV: 75.1 fL (L)\nMCH: 26.5 pg\nMCHC: 35.3 g/dL\nRDW-CV: 15 %\nRDW-SD: 41.3 fL\nPDW: 9.0 fL\nMPV: 9.4 fL\nP-LCR: 18.7 %\nPCT: 0.250 %\n\nDiff Count\nBasofil: 0.3 %\nEosinofil: 1.7 % (L)\nNeutrofil: 78.7 % (H)\nLimfosit: 14.7 % (L)\nMonosit: 4.6 %\nIG: 0.4 %\nNRBC: 0.0 %",
+            "objek": "KU: TSS \r\nKes: CM \r\nTekanan Darah : 112/71 MmHg \r\nNadi : 82 /menit \r\nPernapasan : 22 /menit \r\nSuhu : 36.6 0C \r\nSpO2: 98% on room air\r\nPemeriksaan Generalisata \r\nMata: ca+/+, si -/- \r\nLeher: jvp normal \r\nThorak: cor s1 s2 tunggal reg, g(-) m(-) \r\nPulmo sdv+/+, rh-/-, wh-/- \r\nAbdomen : soepel, bu (+), NT (-) \r\nEkstremitas: akral hangat, crt kurang dari 2 dtk \r\n(05/12/2026) \r\nHemoglobin: 8.5 g/dL (L)\r\nEritrosit: 3.21 10^6/µL (L)\r\nHematokrit: 24.1 Vol% (L)\r\nLeukosit: 7.02 10^3/µL\r\nTrombosit: 269 10^3/µL\r\nMCV: 75.1 fL (L)\r\nMCH: 26.5 pg\r\nMCHC: 35.3 g/dL\r\nRDW-CV: 15 %\r\nRDW-SD: 41.3 fL\r\nPDW: 9.0 fL\r\nMPV: 9.4 fL\r\nP-LCR: 18.7 %\r\nPCT: 0.250 %\r\nDiff Count\r\nBasofil: 0.3 %\r\nEosinofil: 1.7 % (L)\r\nNeutrofil: 78.7 % (H)\r\nLimfosit: 14.7 % (L)\r\nMonosit: 4.6 %\r\nIG: 0.4 %\r\nNRBC: 0.0 %",
             "asesmen": "Anemia gravis",
             "planning": "",
             "verifikasi": "BELUM DI VERIFIKASI"
@@ -2274,7 +2214,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "K/u lemah"
+          "subjekRingkas": "K/u lemah "
         },
         {
           "idCPPT": "2612080855",
@@ -2284,18 +2224,25 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Pasien mengeluhkan badan terasa lemah \r\nNyeri ulu hati masih dirasakan"
+          "subjekRingkas": "Pasien mengeluhkan badan terasa lemah \r\nNyeri ulu hati masih dirasakan ",
+          "detail": {
+            "subjek": "Pasien mengeluhkan badan terasa lemah \r\nNyeri ulu hati masih dirasakan",
+            "objek": "KU: TSS \r\nKes: CM \r\nTekanan Darah : 104/65 MmHg \r\nNadi : 76 /menit \r\nPernapasan : 22 /menit \r\nSuhu : 36.6 0C \r\nSpO2: 98% on room air\r\nPemeriksaan Generalisata \r\nMata: ca+/+, si -/- \r\nLeher: jvp normal \r\nThorak: cor s1 s2 tunggal reg, g(-) m(-) \r\nPulmo sdv+/+, rh-/-, wh-/- \r\nAbdomen : soepel, bu (+), NT (-) \r\nEkstremitas: akral hangat, crt kurang dari 2 dtk \r\n(05/12/2026) \r\nHemoglobin: 8.5 g/dL (L)\r\nEritrosit: 3.21 10^6/µL (L)\r\nHematokrit: 24.1 Vol% (L)\r\nLeukosit: 7.02 10^3/µL\r\nTrombosit: 269 10^3/µL\r\nMCV: 75.1 fL (L)\r\nMCH: 26.5 pg\r\nMCHC: 35.3 g/dL\r\nRDW-CV: 15 %\r\nRDW-SD: 41.3 fL\r\nPDW: 9.0 fL\r\nMPV: 9.4 fL\r\nP-LCR: 18.7 %\r\nPCT: 0.250 %\r\nDiff Count\r\nBasofil: 0.3 %\r\nEosinofil: 1.7 % (L)\r\nNeutrofil: 78.7 % (H)\r\nLimfosit: 14.7 % (L)\r\nMonosit: 4.6 %\r\nIG: 0.4 %\r\nNRBC: 0.0 %",
+            "asesmen": "Anemia ec?",
+            "planning": "",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
         }
-      ],
-      "simrsBed": "4.3",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     },
     {
       "bed": "8.1",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
       "mrHash": "b3d2111f3a294de5",
-      "nameHash": "d8a55794bb4a5efd",
-      "dpjp": "DARMAWAN,DR., M.KES.,SP.PD-KGH.FINASIM",
+      "nameHash": "8b02d617881c2175",
+      "dpjp": "",
       "cppt": [
         {
           "idCPPT": "2612100636",
@@ -2344,7 +2291,7 @@
             "subjek": "Nyeri luka operasi, mual -",
             "objek": "abdomen suple, defans -, BU normal",
             "asesmen": "Post Laparoscopy cholecistectomy",
-            "planning": "Aff DC\nBesok ganti perban BLPL",
+            "planning": "Aff DC\r\nBesok ganti perban BLPL",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
         },
@@ -2358,17 +2305,7 @@
           "sudahInstruksi": false,
           "subjekRingkas": "Nyeri post op"
         }
-      ],
-      "simrsBed": "4.2",
-      "matchedBy": "mrHash",
-      "bedMismatch": true
+      ]
     }
-  ],
-  "reconciliation": {
-    "sensusDate": "2026-12-10",
-    "matchedByMrHash": 33,
-    "matchedByNameHash": 0,
-    "unmatchedInSensus": 2,
-    "bedCorrectedToSpreadsheet": 28
-  }
+  ]
 }

@@ -1,437 +1,200 @@
 {
-  "fetchedAt": "2026-12-10T06:46:15.245Z",
-  "totalPatients": 32,
+  "fetchedAt": "2026-12-10T07:05:45.234589Z",
+  "fetchedAtWib": "2026-12-10 14:05:12 WIB",
+  "sensusDate": "2026-12-10",
+  "totalPatients": 33,
   "patients": [
     {
-      "mrHash": "0df42fb2377fbfe9",
-      "nameHash": "5d5fc013349ad81c",
-      "simrsBed": "2.1",
+      "mrHash": "11735fad752fa872",
+      "nameHash": "70a1dfbfb5c1bd66",
+      "simrsBed": "",
+      "bed": "",
+      "matchedBy": "unmatched",
       "ermCounts": {
-        "21": 0,
-        "32": 0,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
-        "55": 1,
-        "101": 1,
-        "102": 1,
-        "202": 0,
-        "203": 1,
-        "041": 0
+        "55": 0,
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 1
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 1
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 1
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 1
-        },
-        {
-          "formId": "55",
-          "formName": "Informasi dan Edukasi Terintegrasi",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 1
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        }
-      ],
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 1,
+        "cpptDokterCount": 1,
+        "cpptDokterUnverifiedCount": 1,
+        "cpptPerawatCount": 0,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false
+      }
+    },
+    {
+      "mrHash": "0df42fb2377fbfe9",
+      "nameHash": "cb24ec9b7a06e096",
+      "simrsBed": "",
+      "bed": "9.4",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 4,
         "cpptDokterCount": 1,
         "cpptDokterUnverifiedCount": 1,
-        "cpptPerawatCount": 3,
+        "cpptPerawatCount": 1,
         "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
         "asesmen": true,
         "kebutuhan": true,
         "perencanaan": true
-      },
-      "bed": "",
-      "matchedBy": "unmatched"
+      }
     },
     {
       "mrHash": "2a8e2ad19c385032",
-      "nameHash": "8696b00347692734",
-      "simrsBed": "1.4",
+      "nameHash": "636e43217578f86e",
+      "simrsBed": "",
+      "bed": "1.3",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 0,
-        "32": 0,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
         "55": 0,
-        "101": 1,
-        "102": 1,
-        "202": 1,
-        "203": 1,
-        "041": 0
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 1
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 1
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 1
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 1
-        },
-        {
-          "formId": "202",
-          "formName": "Pengkajian Awal IGD",
-          "count": 1
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        }
-      ],
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 7,
         "cpptDokterCount": 2,
         "cpptDokterUnverifiedCount": 2,
-        "cpptPerawatCount": 5,
+        "cpptPerawatCount": 1,
         "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
         "asesmen": false,
         "kebutuhan": false,
         "perencanaan": false
-      },
-      "bed": "1.3",
-      "matchedBy": "mrHash"
+      }
     },
     {
       "mrHash": "475019406807cb5f",
-      "nameHash": "9daa6c68469c03bd",
-      "simrsBed": "2.2",
+      "nameHash": "c81c91440c504bc5",
+      "simrsBed": "",
+      "bed": "7.4",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 1,
-        "32": 1,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
-        "55": 1,
-        "101": 4,
-        "102": 138,
-        "202": 0,
-        "203": 1,
-        "041": 0
+        "55": 0,
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 4
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 138
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 138
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 3
-        },
-        {
-          "formId": "55",
-          "formName": "Informasi dan Edukasi Terintegrasi",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 3
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        },
-        {
-          "formId": "401",
-          "formName": "Lembar Pengajuan Jadwal Operasi",
-          "count": 1
-        },
-        {
-          "formId": "23",
-          "formName": "Laporan Pra Operasi",
-          "count": 1
-        },
-        {
-          "formId": "21",
-          "formName": "Persetujuan Tindakan Kedokteran",
-          "count": 1
-        },
-        {
-          "formId": "28",
-          "formName": "Persetujuan Tindakan Pembiusan",
-          "count": 1
-        },
-        {
-          "formId": "39",
-          "formName": "Daftar Tilik Previfikasi.",
-          "count": 1
-        },
-        {
-          "formId": "32",
-          "formName": "Laporan Operasi & Bukti Pelayanan",
-          "count": 1
-        },
-        {
-          "formId": "402",
-          "formName": "Asuhan Pasca Bedah",
-          "count": 1
-        },
-        {
-          "formId": "24",
-          "formName": "Riwayat Tilik",
-          "count": 1
-        },
-        {
-          "formId": "37",
-          "formName": "Catatan Anastesi",
-          "count": 1
-        },
-        {
-          "formId": "38",
-          "formName": "Durante Operasi",
-          "count": 1
-        }
-      ],
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 4,
         "cpptDokterCount": 1,
         "cpptDokterUnverifiedCount": 1,
-        "cpptPerawatCount": 3,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": true,
-        "kebutuhan": true,
-        "perencanaan": false
-      },
-      "bed": "7.4",
-      "matchedBy": "mrHash"
-    },
-    {
-      "mrHash": "881cb6eb7bf539c2",
-      "nameHash": "b5dd3f03075c96f1",
-      "simrsBed": "6.3",
-      "ermCounts": {
-        "21": 0,
-        "32": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "44": 0,
-        "55": 0,
-        "101": 1,
-        "102": 1,
-        "202": 1,
-        "203": 1,
-        "041": 0
-      },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 1
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 1
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 1
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 1
-        },
-        {
-          "formId": "202",
-          "formName": "Pengkajian Awal IGD",
-          "count": 1
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        }
-      ],
-      "cppt": {
-        "cpptTotal": 5,
-        "cpptDokterCount": 2,
-        "cpptDokterUnverifiedCount": 2,
-        "cpptPerawatCount": 3,
+        "cpptPerawatCount": 1,
         "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
         "asesmen": false,
         "kebutuhan": false,
         "perencanaan": false
-      },
-      "bed": "6.1",
-      "matchedBy": "mrHash"
+      }
     },
     {
-      "mrHash": "c8afde0c303bcd59",
-      "nameHash": "7f28218ee26d01b3",
-      "simrsBed": "4.4",
+      "mrHash": "881cb6eb7bf539c2",
+      "nameHash": "77caf871ca376566",
+      "simrsBed": "",
+      "bed": "6.1",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 1,
-        "32": 1,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
-        "55": 1,
-        "101": 1,
-        "102": 8,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 5,
+        "cpptDokterCount": 2,
+        "cpptDokterUnverifiedCount": 2,
+        "cpptPerawatCount": 1,
+        "cpptPerawatTodayCount": 1
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false
+      }
+    },
+    {
+      "mrHash": "c8afde0c303bcd59",
+      "nameHash": "afc55203679e62b3",
+      "simrsBed": "",
+      "bed": "2.4",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
         "202": 0,
         "203": 0,
-        "041": 0
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 1
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 8
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 8
-        },
-        {
-          "formId": "55",
-          "formName": "Informasi dan Edukasi Terintegrasi",
-          "count": 1
-        },
-        {
-          "formId": "001",
-          "formName": "Unggah Hasil Penunjang",
-          "count": 3
-        },
-        {
-          "formId": "401",
-          "formName": "Lembar Pengajuan Jadwal Operasi",
-          "count": 2
-        },
-        {
-          "formId": "23",
-          "formName": "Laporan Pra Operasi",
-          "count": 1
-        },
-        {
-          "formId": "21",
-          "formName": "Persetujuan Tindakan Kedokteran",
-          "count": 1
-        },
-        {
-          "formId": "28",
-          "formName": "Persetujuan Tindakan Pembiusan",
-          "count": 1
-        },
-        {
-          "formId": "22",
-          "formName": "Area Tilik Previfikasi.",
-          "count": 1
-        },
-        {
-          "formId": "39",
-          "formName": "Daftar Tilik Previfikasi.",
-          "count": 1
-        },
-        {
-          "formId": "32",
-          "formName": "Laporan Operasi & Bukti Pelayanan",
-          "count": 1
-        },
-        {
-          "formId": "402",
-          "formName": "Asuhan Pasca Bedah",
-          "count": 1
-        },
-        {
-          "formId": "24",
-          "formName": "Riwayat Tilik",
-          "count": 1
-        },
-        {
-          "formId": "37",
-          "formName": "Catatan Anastesi",
-          "count": 1
-        },
-        {
-          "formId": "38",
-          "formName": "Durante Operasi",
-          "count": 1
-        }
-      ],
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 3,
         "cpptDokterCount": 2,
@@ -440,543 +203,270 @@
         "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
-        "asesmen": true,
-        "kebutuhan": true,
+        "asesmen": false,
+        "kebutuhan": false,
         "perencanaan": false
-      },
-      "bed": "2.4",
-      "matchedBy": "mrHash"
+      }
     },
     {
       "mrHash": "de9d6517e3b117c1",
-      "nameHash": "a551d66c2645cf1d",
-      "simrsBed": "10.3",
+      "nameHash": "adb43aeb0bcef735",
+      "simrsBed": "",
+      "bed": "10.3",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 0,
-        "32": 0,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
-        "55": 1,
-        "101": 1,
-        "102": 1,
-        "202": 0,
-        "203": 1,
-        "041": 0
+        "55": 0,
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 1
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 1
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 1
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 1
-        },
-        {
-          "formId": "55",
-          "formName": "Informasi dan Edukasi Terintegrasi",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 1
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        }
-      ],
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 6,
         "cpptDokterCount": 3,
         "cpptDokterUnverifiedCount": 3,
-        "cpptPerawatCount": 3,
+        "cpptPerawatCount": 1,
         "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
         "asesmen": true,
         "kebutuhan": true,
         "perencanaan": true
-      },
-      "bed": "10.3",
-      "matchedBy": "mrHash"
+      }
     },
     {
       "mrHash": "c4503d20fd44a047",
-      "nameHash": "621c5042fe92d890",
-      "simrsBed": "7.2",
+      "nameHash": "e32f5fd91a093cb0",
+      "simrsBed": "",
+      "bed": "7.2",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 0,
-        "32": 0,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
-        "55": 5,
-        "101": 1,
-        "102": 225,
-        "202": 0,
-        "203": 1,
-        "041": 0
+        "55": 0,
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 1
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 225
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 223
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 2
-        },
-        {
-          "formId": "55",
-          "formName": "Informasi dan Edukasi Terintegrasi",
-          "count": 5
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 2
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        }
-      ],
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 6,
         "cpptDokterCount": 2,
         "cpptDokterUnverifiedCount": 2,
-        "cpptPerawatCount": 4,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": true,
-        "kebutuhan": false,
-        "perencanaan": false
-      },
-      "bed": "7.2",
-      "matchedBy": "mrHash"
-    },
-    {
-      "mrHash": "e5513c4a7e28119c",
-      "nameHash": "dbb799722aea8190",
-      "simrsBed": "2.3",
-      "ermCounts": {
-        "21": 0,
-        "32": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "44": 0,
-        "55": 1,
-        "101": 1,
-        "102": 3,
-        "202": 0,
-        "203": 1,
-        "041": 0
-      },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 1
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 3
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 3
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 2
-        },
-        {
-          "formId": "55",
-          "formName": "Informasi dan Edukasi Terintegrasi",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 2
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        }
-      ],
-      "cppt": {
-        "cpptTotal": 7,
-        "cpptDokterCount": 3,
-        "cpptDokterUnverifiedCount": 3,
-        "cpptPerawatCount": 4,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": true,
-        "kebutuhan": true,
-        "perencanaan": true
-      },
-      "bed": "2.3",
-      "matchedBy": "mrHash"
-    },
-    {
-      "mrHash": "68aca4372604e95f",
-      "nameHash": "ff2d69b172219e46",
-      "simrsBed": "6.4",
-      "ermCounts": {
-        "21": 0,
-        "32": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "44": 0,
-        "55": 0,
-        "101": 1,
-        "102": 2,
-        "202": 0,
-        "203": 1,
-        "041": 0
-      },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 1
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 2
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 2
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 1
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        }
-      ],
-      "cppt": {
-        "cpptTotal": 7,
-        "cpptDokterCount": 3,
-        "cpptDokterUnverifiedCount": 3,
-        "cpptPerawatCount": 4,
+        "cpptPerawatCount": 2,
         "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
         "asesmen": false,
         "kebutuhan": false,
         "perencanaan": false
-      },
-      "bed": "9.1",
-      "matchedBy": "mrHash"
+      }
     },
     {
-      "mrHash": "93920ad83ab82f5a",
-      "nameHash": "51a6e8a6d5758d23",
-      "simrsBed": "8.4",
+      "mrHash": "e5513c4a7e28119c",
+      "nameHash": "d37728a6dbdc1d6e",
+      "simrsBed": "",
+      "bed": "2.3",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 0,
-        "32": 0,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
-        "55": 1,
-        "101": 1,
-        "102": 2,
-        "202": 0,
-        "203": 1,
-        "041": 0
+        "55": 0,
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 1
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 2
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 2
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 1
-        },
-        {
-          "formId": "55",
-          "formName": "Informasi dan Edukasi Terintegrasi",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 1
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        }
-      ],
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 7,
+        "cpptDokterCount": 3,
+        "cpptDokterUnverifiedCount": 3,
+        "cpptPerawatCount": 2,
+        "cpptPerawatTodayCount": 1
+      },
+      "hasFormEdukasi": {
+        "asesmen": true,
+        "kebutuhan": true,
+        "perencanaan": true
+      }
+    },
+    {
+      "mrHash": "68aca4372604e95f",
+      "nameHash": "84697e9bd775550a",
+      "simrsBed": "",
+      "bed": "9.1",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 7,
+        "cpptDokterCount": 3,
+        "cpptDokterUnverifiedCount": 3,
+        "cpptPerawatCount": 2,
+        "cpptPerawatTodayCount": 1
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false
+      }
+    },
+    {
+      "mrHash": "93920ad83ab82f5a",
+      "nameHash": "fdfeeac4cd41aeee",
+      "simrsBed": "",
+      "bed": "9.3",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 11,
         "cpptDokterCount": 2,
         "cpptDokterUnverifiedCount": 2,
-        "cpptPerawatCount": 9,
+        "cpptPerawatCount": 1,
         "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
         "asesmen": true,
         "kebutuhan": true,
         "perencanaan": true
-      },
-      "bed": "9.3",
-      "matchedBy": "mrHash"
+      }
     },
     {
       "mrHash": "03e28a5881dced0e",
-      "nameHash": "09556ea7aec4c18f",
-      "simrsBed": "5.1",
+      "nameHash": "b50690a71d1ebaf3",
+      "simrsBed": "",
+      "bed": "5.4",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 0,
-        "32": 0,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
         "55": 0,
-        "101": 2,
-        "102": 3,
-        "202": 0,
-        "203": 2,
-        "041": 0
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 2
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 3
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 3
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 2
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 2
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 2
-        }
-      ],
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 7,
         "cpptDokterCount": 3,
         "cpptDokterUnverifiedCount": 3,
-        "cpptPerawatCount": 4,
+        "cpptPerawatCount": 2,
         "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
         "asesmen": false,
         "kebutuhan": false,
         "perencanaan": false
-      },
-      "bed": "5.4",
-      "matchedBy": "mrHash"
+      }
     },
     {
       "mrHash": "b2e542b44930cc8f",
-      "nameHash": "0baf49fbe4ee212e",
-      "simrsBed": "5.2",
+      "nameHash": "2492d4767287ec17",
+      "simrsBed": "",
+      "bed": "1.1",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 0,
-        "32": 0,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
-        "55": 3,
-        "101": 2,
-        "102": 270,
-        "202": 1,
-        "203": 2,
-        "041": 0
+        "55": 0,
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 2
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 270
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 270
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 5
-        },
-        {
-          "formId": "55",
-          "formName": "Informasi dan Edukasi Terintegrasi",
-          "count": 3
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 5
-        },
-        {
-          "formId": "202",
-          "formName": "Pengkajian Awal IGD",
-          "count": 1
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 2
-        }
-      ],
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 11,
         "cpptDokterCount": 4,
         "cpptDokterUnverifiedCount": 3,
-        "cpptPerawatCount": 7,
+        "cpptPerawatCount": 2,
         "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
-        "asesmen": true,
+        "asesmen": false,
         "kebutuhan": false,
         "perencanaan": false
-      },
-      "bed": "1.1",
-      "matchedBy": "mrHash"
+      }
     },
     {
       "mrHash": "b8ef2d79f5d00152",
-      "nameHash": "81946e7868f2b2c8",
-      "simrsBed": "4.1",
+      "nameHash": "6898ff87c39a424a",
+      "simrsBed": "",
+      "bed": "2.2",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 0,
-        "32": 0,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
         "55": 0,
-        "101": 0,
-        "102": 154,
-        "202": 1,
-        "203": 0,
-        "041": 0
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 154
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 150
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 3
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 3
-        },
-        {
-          "formId": "202",
-          "formName": "Pengkajian Awal IGD",
-          "count": 1
-        }
-      ],
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 4,
         "cpptDokterCount": 2,
@@ -988,65 +478,29 @@
         "asesmen": false,
         "kebutuhan": false,
         "perencanaan": false
-      },
-      "bed": "2.2",
-      "matchedBy": "mrHash"
+      }
     },
     {
       "mrHash": "05ca900eb479783a",
-      "nameHash": "ee39e9a3cb7bf0e9",
-      "simrsBed": "10.2",
+      "nameHash": "085d20600700e85e",
+      "simrsBed": "",
+      "bed": "9.2",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 0,
-        "32": 0,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
         "55": 0,
-        "101": 1,
-        "102": 3,
-        "202": 1,
-        "203": 1,
-        "041": 0
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 1
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 3
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 3
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 1
-        },
-        {
-          "formId": "202",
-          "formName": "Pengkajian Awal IGD",
-          "count": 1
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        }
-      ],
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 4,
         "cpptDokterCount": 2,
@@ -1058,139 +512,135 @@
         "asesmen": false,
         "kebutuhan": false,
         "perencanaan": false
-      },
-      "bed": "9.2",
-      "matchedBy": "mrHash"
+      }
     },
     {
       "mrHash": "d941d76fede6b7b2",
-      "nameHash": "2ea550f94cd0f6be",
-      "simrsBed": "8.2",
+      "nameHash": "29b4079d9716e7e4",
+      "simrsBed": "",
+      "bed": "2.1",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 0,
-        "32": 0,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
-        "55": 1,
-        "101": 1,
-        "102": 1,
-        "202": 0,
-        "203": 1,
-        "041": 0
+        "55": 0,
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 1
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 1
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 1
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 1
-        },
-        {
-          "formId": "55",
-          "formName": "Informasi dan Edukasi Terintegrasi",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 1
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        }
-      ],
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 21,
         "cpptDokterCount": 8,
         "cpptDokterUnverifiedCount": 5,
-        "cpptPerawatCount": 13,
+        "cpptPerawatCount": 2,
         "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
         "asesmen": true,
         "kebutuhan": true,
         "perencanaan": true
-      },
-      "bed": "2.1",
-      "matchedBy": "mrHash"
+      }
     },
     {
       "mrHash": "661db48b68aa3d5e",
-      "nameHash": "1734d6e6a0809fad",
-      "simrsBed": "9.1",
+      "nameHash": "0f93174818719fbe",
+      "simrsBed": "",
+      "bed": "4.2",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 0,
-        "32": 0,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
-        "55": 1,
-        "101": 2,
-        "102": 2,
-        "202": 0,
-        "203": 1,
-        "041": 0
+        "55": 0,
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 2
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 2
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 2
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 2
-        },
-        {
-          "formId": "55",
-          "formName": "Informasi dan Edukasi Terintegrasi",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 2
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        }
-      ],
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 7,
         "cpptDokterCount": 4,
         "cpptDokterUnverifiedCount": 2,
+        "cpptPerawatCount": 2,
+        "cpptPerawatTodayCount": 1
+      },
+      "hasFormEdukasi": {
+        "asesmen": true,
+        "kebutuhan": true,
+        "perencanaan": true
+      }
+    },
+    {
+      "mrHash": "f04c79693944ce3f",
+      "nameHash": "67999016e0fc61c9",
+      "simrsBed": "",
+      "bed": "4.3",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 10,
+        "cpptDokterCount": 5,
+        "cpptDokterUnverifiedCount": 4,
+        "cpptPerawatCount": 2,
+        "cpptPerawatTodayCount": 1
+      },
+      "hasFormEdukasi": {
+        "asesmen": true,
+        "kebutuhan": true,
+        "perencanaan": true
+      }
+    },
+    {
+      "mrHash": "0f4fb9070bde57db",
+      "nameHash": "3b5c05e9c7a46556",
+      "simrsBed": "",
+      "bed": "4.4",
+      "matchedBy": "nameHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 9,
+        "cpptDokterCount": 1,
+        "cpptDokterUnverifiedCount": 1,
         "cpptPerawatCount": 3,
         "cpptPerawatTodayCount": 1
       },
@@ -1198,914 +648,339 @@
         "asesmen": true,
         "kebutuhan": true,
         "perencanaan": true
-      },
-      "bed": "4.2",
-      "matchedBy": "mrHash"
-    },
-    {
-      "mrHash": "f04c79693944ce3f",
-      "nameHash": "c7e21633c1061c39",
-      "simrsBed": "9.3",
-      "ermCounts": {
-        "21": 0,
-        "32": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "44": 0,
-        "55": 1,
-        "101": 3,
-        "102": 23,
-        "202": 1,
-        "203": 1,
-        "041": 0
-      },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 3
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 23
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 20
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 5
-        },
-        {
-          "formId": "55",
-          "formName": "Informasi dan Edukasi Terintegrasi",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 5
-        },
-        {
-          "formId": "202",
-          "formName": "Pengkajian Awal IGD",
-          "count": 1
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        }
-      ],
-      "cppt": {
-        "cpptTotal": 10,
-        "cpptDokterCount": 5,
-        "cpptDokterUnverifiedCount": 4,
-        "cpptPerawatCount": 5,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": true,
-        "kebutuhan": true,
-        "perencanaan": true
-      },
-      "bed": "4.3",
-      "matchedBy": "mrHash"
-    },
-    {
-      "mrHash": "0f4fb9070bde57db",
-      "nameHash": "f7db9d6a8a06a580",
-      "simrsBed": "7.3",
-      "ermCounts": {
-        "21": 0,
-        "32": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "44": 0,
-        "55": 1,
-        "101": 1,
-        "102": 1,
-        "202": 0,
-        "203": 1,
-        "041": 0
-      },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 1
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 1
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 1
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 1
-        },
-        {
-          "formId": "55",
-          "formName": "Informasi dan Edukasi Terintegrasi",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 1
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        }
-      ],
-      "cppt": {
-        "cpptTotal": 9,
-        "cpptDokterCount": 1,
-        "cpptDokterUnverifiedCount": 1,
-        "cpptPerawatCount": 8,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": true,
-        "kebutuhan": true,
-        "perencanaan": true
-      },
-      "bed": "",
-      "matchedBy": "unmatched"
+      }
     },
     {
       "mrHash": "f8a0903f5e7000f6",
-      "nameHash": "183038aa988e0ff5",
-      "simrsBed": "1.2",
+      "nameHash": "107d83a195ed159b",
+      "simrsBed": "",
+      "bed": "4.1",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 0,
-        "32": 0,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
         "55": 0,
-        "101": 1,
-        "102": 1,
-        "202": 0,
-        "203": 1,
-        "041": 0
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 1
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 1
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 1
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 1
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        }
-      ],
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 7,
         "cpptDokterCount": 2,
         "cpptDokterUnverifiedCount": 2,
-        "cpptPerawatCount": 5,
+        "cpptPerawatCount": 3,
         "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
         "asesmen": false,
         "kebutuhan": false,
         "perencanaan": false
-      },
-      "bed": "4.1",
-      "matchedBy": "mrHash"
+      }
     },
     {
       "mrHash": "f9b85881487def67",
-      "nameHash": "2a17744d5e41f1a5",
-      "simrsBed": "6.1",
+      "nameHash": "d4ea4a4d1cdb2db2",
+      "simrsBed": "",
+      "bed": "6.4",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 2,
-        "32": 2,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
         "55": 0,
-        "101": 1,
-        "102": 16,
-        "202": 0,
-        "203": 1,
-        "041": 0
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 1
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 16
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 14
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 1
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        },
-        {
-          "formId": "401",
-          "formName": "Lembar Pengajuan Jadwal Operasi",
-          "count": 3
-        },
-        {
-          "formId": "23",
-          "formName": "Laporan Pra Operasi",
-          "count": 2
-        },
-        {
-          "formId": "21",
-          "formName": "Persetujuan Tindakan Kedokteran",
-          "count": 2
-        },
-        {
-          "formId": "28",
-          "formName": "Persetujuan Tindakan Pembiusan",
-          "count": 1
-        },
-        {
-          "formId": "22",
-          "formName": "Area Tilik Previfikasi.",
-          "count": 1
-        },
-        {
-          "formId": "39",
-          "formName": "Daftar Tilik Previfikasi.",
-          "count": 2
-        },
-        {
-          "formId": "32",
-          "formName": "Laporan Operasi & Bukti Pelayanan",
-          "count": 2
-        },
-        {
-          "formId": "402",
-          "formName": "Asuhan Pasca Bedah",
-          "count": 2
-        },
-        {
-          "formId": "37",
-          "formName": "Catatan Anastesi",
-          "count": 2
-        },
-        {
-          "formId": "38",
-          "formName": "Durante Operasi",
-          "count": 2
-        }
-      ],
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 10,
         "cpptDokterCount": 4,
         "cpptDokterUnverifiedCount": 4,
-        "cpptPerawatCount": 6,
+        "cpptPerawatCount": 4,
         "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
         "asesmen": false,
         "kebutuhan": false,
         "perencanaan": false
-      },
-      "bed": "6.4",
-      "matchedBy": "mrHash"
+      }
     },
     {
       "mrHash": "fb0a40a90ffb36f6",
-      "nameHash": "496089c4063bc476",
-      "simrsBed": "8.1",
+      "nameHash": "5971d5c8c838cfa6",
+      "simrsBed": "",
+      "bed": "8.3",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 0,
-        "32": 0,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
         "55": 0,
-        "101": 1,
-        "102": 1,
-        "202": 1,
-        "203": 1,
-        "041": 0
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 1
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 1
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 1
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 1
-        },
-        {
-          "formId": "202",
-          "formName": "Pengkajian Awal IGD",
-          "count": 1
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        }
-      ],
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 9,
         "cpptDokterCount": 2,
         "cpptDokterUnverifiedCount": 2,
-        "cpptPerawatCount": 7,
+        "cpptPerawatCount": 4,
         "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
         "asesmen": false,
         "kebutuhan": false,
         "perencanaan": false
-      },
-      "bed": "8.3",
-      "matchedBy": "mrHash"
+      }
     },
     {
       "mrHash": "61342eaf90cc9715",
-      "nameHash": "abf3d5b1ce198588",
-      "simrsBed": "10.1",
+      "nameHash": "2855e459100606f5",
+      "simrsBed": "",
+      "bed": "10.1",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 1,
-        "32": 1,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
-        "55": 1,
-        "101": 3,
-        "102": 196,
-        "202": 0,
-        "203": 1,
-        "041": 0
+        "55": 0,
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 3
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 196
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 176
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 3
-        },
-        {
-          "formId": "55",
-          "formName": "Informasi dan Edukasi Terintegrasi",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 3
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        },
-        {
-          "formId": "401",
-          "formName": "Lembar Pengajuan Jadwal Operasi",
-          "count": 2
-        },
-        {
-          "formId": "23",
-          "formName": "Laporan Pra Operasi",
-          "count": 1
-        },
-        {
-          "formId": "21",
-          "formName": "Persetujuan Tindakan Kedokteran",
-          "count": 1
-        },
-        {
-          "formId": "22",
-          "formName": "Area Tilik Previfikasi.",
-          "count": 1
-        },
-        {
-          "formId": "39",
-          "formName": "Daftar Tilik Previfikasi.",
-          "count": 1
-        },
-        {
-          "formId": "31",
-          "formName": "Pemantauan Anastesi Lokal",
-          "count": 1
-        },
-        {
-          "formId": "32",
-          "formName": "Laporan Operasi & Bukti Pelayanan",
-          "count": 1
-        },
-        {
-          "formId": "402",
-          "formName": "Asuhan Pasca Bedah",
-          "count": 1
-        }
-      ],
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 13,
         "cpptDokterCount": 5,
         "cpptDokterUnverifiedCount": 3,
-        "cpptPerawatCount": 8,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": true,
-        "kebutuhan": true,
-        "perencanaan": false
-      },
-      "bed": "10.1",
-      "matchedBy": "mrHash"
-    },
-    {
-      "mrHash": "4a6443081e8af01e",
-      "nameHash": "69699e1c99b2b116",
-      "simrsBed": "3.1",
-      "ermCounts": {
-        "21": 1,
-        "32": 1,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "44": 0,
-        "55": 1,
-        "101": 1,
-        "102": 7,
-        "202": 0,
-        "203": 1,
-        "041": 0
-      },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 1
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 7
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 7
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 2
-        },
-        {
-          "formId": "55",
-          "formName": "Informasi dan Edukasi Terintegrasi",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 2
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        },
-        {
-          "formId": "001",
-          "formName": "Unggah Hasil Penunjang",
-          "count": 1
-        },
-        {
-          "formId": "23",
-          "formName": "Laporan Pra Operasi",
-          "count": 1
-        },
-        {
-          "formId": "21",
-          "formName": "Persetujuan Tindakan Kedokteran",
-          "count": 1
-        },
-        {
-          "formId": "39",
-          "formName": "Daftar Tilik Previfikasi.",
-          "count": 1
-        },
-        {
-          "formId": "32",
-          "formName": "Laporan Operasi & Bukti Pelayanan",
-          "count": 1
-        },
-        {
-          "formId": "402",
-          "formName": "Asuhan Pasca Bedah",
-          "count": 1
-        }
-      ],
-      "cppt": {
-        "cpptTotal": 14,
-        "cpptDokterCount": 6,
-        "cpptDokterUnverifiedCount": 6,
-        "cpptPerawatCount": 8,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": true,
-        "kebutuhan": true,
-        "perencanaan": false
-      },
-      "bed": "5.2",
-      "matchedBy": "mrHash"
-    },
-    {
-      "mrHash": "51f88fbb5c2deebd",
-      "nameHash": "695522db0067f4c6",
-      "simrsBed": "3.4",
-      "ermCounts": {
-        "21": 0,
-        "32": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "44": 0,
-        "55": 0,
-        "101": 2,
-        "102": 10,
-        "202": 2,
-        "203": 2,
-        "041": 0
-      },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 2
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 10
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 10
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 6
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 6
-        },
-        {
-          "formId": "202",
-          "formName": "Pengkajian Awal IGD",
-          "count": 2
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 2
-        }
-      ],
-      "cppt": {
-        "cpptTotal": 6,
-        "cpptDokterCount": 1,
-        "cpptDokterUnverifiedCount": 1,
-        "cpptPerawatCount": 5,
+        "cpptPerawatCount": 3,
         "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
         "asesmen": false,
         "kebutuhan": false,
         "perencanaan": false
-      },
-      "bed": "3.3",
-      "matchedBy": "mrHash"
+      }
     },
     {
-      "mrHash": "c2ea14552f7c47ab",
-      "nameHash": "8016a06b46ae44a2",
-      "simrsBed": "1.1",
+      "mrHash": "4a6443081e8af01e",
+      "nameHash": "b5ed2c8a6b399246",
+      "simrsBed": "",
+      "bed": "5.2",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 0,
-        "32": 0,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
-        "55": 1,
-        "101": 1,
-        "102": 1,
-        "202": 0,
-        "203": 1,
-        "041": 0
+        "55": 0,
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 1
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 1
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 1
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 1
-        },
-        {
-          "formId": "55",
-          "formName": "Informasi dan Edukasi Terintegrasi",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 1
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        },
-        {
-          "formId": "001",
-          "formName": "Unggah Hasil Penunjang",
-          "count": 1
-        }
-      ],
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 14,
+        "cpptDokterCount": 6,
+        "cpptDokterUnverifiedCount": 6,
+        "cpptPerawatCount": 4,
+        "cpptPerawatTodayCount": 1
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false
+      }
+    },
+    {
+      "mrHash": "51f88fbb5c2deebd",
+      "nameHash": "60aaceedce852b88",
+      "simrsBed": "",
+      "bed": "3.3",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 6,
+        "cpptDokterCount": 1,
+        "cpptDokterUnverifiedCount": 1,
+        "cpptPerawatCount": 4,
+        "cpptPerawatTodayCount": 1
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false
+      }
+    },
+    {
+      "mrHash": "c2ea14552f7c47ab",
+      "nameHash": "372f1e8732a7aeda",
+      "simrsBed": "",
+      "bed": "7.1",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 15,
         "cpptDokterCount": 6,
         "cpptDokterUnverifiedCount": 3,
-        "cpptPerawatCount": 9,
+        "cpptPerawatCount": 4,
         "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
         "asesmen": true,
         "kebutuhan": true,
         "perencanaan": true
-      },
-      "bed": "7.1",
-      "matchedBy": "mrHash"
+      }
     },
     {
       "mrHash": "40dc1a9037744a21",
-      "nameHash": "7362d160ee411e25",
-      "simrsBed": "7.1",
+      "nameHash": "e83fd08a129fdbcf",
+      "simrsBed": "",
+      "bed": "8.4",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 0,
-        "32": 0,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
         "55": 0,
-        "101": 2,
-        "102": 7,
-        "202": 0,
-        "203": 1,
-        "041": 0
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 2
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 7
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 6
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 2
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 2
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        }
-      ],
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 10,
         "cpptDokterCount": 6,
         "cpptDokterUnverifiedCount": 6,
-        "cpptPerawatCount": 4,
+        "cpptPerawatCount": 2,
         "cpptPerawatTodayCount": 0
       },
       "hasFormEdukasi": {
         "asesmen": false,
         "kebutuhan": false,
         "perencanaan": false
-      },
-      "bed": "8.4",
-      "matchedBy": "mrHash"
+      }
     },
     {
       "mrHash": "751e3c1e41bb56d6",
-      "nameHash": "756bec9a25514f6b",
-      "simrsBed": "1.3",
+      "nameHash": "b6c11440e8123aad",
+      "simrsBed": "",
+      "bed": "3.1",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 1,
-        "32": 1,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
         "55": 0,
-        "101": 1,
-        "102": 2,
-        "202": 1,
-        "203": 1,
-        "041": 0
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 1
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 2
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 2
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 2
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 2
-        },
-        {
-          "formId": "202",
-          "formName": "Pengkajian Awal IGD",
-          "count": 1
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        },
-        {
-          "formId": "23",
-          "formName": "Laporan Pra Operasi",
-          "count": 1
-        },
-        {
-          "formId": "21",
-          "formName": "Persetujuan Tindakan Kedokteran",
-          "count": 1
-        },
-        {
-          "formId": "22",
-          "formName": "Area Tilik Previfikasi.",
-          "count": 1
-        },
-        {
-          "formId": "39",
-          "formName": "Daftar Tilik Previfikasi.",
-          "count": 1
-        },
-        {
-          "formId": "32",
-          "formName": "Laporan Operasi & Bukti Pelayanan",
-          "count": 1
-        },
-        {
-          "formId": "402",
-          "formName": "Asuhan Pasca Bedah",
-          "count": 1
-        }
-      ],
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 12,
         "cpptDokterCount": 7,
         "cpptDokterUnverifiedCount": 3,
+        "cpptPerawatCount": 4,
+        "cpptPerawatTodayCount": 1
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false
+      }
+    },
+    {
+      "mrHash": "2964292eda3bacd5",
+      "nameHash": "1aa33cb9caf97a79",
+      "simrsBed": "",
+      "bed": "1.4",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 16,
+        "cpptDokterCount": 9,
+        "cpptDokterUnverifiedCount": 9,
         "cpptPerawatCount": 5,
         "cpptPerawatTodayCount": 1
       },
@@ -2113,444 +988,143 @@
         "asesmen": false,
         "kebutuhan": false,
         "perencanaan": false
-      },
-      "bed": "3.1",
-      "matchedBy": "mrHash"
-    },
-    {
-      "mrHash": "2964292eda3bacd5",
-      "nameHash": "91f7dd11243fb90c",
-      "simrsBed": "2.4",
-      "ermCounts": {
-        "21": 0,
-        "32": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "44": 0,
-        "55": 1,
-        "101": 1,
-        "102": 7,
-        "202": 1,
-        "203": 1,
-        "041": 0
-      },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 1
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 7
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 7
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 1
-        },
-        {
-          "formId": "55",
-          "formName": "Informasi dan Edukasi Terintegrasi",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 1
-        },
-        {
-          "formId": "202",
-          "formName": "Pengkajian Awal IGD",
-          "count": 1
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        }
-      ],
-      "cppt": {
-        "cpptTotal": 16,
-        "cpptDokterCount": 9,
-        "cpptDokterUnverifiedCount": 9,
-        "cpptPerawatCount": 7,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": true,
-        "kebutuhan": false,
-        "perencanaan": false
-      },
-      "bed": "1.4",
-      "matchedBy": "mrHash"
+      }
     },
     {
       "mrHash": "a408acd25cc67aee",
-      "nameHash": "e2aa3bd3e3cede2f",
-      "simrsBed": "9.2",
+      "nameHash": "2504c1abc5574bfe",
+      "simrsBed": "",
+      "bed": "10.2",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 0,
-        "32": 0,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
         "55": 0,
-        "101": 1,
-        "102": 1,
-        "202": 0,
-        "203": 1,
-        "041": 0
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 1
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 1
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 1
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 1
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        }
-      ],
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 23,
         "cpptDokterCount": 4,
         "cpptDokterUnverifiedCount": 4,
-        "cpptPerawatCount": 19,
+        "cpptPerawatCount": 5,
         "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
         "asesmen": false,
         "kebutuhan": false,
         "perencanaan": false
-      },
-      "bed": "10.2",
-      "matchedBy": "mrHash"
+      }
     },
     {
       "mrHash": "85dbdaf9c3732caf",
-      "nameHash": "85663de488bd20a5",
-      "simrsBed": "10.4",
+      "nameHash": "1056f102ffee83d1",
+      "simrsBed": "",
+      "bed": "10.4",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 2,
-        "32": 2,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
-        "55": 1,
-        "101": 2,
-        "102": 54,
-        "202": 0,
-        "203": 3,
-        "041": 0
+        "55": 0,
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 2
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 54
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 53
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 5
-        },
-        {
-          "formId": "55",
-          "formName": "Informasi dan Edukasi Terintegrasi",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 5
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 3
-        },
-        {
-          "formId": "001",
-          "formName": "Unggah Hasil Penunjang",
-          "count": 1
-        },
-        {
-          "formId": "401",
-          "formName": "Lembar Pengajuan Jadwal Operasi",
-          "count": 1
-        },
-        {
-          "formId": "23",
-          "formName": "Laporan Pra Operasi",
-          "count": 2
-        },
-        {
-          "formId": "21",
-          "formName": "Persetujuan Tindakan Kedokteran",
-          "count": 2
-        },
-        {
-          "formId": "22",
-          "formName": "Area Tilik Previfikasi.",
-          "count": 1
-        },
-        {
-          "formId": "39",
-          "formName": "Daftar Tilik Previfikasi.",
-          "count": 2
-        },
-        {
-          "formId": "32",
-          "formName": "Laporan Operasi & Bukti Pelayanan",
-          "count": 2
-        },
-        {
-          "formId": "402",
-          "formName": "Asuhan Pasca Bedah",
-          "count": 2
-        }
-      ],
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 20,
         "cpptDokterCount": 9,
         "cpptDokterUnverifiedCount": 9,
-        "cpptPerawatCount": 11,
+        "cpptPerawatCount": 6,
         "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
         "asesmen": true,
         "kebutuhan": true,
         "perencanaan": true
-      },
-      "bed": "10.4",
-      "matchedBy": "mrHash"
+      }
     },
     {
       "mrHash": "ef1052ae57461db5",
-      "nameHash": "2beab0fde88969f8",
-      "simrsBed": "4.3",
+      "nameHash": "b52c160865725a9e",
+      "simrsBed": "",
+      "bed": "5.1",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 0,
-        "32": 0,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
         "55": 0,
-        "101": 1,
-        "102": 1,
-        "202": 0,
-        "203": 1,
-        "041": 0
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 1
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 1
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 1
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 1
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 1
-        }
-      ],
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 14,
         "cpptDokterCount": 4,
         "cpptDokterUnverifiedCount": 4,
-        "cpptPerawatCount": 10,
+        "cpptPerawatCount": 8,
         "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
         "asesmen": false,
         "kebutuhan": false,
         "perencanaan": false
-      },
-      "bed": "5.1",
-      "matchedBy": "mrHash"
+      }
     },
     {
       "mrHash": "b3d2111f3a294de5",
-      "nameHash": "d8a55794bb4a5efd",
-      "simrsBed": "4.2",
+      "nameHash": "8b02d617881c2175",
+      "simrsBed": "",
+      "bed": "8.1",
+      "matchedBy": "mrHash",
       "ermCounts": {
-        "21": 1,
-        "32": 1,
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
         "41": 0,
         "42": 0,
         "43": 0,
-        "44": 0,
-        "55": 1,
-        "101": 2,
-        "102": 11,
-        "202": 1,
-        "203": 2,
-        "041": 0
+        "55": 0,
+        "21": 0,
+        "32": 0
       },
-      "ermNonZero": [
-        {
-          "formId": "101",
-          "formName": "Persetujuan Umum",
-          "count": 2
-        },
-        {
-          "formId": "102",
-          "formName": "SEP dan SJP",
-          "count": 11
-        },
-        {
-          "formId": "103",
-          "formName": "Lembar Klaim",
-          "count": 8
-        },
-        {
-          "formId": "104",
-          "formName": "Skrining Pasien Gawat Darurat",
-          "count": 6
-        },
-        {
-          "formId": "55",
-          "formName": "Informasi dan Edukasi Terintegrasi",
-          "count": 1
-        },
-        {
-          "formId": "201",
-          "formName": "Triage",
-          "count": 6
-        },
-        {
-          "formId": "202",
-          "formName": "Pengkajian Awal IGD",
-          "count": 1
-        },
-        {
-          "formId": "203",
-          "formName": "Formulir Transfer Pasien",
-          "count": 2
-        },
-        {
-          "formId": "23",
-          "formName": "Laporan Pra Operasi",
-          "count": 1
-        },
-        {
-          "formId": "21",
-          "formName": "Persetujuan Tindakan Kedokteran",
-          "count": 1
-        },
-        {
-          "formId": "28",
-          "formName": "Persetujuan Tindakan Pembiusan",
-          "count": 1
-        },
-        {
-          "formId": "39",
-          "formName": "Daftar Tilik Previfikasi.",
-          "count": 1
-        },
-        {
-          "formId": "32",
-          "formName": "Laporan Operasi & Bukti Pelayanan",
-          "count": 1
-        },
-        {
-          "formId": "402",
-          "formName": "Asuhan Pasca Bedah",
-          "count": 1
-        },
-        {
-          "formId": "24",
-          "formName": "Riwayat Tilik",
-          "count": 1
-        },
-        {
-          "formId": "37",
-          "formName": "Catatan Anastesi",
-          "count": 1
-        },
-        {
-          "formId": "38",
-          "formName": "Durante Operasi",
-          "count": 1
-        }
-      ],
+      "ermNonZero": [],
       "cppt": {
         "cpptTotal": 32,
         "cpptDokterCount": 16,
         "cpptDokterUnverifiedCount": 16,
-        "cpptPerawatCount": 16,
+        "cpptPerawatCount": 14,
         "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
         "asesmen": true,
         "kebutuhan": true,
         "perencanaan": true
-      },
-      "bed": "8.1",
-      "matchedBy": "mrHash"
+      }
     }
   ]
 }
