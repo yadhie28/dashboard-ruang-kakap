@@ -100,12 +100,54 @@
     const pts = (latest && latest.patients) ? latest.patients : [];
     const unlocked = isClinicalUnlocked();
     return pts
-      .filter((p) => !p.isDischargedToday && !p.dischargeType)
+      .filter((p) => !p.isDischargedToday && !p.dischargeType && !p.isEmpty)
       .map((p) => ({
         bed: String(p.bed || p.noBed || '-'),
         name: unlocked ? String(p.name || p.nama || 'Pasien') : `Pasien Bed ${p.bed || '-'}`,
         dpjp: String(p.dpjp || '-'),
+        mrHash: String(p.mrHash || ''),
+        nameHash: String(p.nameHash || ''),
       }));
+  }
+
+  function buildSensusLookup() {
+    const pts = getActivePatientsFromSensus();
+    const byMrHash = new Map();
+    const byNameHash = new Map();
+    pts.forEach((p) => {
+      if (p.mrHash) byMrHash.set(p.mrHash, p);
+      if (p.nameHash) byNameHash.set(p.nameHash, p);
+    });
+    return { pts, byMrHash, byNameHash };
+  }
+
+  function resolveSimrsPatient(simrsPt, lookup) {
+    // Pencocokan identitas HANYA berdasarkan No. RM (mrHash) dan Nama (nameHash), BUKAN nomor bed.
+    let sp = (simrsPt.mrHash && lookup.byMrHash.get(simrsPt.mrHash)) || null;
+    let matchedBy = sp ? 'mrHash' : '';
+    if (!sp && simrsPt.nameHash) {
+      sp = lookup.byNameHash.get(simrsPt.nameHash) || null;
+      if (sp) matchedBy = 'nameHash';
+    }
+    const simrsBed = String(simrsPt.simrsBed || simrsPt.bed || '').trim();
+    if (sp) {
+      return {
+        bed: sp.bed, // Nomor bed resmi HANYA dari data spreadsheet
+        patientName: sp.name,
+        dpjp: sp.dpjp && sp.dpjp !== '-' ? sp.dpjp : (simrsPt.dpjp || '-'),
+        matchedBy,
+        simrsBed,
+        bedMismatch: Boolean(simrsBed && sp.bed !== simrsBed),
+      };
+    }
+    return {
+      bed: 'Belum di Sensus',
+      patientName: simrsBed ? `Belum di Sensus (SIMRS Bed ${simrsBed})` : 'Belum di Sensus',
+      dpjp: simrsPt.dpjp || '-',
+      matchedBy: 'unmatched',
+      simrsBed,
+      bedMismatch: true,
+    };
   }
 
   function inferScheduleFromLine(lineText, freqOverride = '') {
@@ -135,8 +177,7 @@
   }
 
   function buildHybridTasks() {
-    const sensusPts = getActivePatientsFromSensus();
-    const sensusByBed = new Map(sensusPts.map((p) => [p.bed, p]));
+    const lookup = buildSensusLookup();
     const tasks = [];
 
     // 1. Instruksi lokal TBAK (CPPT lisan/telepon atau instruksi tambahan perawat)
@@ -163,11 +204,10 @@
       });
     });
 
-    // 2. Data nyata dari SIMRS (simrs_cppt_instruksi.json) -> ambil entri Dokter terbaru per pasien
+    // 2. Data nyata dari SIMRS (simrs_cppt_instruksi.json) -> dicocokkan via mrHash/nameHash, bed dari spreadsheet
     const simrsPts = state.simrsData?.patients || [];
     simrsPts.forEach((p) => {
-      const localPt = sensusByBed.get(p.bed);
-      const displayName = localPt ? localPt.name : `Pasien Bed ${p.bed || '-'}`;
+      const resolved = resolveSimrsPatient(p, lookup);
       const docEntries = (p.cppt || []).filter((c) => /dokter/i.test(String(c.jenisPegawai || '')) && c.detail && c.detail.planning);
       const latestDoc = docEntries[0];
       if (!latestDoc) return;
@@ -182,9 +222,9 @@
         tasks.push({
           key: `simrs_${latestDoc.idCPPT}_${idx}`,
           sourceType: 'CPPT Dokter (SIMRS)',
-          bed: p.bed || '-',
-          patientName: displayName,
-          dpjp: p.dpjp || latestDoc.pemeriksa || '-',
+          bed: resolved.bed,
+          patientName: resolved.patientName,
+          dpjp: resolved.dpjp,
           pemeriksa: latestDoc.pemeriksa || '-',
           tglCPPT: latestDoc.tglCPPT || '-',
           text: line,
@@ -247,16 +287,8 @@
   }
 
   function renderPatientOptions() {
-    const simrsPts = state.simrsData?.patients || [];
-    const sensusPts = getActivePatientsFromSensus();
-    const byBed = new Map(sensusPts.map((p) => [p.bed, p]));
-    const list = simrsPts.length
-      ? simrsPts.map((p) => {
-          const sp = byBed.get(p.bed);
-          return { bed: p.bed, name: sp ? sp.name : `Pasien Bed ${p.bed}`, dpjp: p.dpjp || '-' };
-        })
-      : sensusPts;
-    if (!list.length) return '<option value="-|Pasien">Memuat daftar pasien...</option>';
+    const list = getActivePatientsFromSensus();
+    if (!list.length) return '<option value="-|Pasien">Memuat daftar pasien sensus...</option>';
     return list.map((p) => `<option value="${esc(p.bed)}|${esc(p.name)}">Bed ${esc(p.bed)} — ${esc(p.name)} (${esc(p.dpjp)})</option>`).join('');
   }
 
@@ -403,23 +435,21 @@
   }
 
   function renderCpptView() {
-    const sensusPts = getActivePatientsFromSensus();
-    const byBed = new Map(sensusPts.map((p) => [p.bed, p]));
+    const lookup = buildSensusLookup();
     const q = state.search.trim().toLowerCase();
 
     const simrsRows = [];
     (state.simrsData?.patients || []).forEach((p) => {
-      const sp = byBed.get(p.bed);
-      const displayName = sp ? sp.name : `Pasien Bed ${p.bed || '-'}`;
+      const resolved = resolveSimrsPatient(p, lookup);
       (p.cppt || []).forEach((c) => {
         const isDoc = /dokter/i.test(String(c.jenisPegawai || ''));
         if (state.filterRole === 'dokter' && !isDoc) return;
         const det = c.detail || {};
-        const hay = `${p.bed} ${displayName} ${c.pemeriksa} ${det.planning || ''} ${det.asesmen || ''} ${c.subjekRingkas || ''}`.toLowerCase();
+        const hay = `${resolved.bed} ${resolved.patientName} ${c.pemeriksa} ${det.planning || ''} ${det.asesmen || ''} ${c.subjekRingkas || ''}`.toLowerCase();
         if (q && !hay.includes(q)) return;
         simrsRows.push({
-          bed: p.bed,
-          patientName: displayName,
+          bed: resolved.bed,
+          patientName: resolved.patientName,
           tglCPPT: c.tglCPPT,
           pemeriksa: c.pemeriksa,
           jenisPegawai: c.jenisPegawai,
