@@ -973,12 +973,12 @@ function evaluateErmCompliance(ermRec) {
   const edu = ermRec.hasFormEdukasi || {};
   const missing = [];
 
-  // Khusus kelengkapan e-RM yang diisi oleh Perawat (PMK 24/2022 & STARKES PAP/KE)
+  // Khusus kelengkapan e-RM yang diisi oleh Perawat Ruang Kakap (PMK 24/2022 & STARKES PAP/KE)
   if ((cp.cpptPerawatTodayCount || 0) === 0) {
-    missing.push({ label: 'CPPT Perawat Hari Ini', std: 'PMK 24/2022 & STARKES PAP', sev: 'high' });
+    missing.push({ label: 'CPPT Perawat Hari Ini (Kakap)', std: 'PMK 24/2022 & STARKES PAP', sev: 'high' });
   }
   if (!(edu.asesmen || edu.kebutuhan || edu.perencanaan || (ec['55'] || 0) > 0)) {
-    missing.push({ label: 'Form Edukasi', std: 'STARKES KE', sev: 'med' });
+    missing.push({ label: 'Form Informasi & Edukasi Terintegrasi (Kakap)', std: 'STARKES KE', sev: 'med' });
   }
 
   return {
@@ -2014,7 +2014,7 @@ function createBedCard(pt, roomDef) {
       const tip = ermComp.missing.map(m => `${m.label} (${m.std})`).join(' • ');
       alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="e-RM Perawat belum lengkap (${ermComp.completedChecks}/${ermComp.totalChecks}): ${escapeHtml(tip)}">📋 e-RM Perawat ${ermComp.completedChecks}/${ermComp.totalChecks} • Belum: ${escapeHtml(ermComp.missing.map(m => m.label).join(', '))}</span>`);
     } else if (ermComp && ermComp.missing.length === 0) {
-      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh item wajib e-RM Perawat (CPPT Perawat Hari Ini & Form Edukasi) lengkap">✅ e-RM Perawat 2/2 Lengkap</span>`);
+      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh item wajib e-RM Perawat Ruang Kakap (CPPT Perawat Hari Ini & Form Informasi & Edukasi Terintegrasi) lengkap">✅ e-RM Perawat (Kakap) 2/2 Lengkap</span>`);
     } else if (simrsStat) {
       const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
       if (!simrsStat.hasCpptPagi) {
@@ -2104,7 +2104,7 @@ function createBedCard(pt, roomDef) {
       const tip = ermComp.missing.map(m => `${m.label} (${m.std})`).join(' • ');
       alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="e-RM Perawat belum lengkap (${ermComp.completedChecks}/${ermComp.totalChecks}): ${escapeHtml(tip)}">📋 e-RM Perawat ${ermComp.completedChecks}/${ermComp.totalChecks} • Belum: ${escapeHtml(ermComp.missing.map(m => m.label).join(', '))}</span>`);
     } else if (ermComp && ermComp.missing.length === 0) {
-      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh item wajib e-RM Perawat (CPPT Perawat Hari Ini & Form Edukasi) lengkap">✅ e-RM Perawat 2/2 Lengkap</span>`);
+      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh item wajib e-RM Perawat Ruang Kakap (CPPT Perawat Hari Ini & Form Informasi & Edukasi Terintegrasi) lengkap">✅ e-RM Perawat (Kakap) 2/2 Lengkap</span>`);
     } else if (simrsStat) {
       const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
       if (!simrsStat.hasCpptPagi) {
@@ -2257,7 +2257,7 @@ function renderHandoverBoard(dataToUse) {
       const tip = ermComp.missing.map(m => `${m.label} (${m.std})`).join(' • ');
       alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="e-RM Perawat belum lengkap (${ermComp.completedChecks}/${ermComp.totalChecks}): ${escapeHtml(tip)}">📋 e-RM Perawat ${ermComp.completedChecks}/${ermComp.totalChecks} • Belum: ${escapeHtml(ermComp.missing.map(m => m.label).join(', '))}</span>`);
     } else if (ermComp && ermComp.missing.length === 0) {
-      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh item wajib e-RM Perawat (CPPT Perawat Hari Ini & Form Edukasi) lengkap">✅ e-RM Perawat 2/2 Lengkap</span>`);
+      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh item wajib e-RM Perawat Ruang Kakap (CPPT Perawat Hari Ini & Form Informasi & Edukasi Terintegrasi) lengkap">✅ e-RM Perawat (Kakap) 2/2 Lengkap</span>`);
     } else if (simrsStat) {
       const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
       if (!simrsStat.hasCpptPagi) {
@@ -8432,7 +8432,7 @@ function renderCpSummarySubView() {
       const tip = ermComp.missing.map(m => `${m.label} (${m.std})`).join(' • ');
       alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="e-RM Perawat belum lengkap (${ermComp.completedChecks}/${ermComp.totalChecks}): ${escapeHtml(tip)}">📋 e-RM Perawat ${ermComp.completedChecks}/${ermComp.totalChecks} • Belum: ${escapeHtml(ermComp.missing.map(m => m.label).join(', '))}</span>`);
     } else if (ermComp && ermComp.missing.length === 0) {
-      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh item wajib e-RM Perawat (CPPT Perawat Hari Ini & Form Edukasi) lengkap">✅ e-RM Perawat 2/2 Lengkap</span>`);
+      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh item wajib e-RM Perawat Ruang Kakap (CPPT Perawat Hari Ini & Form Informasi & Edukasi Terintegrasi) lengkap">✅ e-RM Perawat (Kakap) 2/2 Lengkap</span>`);
     } else if (simrsStat) {
       const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
       if (!simrsStat.hasCpptPagi) {
@@ -8628,7 +8628,7 @@ function renderCpBuilderSubView() {
       const tip = ermComp.missing.map(m => `${m.label} (${m.std})`).join(' • ');
       alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="e-RM Perawat belum lengkap (${ermComp.completedChecks}/${ermComp.totalChecks}): ${escapeHtml(tip)}">📋 e-RM Perawat ${ermComp.completedChecks}/${ermComp.totalChecks} • Belum: ${escapeHtml(ermComp.missing.map(m => m.label).join(', '))}</span>`);
     } else if (ermComp && ermComp.missing.length === 0) {
-      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh item wajib e-RM Perawat (CPPT Perawat Hari Ini & Form Edukasi) lengkap">✅ e-RM Perawat 2/2 Lengkap</span>`);
+      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh item wajib e-RM Perawat Ruang Kakap (CPPT Perawat Hari Ini & Form Informasi & Edukasi Terintegrasi) lengkap">✅ e-RM Perawat (Kakap) 2/2 Lengkap</span>`);
     } else if (simrsStat) {
       const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
       if (!simrsStat.hasCpptPagi) {
