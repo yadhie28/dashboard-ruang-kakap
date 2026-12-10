@@ -249,15 +249,74 @@
     try { localStorage.setItem(STORAGE_EXAMINERS, JSON.stringify(list)); } catch (_) {}
   }
 
+  function buildTemplateFromSdki(sdki) {
+    if (!sdki || !sdki.code) return null;
+    const code = String(sdki.code).trim();
+    const name = String(sdki.name || '').trim();
+    const etio = Array.isArray(sdki.commonEtiologies) && sdki.commonEtiologies.length
+      ? sdki.commonEtiologies.slice(0, 2).join(' / ')
+      : '[ISI: faktor penyebab / risiko]';
+    const siki = sdki.recommendedSiki || {};
+    const slki = sdki.recommendedSlki || {};
+    const sikiTitle = siki.title ? `${siki.title}${siki.code ? ` (${siki.code})` : ''}` : 'Intervensi Keperawatan';
+    const sikiDetail = siki.actionDetail || '[ISI: tindakan keperawatan]';
+    const slkiTitle = slki.title ? `${slki.title}${slki.code ? ` (${slki.code})` : ''}` : 'Luaran Keperawatan Membaik';
+    const slkiTarget = slki.targetDetail || '[ISI: kriteria hasil yang diharapkan]';
+
+    return {
+      id: `tpl_${code.toLowerCase().replace(/[^a-z0-9]/g, '')}`,
+      sdkiCode: code,
+      category: sdki.category || 'SDKI',
+      subcategory: sdki.subcategory || '',
+      title: `${code} — ${name}`,
+      subjek: `Pasien mengeluh / melaporkan gejala terkait ${name.toLowerCase()}: [ISI: keluhan subjektif aktual].`,
+      asesmen: `${name} (${code}) b.d ${etio}.`,
+      planning: `Setelah dilakukan asuhan keperawatan selama 1x24 jam diharapkan ${slkiTitle}: ${slkiTarget}.`,
+      implementation: `1. Mengkaji tanda dan gejala ${name.toLowerCase()} sesuai kondisi pasien.\n2. Melaksanakan ${sikiTitle}: ${sikiDetail}.\n3. Mengedukasi pasien dan keluarga terkait perawatan dan pencegahan komplikasi.\n4. Kolaborasi dengan DPJP / PPA lain sesuai indikasi klinis: [ISI].`,
+      evaluation: `S: Pasien / keluarga mengatakan keluhan [ISI: membaik / menetap].\nO: [ISI: temuan objektif dan TTV terkini].\nA: Masalah ${name.toLowerCase()} (${code}) [ISI: teratasi sebagian / belum teratasi].\nP: Lanjutkan intervensi ${sikiTitle} sesuai perkembangan pasien.`,
+      revised: `Evaluasi ulang respons pasien setiap shift; lapor DPJP bila kondisi memburuk.`
+    };
+  }
+
   function loadTemplates() {
+    const customMap = new Map();
     try {
       const raw = localStorage.getItem(STORAGE_TEMPLATES);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed)) {
+          parsed.forEach(t => { if (t && t.id) customMap.set(t.id, t); });
+        }
       }
     } catch (_) {}
-    return DEFAULT_TEMPLATES.map(t => ({ ...t }));
+
+    const baseByCode = new Map();
+    DEFAULT_TEMPLATES.forEach(t => {
+      if (t.sdkiCode) baseByCode.set(t.sdkiCode, { ...t });
+    });
+
+    const catalog = (window.PPNI_3S_DATA && Array.isArray(window.PPNI_3S_DATA.SDKI_CATALOG))
+      ? window.PPNI_3S_DATA.SDKI_CATALOG
+      : [];
+
+    if (catalog.length > 0) {
+      const merged = catalog.map(sdki => {
+        const cur = baseByCode.get(sdki.code) || buildTemplateFromSdki(sdki);
+        if (cur && customMap.has(cur.id)) {
+          const c = customMap.get(cur.id);
+          customMap.delete(cur.id);
+          return c;
+        }
+        return cur;
+      }).filter(Boolean);
+      // Tambahkan template custom buatan pengguna yang tidak ada di katalog SDKI
+      customMap.forEach(c => merged.push(c));
+      return merged;
+    }
+
+    return customMap.size > 0
+      ? Array.from(customMap.values())
+      : DEFAULT_TEMPLATES.map(t => ({ ...t }));
   }
 
   function saveTemplates(list) {
@@ -381,7 +440,7 @@
 
     if (sel) {
       const cur = cpptState.selectedTemplateId || sel.value;
-      sel.innerHTML = '<option value="">-- Pilih Template Diagnosa Keperawatan (SOAPIER) --</option>' +
+      sel.innerHTML = `<option value="">-- Pilih Template Diagnosa Keperawatan SDKI (${templates.length} Diagnosa) --</option>` +
         templates.map(t => `<option value="${esc(t.id)}" ${t.id === cur ? 'selected' : ''}>${esc(t.title)}</option>`).join('');
     }
     if (listBox) {
