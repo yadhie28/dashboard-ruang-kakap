@@ -936,6 +936,74 @@ function getSimrsDailyStatusForPatient(pt) {
   return null;
 }
 
+async function loadSimrsErmStatus() {
+  try {
+    const res = await fetch('simrs_erm_status.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) return false;
+    const payload = await res.json();
+    if (!payload || !Array.isArray(payload.patients)) return false;
+    const byMrHash = {};
+    const byNameHash = {};
+    payload.patients.forEach((rec) => {
+      if (rec.mrHash) byMrHash[rec.mrHash] = rec;
+      if (rec.nameHash) byNameHash[rec.nameHash] = rec;
+    });
+    state.simrsErmStatus = payload;
+    state.simrsErmLookup = { byMrHash, byNameHash };
+    return true;
+  } catch (err) {
+    console.warn('[SIMRS e-RM] Gagal memuat simrs_erm_status.json:', err);
+    return false;
+  }
+}
+
+function getSimrsErmStatusForPatient(pt) {
+  const lkp = state.simrsErmLookup;
+  if (!lkp || !pt || pt.isEmpty) return null;
+  // Pencocokan identitas HANYA berdasarkan No. RM (mrHash) dan Nama (nameHash), BUKAN nomor bed
+  if (pt.mrHash && lkp.byMrHash[pt.mrHash]) return lkp.byMrHash[pt.mrHash];
+  if (pt.nameHash && lkp.byNameHash[pt.nameHash]) return lkp.byNameHash[pt.nameHash];
+  return null;
+}
+
+function evaluateErmCompliance(ermRec) {
+  if (!ermRec) return null;
+  const ec = ermRec.ermCounts || {};
+  const cp = ermRec.cppt || {};
+  const edu = ermRec.hasFormEdukasi || {};
+  const missing = [];
+
+  if (!ec['101']) {
+    missing.push({ label: 'Persetujuan Umum', std: 'PMK 24/2022 & HPK', sev: 'high' });
+  }
+  if (!ec['202'] && !ec['203']) {
+    missing.push({ label: 'Asesmen IGD/Transfer', std: 'STARKES PP/AKP', sev: 'high' });
+  }
+  if (!ec['44'] && !ec['41'] && !ec['42'] && !ec['43']) {
+    missing.push({ label: 'Skrining Gizi', std: 'STARKES PP ≤24j', sev: 'med' });
+  }
+  if (!(edu.asesmen || edu.kebutuhan || edu.perencanaan || (ec['55'] || 0) > 0)) {
+    missing.push({ label: 'Form Edukasi', std: 'STARKES KE', sev: 'med' });
+  }
+  if (!ec['041']) {
+    missing.push({ label: 'Ringkasan Masuk/Keluar', std: 'PMK 24/2022 & MRMIK', sev: 'med' });
+  }
+  if ((cp.cpptDokterCount || 0) === 0) {
+    missing.push({ label: 'CPPT Dokter/DPJP', std: 'STARKES PAP', sev: 'high' });
+  } else if ((cp.cpptDokterUnverifiedCount || 0) > 0) {
+    missing.push({ label: `Verif DPJP (${cp.cpptDokterUnverifiedCount})`, std: 'STARKES MRMIK', sev: 'med' });
+  }
+  if ((cp.cpptPerawatTodayCount || 0) === 0) {
+    missing.push({ label: 'CPPT Perawat Hari Ini', std: 'STARKES PAP', sev: 'high' });
+  }
+
+  return {
+    totalChecks: 7,
+    completedChecks: 7 - missing.length,
+    missing,
+  };
+}
+
 // Load Dashboard Data
 async function loadData(options = {}) {
   const { silent = false, onlyIfUpdated = false, reason = '' } = options || {};
@@ -982,6 +1050,7 @@ async function loadData(options = {}) {
     state.currentDate = state.data.metadata.latestDate;
     initSimrsBadgeMenu();
     await loadSimrsDailyStatus();
+    await loadSimrsErmStatus();
 
     updateDataFreshnessBanner();
     populateDateDropdown();
@@ -1951,17 +2020,25 @@ function createBedCard(pt, roomDef) {
   }
 
   if (pt.isEmpty) {
-    // Notifikasi SIMRS: belum diisi CPPT pagi & belum ada data pengisian form edukasi
+    // Notifikasi SIMRS: kelengkapan e-RM (PMK 24/2022 & STARKES) + CPPT/Edukasi harian
   const simrsStat = getSimrsDailyStatusForPatient(pt);
+  const ermComp = evaluateErmCompliance(getSimrsErmStatusForPatient(pt));
   let simrsAlertHtml = '';
-  if (simrsStat) {
+  {
     const alerts = [];
-    const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
-    if (!simrsStat.hasCpptPagi) {
-      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT pagi oleh Perawat Ruang Kakap (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Perawat Pagi</span>`);
-    }
-    if (!simrsStat.hasFormEdukasi) {
-      alerts.push(`<span class="simrs-alert-badge simrs-alert-edukasi" title="Belum ada data pengisian Form Edukasi Terintegrasi di SIMRS untuk kunjungan ini">📋 Belum Form Edukasi</span>`);
+    if (ermComp && ermComp.missing.length > 0) {
+      const tip = ermComp.missing.map(m => `${m.label} (${m.std})`).join(' • ');
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="e-RM belum lengkap (${ermComp.completedChecks}/${ermComp.totalChecks}): ${escapeHtml(tip)}">📋 e-RM ${ermComp.completedChecks}/${ermComp.totalChecks} • Belum: ${escapeHtml(ermComp.missing.slice(0, 3).map(m => m.label).join(', '))}${ermComp.missing.length > 3 ? ` (+${ermComp.missing.length - 3} lagi)` : ''}</span>`);
+    } else if (ermComp && ermComp.missing.length === 0) {
+      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh 7 item wajib e-RM PMK 24/2022 & STARKES lengkap">✅ e-RM 7/7 Lengkap</span>`);
+    } else if (simrsStat) {
+      const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
+      if (!simrsStat.hasCpptPagi) {
+        alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT pagi oleh Perawat Ruang Kakap (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Perawat Pagi</span>`);
+      }
+      if (!simrsStat.hasFormEdukasi) {
+        alerts.push(`<span class="simrs-alert-badge simrs-alert-edukasi" title="Belum ada data pengisian Form Edukasi Terintegrasi di SIMRS untuk kunjungan ini">📋 Belum Form Edukasi</span>`);
+      }
     }
     if (alerts.length > 0) {
       simrsAlertHtml = `<div class="simrs-alert-stack">${alerts.join('')}</div>`;
@@ -2033,17 +2110,25 @@ function createBedCard(pt, roomDef) {
       </div>`
     : '';
 
-  // Notifikasi SIMRS: belum diisi CPPT pagi & belum ada data pengisian form edukasi
+  // Notifikasi SIMRS: kelengkapan e-RM (PMK 24/2022 & STARKES) + CPPT/Edukasi harian
   const simrsStat = getSimrsDailyStatusForPatient(pt);
+  const ermComp = evaluateErmCompliance(getSimrsErmStatusForPatient(pt));
   let simrsAlertHtml = '';
-  if (simrsStat) {
+  {
     const alerts = [];
-    const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
-    if (!simrsStat.hasCpptPagi) {
-      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT pagi oleh Perawat Ruang Kakap (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Perawat Pagi</span>`);
-    }
-    if (!simrsStat.hasFormEdukasi) {
-      alerts.push(`<span class="simrs-alert-badge simrs-alert-edukasi" title="Belum ada data pengisian Form Edukasi Terintegrasi di SIMRS untuk kunjungan ini">📋 Belum Form Edukasi</span>`);
+    if (ermComp && ermComp.missing.length > 0) {
+      const tip = ermComp.missing.map(m => `${m.label} (${m.std})`).join(' • ');
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="e-RM belum lengkap (${ermComp.completedChecks}/${ermComp.totalChecks}): ${escapeHtml(tip)}">📋 e-RM ${ermComp.completedChecks}/${ermComp.totalChecks} • Belum: ${escapeHtml(ermComp.missing.slice(0, 3).map(m => m.label).join(', '))}${ermComp.missing.length > 3 ? ` (+${ermComp.missing.length - 3} lagi)` : ''}</span>`);
+    } else if (ermComp && ermComp.missing.length === 0) {
+      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh 7 item wajib e-RM PMK 24/2022 & STARKES lengkap">✅ e-RM 7/7 Lengkap</span>`);
+    } else if (simrsStat) {
+      const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
+      if (!simrsStat.hasCpptPagi) {
+        alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT pagi oleh Perawat Ruang Kakap (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Perawat Pagi</span>`);
+      }
+      if (!simrsStat.hasFormEdukasi) {
+        alerts.push(`<span class="simrs-alert-badge simrs-alert-edukasi" title="Belum ada data pengisian Form Edukasi Terintegrasi di SIMRS untuk kunjungan ini">📋 Belum Form Edukasi</span>`);
+      }
     }
     if (alerts.length > 0) {
       simrsAlertHtml = `<div class="simrs-alert-stack">${alerts.join('')}</div>`;
@@ -2178,17 +2263,25 @@ function renderHandoverBoard(dataToUse) {
 
     const tagsHtml = (pt.tags || []).map(t => `<span class="tag-badge tag-${t.color}">${t.label}</span>`).join('');
 
-    // Notifikasi SIMRS: belum diisi CPPT pagi & belum ada data pengisian form edukasi
+    // Notifikasi SIMRS: kelengkapan e-RM (PMK 24/2022 & STARKES) + CPPT/Edukasi harian
   const simrsStat = getSimrsDailyStatusForPatient(pt);
+  const ermComp = evaluateErmCompliance(getSimrsErmStatusForPatient(pt));
   let simrsAlertHtml = '';
-  if (simrsStat) {
+  {
     const alerts = [];
-    const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
-    if (!simrsStat.hasCpptPagi) {
-      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT pagi oleh Perawat Ruang Kakap (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Perawat Pagi</span>`);
-    }
-    if (!simrsStat.hasFormEdukasi) {
-      alerts.push(`<span class="simrs-alert-badge simrs-alert-edukasi" title="Belum ada data pengisian Form Edukasi Terintegrasi di SIMRS untuk kunjungan ini">📋 Belum Form Edukasi</span>`);
+    if (ermComp && ermComp.missing.length > 0) {
+      const tip = ermComp.missing.map(m => `${m.label} (${m.std})`).join(' • ');
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="e-RM belum lengkap (${ermComp.completedChecks}/${ermComp.totalChecks}): ${escapeHtml(tip)}">📋 e-RM ${ermComp.completedChecks}/${ermComp.totalChecks} • Belum: ${escapeHtml(ermComp.missing.slice(0, 3).map(m => m.label).join(', '))}${ermComp.missing.length > 3 ? ` (+${ermComp.missing.length - 3} lagi)` : ''}</span>`);
+    } else if (ermComp && ermComp.missing.length === 0) {
+      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh 7 item wajib e-RM PMK 24/2022 & STARKES lengkap">✅ e-RM 7/7 Lengkap</span>`);
+    } else if (simrsStat) {
+      const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
+      if (!simrsStat.hasCpptPagi) {
+        alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT pagi oleh Perawat Ruang Kakap (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Perawat Pagi</span>`);
+      }
+      if (!simrsStat.hasFormEdukasi) {
+        alerts.push(`<span class="simrs-alert-badge simrs-alert-edukasi" title="Belum ada data pengisian Form Edukasi Terintegrasi di SIMRS untuk kunjungan ini">📋 Belum Form Edukasi</span>`);
+      }
     }
     if (alerts.length > 0) {
       simrsAlertHtml = `<div class="simrs-alert-stack">${alerts.join('')}</div>`;
@@ -8345,17 +8438,25 @@ function renderCpSummarySubView() {
     const card = document.createElement("div");
     card.className = "card";
     card.style = "padding:16px 18px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;justify-content:space-between;";
-    // Notifikasi SIMRS: belum diisi CPPT pagi & belum ada data pengisian form edukasi
+    // Notifikasi SIMRS: kelengkapan e-RM (PMK 24/2022 & STARKES) + CPPT/Edukasi harian
   const simrsStat = getSimrsDailyStatusForPatient(pt);
+  const ermComp = evaluateErmCompliance(getSimrsErmStatusForPatient(pt));
   let simrsAlertHtml = '';
-  if (simrsStat) {
+  {
     const alerts = [];
-    const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
-    if (!simrsStat.hasCpptPagi) {
-      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT pagi oleh Perawat Ruang Kakap (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Perawat Pagi</span>`);
-    }
-    if (!simrsStat.hasFormEdukasi) {
-      alerts.push(`<span class="simrs-alert-badge simrs-alert-edukasi" title="Belum ada data pengisian Form Edukasi Terintegrasi di SIMRS untuk kunjungan ini">📋 Belum Form Edukasi</span>`);
+    if (ermComp && ermComp.missing.length > 0) {
+      const tip = ermComp.missing.map(m => `${m.label} (${m.std})`).join(' • ');
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="e-RM belum lengkap (${ermComp.completedChecks}/${ermComp.totalChecks}): ${escapeHtml(tip)}">📋 e-RM ${ermComp.completedChecks}/${ermComp.totalChecks} • Belum: ${escapeHtml(ermComp.missing.slice(0, 3).map(m => m.label).join(', '))}${ermComp.missing.length > 3 ? ` (+${ermComp.missing.length - 3} lagi)` : ''}</span>`);
+    } else if (ermComp && ermComp.missing.length === 0) {
+      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh 7 item wajib e-RM PMK 24/2022 & STARKES lengkap">✅ e-RM 7/7 Lengkap</span>`);
+    } else if (simrsStat) {
+      const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
+      if (!simrsStat.hasCpptPagi) {
+        alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT pagi oleh Perawat Ruang Kakap (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Perawat Pagi</span>`);
+      }
+      if (!simrsStat.hasFormEdukasi) {
+        alerts.push(`<span class="simrs-alert-badge simrs-alert-edukasi" title="Belum ada data pengisian Form Edukasi Terintegrasi di SIMRS untuk kunjungan ini">📋 Belum Form Edukasi</span>`);
+      }
     }
     if (alerts.length > 0) {
       simrsAlertHtml = `<div class="simrs-alert-stack">${alerts.join('')}</div>`;
@@ -8533,17 +8634,25 @@ function renderCpBuilderSubView() {
     const card = document.createElement("div");
     card.className = "card";
     card.style = "padding:16px 20px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);";
-    // Notifikasi SIMRS: belum diisi CPPT pagi & belum ada data pengisian form edukasi
+    // Notifikasi SIMRS: kelengkapan e-RM (PMK 24/2022 & STARKES) + CPPT/Edukasi harian
   const simrsStat = getSimrsDailyStatusForPatient(pt);
+  const ermComp = evaluateErmCompliance(getSimrsErmStatusForPatient(pt));
   let simrsAlertHtml = '';
-  if (simrsStat) {
+  {
     const alerts = [];
-    const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
-    if (!simrsStat.hasCpptPagi) {
-      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT pagi oleh Perawat Ruang Kakap (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Perawat Pagi</span>`);
-    }
-    if (!simrsStat.hasFormEdukasi) {
-      alerts.push(`<span class="simrs-alert-badge simrs-alert-edukasi" title="Belum ada data pengisian Form Edukasi Terintegrasi di SIMRS untuk kunjungan ini">📋 Belum Form Edukasi</span>`);
+    if (ermComp && ermComp.missing.length > 0) {
+      const tip = ermComp.missing.map(m => `${m.label} (${m.std})`).join(' • ');
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="e-RM belum lengkap (${ermComp.completedChecks}/${ermComp.totalChecks}): ${escapeHtml(tip)}">📋 e-RM ${ermComp.completedChecks}/${ermComp.totalChecks} • Belum: ${escapeHtml(ermComp.missing.slice(0, 3).map(m => m.label).join(', '))}${ermComp.missing.length > 3 ? ` (+${ermComp.missing.length - 3} lagi)` : ''}</span>`);
+    } else if (ermComp && ermComp.missing.length === 0) {
+      alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh 7 item wajib e-RM PMK 24/2022 & STARKES lengkap">✅ e-RM 7/7 Lengkap</span>`);
+    } else if (simrsStat) {
+      const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
+      if (!simrsStat.hasCpptPagi) {
+        alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT pagi oleh Perawat Ruang Kakap (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Perawat Pagi</span>`);
+      }
+      if (!simrsStat.hasFormEdukasi) {
+        alerts.push(`<span class="simrs-alert-badge simrs-alert-edukasi" title="Belum ada data pengisian Form Edukasi Terintegrasi di SIMRS untuk kunjungan ini">📋 Belum Form Edukasi</span>`);
+      }
     }
     if (alerts.length > 0) {
       simrsAlertHtml = `<div class="simrs-alert-stack">${alerts.join('')}</div>`;
