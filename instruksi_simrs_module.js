@@ -198,7 +198,48 @@
       });
     });
 
+    // 3. Hasil ekstraksi catatan shift dari Sensus Spreadsheet (tugas_pasien.js)
+    const sensusExt = getSensusExtractedTasks();
+    if (!sensusExt.locked && sensusExt.tasks.length) {
+      sensusExt.tasks.forEach((t) => {
+        if (t.status === 'Selesai' || t.status === 'Tutup (pasien keluar)') return;
+        const sched = inferScheduleFromLine(t.summary);
+        tasks.push({
+          key: `sensus_${t.id}`,
+          sourceType: 'Sensus Spreadsheet',
+          bed: String(t.bed || '-'),
+          patientName: String(t.patientName || `Pasien Bed ${t.bed || '-'}`),
+          dpjp: String(t.type || 'Catatan Shift'),
+          pemeriksa: t.nurse && t.nurse !== '-' ? t.nurse : `Shift ${t.sourceShift || ''}`,
+          tglCPPT: `${t.sourceDate || '-'} (${t.sourceShift || '-'})`,
+          text: String(t.summary || t.quote || ''),
+          freq: `${sched.freq} • Sensus`,
+          slots: sched.slots,
+          verifiedDpjp: false,
+          verifiedText: `Sensus (${t.status || 'Aktif'})`,
+          isTbak: false,
+          createdMs: 0,
+        });
+      });
+    }
+
     return tasks;
+  }
+
+  function getSensusExtractedTasks() {
+    try {
+      if (window.KakapTasks && typeof window.KakapTasks.getCachedExtraction === 'function') {
+        const ext = window.KakapTasks.getCachedExtraction(false);
+        if (ext && ext.ok) {
+          return {
+            locked: Boolean(ext.locked),
+            latestDate: ext.latestDate || '',
+            tasks: Array.isArray(ext.activeTasks) ? ext.activeTasks : [],
+          };
+        }
+      }
+    } catch {}
+    return { locked: !isClinicalUnlocked(), latestDate: '', tasks: [] };
   }
 
   function getSlotState(taskKey, slotLabel) {
@@ -445,7 +486,7 @@
           </table>
         </div>` : ''}
 
-      <div class="panel-card" style="padding:14px 16px;">
+      <div class="panel-card" style="padding:14px 16px;margin-bottom:14px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <div>
             <h4 style="margin:0 0 2px;font-size:0.95rem;">Sumber Legal CPPT SIMRS Rawat Inap (192.168.234.100)</h4>
@@ -457,7 +498,7 @@
             <button type="button" class="btn btn-sm ${state.filterRole === 'all' ? 'btn-primary' : 'btn-secondary'}" data-cppt-role="all">Semua PPA</button>
           </div>
         </div>
-        <div style="overflow-x:auto;max-height:500px;overflow-y:auto;">
+        <div style="overflow-x:auto;max-height:420px;overflow-y:auto;">
           <table class="data-table" style="width:100%;font-size:0.82rem;">
             <thead>
               <tr>
@@ -482,6 +523,57 @@
             </tbody>
           </table>
         </div>
+      </div>
+      ${renderSensusSourceSection(q)}`;
+  }
+
+  function renderSensusSourceSection(q) {
+    const ext = getSensusExtractedTasks();
+    if (ext.locked) {
+      return `
+        <div class="panel-card" style="padding:14px 16px;border-left:4px solid #d97706;">
+          <h4 style="margin:0 0 4px;font-size:0.95rem;">Sumber Catatan Sensus Spreadsheet</h4>
+          <p style="margin:0;font-size:0.82rem;color:var(--text-secondary);">
+            Buka <strong>PIN Mode Klinis</strong> pada Portal Perawat untuk menggabungkan tugas otomatis dari catatan shift spreadsheet ke dalam sumber &amp; Ward Task Matrix.
+          </p>
+        </div>`;
+    }
+    const rows = ext.tasks.filter((t) => {
+      if (!q) return true;
+      return `${t.bed} ${t.patientName} ${t.summary} ${t.quote} ${t.type}`.toLowerCase().includes(q);
+    });
+    return `
+      <div class="panel-card" style="padding:14px 16px;">
+        <div style="margin-bottom:10px;">
+          <h4 style="margin:0 0 2px;font-size:0.95rem;">Sumber Catatan Shift Sensus Spreadsheet (${rows.length} tugas aktif)</h4>
+          <div style="font-size:0.78rem;color:var(--text-secondary);">Otomatis diekstrak dari Google Sheets Laporan Kakap (tab terakhir: ${esc(ext.latestDate || '—')}) dan digabungkan ke Ward Task Matrix.</div>
+        </div>
+        <div style="overflow-x:auto;max-height:380px;overflow-y:auto;">
+          <table class="data-table" style="width:100%;font-size:0.82rem;">
+            <thead>
+              <tr>
+                <th>Bed &amp; Pasien</th>
+                <th>Jenis</th>
+                <th>Ringkasan &amp; Kutipan Catatan Shift</th>
+                <th>Tenggat</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.length ? rows.map((t) => `
+                <tr>
+                  <td style="white-space:nowrap;"><strong>Bed ${esc(t.bed)}</strong><br><span style="font-size:0.76rem;">${esc(t.patientName)}</span></td>
+                  <td><span class="badge badge-outline">${esc(t.type)}</span></td>
+                  <td>
+                    <strong>${esc(t.summary)}</strong>
+                    <div style="font-size:0.74rem;color:var(--text-secondary);margin-top:2px;">"${esc(String(t.quote || '').slice(0, 140))}" (${esc(t.sourceDate)} • ${esc(t.sourceShift)})</div>
+                  </td>
+                  <td style="white-space:nowrap;">${esc(t.dueLabel || '-')}</td>
+                  <td><span class="badge badge-outline">${esc(t.status)}</span></td>
+                </tr>`).join('') : `<tr><td colspan="5" style="text-align:center;padding:1rem;color:var(--text-secondary);">Tidak ada tugas sensus aktif yang cocok.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
       </div>`;
   }
 
@@ -492,17 +584,16 @@
     if (!hub) return;
 
     if (prRoot) {
-      prRoot.style.display = state.tab === 'sensus' ? 'block' : 'none';
+      prRoot.style.display = 'none';
     }
 
     const navHtml = `
       <div class="panel-card" style="padding:10px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
           <button type="button" class="btn btn-sm ${state.tab === 'matrix' ? 'btn-primary' : 'btn-secondary'}" data-hybrid-tab="matrix">⚡ Eksekusi Shift (Ward Task Matrix)</button>
-          <button type="button" class="btn btn-sm ${state.tab === 'cppt' ? 'btn-primary' : 'btn-secondary'}" data-hybrid-tab="cppt">📝 Sumber CPPT &amp; TBAK (SIMRS)</button>
-          <button type="button" class="btn btn-sm ${state.tab === 'sensus' ? 'btn-primary' : 'btn-secondary'}" data-hybrid-tab="sensus">📋 Tugas Otomatis Sensus</button>
+          <button type="button" class="btn btn-sm ${state.tab === 'cppt' ? 'btn-primary' : 'btn-secondary'}" data-hybrid-tab="cppt">📝 Sumber CPPT, TBAK &amp; Sensus</button>
         </div>
-        <span style="font-size:0.76rem;color:var(--text-secondary);">Sumber: SIMRS 192.168.234.100 • Eksekusi lokal PC nurse station</span>
+        <span style="font-size:0.76rem;color:var(--text-secondary);">Sumber: SIMRS 192.168.234.100 &amp; Sensus Spreadsheet • Eksekusi lokal PC nurse station</span>
       </div>`;
 
     let bodyHtml = '';
