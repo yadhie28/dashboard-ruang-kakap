@@ -56,7 +56,7 @@ jobs:
       - name: Siapkan Folder Publikasi GitHub Pages (_site)
         run: |
           mkdir -p _site
-          cp -f index.html index.css app.js live_last_col.js portal_auth.js relasional_kakap.js sdki_siki_slki_data.js elogbook_kakap.js cppt_generator.js tugas_pasien.js simrs_daily_status.js simrs_daily_status.json logo_asset.js logo_kakap.png logo_kakap.svg logo_kakap_alt.png logo_kalbar.png logo_kalbar.svg logo_copyright_rusmulyadi.png dashboard_data.json hospital_indicators.json clinical_pathways.json cp_master_templates.json version.json _site/ 2>/dev/null || true
+          cp -f index.html index.css app.js live_last_col.js portal_auth.js relasional_kakap.js sdki_siki_slki_data.js elogbook_kakap.js cppt_generator.js tugas_pasien.js amprah_module.js amprah_data.json simrs_daily_status.js simrs_daily_status.json logo_asset.js logo_kakap.png logo_kakap.svg logo_kakap_alt.png logo_kalbar.png logo_kalbar.svg logo_copyright_rusmulyadi.png dashboard_data.json hospital_indicators.json clinical_pathways.json cp_master_templates.json version.json _site/ 2>/dev/null || true
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5

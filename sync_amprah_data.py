@@ -64,11 +64,25 @@ def load_json_with_prefix(path: str) -> dict:
     return data
 
 
+def in_date_range(date_str: str, date_start: str = "", date_end: str = "") -> bool:
+    d = str(date_str or "").strip()[:10]
+    if not d:
+        return False
+    if date_start and d < date_start:
+        return False
+    if date_end and d > date_end:
+        return False
+    return True
+
+
 def build_amprah_payload(
     room_key: str,
     room_label: str,
     logistik_raw: dict,
     farmasi_raw: dict | None = None,
+    date_start: str = "",
+    date_end: str = "",
+    transition_note: str = "",
 ) -> dict:
     match_tokens = ["kakap"] if room_key == "kakap" else ["enggang gading"]
 
@@ -85,6 +99,9 @@ def build_amprah_payload(
     for row in logistik_raw.get("laporan_rows", []):
         ruangan = str(row.get("nama_ruangan", "")).strip()
         if not any(tok in ruangan.lower() for tok in match_tokens):
+            continue
+        tgl_log = str(row.get("tanggal_logistik", "")).strip()
+        if not in_date_range(tgl_log, date_start, date_end):
             continue
 
         doc_no = str(row.get("nomor_request", "")).strip()
@@ -183,6 +200,8 @@ def build_amprah_payload(
             m = re.match(r"(\d{2})-(\d{2})-(\d{4})\s*(.*)", tgl_raw)
             if m:
                 tgl_iso = f"{m.group(3)}-{m.group(2)}-{m.group(1)}" + (f" {m.group(4)}" if m.group(4) else "")
+            if not in_date_range(tgl_iso[:10], date_start, date_end):
+                continue
             farmasi_dokumen.append({
                 "no_pesan": no_pesan,
                 "tanggal": tgl_iso[:10],
@@ -233,6 +252,9 @@ def build_amprah_payload(
             "room_label": room_label,
             "period_start": min(dates_all) if dates_all else "",
             "period_end": max(dates_all) if dates_all else "",
+            "date_filter_start": date_start,
+            "date_filter_end": date_end,
+            "transition_note": transition_note,
             "sources": {
                 "logistik_atik": "http://192.168.234.14/logistik/permintaan-barang",
                 "farmasi": "http://192.168.234.100/rawatinap/pesanbarang",
@@ -270,14 +292,34 @@ def main():
     parser.add_argument("--room", choices=["kakap", "enggang_gading"], required=True)
     parser.add_argument("--logistik-export", required=True, help="Path to extracted logistik JSON")
     parser.add_argument("--farmasi-export", default="", help="Path to extracted farmasi JSON")
+    parser.add_argument("--date-start", default="", help="Inclusive start date YYYY-MM-DD")
+    parser.add_argument("--date-end", default="", help="Inclusive end date YYYY-MM-DD")
     parser.add_argument("--out", required=True, help="Output amprah_data.json path")
     args = parser.parse_args()
 
     logistik_raw = load_json_with_prefix(args.logistik_export)
     farmasi_raw = load_json_with_prefix(args.farmasi_export) if args.farmasi_export else None
 
-    room_label = "Ruang Kakap (IV.023)" if args.room == "kakap" else "Ruang Enggang Gading 2"
-    payload = build_amprah_payload(args.room, room_label, logistik_raw, farmasi_raw)
+    if args.room == "kakap":
+        room_label = "Ruang Kakap (IV.023)"
+        date_start = args.date_start or "2026-11-03"
+        date_end = args.date_end
+        transition_note = "Periode transisi Ruang Kakap: mulai 3 November 2026"
+    else:
+        room_label = "Ruang Enggang Gading 2"
+        date_start = args.date_start
+        date_end = args.date_end or "2026-11-02"
+        transition_note = "Periode transisi Ruang Enggang Gading 2: hingga 2 November 2026"
+
+    payload = build_amprah_payload(
+        args.room,
+        room_label,
+        logistik_raw,
+        farmasi_raw,
+        date_start=date_start,
+        date_end=date_end,
+        transition_note=transition_note,
+    )
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:

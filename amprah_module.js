@@ -230,6 +230,7 @@
             <h2 style="margin:0 0 4px;font-size:1.15rem;">Monitoring Amprah Logistik, ATIK &amp; Farmasi — ${esc(meta.room_label || '')}</h2>
             <p style="margin:0;font-size:0.82rem;color:var(--text-secondary);">
               Periode data: <strong>${esc(meta.period_start || '—')}</strong> s.d. <strong>${esc(meta.period_end || '—')}</strong> •
+              ${meta.transition_note ? `${esc(meta.transition_note)} • ` : ''}
               Sinkronisasi terakhir: <strong>${esc(meta.generated_at || '—')}</strong>
             </p>
           </div>
@@ -546,3 +547,4 @@
     render,
   };
 })();
+
