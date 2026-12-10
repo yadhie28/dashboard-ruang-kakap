@@ -1095,6 +1095,9 @@ function setupEventListeners() {
       if (targetId === 'tabHandover' && window.KakapTasks) {
         window.KakapTasks.renderHandoverPanel();
       }
+      if (targetId === 'tabAmprah' && window.AmprahModule) {
+        window.AmprahModule.init();
+      }
     });
   });
 
