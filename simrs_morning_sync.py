@@ -7,11 +7,14 @@ lalu menyimpannya ke simrs_daily_status.json (aman UU PDP: hanya hash identitas 
 
 from __future__ import annotations
 
+import argparse
+import base64
 import hashlib
 import http.cookiejar
 import json
 import os
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.parse
@@ -23,6 +26,9 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SIMRS_BASE_URL = os.getenv("SIMRS_BASE_URL", "http://192.168.234.100/rawatinap").rstrip("/")
 OUTPUT_FILE = os.path.join(BASE_DIR, "simrs_daily_status.json")
 OUTPUT_JS_FILE = os.path.join(BASE_DIR, "simrs_daily_status.js")
+OUTPUT_ERM_FILE = os.path.join(BASE_DIR, "simrs_erm_status.json")
+OUTPUT_CPPT_FILE = os.path.join(BASE_DIR, "simrs_cppt_instruksi.json")
+SENSUS_DATA_FILE = os.path.join(BASE_DIR, "dashboard_data.json")
 CREDENTIALS_FILE = os.path.join(BASE_DIR, ".simrs_credentials.json")
 COOKIE_FILE = os.path.join(BASE_DIR, ".simrs_cookie.txt")
 KD_RUANGAN_KAKAP = "391"
@@ -175,6 +181,84 @@ def fetch_json(opener, url: str, post_data: dict | None = None, timeout: int = 1
     return json.loads(body)
 
 
+def fetch_html(opener, url: str, timeout: int = 15) -> str:
+    req = urllib.request.Request(url, method="GET")
+    with opener.open(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8", errors="ignore")
+
+
+def strip_html(raw: str) -> str:
+    txt = re.sub(r"<br\s*/?>", "\n", str(raw or ""), flags=re.IGNORECASE)
+    txt = re.sub(r"<[^>]+>", " ", txt)
+    txt = re.sub(r"[ \t]+", " ", txt)
+    txt = re.sub(r"\n\s*\n+", "\n", txt)
+    return txt.strip()
+
+
+def b64_encode_simrs(val: str) -> str:
+    return base64.b64encode(str(val or "").encode("utf-8")).decode("ascii")
+
+
+def load_sensus_lookup() -> tuple[str, dict, dict]:
+    if not os.path.exists(SENSUS_DATA_FILE):
+        return "", {}, {}
+    try:
+        with open(SENSUS_DATA_FILE, "r", encoding="utf-8") as f:
+            d = json.load(f)
+        recent = d.get("recentDays") or {}
+        if not recent:
+            return "", {}, {}
+        latest_date = sorted(recent.keys())[-1]
+        pts = recent[latest_date].get("patients") or []
+        by_mr = {p["mrHash"]: p for p in pts if p.get("mrHash")}
+        by_nm = {p["nameHash"]: p for p in pts if p.get("nameHash")}
+        return latest_date, by_mr, by_nm
+    except Exception:
+        return "", {}, {}
+
+
+def parse_erm_riwayat(html: str) -> tuple[dict, list]:
+    key_ids = ["101", "102", "202", "203", "041", "44", "41", "42", "43", "55", "21", "32"]
+    erm_counts = {k: 0 for k in key_ids}
+    erm_nonzero = []
+    # Match elements with data-form-id="..." and badge count inside
+    pattern = re.compile(
+        r'data-form-id=["\']([^"\']+)["\'][^>]*>(.*?)</(?:a|li|div|button)>',
+        re.IGNORECASE | re.DOTALL,
+    )
+    for fid, inner in pattern.findall(html or ""):
+        fid = fid.strip()
+        m_cnt = re.search(r'badge[^>]*>\s*(\d+)\s*<', inner, re.IGNORECASE)
+        cnt = int(m_cnt.group(1)) if m_cnt else 0
+        if fid in erm_counts:
+            erm_counts[fid] = cnt
+        if cnt > 0:
+            name_clean = re.sub(r"\s+", " ", strip_html(inner)).strip()
+            erm_nonzero.append({"formId": fid, "formName": name_clean[:80], "count": cnt})
+    return erm_counts, erm_nonzero
+
+
+def parse_cppt_detail(html: str) -> dict:
+    def extract_section(label: str) -> str:
+        m = re.search(
+            rf">\s*{label}\s*<.*?<(?:td|div|p)[^>]*>(.*?)</(?:td|div|p)>",
+            html or "",
+            re.IGNORECASE | re.DOTALL,
+        )
+        return strip_html(m.group(1)) if m else ""
+
+    verif = "BELUM DI VERIFIKASI"
+    if re.search(r"SUDAH\s+DI\s*VERIFIKASI", html or "", re.IGNORECASE):
+        verif = "SUDAH DI VERIFIKASI"
+    return {
+        "subjek": extract_section("SUBJEK"),
+        "objek": extract_section("OBJEK"),
+        "asesmen": extract_section("ASESMEN"),
+        "planning": extract_section("PLANNING"),
+        "verifikasi": verif,
+    }
+
+
 def is_cppt_perawat_kakap(row: dict) -> bool:
     """Hanya hitung CPPT oleh Perawat Ruang Kakap; kecualikan Dokter, PPA lain, dan ruangan lain."""
     role = str(row.get("JenisPegawai") or "").lower()
@@ -246,7 +330,10 @@ def run_sync(username: str = "", password: str = "") -> dict:
 
     now = now_wib()
     today_label = f"{now.day} {BULAN_ID[now.month]} {now.year}"
+    sensus_date, sensus_by_mr, sensus_by_nm = load_sensus_lookup()
     results = []
+    erm_patients = []
+    cppt_patients = []
     missing_cppt = 0
     missing_edu = 0
     missing_both = 0
@@ -255,10 +342,16 @@ def run_sync(username: str = "", password: str = "") -> dict:
         no_pend = str(p.get("NoPendaftaran") or "").strip()
         no_cm = str(p.get("NoCM") or "").strip()
         nama = str(p.get("NamaPasien") or "").strip()
-        bed = extract_bed(p.get("cardFooter", ""))
+        simrs_bed = extract_bed(p.get("cardFooter", ""))
         room_raw = clean_room_bed_raw(p.get("cardFooter", ""))
+        mr_h = hash_mr(no_cm)
+        nm_h = hash_name(nama)
+        sensus_match = sensus_by_mr.get(mr_h) or sensus_by_nm.get(nm_h)
+        auth_bed = str(sensus_match.get("bed") or "") if sensus_match else ""
+        matched_by = ("mrHash" if mr_h in sensus_by_mr else "nameHash") if sensus_match else "unmatched"
+        bed = auth_bed or simrs_bed
 
-        # 1. CPPT Pagi
+        # 1. CPPT Pagi & Riwayat CPPT
         cppt_resp = fetch_json(opener, f"{SIMRS_BASE_URL}/CpptPerawat/getRiwayat", {"NoPendaftaran": no_pend})
         cppt_rows = cppt_resp.get("data", []) if isinstance(cppt_resp, dict) else []
         times_today, pagi_count = parse_cppt_today_times(cppt_rows, today_label)
@@ -288,8 +381,8 @@ def run_sync(username: str = "", password: str = "") -> dict:
             missing_both += 1
 
         results.append({
-            "mrHash": hash_mr(no_cm),
-            "nameHash": hash_name(nama),
+            "mrHash": mr_h,
+            "nameHash": nm_h,
             "bed": bed,
             "roomBedRaw": room_raw,
             "cpptTodayCount": len(times_today),
@@ -301,6 +394,78 @@ def run_sync(username: str = "", password: str = "") -> dict:
             "hasPerencanaan": has_perencanaan,
             "materiCount": materi_count,
             "hasFormEdukasi": has_form_edukasi,
+        })
+
+        # 3. Kelengkapan 35 Formulir e-RM (Rekammedis/index)
+        enc_pend = b64_encode_simrs(no_pend)
+        enc_cm = b64_encode_simrs(no_cm)
+        erm_counts = {k: 0 for k in ["101", "102", "202", "203", "041", "44", "41", "42", "43", "55", "21", "32"]}
+        erm_nonzero = []
+        try:
+            rm_html = fetch_html(opener, f"{SIMRS_BASE_URL}/Rekammedis/index/{enc_pend}/{enc_cm}")
+            erm_counts, erm_nonzero = parse_erm_riwayat(rm_html)
+        except Exception:
+            pass
+
+        doc_rows = [r for r in cppt_rows if "dokter" in str(r.get("JenisPegawai") or "").lower()]
+        nur_rows = [r for r in cppt_rows if is_cppt_perawat_kakap(r)]
+        erm_patients.append({
+            "mrHash": mr_h,
+            "nameHash": nm_h,
+            "simrsBed": simrs_bed,
+            "bed": auth_bed,
+            "matchedBy": matched_by,
+            "ermCounts": erm_counts,
+            "ermNonZero": erm_nonzero,
+            "cppt": {
+                "cpptTotal": len(cppt_rows),
+                "cpptDokterCount": len(doc_rows),
+                "cpptDokterUnverifiedCount": sum(1 for r in doc_rows if int(r.get("StatusVerifikasi") or 0) == 0),
+                "cpptPerawatCount": len(nur_rows),
+                "cpptPerawatTodayCount": len(times_today),
+            },
+            "hasFormEdukasi": {
+                "asesmen": has_asesmen,
+                "kebutuhan": has_kebutuhan,
+                "perencanaan": has_perencanaan,
+            },
+        })
+
+        # 4. CPPT & Instruksi Dokter terbaru (untuk Ward Task Matrix)
+        selected_cppt = list(cppt_rows[:4])
+        if doc_rows and doc_rows[0] not in selected_cppt:
+            selected_cppt.append(doc_rows[0])
+        cppt_items = []
+        for idx_c, crow in enumerate(selected_cppt):
+            is_doc_c = "dokter" in str(crow.get("JenisPegawai") or "").lower()
+            entry = {
+                "idCPPT": str(crow.get("IdCPPT") or ""),
+                "tglCPPT": str(crow.get("TglCPPT") or ""),
+                "pemeriksa": str(crow.get("NamaLengkapPemeriksa") or ""),
+                "jenisPegawai": str(crow.get("JenisPegawai") or ""),
+                "namaRuangan": str(crow.get("NamaRuangan") or ""),
+                "statusVerifikasi": int(crow.get("StatusVerifikasi") or 0),
+                "sudahInstruksi": bool(crow.get("SudahInstruksi")),
+                "subjekRingkas": str(crow.get("Subjek") or ""),
+            }
+            c_cetak = str(crow.get("IdCPPTCetak") or "").strip()
+            if c_cetak and (idx_c < 2 or is_doc_c):
+                try:
+                    det_html = fetch_html(opener, f"{SIMRS_BASE_URL}/Cppt/detil/{enc_pend}/{c_cetak}")
+                    entry["detail"] = parse_cppt_detail(det_html)
+                except Exception:
+                    pass
+            cppt_items.append(entry)
+
+        cppt_patients.append({
+            "bed": auth_bed,
+            "simrsBed": simrs_bed,
+            "matchedBy": matched_by,
+            "bedMismatch": bool(auth_bed != simrs_bed),
+            "mrHash": mr_h,
+            "nameHash": nm_h,
+            "dpjp": str(p.get("NamaDokter") or p.get("DPJP") or ""),
+            "cppt": cppt_items,
         })
 
     try:
@@ -331,6 +496,30 @@ def run_sync(username: str = "", password: str = "") -> dict:
         f.write("window.SIMRS_DAILY_STATUS = " + json.dumps(payload, ensure_ascii=False) + ";\n")
     os.replace(tmp_js_path, OUTPUT_JS_FILE)
 
+    erm_payload = {
+        "fetchedAt": payload["fetchedAt"],
+        "fetchedAtWib": payload["fetchedAtWib"],
+        "sensusDate": sensus_date,
+        "totalPatients": len(erm_patients),
+        "patients": erm_patients,
+    }
+    tmp_erm = OUTPUT_ERM_FILE + ".tmp"
+    with open(tmp_erm, "w", encoding="utf-8") as f:
+        json.dump(erm_payload, f, indent=2, ensure_ascii=False)
+    os.replace(tmp_erm, OUTPUT_ERM_FILE)
+
+    cppt_payload = {
+        "fetchedAt": payload["fetchedAt"],
+        "fetchedAtWib": payload["fetchedAtWib"],
+        "sensusDate": sensus_date,
+        "totalPatients": len(cppt_patients),
+        "patients": cppt_patients,
+    }
+    tmp_cppt = OUTPUT_CPPT_FILE + ".tmp"
+    with open(tmp_cppt, "w", encoding="utf-8") as f:
+        json.dump(cppt_payload, f, indent=2, ensure_ascii=False)
+    os.replace(tmp_cppt, OUTPUT_CPPT_FILE)
+
     return {
         "success": True,
         "fetchedAtWib": payload["fetchedAtWib"],
@@ -339,8 +528,32 @@ def run_sync(username: str = "", password: str = "") -> dict:
     }
 
 
+def publish_to_github() -> bool:
+    try:
+        subprocess.run(["git", "add", "simrs_erm_status.json", "simrs_cppt_instruksi.json"], cwd=BASE_DIR, check=True)
+        diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=BASE_DIR)
+        if diff.returncode == 0:
+            return True
+        subprocess.run(
+            ["git", "commit", "-m", f"chore(morning-sync): perbarui e-RM & CPPT SIMRS ({now_wib().strftime('%Y-%m-%d %H:%M WIB')})"],
+            cwd=BASE_DIR,
+            check=True,
+        )
+        subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], cwd=BASE_DIR, check=True)
+        subprocess.run(["git", "push", "origin", "main"], cwd=BASE_DIR, check=True)
+        return True
+    except Exception as e:
+        print(f"[WARN] Gagal publish ke GitHub: {e}")
+        return False
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Sinkronisasi Harian Pagi SIMRS Ruang Kakap")
+    parser.add_argument("--publish", action="store_true", help="Commit & push simrs_erm_status.json + simrs_cppt_instruksi.json ke GitHub Pages")
+    args = parser.parse_args()
     res = run_sync()
     print(json.dumps(res, indent=2, ensure_ascii=False))
+    if res.get("success") and args.publish:
+        publish_to_github()
     sys.exit(0 if res.get("success") else 1)
 
