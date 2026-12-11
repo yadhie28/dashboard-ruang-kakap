@@ -1033,8 +1033,7 @@ async function loadData(options = {}) {
     }
     state.currentDate = state.data.metadata.latestDate;
     initSimrsBadgeMenu();
-    await loadSimrsDailyStatus();
-    await loadSimrsErmStatus();
+    await Promise.all([loadSimrsDailyStatus(), loadSimrsErmStatus()]);
 
     updateDataFreshnessBanner();
     populateDateDropdown();

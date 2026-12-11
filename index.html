@@ -12,6 +12,7 @@
     content="Dashboard Sensus Pasien, Denah Bed, dan Operan Jaga Rawat Inap Ruang Kakap (Tim I &amp; Tim II • 41 Bed) RSUD Dr. Soedarso Pontianak">
   <link rel="icon" type="image/png" href="logo_kakap.png">
   <link rel="apple-touch-icon" href="logo_kakap.png">
+  <link rel="preload" href="logo_kakap.png" as="image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -41,7 +42,7 @@
 
       <!-- Center Date & Ward Quick Selector -->
       <div class="date-navigator">
-        <button class="btn btn-icon" id="prevDayBtn" title="Hari Sebelumnya">
+        <button class="btn btn-icon" id="prevDayBtn" title="Hari Sebelumnya" aria-label="Hari Sebelumnya">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <path d="M15 18l-6-6 6-6" />
           </svg>
@@ -55,7 +56,7 @@
           </svg>
           <select id="dateSelect" class="date-dropdown" aria-label="Pilih Tanggal Sensus"></select>
         </div>
-        <button class="btn btn-icon" id="nextDayBtn" title="Hari Berikutnya">
+        <button class="btn btn-icon" id="nextDayBtn" title="Hari Berikutnya" aria-label="Hari Berikutnya">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <path d="M9 18l6-6-6-6" />
           </svg>
@@ -72,7 +73,7 @@
           </svg>
           <input type="text" id="globalSearchInput" placeholder="Cari pasien, MR, DPJP, diagnosa..."
             aria-label="Pencarian Pasien">
-          <button id="clearSearchBtn" class="clear-search-btn" style="display:none;">&times;</button>
+          <button id="clearSearchBtn" class="clear-search-btn" style="display:none;" aria-label="Bersihkan Pencarian">&times;</button>
         </div>
 
         <!-- Portal Akun Perawat & Menu Setting (Menggantikan Mode Klinis) -->
@@ -109,8 +110,8 @@
               <div class="simrs-menu-auth-box" id="simrsMenuAuthBox" style="display:none;">
                 <div class="simrs-menu-auth-hint">Sesi SIMRS belum aktif. Masukkan akun SIMRS (tersimpan lokal saja):</div>
                 <form id="simrsLoginSyncForm" onsubmit="submitSimrsLoginSync(event)">
-                  <input type="text" id="simrsAuthUser" placeholder="Username / NIP SIMRS" autocomplete="username" required />
-                  <input type="password" id="simrsAuthPass" placeholder="Password SIMRS" autocomplete="current-password" required />
+                  <input type="text" id="simrsAuthUser" placeholder="Username / NIP SIMRS" autocomplete="username" aria-label="Username atau NIP SIMRS" required />
+                  <input type="password" id="simrsAuthPass" placeholder="Password SIMRS" autocomplete="current-password" aria-label="Password SIMRS" required />
                   <button type="submit" class="btn btn-sm btn-primary" id="btnSimrsLoginSync">Login &amp; Tarik Data</button>
                 </form>
               </div>
@@ -129,7 +130,7 @@
           </div>
         </div>
 
-        <button class="btn btn-secondary btn-icon" id="themeToggleBtn" title="Ganti Mode Gelap / Terang">
+        <button class="btn btn-secondary btn-icon" id="themeToggleBtn" title="Ganti Mode Gelap / Terang" aria-label="Ganti Mode Gelap atau Terang">
           <svg class="theme-icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="5" />
             <path
@@ -140,7 +141,7 @@
           </svg>
         </button>
 
-        <button class="btn btn-secondary btn-icon" id="printHandoverBtn" title="Cetak Laporan Operan Jaga Shift (SBAR)">
+        <button class="btn btn-secondary btn-icon" id="printHandoverBtn" title="Cetak Laporan Operan Jaga Shift (SBAR)" aria-label="Cetak Laporan Operan Jaga Shift (SBAR)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="6 9 6 2 18 2 18 9" />
             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
@@ -581,11 +582,11 @@
             rincian catatan operan jaga shift perawat/dokter (SBAR), hasil laboratorium, dan instruksi terapi dilindungi
             dan hanya dapat diakses oleh petugas medis yang berwenang.
           </p>
-          <div class="locked-pin-box">
+          <form class="locked-pin-box" onsubmit="event.preventDefault(); document.getElementById('tabPinSubmitBtn')?.click();">
             <input type="password" id="tabPinInput" class="pin-input-field" maxlength="6" inputmode="numeric"
-              placeholder="Masukkan PIN Klinis" autocomplete="off">
-            <button class="btn btn-primary" id="tabPinSubmitBtn">Buka Akses Klinis</button>
-          </div>
+              placeholder="Masukkan PIN Klinis" autocomplete="current-password" aria-label="Masukkan PIN Klinis">
+            <button type="submit" class="btn btn-primary" id="tabPinSubmitBtn">Buka Akses Klinis</button>
+          </form>
           <span class="pin-error-inline" id="tabPinError" style="display:none;">PIN keliru. Silakan coba kembali.</span>
           <p class="pin-hint-text">Khusus Petugas Ruang Kakap</p>
         </div>
@@ -1729,9 +1730,9 @@
                   target LOS, dan status kelulusan bundel kritis</span>
               </div>
               <div style="display:flex;gap:8px;">
-                <input type="text" id="cpSearchEpisodeInput" placeholder="Cari nama pasien / RM..."
+                <input type="text" id="cpSearchEpisodeInput" placeholder="Cari nama pasien / RM..." aria-label="Cari nama pasien atau nomor RM"
                   style="padding:6px 12px;font-size:0.84rem;border-radius:var(--radius-md);border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-main);width:220px;">
-                <select id="cpFilterCpDropdown"
+                <select id="cpFilterCpDropdown" aria-label="Filter Dokumen Clinical Pathway"
                   style="padding:6px 10px;font-size:0.84rem;border-radius:var(--radius-md);border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-main);">
                   <option value="ALL">Semua Dokumen CP</option>
                   <!-- Populated dynamically -->
@@ -2029,7 +2030,7 @@
                 <option value="">-- Pilih Nama Perawat Ruang Kakap --</option>
               </select>
               <input type="text" id="lbNurseCustomInput" class="lb-input" style="display:none;margin-top:8px;"
-                placeholder="Ketik nama lengkap perawat pelaksana...">
+                placeholder="Ketik nama lengkap perawat pelaksana..." aria-label="Nama lengkap perawat pelaksana">
             </div>
 
             <div class="lb-field">
@@ -2180,7 +2181,7 @@
           <div class="lb-toolbar">
             <div class="lb-filters">
               <input type="text" id="lbSearchInput" class="lb-input lb-search-input"
-                placeholder="Cari No. RM, perawat, SDKI, SIKI..." oninput="KakapELogbook.renderHistorySection()">
+                placeholder="Cari No. RM, perawat, SDKI, SIKI..." aria-label="Cari riwayat e-Logbook" oninput="KakapELogbook.renderHistorySection()">
               <select id="lbFilterShift" class="lb-select" onchange="KakapELogbook.renderHistorySection()"
                 aria-label="Filter Shift">
                 <option value="all">Semua Shift</option>
@@ -2212,7 +2213,7 @@
                 Unduh CSV</button>
               <button type="button" class="btn btn-secondary btn-sm lb-touch-btn"
                 onclick="KakapELogbook.triggerImportCsv()">⬆️ Pulihkan dari CSV</button>
-              <input type="file" id="lbImportCsvInput" accept=".csv,text/csv" style="display:none;">
+              <input type="file" id="lbImportCsvInput" accept=".csv,text/csv" style="display:none;" aria-label="Pulihkan data e-Logbook dari CSV">
             </div>
           </div>
 
@@ -2323,7 +2324,7 @@
         <div id="cpptExaminerManager" class="cppt-manager-box" style="display:none;">
           <div class="cppt-mgr-add-row">
             <input type="text" id="cpptNewExaminerInput" class="lb-input"
-              placeholder="Tambah nama perawat pemeriksa baru (samakan dengan nama di SIMRS)...">
+              placeholder="Tambah nama perawat pemeriksa baru (samakan dengan nama di SIMRS)..." aria-label="Tambah nama perawat pemeriksa baru">
             <button type="button" class="btn btn-primary lb-touch-btn" onclick="KakapCPPT.addExaminer()">+ Tambah
               Nama</button>
           </div>
@@ -2501,7 +2502,7 @@
             style="display:none;margin:6px 0;padding:8px 12px;border-radius:8px;background:#ecfdf5;border:1px solid #86efac;color:#065f46;font-size:0.82rem;font-weight:600;">
           </div>
           <textarea id="cpptPackageOutput" class="lb-textarea" rows="3" readonly onclick="this.select()"
-            placeholder="Paket teks hasil 'Salin Semua' akan muncul di sini..."
+            placeholder="Paket teks hasil 'Salin Semua' akan muncul di sini..." aria-label="Output paket teks CPPT"
             style="font-size:0.78rem;min-height:68px;font-family:monospace;"></textarea>
         </div>
       </div>
@@ -2572,7 +2573,7 @@
             </ol>
             <button type="button" class="btn btn-primary btn-sm lb-touch-btn" onclick="KakapCPPT.copyTampermonkeyCode()"
               style="margin-bottom:8px;">📋 Salin Skrip Tampermonkey</button>
-            <textarea id="cpptTampermonkeyBox" class="lb-textarea" rows="5" readonly
+            <textarea id="cpptTampermonkeyBox" class="lb-textarea" rows="5" readonly aria-label="Skrip Tampermonkey CPPT"
               style="font-size:0.74rem;font-family:monospace;"></textarea>
           </div>
         </div>
@@ -2884,22 +2885,22 @@
             <div class="soap-inputs-grid">
               <div class="soap-col">
                 <span class="soap-badge soap-s">S</span>
-                <textarea id="entrySubjective" class="form-control form-textarea-sm"
+                <textarea id="entrySubjective" class="form-control form-textarea-sm" aria-label="Catatan Subjektif (S)"
                   placeholder="Subjektif (Keluhan utama pasien, respon nyeri, mual, sesak, dll)..."></textarea>
               </div>
               <div class="soap-col">
                 <span class="soap-badge soap-o">O</span>
-                <textarea id="entryObjective" class="form-control form-textarea-sm"
+                <textarea id="entryObjective" class="form-control form-textarea-sm" aria-label="Catatan Objektif (O)"
                   placeholder="Objektif (TTV: TD, Nadi, RR, Suhu, SpO2, GDS, KU, hasil lab/foto)..."></textarea>
               </div>
               <div class="soap-col">
                 <span class="soap-badge soap-a">A</span>
-                <textarea id="entryAssessment" class="form-control form-textarea-sm"
+                <textarea id="entryAssessment" class="form-control form-textarea-sm" aria-label="Catatan Asesmen (A)"
                   placeholder="Asesmen (Diagnosis klinis, perbaikan / perburukan, evaluasi)..."></textarea>
               </div>
               <div class="soap-col">
                 <span class="soap-badge soap-p">P</span>
-                <textarea id="entryPlanning" class="form-control form-textarea-sm"
+                <textarea id="entryPlanning" class="form-control form-textarea-sm" aria-label="Catatan Planning (P)"
                   placeholder="Planning (Instruksi DPJP, terapi obat, infus, program HD/TF/OK)..."></textarea>
               </div>
             </div>
@@ -3082,19 +3083,19 @@
         <form id="cpBuilderForm">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
             <div class="form-group">
-              <label style="font-weight:700;font-size:0.8rem;color:var(--text-muted);">NOMOR CP RESMI:</label>
+              <label for="cpbNomor" style="font-weight:700;font-size:0.8rem;color:var(--text-muted);">NOMOR CP RESMI:</label>
               <input type="text" id="cpbNomor" required placeholder="Contoh: CP/SARAF/06/2026"
                 style="width:100%;padding:7px 10px;font-size:0.85rem;border-radius:6px;border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-main);box-sizing:border-box;">
             </div>
             <div class="form-group">
-              <label style="font-weight:700;font-size:0.8rem;color:var(--text-muted);">KSM / SMF:</label>
+              <label for="cpbKsm" style="font-weight:700;font-size:0.8rem;color:var(--text-muted);">KSM / SMF:</label>
               <input type="text" id="cpbKsm" required placeholder="Contoh: Neurologi / Penyakit Dalam"
                 style="width:100%;padding:7px 10px;font-size:0.85rem;border-radius:6px;border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-main);box-sizing:border-box;">
             </div>
           </div>
 
           <div class="form-group" style="margin-bottom:12px;">
-            <label style="font-weight:700;font-size:0.8rem;color:var(--text-muted);">JUDUL / NAMA CLINICAL
+            <label for="cpbNama" style="font-weight:700;font-size:0.8rem;color:var(--text-muted);">JUDUL / NAMA CLINICAL
               PATHWAY:</label>
             <input type="text" id="cpbNama" required
               placeholder="Contoh: Gagal Jantung Kongestif (Acute Decompensated Heart Failure)"
@@ -3103,17 +3104,17 @@
 
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px;">
             <div class="form-group">
-              <label style="font-weight:700;font-size:0.8rem;color:var(--text-muted);">HARI STANDAR:</label>
+              <label for="cpbHariStandar" style="font-weight:700;font-size:0.8rem;color:var(--text-muted);">HARI STANDAR:</label>
               <input type="number" id="cpbHariStandar" min="1" max="30" value="5" required
                 style="width:100%;padding:7px 10px;font-size:0.85rem;border-radius:6px;border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-main);box-sizing:border-box;">
             </div>
             <div class="form-group">
-              <label style="font-weight:700;font-size:0.8rem;color:var(--text-muted);">TARGET LOS (HARI):</label>
+              <label for="cpbLosTarget" style="font-weight:700;font-size:0.8rem;color:var(--text-muted);">TARGET LOS (HARI):</label>
               <input type="number" id="cpbLosTarget" min="1" max="30" value="5" required
                 style="width:100%;padding:7px 10px;font-size:0.85rem;border-radius:6px;border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-main);box-sizing:border-box;">
             </div>
             <div class="form-group">
-              <label style="font-weight:700;font-size:0.8rem;color:var(--text-muted);">KODE ICD-10:</label>
+              <label for="cpbIcd10" style="font-weight:700;font-size:0.8rem;color:var(--text-muted);">KODE ICD-10:</label>
               <input type="text" id="cpbIcd10" required placeholder="I50.9"
                 style="width:100%;padding:7px 10px;font-size:0.85rem;border-radius:6px;border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-main);box-sizing:border-box;">
             </div>
@@ -3121,12 +3122,12 @@
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
             <div class="form-group">
-              <label style="font-weight:700;font-size:0.8rem;color:var(--text-muted);">KRITERIA INKLUSI:</label>
+              <label for="cpbInklusi" style="font-weight:700;font-size:0.8rem;color:var(--text-muted);">KRITERIA INKLUSI:</label>
               <textarea id="cpbInklusi" rows="2" placeholder="Pasien dewasa dengan gejala gagal jantung akut..."
                 style="width:100%;padding:6px 10px;font-size:0.82rem;border-radius:6px;border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-main);box-sizing:border-box;"></textarea>
             </div>
             <div class="form-group">
-              <label style="font-weight:700;font-size:0.8rem;color:var(--text-muted);">KRITERIA EKSKLUSI:</label>
+              <label for="cpbEksklusi" style="font-weight:700;font-size:0.8rem;color:var(--text-muted);">KRITERIA EKSKLUSI:</label>
               <textarea id="cpbEksklusi" rows="2" placeholder="Syok kardiogenik dengan ventilator mekanik..."
                 style="width:100%;padding:6px 10px;font-size:0.82rem;border-radius:6px;border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-main);box-sizing:border-box;"></textarea>
             </div>
@@ -3293,7 +3294,7 @@
       <div class="modal-body lb-catalog-body">
         <div class="lb-catalog-search-bar">
           <input type="text" id="lbCatalogSearchInput" class="lb-input"
-            placeholder="Ketik kata kunci, misal: nyeri, sesak, demam, D.0077..."
+            placeholder="Ketik kata kunci, misal: nyeri, sesak, demam, D.0077..." aria-label="Cari diagnosis SDKI"
             oninput="KakapELogbook.onCatalogSearch(this.value)">
           <span id="lbCatalogCount" class="lb-catalog-count">149 diagnosis</span>
         </div>
@@ -3405,17 +3406,17 @@
   <!-- Print Container (hidden on screen, visible during printing) -->
   <div id="printContainer" class="print-only"></div>
 
-  <script src="logo_asset.js?v=20261204-bersih1"></script>
-  <script src="sdki_siki_slki_data.js?v=20261204-bersih1"></script>
-  <script src="elogbook_kakap.js?v=20261209-sec1"></script>
-  <script src="cppt_generator.js?v=20261210-sdki149"></script>
-  <script src="portal_auth.js?v=20261209-sec1"></script>
-  <script src="tugas_pasien.js?v=20261209-sec1"></script>
-  <script src="instruksi_simrs_module.js?v=20261210-1"></script>
-  <script src="relasional_kakap.js?v=20261209-sec1"></script>
-  <script src="live_last_col.js?v=20261209-sec1"></script>
-  <script src="amprah_module.js?v=20261210-1"></script>
-  <script src="app.js?v=20261209-sec1"></script>
+  <script defer src="logo_asset.js?v=20261204-bersih1"></script>
+  <script defer src="sdki_siki_slki_data.js?v=20261204-bersih1"></script>
+  <script defer src="elogbook_kakap.js?v=20261209-sec1"></script>
+  <script defer src="cppt_generator.js?v=20261210-sdki149"></script>
+  <script defer src="portal_auth.js?v=20261209-sec1"></script>
+  <script defer src="tugas_pasien.js?v=20261209-sec1"></script>
+  <script defer src="instruksi_simrs_module.js?v=20261210-1"></script>
+  <script defer src="relasional_kakap.js?v=20261209-sec1"></script>
+  <script defer src="live_last_col.js?v=20261209-sec1"></script>
+  <script defer src="amprah_module.js?v=20261210-1"></script>
+  <script defer src="app.js?v=20261209-sec1"></script>
 </body>
 
 </html>

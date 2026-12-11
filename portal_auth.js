@@ -240,6 +240,7 @@
       document.body.appendChild(overlay);
     }
     overlay.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
     overlay.innerHTML = `
       <div style="width:100%;max-width:440px;background:#ffffff;color:#0f172a;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,0.35);padding:28px 26px;">
         <div style="text-align:center;margin-bottom:20px;">
@@ -252,7 +253,7 @@
           <div style="margin-bottom:14px;">
             <label for="portalStaffSearch" style="display:block;font-size:0.82rem;font-weight:700;color:#334155;margin-bottom:5px;">Cari / Pilih Nama Petugas (22 Petugas)</label>
             <input type="text" id="portalStaffSearch" placeholder="Ketik sebagian nama untuk menyaring..." style="width:100%;box-sizing:border-box;padding:8px 11px;border-radius:8px;border:1px solid #cbd5e1;font-size:0.86rem;margin-bottom:6px;background:#f8fafc;color:#0f172a;">
-            <select id="portalStaffSelect" required style="width:100%;box-sizing:border-box;padding:10px 11px;border-radius:8px;border:1px solid #94a3b8;font-size:0.9rem;font-weight:600;background:#ffffff;color:#0f172a;">
+            <select id="portalStaffSelect" required aria-label="Pilih Nama Petugas" style="width:100%;box-sizing:border-box;padding:10px 11px;border-radius:8px;border:1px solid #94a3b8;font-size:0.9rem;font-weight:600;background:#ffffff;color:#0f172a;">
               <option value="">-- Pilih Nama Anda --</option>
               ${STAFF_DIRECTORY.map(s => `<option value="${s.id}">${escapeHtml(s.name)} (${escapeHtml(s.role)})</option>`).join('')}
             </select>
@@ -261,8 +262,8 @@
           <div style="margin-bottom:14px;">
             <label for="portalPasswordInput" style="display:block;font-size:0.82rem;font-weight:700;color:#334155;margin-bottom:5px;">Password</label>
             <div style="display:flex;gap:6px;">
-              <input type="password" id="portalPasswordInput" required placeholder="Masukkan password..." style="flex:1;padding:10px 12px;border-radius:8px;border:1px solid #94a3b8;font-size:0.95rem;background:#ffffff;color:#0f172a;">
-              <button type="button" id="portalTogglePwBtn" style="padding:0 12px;border-radius:8px;border:1px solid #cbd5e1;background:#f1f5f9;cursor:pointer;font-size:0.95rem;" title="Lihat/Sembunyikan Password">👁️</button>
+              <input type="password" id="portalPasswordInput" required autocomplete="current-password" placeholder="Masukkan password..." style="flex:1;padding:10px 12px;border-radius:8px;border:1px solid #94a3b8;font-size:0.95rem;background:#ffffff;color:#0f172a;">
+              <button type="button" id="portalTogglePwBtn" aria-label="Tampilkan password" aria-pressed="false" style="padding:0 12px;border-radius:8px;border:1px solid #cbd5e1;background:#f1f5f9;cursor:pointer;font-size:0.95rem;" title="Lihat/Sembunyikan Password">👁️</button>
             </div>
             <div style="font-size:0.75rem;color:#64748b;margin-top:4px;">Gunakan password awal dari Kepala Ruang. Dapat diganti di menu <strong>⚙️ Setting</strong> setelah masuk.</div>
           </div>
@@ -295,7 +296,11 @@
 
     if (toggleBtn && pwInput) {
       toggleBtn.addEventListener('click', () => {
-        pwInput.type = pwInput.type === 'password' ? 'text' : 'password';
+        const showPlain = pwInput.type === 'password';
+        pwInput.type = showPlain ? 'text' : 'password';
+        toggleBtn.setAttribute('aria-pressed', showPlain ? 'true' : 'false');
+        toggleBtn.setAttribute('aria-label', showPlain ? 'Sembunyikan password' : 'Tampilkan password');
+        toggleBtn.textContent = showPlain ? '🙈' : '👁️';
       });
     }
 
@@ -354,6 +359,7 @@
   function hideLoginPortal() {
     const overlay = document.getElementById('kakapLoginPortalOverlay');
     if (overlay) overlay.style.display = 'none';
+    document.body.style.overflow = '';
   }
 
   function openSettingsModal() {
@@ -390,16 +396,16 @@
 
         <form id="portalChangePwForm">
           <div style="margin-bottom:10px;">
-            <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:4px;">Password Saat Ini</label>
-            <input type="password" id="settingOldPw" required style="width:100%;box-sizing:border-box;padding:9px 11px;border-radius:8px;border:1px solid var(--border-color,#cbd5e1);background:var(--bg-surface,#fff);color:var(--text-primary,#0f172a);">
+            <label for="settingOldPw" style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:4px;">Password Saat Ini</label>
+            <input type="password" id="settingOldPw" required autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:9px 11px;border-radius:8px;border:1px solid var(--border-color,#cbd5e1);background:var(--bg-surface,#fff);color:var(--text-primary,#0f172a);">
           </div>
           <div style="margin-bottom:10px;">
-            <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:4px;">Password Baru (min. 4 karakter)</label>
-            <input type="password" id="settingNewPw" required minlength="4" style="width:100%;box-sizing:border-box;padding:9px 11px;border-radius:8px;border:1px solid var(--border-color,#cbd5e1);background:var(--bg-surface,#fff);color:var(--text-primary,#0f172a);">
+            <label for="settingNewPw" style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:4px;">Password Baru (min. 4 karakter)</label>
+            <input type="password" id="settingNewPw" required minlength="4" autocomplete="new-password" style="width:100%;box-sizing:border-box;padding:9px 11px;border-radius:8px;border:1px solid var(--border-color,#cbd5e1);background:var(--bg-surface,#fff);color:var(--text-primary,#0f172a);">
           </div>
           <div style="margin-bottom:12px;">
-            <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:4px;">Konfirmasi Password Baru</label>
-            <input type="password" id="settingConfirmPw" required minlength="4" style="width:100%;box-sizing:border-box;padding:9px 11px;border-radius:8px;border:1px solid var(--border-color,#cbd5e1);background:var(--bg-surface,#fff);color:var(--text-primary,#0f172a);">
+            <label for="settingConfirmPw" style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:4px;">Konfirmasi Password Baru</label>
+            <input type="password" id="settingConfirmPw" required minlength="4" autocomplete="new-password" style="width:100%;box-sizing:border-box;padding:9px 11px;border-radius:8px;border:1px solid var(--border-color,#cbd5e1);background:var(--bg-surface,#fff);color:var(--text-primary,#0f172a);">
           </div>
 
           <div id="settingPwFeedback" style="display:none;margin-bottom:10px;padding:8px 10px;border-radius:8px;font-size:0.82rem;font-weight:600;"></div>
