@@ -51,13 +51,13 @@
         "2026-12-10",
         "2026-12-11"
       ],
-      "totalObservations": 1508,
+      "totalObservations": 1514,
       "observationsIncludedCount": 163,
-      "observationsExcludedCount": 1345,
-      "totalUniquePatients": 282,
+      "observationsExcludedCount": 1351,
+      "totalUniquePatients": 291,
       "uniqueIncludedCount": 29,
-      "uniqueExcludedCount": 253,
-      "uniqueCoveragePct": 10.3,
+      "uniqueExcludedCount": 262,
+      "uniqueCoveragePct": 10.0,
       "perCpSummary": {
         "CP-MAMMAE-001": {
           "templateId": "CP-MAMMAE-001",
@@ -74,7 +74,7 @@
           "kodeIcd10": "E11.22",
           "uniqueCount": 25,
           "pctOfIncluded": 86.2,
-          "pctOfTotal": 8.9,
+          "pctOfTotal": 8.6,
           "patients": [
             {
               "mrNo": "0030****",
@@ -585,7 +585,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 167,
+          "count": 176,
           "patients": [
             {
               "mrNo": "0026****",
@@ -2216,7 +2216,7 @@
                 "2026-12-10",
                 "2026-12-11"
               ],
-              "diagnosis": "anemia ec? | anemia e | anemia ec"
+              "diagnosis": "anemia ec? | anemia e | anemia ec | anemia ec Dx Susp Peritonitis TB"
             },
             {
               "mrNo": "0030****",
@@ -2420,8 +2420,7 @@
                 "2026-12-07",
                 "2026-12-08",
                 "2026-12-09",
-                "2026-12-10",
-                "2026-12-11"
+                "2026-12-10"
               ],
               "diagnosis": "anemia hematemesis sindrom geriatri"
             },
@@ -2439,16 +2438,17 @@
             {
               "mrNo": "0030****",
               "name": "Ny. N*** H***",
-              "bed": "10.3",
+              "bed": "10.4",
               "datesSeen": [
                 "2026-12-03",
                 "2026-12-04",
                 "2026-12-05",
                 "2026-12-06",
                 "2026-12-07",
-                "2026-12-08"
+                "2026-12-08",
+                "2026-12-11"
               ],
-              "diagnosis": "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria | Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia"
+              "diagnosis": "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria | Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia | Anemia Low intake Dyspepsia susp ISK"
             },
             {
               "mrNo": "0023****",
@@ -2581,8 +2581,7 @@
                 "2026-12-07",
                 "2026-12-08",
                 "2026-12-09",
-                "2026-12-10",
-                "2026-12-11"
+                "2026-12-10"
               ],
               "diagnosis": "obs. febris hari ke-2 ec Dengue Fever | obs. febri ec Dengue Fever"
             },
@@ -2687,7 +2686,7 @@
                 "2026-12-10",
                 "2026-12-11"
               ],
-              "diagnosis": "susp hepatoma"
+              "diagnosis": "susp hepatoma | Susp hepatoma DD liver metastase"
             },
             {
               "mrNo": "0027****",
@@ -2731,7 +2730,7 @@
                 "2026-12-10",
                 "2026-12-11"
               ],
-              "diagnosis": "Anemia ec Haematemesis"
+              "diagnosis": "Anemia ec Haematemesis | Anemia ec perdarahan psmba ec gastritis erosiva dd comsuption coagulopathy IHD sindrom geriatri hipokalemia"
             },
             {
               "mrNo": "0027****",
@@ -2741,7 +2740,7 @@
                 "2026-12-10",
                 "2026-12-11"
               ],
-              "diagnosis": "- | Anemia berat Ca nasofaring"
+              "diagnosis": "- | KNF Pro Radioterapi Ca related Anemia"
             },
             {
               "mrNo": "0021****",
@@ -2771,7 +2770,7 @@
                 "2026-12-10",
                 "2026-12-11"
               ],
-              "diagnosis": "polisitemia obs chest pain retention of urine susp LBP"
+              "diagnosis": "polisitemia obs chest pain retention of urine susp LBP | Pansitopenia CML Trombositosis Retensi Urine ec ?"
             },
             {
               "mrNo": "****",
@@ -2781,7 +2780,7 @@
                 "2026-12-10",
                 "2026-12-11"
               ],
-              "diagnosis": "Ca related anemia Ca related trombositopenia Neutropenia Adenocarcinoma paru"
+              "diagnosis": "Ca related anemia Ca related trombositopenia Neutropenia Adenocarcinoma paru | Ca related anemia Ca related trombositopenia Leukopenia Adenocarcinoma paru"
             },
             {
               "mrNo": "0031****",
@@ -2791,10 +2790,91 @@
                 "2026-12-10",
                 "2026-12-11"
               ],
-              "diagnosis": "Abd pain"
+              "diagnosis": "Abd pain | Abd pain ec nefrolitiasis dextra kista ginjal sinistra"
+            },
+            {
+              "mrNo": "0031****",
+              "name": "Ny. T*** L*** T***",
+              "bed": "4.4",
+              "datesSeen": [
+                "2026-12-11"
+              ],
+              "diagnosis": "Anemia Hemtosckezia"
+            },
+            {
+              "mrNo": "0027****",
+              "name": "Ny. D*** S***",
+              "bed": "6.3",
+              "datesSeen": [
+                "2026-12-11"
+              ],
+              "diagnosis": "ca. mammae ca. related pain ca related anemia (Hb: 7,1)"
+            },
+            {
+              "mrNo": "0024****",
+              "name": "Tn. S*** H***",
+              "bed": "8.1",
+              "datesSeen": [
+                "2026-12-11"
+              ],
+              "diagnosis": "Susp ISK dd BPH"
+            },
+            {
+              "mrNo": "0031****",
+              "name": "Tn. M***",
+              "bed": "8.2",
+              "datesSeen": [
+                "2026-12-11"
+              ],
+              "diagnosis": "Ascites ec susp sirosis hepatis Hepatitis B HBSAG REAKTIF"
+            },
+            {
+              "mrNo": "0027****",
+              "name": "Tn. N*** F***",
+              "bed": "8.3",
+              "datesSeen": [
+                "2026-12-11"
+              ],
+              "diagnosis": "CNF on kemotherapi Neutropenia (1440) Cancer erlated anemia (hb 8.9) Hipokalemia (3.2)"
+            },
+            {
+              "mrNo": "0029****",
+              "name": "Tn. Y***",
+              "bed": "8.4",
+              "datesSeen": [
+                "2026-12-11"
+              ],
+              "diagnosis": "Cancer related pain Massa leher dg susp metastase hepar"
+            },
+            {
+              "mrNo": "0030****",
+              "name": "Ny. L*** S*** K***",
+              "bed": "10.1",
+              "datesSeen": [
+                "2026-12-11"
+              ],
+              "diagnosis": "CHF,ALO Febris 1 minggu susp tifoid HT Dyspepsia post op colesistectomi"
+            },
+            {
+              "mrNo": "0030****",
+              "name": "Ny. F***",
+              "bed": "10.2",
+              "datesSeen": [
+                "2026-12-11"
+              ],
+              "diagnosis": "Ca related anemia Leukositosis Leukimia Akut (AML)"
+            },
+            {
+              "mrNo": "0025****",
+              "name": "Sdr. G*** M*** A***",
+              "bed": "ISOLASI",
+              "datesSeen": [
+                "2026-12-11"
+              ],
+              "diagnosis": "Germ cell carcinoma dg metastase Otak dan Liver on kemo Ca related pain Dyspepsia Ulkus dekubitus"
             }
           ],
-          "pct": 66.0
+          "pct": 67.2
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -3515,8 +3595,7 @@
                 "2026-12-07",
                 "2026-12-08",
                 "2026-12-09",
-                "2026-12-10",
-                "2026-12-11"
+                "2026-12-10"
               ],
               "diagnosis": "CKD st5 | CKD5- NHD Anemia ( severe, 6) | CKD5- HD"
             },
@@ -3585,8 +3664,7 @@
               "datesSeen": [
                 "2026-12-08",
                 "2026-12-09",
-                "2026-12-10",
-                "2026-12-11"
+                "2026-12-10"
               ],
               "diagnosis": "Melena ec PSCBA Hipotensi et Anemia AKI dd CKD"
             },
@@ -3609,10 +3687,10 @@
                 "2026-12-10",
                 "2026-12-11"
               ],
-              "diagnosis": "CKD on HD Hiperkalium"
+              "diagnosis": "CKD on HD Hiperkalium | CKD on HD Hiperkalium right leg pain due to susp lumbal canal stenosis"
             }
           ],
-          "pct": 24.5
+          "pct": 23.7
         },
         "DM_NON_CKD": {
           "category": "DM_NON_CKD",
@@ -3903,7 +3981,7 @@
                 "2026-12-10",
                 "2026-12-11"
               ],
-              "diagnosis": "DM2 HHS BPH AKI post Renal"
+              "diagnosis": "DM2 HHS BPH AKI post Renal | DM2 HHS Sititis AKI post Renal"
             },
             {
               "mrNo": "0030****",
@@ -3914,7 +3992,7 @@
                 "2026-12-10",
                 "2026-12-11"
               ],
-              "diagnosis": "DM t2 Ulkus diabetikum pedis sn CLTI ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad"
+              "diagnosis": "DM t2 Ulkus diabetikum pedis sn CLTI ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad | ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad"
             },
             {
               "mrNo": "0031****",
@@ -3926,7 +4004,7 @@
               "diagnosis": "DM type 2 dg Hiperglikemia dd HHS dd KAD • Ulcus dorsalis pedis bilateral dg paraparese inf ec CLTI?"
             }
           ],
-          "pct": 9.5
+          "pct": 9.2
         }
       },
       "dailyBreakdown": [
@@ -4198,10 +4276,10 @@
         },
         {
           "date": "2026-12-11",
-          "total": 34,
+          "total": 40,
           "included": 2,
-          "excluded": 32,
-          "coveragePct": 5.9
+          "excluded": 38,
+          "coveragePct": 5.0
         }
       ],
       "uniquePatientsList": [
@@ -16736,7 +16814,8 @@
           "diagnoses": [
             "anemia ec?",
             "anemia e",
-            "anemia ec"
+            "anemia ec",
+            "anemia ec Dx Susp Peritonitis TB"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -16747,7 +16826,7 @@
           "age": "",
           "mrHash": "ef1052ae57461db5",
           "nameHash": "b52c160865725a9e",
-          "diagnosisSpreadsheet": "anemia ec? | anemia e | anemia ec",
+          "diagnosisSpreadsheet": "anemia ec? | anemia e | anemia ec | anemia ec Dx Susp Peritonitis TB",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -17662,10 +17741,9 @@
             "2026-12-07",
             "2026-12-08",
             "2026-12-09",
-            "2026-12-10",
-            "2026-12-11"
+            "2026-12-10"
           ],
-          "daysInWard": 10,
+          "daysInWard": 9,
           "diagnoses": [
             "anemia hematemesis sindrom geriatri"
           ],
@@ -17673,7 +17751,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 10,
+          "losLatest": 9,
           "gender": "P",
           "age": "",
           "mrHash": "a408acd25cc67aee",
@@ -18040,7 +18118,7 @@
           "key": "c60d82c3feb1806e",
           "mrNo": "0030****",
           "name": "Ny. N*** H***",
-          "bedLatest": "10.3",
+          "bedLatest": "10.4",
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
           "admissionDate": "03/12/2026",
           "datesSeen": [
@@ -18049,23 +18127,25 @@
             "2026-12-05",
             "2026-12-06",
             "2026-12-07",
-            "2026-12-08"
+            "2026-12-08",
+            "2026-12-11"
           ],
-          "daysInWard": 6,
+          "daysInWard": 7,
           "diagnoses": [
             "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria",
-            "Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia"
+            "Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia",
+            "Anemia Low intake Dyspepsia susp ISK"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 6,
+          "losLatest": 1,
           "gender": "P",
           "age": "50 th",
           "mrHash": "c60d82c3feb1806e",
           "nameHash": "bc054aac79ef9b02",
-          "diagnosisSpreadsheet": "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria | Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia",
+          "diagnosisSpreadsheet": "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria | Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia | Anemia Low intake Dyspepsia susp ISK",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -18340,10 +18420,9 @@
             "2026-12-07",
             "2026-12-08",
             "2026-12-09",
-            "2026-12-10",
-            "2026-12-11"
+            "2026-12-10"
           ],
-          "daysInWard": 8,
+          "daysInWard": 7,
           "diagnoses": [
             "CKD st5",
             "CKD5- NHD Anemia ( severe, 6)",
@@ -18353,7 +18432,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 8,
+          "losLatest": 7,
           "gender": "P",
           "age": "",
           "mrHash": "40dc1a9037744a21",
@@ -18661,10 +18740,9 @@
             "2026-12-07",
             "2026-12-08",
             "2026-12-09",
-            "2026-12-10",
-            "2026-12-11"
+            "2026-12-10"
           ],
-          "daysInWard": 6,
+          "daysInWard": 5,
           "diagnoses": [
             "obs. febris hari ke-2 ec Dengue Fever",
             "obs. febri ec Dengue Fever"
@@ -18673,7 +18751,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 6,
+          "losLatest": 5,
           "gender": "P",
           "age": "",
           "mrHash": "fb0a40a90ffb36f6",
@@ -19000,10 +19078,9 @@
           "datesSeen": [
             "2026-12-08",
             "2026-12-09",
-            "2026-12-10",
-            "2026-12-11"
+            "2026-12-10"
           ],
-          "daysInWard": 4,
+          "daysInWard": 3,
           "diagnoses": [
             "Melena ec PSCBA Hipotensi et Anemia AKI dd CKD"
           ],
@@ -19011,7 +19088,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "P",
           "age": "",
           "mrHash": "0b06f9f95657443f",
@@ -19149,7 +19226,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "susp hepatoma"
+            "susp hepatoma",
+            "Susp hepatoma DD liver metastase"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -19160,7 +19238,7 @@
           "age": "",
           "mrHash": "2a8e2ad19c385032",
           "nameHash": "636e43217578f86e",
-          "diagnosisSpreadsheet": "susp hepatoma",
+          "diagnosisSpreadsheet": "susp hepatoma | Susp hepatoma DD liver metastase",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -19327,7 +19405,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "DM2 HHS BPH AKI post Renal"
+            "DM2 HHS BPH AKI post Renal",
+            "DM2 HHS Sititis AKI post Renal"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -19338,7 +19417,7 @@
           "age": "52 th",
           "mrHash": "68aca4372604e95f",
           "nameHash": "84697e9bd775550a",
-          "diagnosisSpreadsheet": "DM2 HHS BPH AKI post Renal",
+          "diagnosisSpreadsheet": "DM2 HHS BPH AKI post Renal | DM2 HHS Sititis AKI post Renal",
           "exclusionCategory": "DM_NON_CKD",
           "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
           "exclusionCategoryColor": "#f59e0b"
@@ -19357,7 +19436,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "DM t2 Ulkus diabetikum pedis sn CLTI ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad"
+            "DM t2 Ulkus diabetikum pedis sn CLTI ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad",
+            "ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -19368,7 +19448,7 @@
           "age": "60 th",
           "mrHash": "93920ad83ab82f5a",
           "nameHash": "fdfeeac4cd41aeee",
-          "diagnosisSpreadsheet": "DM t2 Ulkus diabetikum pedis sn CLTI ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad",
+          "diagnosisSpreadsheet": "DM t2 Ulkus diabetikum pedis sn CLTI ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad | ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad",
           "exclusionCategory": "DM_NON_CKD",
           "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
           "exclusionCategoryColor": "#f59e0b"
@@ -19387,7 +19467,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "Anemia ec Haematemesis"
+            "Anemia ec Haematemesis",
+            "Anemia ec perdarahan psmba ec gastritis erosiva dd comsuption coagulopathy IHD sindrom geriatri hipokalemia"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -19398,7 +19479,7 @@
           "age": "71 th",
           "mrHash": "de9d6517e3b117c1",
           "nameHash": "adb43aeb0bcef735",
-          "diagnosisSpreadsheet": "Anemia ec Haematemesis",
+          "diagnosisSpreadsheet": "Anemia ec Haematemesis | Anemia ec perdarahan psmba ec gastritis erosiva dd comsuption coagulopathy IHD sindrom geriatri hipokalemia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -19417,7 +19498,7 @@
           "daysInWard": 2,
           "diagnoses": [
             "-",
-            "Anemia berat Ca nasofaring"
+            "KNF Pro Radioterapi Ca related Anemia"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -19428,7 +19509,7 @@
           "age": "",
           "mrHash": "8836c4bbdb98135b",
           "nameHash": "42f5992d21aafec0",
-          "diagnosisSpreadsheet": "- | Anemia berat Ca nasofaring",
+          "diagnosisSpreadsheet": "- | KNF Pro Radioterapi Ca related Anemia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -19475,7 +19556,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "CKD on HD Hiperkalium"
+            "CKD on HD Hiperkalium",
+            "CKD on HD Hiperkalium right leg pain due to susp lumbal canal stenosis"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -19486,7 +19568,7 @@
           "age": "",
           "mrHash": "edcdb2fc44721905",
           "nameHash": "409d8a330a83c9e5",
-          "diagnosisSpreadsheet": "CKD on HD Hiperkalium",
+          "diagnosisSpreadsheet": "CKD on HD Hiperkalium | CKD on HD Hiperkalium right leg pain due to susp lumbal canal stenosis",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -19533,7 +19615,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "polisitemia obs chest pain retention of urine susp LBP"
+            "polisitemia obs chest pain retention of urine susp LBP",
+            "Pansitopenia CML Trombositosis Retensi Urine ec ?"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -19544,7 +19627,7 @@
           "age": "",
           "mrHash": "340fdec91100d941",
           "nameHash": "f0c248a14ed516cf",
-          "diagnosisSpreadsheet": "polisitemia obs chest pain retention of urine susp LBP",
+          "diagnosisSpreadsheet": "polisitemia obs chest pain retention of urine susp LBP | Pansitopenia CML Trombositosis Retensi Urine ec ?",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -19562,7 +19645,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Ca related anemia Ca related trombositopenia Neutropenia Adenocarcinoma paru"
+            "Ca related anemia Ca related trombositopenia Neutropenia Adenocarcinoma paru",
+            "Ca related anemia Ca related trombositopenia Leukopenia Adenocarcinoma paru"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -19573,7 +19657,7 @@
           "age": "67 th",
           "mrHash": "0cd430dee3b69f58",
           "nameHash": "85254a586bdc5638",
-          "diagnosisSpreadsheet": "Ca related anemia Ca related trombositopenia Neutropenia Adenocarcinoma paru",
+          "diagnosisSpreadsheet": "Ca related anemia Ca related trombositopenia Neutropenia Adenocarcinoma paru | Ca related anemia Ca related trombositopenia Leukopenia Adenocarcinoma paru",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -19591,7 +19675,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Abd pain"
+            "Abd pain",
+            "Abd pain ec nefrolitiasis dextra kista ginjal sinistra"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -19602,7 +19687,7 @@
           "age": "44 th",
           "mrHash": "0df42fb2377fbfe9",
           "nameHash": "cb24ec9b7a06e096",
-          "diagnosisSpreadsheet": "Abd pain",
+          "diagnosisSpreadsheet": "Abd pain | Abd pain ec nefrolitiasis dextra kista ginjal sinistra",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -19634,6 +19719,258 @@
           "exclusionCategory": "DM_NON_CKD",
           "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
           "exclusionCategoryColor": "#f59e0b"
+        },
+        {
+          "key": "0f4fb9070bde57db",
+          "mrNo": "0031****",
+          "name": "Ny. T*** L*** T***",
+          "bedLatest": "4.4",
+          "doctor": "dr. Yustar Mulyadi, Sp.PD",
+          "admissionDate": "08/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Anemia Hemtosckezia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 4,
+          "gender": "P",
+          "age": "",
+          "mrHash": "0f4fb9070bde57db",
+          "nameHash": "3b5c05e9c7a46556",
+          "diagnosisSpreadsheet": "Anemia Hemtosckezia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "c3b203fc4b29d408",
+          "mrNo": "0027****",
+          "name": "Ny. D*** S***",
+          "bedLatest": "6.3",
+          "doctor": "EKO RUSTIANTO SUHARDIMAN, DR. SP.B(K) ONK.",
+          "admissionDate": "11/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "ca. mammae ca. related pain ca related anemia (Hb: 7,1)"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "44 th",
+          "mrHash": "c3b203fc4b29d408",
+          "nameHash": "dc5a2986e0c27a3f",
+          "diagnosisSpreadsheet": "ca. mammae ca. related pain ca related anemia (Hb: 7,1)",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "7d1435b88386cad6",
+          "mrNo": "0024****",
+          "name": "Tn. S*** H***",
+          "bedLatest": "8.1",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "11/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Susp ISK dd BPH"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "7d1435b88386cad6",
+          "nameHash": "7bc5edbc3c54262c",
+          "diagnosisSpreadsheet": "Susp ISK dd BPH",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "4ffa7e7f6030b71b",
+          "mrNo": "0031****",
+          "name": "Tn. M***",
+          "bedLatest": "8.2",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "11/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Ascites ec susp sirosis hepatis Hepatitis B HBSAG REAKTIF"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "4ffa7e7f6030b71b",
+          "nameHash": "501158d2a6645052",
+          "diagnosisSpreadsheet": "Ascites ec susp sirosis hepatis Hepatitis B HBSAG REAKTIF",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "9bf10b39e4399fae",
+          "mrNo": "0027****",
+          "name": "Tn. N*** F***",
+          "bedLatest": "8.3",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "11/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CNF on kemotherapi Neutropenia (1440) Cancer erlated anemia (hb 8.9) Hipokalemia (3.2)"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "9bf10b39e4399fae",
+          "nameHash": "724695d961cc4e13",
+          "diagnosisSpreadsheet": "CNF on kemotherapi Neutropenia (1440) Cancer erlated anemia (hb 8.9) Hipokalemia (3.2)",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "251e02f98b024d18",
+          "mrNo": "0029****",
+          "name": "Tn. Y***",
+          "bedLatest": "8.4",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "01/02/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Cancer related pain Massa leher dg susp metastase hepar"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 314,
+          "gender": "L",
+          "age": "",
+          "mrHash": "251e02f98b024d18",
+          "nameHash": "f95c43bdd9b68cc4",
+          "diagnosisSpreadsheet": "Cancer related pain Massa leher dg susp metastase hepar",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "cbc5a34169accecf",
+          "mrNo": "0030****",
+          "name": "Ny. L*** S*** K***",
+          "bedLatest": "10.1",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "11/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CHF,ALO Febris 1 minggu susp tifoid HT Dyspepsia post op colesistectomi"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "54 th",
+          "mrHash": "cbc5a34169accecf",
+          "nameHash": "dc1b39edc95b3a4d",
+          "diagnosisSpreadsheet": "CHF,ALO Febris 1 minggu susp tifoid HT Dyspepsia post op colesistectomi",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "c46250e94d47549c",
+          "mrNo": "0030****",
+          "name": "Ny. F***",
+          "bedLatest": "10.2",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "11/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Ca related anemia Leukositosis Leukimia Akut (AML)"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "31 th",
+          "mrHash": "c46250e94d47549c",
+          "nameHash": "cc17fcc4b1cfb5ef",
+          "diagnosisSpreadsheet": "Ca related anemia Leukositosis Leukimia Akut (AML)",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "d1ea129dc75449c2",
+          "mrNo": "0025****",
+          "name": "Sdr. G*** M*** A***",
+          "bedLatest": "ISOLASI",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "11/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Germ cell carcinoma dg metastase Otak dan Liver on kemo Ca related pain Dyspepsia Ulkus dekubitus"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "d1ea129dc75449c2",
+          "nameHash": "26e1f02be09d8325",
+          "diagnosisSpreadsheet": "Germ cell carcinoma dg metastase Otak dan Liver on kemo Ca related pain Dyspepsia Ulkus dekubitus",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         },
         {
           "key": "6d8afdc848fba0f8",
@@ -33184,7 +33521,8 @@
           "diagnoses": [
             "anemia ec?",
             "anemia e",
-            "anemia ec"
+            "anemia ec",
+            "anemia ec Dx Susp Peritonitis TB"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -33195,7 +33533,7 @@
           "age": "",
           "mrHash": "ef1052ae57461db5",
           "nameHash": "b52c160865725a9e",
-          "diagnosisSpreadsheet": "anemia ec? | anemia e | anemia ec",
+          "diagnosisSpreadsheet": "anemia ec? | anemia e | anemia ec | anemia ec Dx Susp Peritonitis TB",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -33780,10 +34118,9 @@
             "2026-12-07",
             "2026-12-08",
             "2026-12-09",
-            "2026-12-10",
-            "2026-12-11"
+            "2026-12-10"
           ],
-          "daysInWard": 10,
+          "daysInWard": 9,
           "diagnoses": [
             "anemia hematemesis sindrom geriatri"
           ],
@@ -33791,7 +34128,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 10,
+          "losLatest": 9,
           "gender": "P",
           "age": "",
           "mrHash": "a408acd25cc67aee",
@@ -33899,7 +34236,7 @@
           "key": "c60d82c3feb1806e",
           "mrNo": "0030****",
           "name": "Ny. N*** H***",
-          "bedLatest": "10.3",
+          "bedLatest": "10.4",
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
           "admissionDate": "03/12/2026",
           "datesSeen": [
@@ -33908,23 +34245,25 @@
             "2026-12-05",
             "2026-12-06",
             "2026-12-07",
-            "2026-12-08"
+            "2026-12-08",
+            "2026-12-11"
           ],
-          "daysInWard": 6,
+          "daysInWard": 7,
           "diagnoses": [
             "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria",
-            "Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia"
+            "Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia",
+            "Anemia Low intake Dyspepsia susp ISK"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 6,
+          "losLatest": 1,
           "gender": "P",
           "age": "50 th",
           "mrHash": "c60d82c3feb1806e",
           "nameHash": "bc054aac79ef9b02",
-          "diagnosisSpreadsheet": "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria | Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia",
+          "diagnosisSpreadsheet": "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria | Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia | Anemia Low intake Dyspepsia susp ISK",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -34199,10 +34538,9 @@
             "2026-12-07",
             "2026-12-08",
             "2026-12-09",
-            "2026-12-10",
-            "2026-12-11"
+            "2026-12-10"
           ],
-          "daysInWard": 8,
+          "daysInWard": 7,
           "diagnoses": [
             "CKD st5",
             "CKD5- NHD Anemia ( severe, 6)",
@@ -34212,7 +34550,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 8,
+          "losLatest": 7,
           "gender": "P",
           "age": "",
           "mrHash": "40dc1a9037744a21",
@@ -34490,10 +34828,9 @@
             "2026-12-07",
             "2026-12-08",
             "2026-12-09",
-            "2026-12-10",
-            "2026-12-11"
+            "2026-12-10"
           ],
-          "daysInWard": 6,
+          "daysInWard": 5,
           "diagnoses": [
             "obs. febris hari ke-2 ec Dengue Fever",
             "obs. febri ec Dengue Fever"
@@ -34502,7 +34839,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 6,
+          "losLatest": 5,
           "gender": "P",
           "age": "",
           "mrHash": "fb0a40a90ffb36f6",
@@ -34800,10 +35137,9 @@
           "datesSeen": [
             "2026-12-08",
             "2026-12-09",
-            "2026-12-10",
-            "2026-12-11"
+            "2026-12-10"
           ],
-          "daysInWard": 4,
+          "daysInWard": 3,
           "diagnoses": [
             "Melena ec PSCBA Hipotensi et Anemia AKI dd CKD"
           ],
@@ -34811,7 +35147,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "P",
           "age": "",
           "mrHash": "0b06f9f95657443f",
@@ -34924,7 +35260,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "susp hepatoma"
+            "susp hepatoma",
+            "Susp hepatoma DD liver metastase"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -34935,7 +35272,7 @@
           "age": "",
           "mrHash": "2a8e2ad19c385032",
           "nameHash": "636e43217578f86e",
-          "diagnosisSpreadsheet": "susp hepatoma",
+          "diagnosisSpreadsheet": "susp hepatoma | Susp hepatoma DD liver metastase",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -35075,7 +35412,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "DM2 HHS BPH AKI post Renal"
+            "DM2 HHS BPH AKI post Renal",
+            "DM2 HHS Sititis AKI post Renal"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -35086,7 +35424,7 @@
           "age": "52 th",
           "mrHash": "68aca4372604e95f",
           "nameHash": "84697e9bd775550a",
-          "diagnosisSpreadsheet": "DM2 HHS BPH AKI post Renal",
+          "diagnosisSpreadsheet": "DM2 HHS BPH AKI post Renal | DM2 HHS Sititis AKI post Renal",
           "exclusionCategory": "DM_NON_CKD",
           "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
           "exclusionCategoryColor": "#f59e0b"
@@ -35105,7 +35443,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "DM t2 Ulkus diabetikum pedis sn CLTI ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad"
+            "DM t2 Ulkus diabetikum pedis sn CLTI ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad",
+            "ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -35116,7 +35455,7 @@
           "age": "60 th",
           "mrHash": "93920ad83ab82f5a",
           "nameHash": "fdfeeac4cd41aeee",
-          "diagnosisSpreadsheet": "DM t2 Ulkus diabetikum pedis sn CLTI ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad",
+          "diagnosisSpreadsheet": "DM t2 Ulkus diabetikum pedis sn CLTI ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad | ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad",
           "exclusionCategory": "DM_NON_CKD",
           "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
           "exclusionCategoryColor": "#f59e0b"
@@ -35135,7 +35474,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "Anemia ec Haematemesis"
+            "Anemia ec Haematemesis",
+            "Anemia ec perdarahan psmba ec gastritis erosiva dd comsuption coagulopathy IHD sindrom geriatri hipokalemia"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -35146,7 +35486,7 @@
           "age": "71 th",
           "mrHash": "de9d6517e3b117c1",
           "nameHash": "adb43aeb0bcef735",
-          "diagnosisSpreadsheet": "Anemia ec Haematemesis",
+          "diagnosisSpreadsheet": "Anemia ec Haematemesis | Anemia ec perdarahan psmba ec gastritis erosiva dd comsuption coagulopathy IHD sindrom geriatri hipokalemia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -35165,7 +35505,7 @@
           "daysInWard": 2,
           "diagnoses": [
             "-",
-            "Anemia berat Ca nasofaring"
+            "KNF Pro Radioterapi Ca related Anemia"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -35176,7 +35516,7 @@
           "age": "",
           "mrHash": "8836c4bbdb98135b",
           "nameHash": "42f5992d21aafec0",
-          "diagnosisSpreadsheet": "- | Anemia berat Ca nasofaring",
+          "diagnosisSpreadsheet": "- | KNF Pro Radioterapi Ca related Anemia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -35223,7 +35563,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "CKD on HD Hiperkalium"
+            "CKD on HD Hiperkalium",
+            "CKD on HD Hiperkalium right leg pain due to susp lumbal canal stenosis"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -35234,7 +35575,7 @@
           "age": "",
           "mrHash": "edcdb2fc44721905",
           "nameHash": "409d8a330a83c9e5",
-          "diagnosisSpreadsheet": "CKD on HD Hiperkalium",
+          "diagnosisSpreadsheet": "CKD on HD Hiperkalium | CKD on HD Hiperkalium right leg pain due to susp lumbal canal stenosis",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -35281,7 +35622,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "polisitemia obs chest pain retention of urine susp LBP"
+            "polisitemia obs chest pain retention of urine susp LBP",
+            "Pansitopenia CML Trombositosis Retensi Urine ec ?"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -35292,7 +35634,7 @@
           "age": "",
           "mrHash": "340fdec91100d941",
           "nameHash": "f0c248a14ed516cf",
-          "diagnosisSpreadsheet": "polisitemia obs chest pain retention of urine susp LBP",
+          "diagnosisSpreadsheet": "polisitemia obs chest pain retention of urine susp LBP | Pansitopenia CML Trombositosis Retensi Urine ec ?",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -35310,7 +35652,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Ca related anemia Ca related trombositopenia Neutropenia Adenocarcinoma paru"
+            "Ca related anemia Ca related trombositopenia Neutropenia Adenocarcinoma paru",
+            "Ca related anemia Ca related trombositopenia Leukopenia Adenocarcinoma paru"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -35321,7 +35664,7 @@
           "age": "67 th",
           "mrHash": "0cd430dee3b69f58",
           "nameHash": "85254a586bdc5638",
-          "diagnosisSpreadsheet": "Ca related anemia Ca related trombositopenia Neutropenia Adenocarcinoma paru",
+          "diagnosisSpreadsheet": "Ca related anemia Ca related trombositopenia Neutropenia Adenocarcinoma paru | Ca related anemia Ca related trombositopenia Leukopenia Adenocarcinoma paru",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -35339,7 +35682,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Abd pain"
+            "Abd pain",
+            "Abd pain ec nefrolitiasis dextra kista ginjal sinistra"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -35350,7 +35694,7 @@
           "age": "44 th",
           "mrHash": "0df42fb2377fbfe9",
           "nameHash": "cb24ec9b7a06e096",
-          "diagnosisSpreadsheet": "Abd pain",
+          "diagnosisSpreadsheet": "Abd pain | Abd pain ec nefrolitiasis dextra kista ginjal sinistra",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -35382,14 +35726,266 @@
           "exclusionCategory": "DM_NON_CKD",
           "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
           "exclusionCategoryColor": "#f59e0b"
+        },
+        {
+          "key": "0f4fb9070bde57db",
+          "mrNo": "0031****",
+          "name": "Ny. T*** L*** T***",
+          "bedLatest": "4.4",
+          "doctor": "dr. Yustar Mulyadi, Sp.PD",
+          "admissionDate": "08/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Anemia Hemtosckezia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 4,
+          "gender": "P",
+          "age": "",
+          "mrHash": "0f4fb9070bde57db",
+          "nameHash": "3b5c05e9c7a46556",
+          "diagnosisSpreadsheet": "Anemia Hemtosckezia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "c3b203fc4b29d408",
+          "mrNo": "0027****",
+          "name": "Ny. D*** S***",
+          "bedLatest": "6.3",
+          "doctor": "EKO RUSTIANTO SUHARDIMAN, DR. SP.B(K) ONK.",
+          "admissionDate": "11/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "ca. mammae ca. related pain ca related anemia (Hb: 7,1)"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "44 th",
+          "mrHash": "c3b203fc4b29d408",
+          "nameHash": "dc5a2986e0c27a3f",
+          "diagnosisSpreadsheet": "ca. mammae ca. related pain ca related anemia (Hb: 7,1)",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "7d1435b88386cad6",
+          "mrNo": "0024****",
+          "name": "Tn. S*** H***",
+          "bedLatest": "8.1",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "11/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Susp ISK dd BPH"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "7d1435b88386cad6",
+          "nameHash": "7bc5edbc3c54262c",
+          "diagnosisSpreadsheet": "Susp ISK dd BPH",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "4ffa7e7f6030b71b",
+          "mrNo": "0031****",
+          "name": "Tn. M***",
+          "bedLatest": "8.2",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "11/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Ascites ec susp sirosis hepatis Hepatitis B HBSAG REAKTIF"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "4ffa7e7f6030b71b",
+          "nameHash": "501158d2a6645052",
+          "diagnosisSpreadsheet": "Ascites ec susp sirosis hepatis Hepatitis B HBSAG REAKTIF",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "9bf10b39e4399fae",
+          "mrNo": "0027****",
+          "name": "Tn. N*** F***",
+          "bedLatest": "8.3",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "11/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CNF on kemotherapi Neutropenia (1440) Cancer erlated anemia (hb 8.9) Hipokalemia (3.2)"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "9bf10b39e4399fae",
+          "nameHash": "724695d961cc4e13",
+          "diagnosisSpreadsheet": "CNF on kemotherapi Neutropenia (1440) Cancer erlated anemia (hb 8.9) Hipokalemia (3.2)",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "251e02f98b024d18",
+          "mrNo": "0029****",
+          "name": "Tn. Y***",
+          "bedLatest": "8.4",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "01/02/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Cancer related pain Massa leher dg susp metastase hepar"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 314,
+          "gender": "L",
+          "age": "",
+          "mrHash": "251e02f98b024d18",
+          "nameHash": "f95c43bdd9b68cc4",
+          "diagnosisSpreadsheet": "Cancer related pain Massa leher dg susp metastase hepar",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "cbc5a34169accecf",
+          "mrNo": "0030****",
+          "name": "Ny. L*** S*** K***",
+          "bedLatest": "10.1",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "11/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CHF,ALO Febris 1 minggu susp tifoid HT Dyspepsia post op colesistectomi"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "54 th",
+          "mrHash": "cbc5a34169accecf",
+          "nameHash": "dc1b39edc95b3a4d",
+          "diagnosisSpreadsheet": "CHF,ALO Febris 1 minggu susp tifoid HT Dyspepsia post op colesistectomi",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "c46250e94d47549c",
+          "mrNo": "0030****",
+          "name": "Ny. F***",
+          "bedLatest": "10.2",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "11/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Ca related anemia Leukositosis Leukimia Akut (AML)"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "31 th",
+          "mrHash": "c46250e94d47549c",
+          "nameHash": "cc17fcc4b1cfb5ef",
+          "diagnosisSpreadsheet": "Ca related anemia Leukositosis Leukimia Akut (AML)",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "d1ea129dc75449c2",
+          "mrNo": "0025****",
+          "name": "Sdr. G*** M*** A***",
+          "bedLatest": "ISOLASI",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "11/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Germ cell carcinoma dg metastase Otak dan Liver on kemo Ca related pain Dyspepsia Ulkus dekubitus"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "d1ea129dc75449c2",
+          "nameHash": "26e1f02be09d8325",
+          "diagnosisSpreadsheet": "Germ cell carcinoma dg metastase Otak dan Liver on kemo Ca related pain Dyspepsia Ulkus dekubitus",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     },
     "today": {
-      "totalInpatients": 34,
+      "totalInpatients": 40,
       "denominatorIncluded": 2,
-      "totalExcluded": 32,
-      "wardCoveragePct": 5.9,
+      "totalExcluded": 38,
+      "wardCoveragePct": 5.0,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 2,
@@ -35436,7 +36032,7 @@
           "bed": "1.1",
           "name": "Tn. F***",
           "mrNo": "0027****",
-          "diagnosis": "Anemia berat Ca nasofaring",
+          "diagnosis": "KNF Pro Radioterapi Ca related Anemia",
           "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
           "los": 2,
           "gender": "L",
@@ -35464,7 +36060,7 @@
           "bed": "1.3",
           "name": "Tn. A*** A***",
           "mrNo": "0031****",
-          "diagnosis": "susp hepatoma",
+          "diagnosis": "Susp hepatoma DD liver metastase",
           "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
           "los": 3,
           "gender": "L",
@@ -35493,7 +36089,7 @@
           "name": "Ny. S***",
           "mrNo": "0030****",
           "diagnosis": "susp. tumor paru Hipoalbuminemia berat sepsis Hiponatremia Penumonia, dd TB Paru",
-          "doctor": "Dr Pradana",
+          "doctor": "dr.Pradana, Sp.P",
           "los": 4,
           "gender": "P",
           "age": "74 th",
@@ -35576,7 +36172,7 @@
           "bed": "3.4",
           "name": "Ny. E*** S***",
           "mrNo": "0017****",
-          "diagnosis": "CKD on HD Hiperkalium",
+          "diagnosis": "CKD on HD Hiperkalium right leg pain due to susp lumbal canal stenosis",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "los": 1,
           "gender": "P",
@@ -35631,8 +36227,8 @@
         {
           "bed": "4.4",
           "name": "Ny. T*** L*** T***",
-          "mrNo": "****",
-          "diagnosis": "Melena ec PSCBA Hipotensi et Anemia AKI dd CKD",
+          "mrNo": "0031****",
+          "diagnosis": "Anemia Hemtosckezia",
           "doctor": "dr. Yustar Mulyadi, Sp.PD",
           "los": 4,
           "gender": "P",
@@ -35640,13 +36236,13 @@
           "admissionDate": "08/12/2026",
           "date": "2026-12-11",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "5.1",
           "name": "Ny. S***",
           "mrNo": "0030****",
-          "diagnosis": "anemia ec",
+          "diagnosis": "anemia ec Dx Susp Peritonitis TB",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "los": 11,
           "gender": "P",
@@ -35699,6 +36295,20 @@
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
+          "bed": "6.3",
+          "name": "Ny. D*** S***",
+          "mrNo": "0027****",
+          "diagnosis": "ca. mammae ca. related pain ca related anemia (Hb: 7,1)",
+          "doctor": "EKO RUSTIANTO SUHARDIMAN, DR. SP.B(K) ONK.",
+          "los": 1,
+          "gender": "P",
+          "age": "44 th",
+          "admissionDate": "11/12/2026",
+          "date": "2026-12-11",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
           "bed": "6.4",
           "name": "Ny. S*** I***",
           "mrNo": "0027****",
@@ -35716,7 +36326,7 @@
           "bed": "7.1",
           "name": "Tn. S***",
           "mrNo": "0031****",
-          "diagnosis": "polisitemia obs chest pain retention of urine susp LBP",
+          "diagnosis": "Pansitopenia CML Trombositosis Retensi Urine ec ?",
           "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
           "los": 1,
           "gender": "L",
@@ -35744,7 +36354,7 @@
           "bed": "7.3",
           "name": "Tn. I*** 2***",
           "mrNo": "****",
-          "diagnosis": "Ca related anemia Ca related trombositopenia Neutropenia Adenocarcinoma paru",
+          "diagnosis": "Ca related anemia Ca related trombositopenia Leukopenia Adenocarcinoma paru",
           "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
           "los": 2,
           "gender": "L",
@@ -35769,38 +36379,66 @@
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
-          "bed": "8.3",
-          "name": "Ny. S*** N*** S***",
-          "mrNo": "0030****",
-          "diagnosis": "obs. febri ec Dengue Fever",
-          "doctor": "dr. Yustar Mulyadi, Sp.PD",
-          "los": 6,
-          "gender": "P",
+          "bed": "8.1",
+          "name": "Tn. S*** H***",
+          "mrNo": "0024****",
+          "diagnosis": "Susp ISK dd BPH",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "los": 1,
+          "gender": "L",
           "age": "",
-          "admissionDate": "06/12/2026",
+          "admissionDate": "11/12/2026",
+          "date": "2026-12-11",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
+          "bed": "8.2",
+          "name": "Tn. M***",
+          "mrNo": "0031****",
+          "diagnosis": "Ascites ec susp sirosis hepatis Hepatitis B HBSAG REAKTIF",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "los": 1,
+          "gender": "L",
+          "age": "",
+          "admissionDate": "11/12/2026",
+          "date": "2026-12-11",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
+          "bed": "8.3",
+          "name": "Tn. N*** F***",
+          "mrNo": "0027****",
+          "diagnosis": "CNF on kemotherapi Neutropenia (1440) Cancer erlated anemia (hb 8.9) Hipokalemia (3.2)",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "los": 1,
+          "gender": "L",
+          "age": "",
+          "admissionDate": "11/12/2026",
           "date": "2026-12-11",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "8.4",
-          "name": "Ny. D*** Y*** P*** L***",
-          "mrNo": "0030****",
-          "diagnosis": "CKD5- HD",
-          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
-          "los": 8,
-          "gender": "P",
+          "name": "Tn. Y***",
+          "mrNo": "0029****",
+          "diagnosis": "Cancer related pain Massa leher dg susp metastase hepar",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "los": 314,
+          "gender": "L",
           "age": "",
-          "admissionDate": "04/12/2026",
+          "admissionDate": "01/02/2026",
           "date": "2026-12-11",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "9.1",
           "name": "Tn. J***",
           "mrNo": "0030****",
-          "diagnosis": "DM2 HHS BPH AKI post Renal",
+          "diagnosis": "DM2 HHS Sititis AKI post Renal",
           "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
           "los": 3,
           "gender": "L",
@@ -35828,7 +36466,7 @@
           "bed": "9.3",
           "name": "Tn. M*** J***",
           "mrNo": "0030****",
-          "diagnosis": "DM t2 Ulkus diabetikum pedis sn CLTI ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad",
+          "diagnosis": "ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad",
           "doctor": "AMANDA T. HARDIGALOEH, DR., SP.PD (K) KEMD-FINASIM",
           "los": 3,
           "gender": "L",
@@ -35842,7 +36480,7 @@
           "bed": "9.4",
           "name": "Tn. K*** K***",
           "mrNo": "0031****",
-          "diagnosis": "Abd pain",
+          "diagnosis": "Abd pain ec nefrolitiasis dextra kista ginjal sinistra",
           "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
           "los": 2,
           "gender": "L",
@@ -35850,18 +36488,32 @@
           "admissionDate": "10/12/2026",
           "date": "2026-12-11",
           "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+        },
+        {
+          "bed": "10.1",
+          "name": "Ny. L*** S*** K***",
+          "mrNo": "0030****",
+          "diagnosis": "CHF,ALO Febris 1 minggu susp tifoid HT Dyspepsia post op colesistectomi",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "los": 1,
+          "gender": "P",
+          "age": "54 th",
+          "admissionDate": "11/12/2026",
+          "date": "2026-12-11",
+          "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "10.2",
-          "name": "Ny. L*** S*** F***",
+          "name": "Ny. F***",
           "mrNo": "0030****",
-          "diagnosis": "anemia hematemesis sindrom geriatri",
-          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "los": 10,
+          "diagnosis": "Ca related anemia Leukositosis Leukimia Akut (AML)",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "los": 1,
           "gender": "P",
-          "age": "",
-          "admissionDate": "02/12/2026",
+          "age": "31 th",
+          "admissionDate": "11/12/2026",
           "date": "2026-12-11",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -35870,7 +36522,7 @@
           "bed": "10.3",
           "name": "Ny. N***",
           "mrNo": "0031****",
-          "diagnosis": "Anemia ec Haematemesis",
+          "diagnosis": "Anemia ec perdarahan psmba ec gastritis erosiva dd comsuption coagulopathy IHD sindrom geriatri hipokalemia",
           "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
           "los": 3,
           "gender": "P",
@@ -35879,13 +36531,41 @@
           "date": "2026-12-11",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
+          "bed": "10.4",
+          "name": "Ny. N*** H***",
+          "mrNo": "0030****",
+          "diagnosis": "Anemia Low intake Dyspepsia susp ISK",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "los": 1,
+          "gender": "P",
+          "age": "50 th",
+          "admissionDate": "11/12/2026",
+          "date": "2026-12-11",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
+          "bed": "ISOLASI",
+          "name": "Sdr. G*** M*** A***",
+          "mrNo": "0025****",
+          "diagnosis": "Germ cell carcinoma dg metastase Otak dan Liver on kemo Ca related pain Dyspepsia Ulkus dekubitus",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "los": 1,
+          "gender": "L",
+          "age": "",
+          "admissionDate": "11/12/2026",
+          "date": "2026-12-11",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         }
       ]
     },
     "historical": {
-      "totalRecords": 1508,
+      "totalRecords": 1514,
       "uniqueIncludedCount": 29,
-      "totalExcludedRecords": 1345,
+      "totalExcludedRecords": 1351,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 25,
@@ -49284,7 +49964,8 @@
           "diagnoses": [
             "anemia ec?",
             "anemia e",
-            "anemia ec"
+            "anemia ec",
+            "anemia ec Dx Susp Peritonitis TB"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -49295,7 +49976,7 @@
           "age": "",
           "mrHash": "ef1052ae57461db5",
           "nameHash": "b52c160865725a9e",
-          "diagnosisSpreadsheet": "anemia ec? | anemia e | anemia ec",
+          "diagnosisSpreadsheet": "anemia ec? | anemia e | anemia ec | anemia ec Dx Susp Peritonitis TB",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -49880,10 +50561,9 @@
             "2026-12-07",
             "2026-12-08",
             "2026-12-09",
-            "2026-12-10",
-            "2026-12-11"
+            "2026-12-10"
           ],
-          "daysInWard": 10,
+          "daysInWard": 9,
           "diagnoses": [
             "anemia hematemesis sindrom geriatri"
           ],
@@ -49891,7 +50571,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 10,
+          "losLatest": 9,
           "gender": "P",
           "age": "",
           "mrHash": "a408acd25cc67aee",
@@ -49999,7 +50679,7 @@
           "key": "c60d82c3feb1806e",
           "mrNo": "0030****",
           "name": "Ny. N*** H***",
-          "bedLatest": "10.3",
+          "bedLatest": "10.4",
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
           "admissionDate": "03/12/2026",
           "datesSeen": [
@@ -50008,23 +50688,25 @@
             "2026-12-05",
             "2026-12-06",
             "2026-12-07",
-            "2026-12-08"
+            "2026-12-08",
+            "2026-12-11"
           ],
-          "daysInWard": 6,
+          "daysInWard": 7,
           "diagnoses": [
             "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria",
-            "Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia"
+            "Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia",
+            "Anemia Low intake Dyspepsia susp ISK"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 6,
+          "losLatest": 1,
           "gender": "P",
           "age": "50 th",
           "mrHash": "c60d82c3feb1806e",
           "nameHash": "bc054aac79ef9b02",
-          "diagnosisSpreadsheet": "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria | Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia",
+          "diagnosisSpreadsheet": "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria | Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia | Anemia Low intake Dyspepsia susp ISK",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -50299,10 +50981,9 @@
             "2026-12-07",
             "2026-12-08",
             "2026-12-09",
-            "2026-12-10",
-            "2026-12-11"
+            "2026-12-10"
           ],
-          "daysInWard": 8,
+          "daysInWard": 7,
           "diagnoses": [
             "CKD st5",
             "CKD5- NHD Anemia ( severe, 6)",
@@ -50312,7 +50993,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 8,
+          "losLatest": 7,
           "gender": "P",
           "age": "",
           "mrHash": "40dc1a9037744a21",
@@ -50590,10 +51271,9 @@
             "2026-12-07",
             "2026-12-08",
             "2026-12-09",
-            "2026-12-10",
-            "2026-12-11"
+            "2026-12-10"
           ],
-          "daysInWard": 6,
+          "daysInWard": 5,
           "diagnoses": [
             "obs. febris hari ke-2 ec Dengue Fever",
             "obs. febri ec Dengue Fever"
@@ -50602,7 +51282,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 6,
+          "losLatest": 5,
           "gender": "P",
           "age": "",
           "mrHash": "fb0a40a90ffb36f6",
@@ -50900,10 +51580,9 @@
           "datesSeen": [
             "2026-12-08",
             "2026-12-09",
-            "2026-12-10",
-            "2026-12-11"
+            "2026-12-10"
           ],
-          "daysInWard": 4,
+          "daysInWard": 3,
           "diagnoses": [
             "Melena ec PSCBA Hipotensi et Anemia AKI dd CKD"
           ],
@@ -50911,7 +51590,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "P",
           "age": "",
           "mrHash": "0b06f9f95657443f",
@@ -51024,7 +51703,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "susp hepatoma"
+            "susp hepatoma",
+            "Susp hepatoma DD liver metastase"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -51035,7 +51715,7 @@
           "age": "",
           "mrHash": "2a8e2ad19c385032",
           "nameHash": "636e43217578f86e",
-          "diagnosisSpreadsheet": "susp hepatoma",
+          "diagnosisSpreadsheet": "susp hepatoma | Susp hepatoma DD liver metastase",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -51175,7 +51855,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "DM2 HHS BPH AKI post Renal"
+            "DM2 HHS BPH AKI post Renal",
+            "DM2 HHS Sititis AKI post Renal"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -51186,7 +51867,7 @@
           "age": "52 th",
           "mrHash": "68aca4372604e95f",
           "nameHash": "84697e9bd775550a",
-          "diagnosisSpreadsheet": "DM2 HHS BPH AKI post Renal",
+          "diagnosisSpreadsheet": "DM2 HHS BPH AKI post Renal | DM2 HHS Sititis AKI post Renal",
           "exclusionCategory": "DM_NON_CKD",
           "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
           "exclusionCategoryColor": "#f59e0b"
@@ -51205,7 +51886,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "DM t2 Ulkus diabetikum pedis sn CLTI ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad"
+            "DM t2 Ulkus diabetikum pedis sn CLTI ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad",
+            "ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -51216,7 +51898,7 @@
           "age": "60 th",
           "mrHash": "93920ad83ab82f5a",
           "nameHash": "fdfeeac4cd41aeee",
-          "diagnosisSpreadsheet": "DM t2 Ulkus diabetikum pedis sn CLTI ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad",
+          "diagnosisSpreadsheet": "DM t2 Ulkus diabetikum pedis sn CLTI ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad | ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad",
           "exclusionCategory": "DM_NON_CKD",
           "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
           "exclusionCategoryColor": "#f59e0b"
@@ -51235,7 +51917,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "Anemia ec Haematemesis"
+            "Anemia ec Haematemesis",
+            "Anemia ec perdarahan psmba ec gastritis erosiva dd comsuption coagulopathy IHD sindrom geriatri hipokalemia"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -51246,7 +51929,7 @@
           "age": "71 th",
           "mrHash": "de9d6517e3b117c1",
           "nameHash": "adb43aeb0bcef735",
-          "diagnosisSpreadsheet": "Anemia ec Haematemesis",
+          "diagnosisSpreadsheet": "Anemia ec Haematemesis | Anemia ec perdarahan psmba ec gastritis erosiva dd comsuption coagulopathy IHD sindrom geriatri hipokalemia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -51265,7 +51948,7 @@
           "daysInWard": 2,
           "diagnoses": [
             "-",
-            "Anemia berat Ca nasofaring"
+            "KNF Pro Radioterapi Ca related Anemia"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -51276,7 +51959,7 @@
           "age": "",
           "mrHash": "8836c4bbdb98135b",
           "nameHash": "42f5992d21aafec0",
-          "diagnosisSpreadsheet": "- | Anemia berat Ca nasofaring",
+          "diagnosisSpreadsheet": "- | KNF Pro Radioterapi Ca related Anemia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -51323,7 +52006,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "CKD on HD Hiperkalium"
+            "CKD on HD Hiperkalium",
+            "CKD on HD Hiperkalium right leg pain due to susp lumbal canal stenosis"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -51334,7 +52018,7 @@
           "age": "",
           "mrHash": "edcdb2fc44721905",
           "nameHash": "409d8a330a83c9e5",
-          "diagnosisSpreadsheet": "CKD on HD Hiperkalium",
+          "diagnosisSpreadsheet": "CKD on HD Hiperkalium | CKD on HD Hiperkalium right leg pain due to susp lumbal canal stenosis",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -51381,7 +52065,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "polisitemia obs chest pain retention of urine susp LBP"
+            "polisitemia obs chest pain retention of urine susp LBP",
+            "Pansitopenia CML Trombositosis Retensi Urine ec ?"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -51392,7 +52077,7 @@
           "age": "",
           "mrHash": "340fdec91100d941",
           "nameHash": "f0c248a14ed516cf",
-          "diagnosisSpreadsheet": "polisitemia obs chest pain retention of urine susp LBP",
+          "diagnosisSpreadsheet": "polisitemia obs chest pain retention of urine susp LBP | Pansitopenia CML Trombositosis Retensi Urine ec ?",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -51410,7 +52095,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Ca related anemia Ca related trombositopenia Neutropenia Adenocarcinoma paru"
+            "Ca related anemia Ca related trombositopenia Neutropenia Adenocarcinoma paru",
+            "Ca related anemia Ca related trombositopenia Leukopenia Adenocarcinoma paru"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -51421,7 +52107,7 @@
           "age": "67 th",
           "mrHash": "0cd430dee3b69f58",
           "nameHash": "85254a586bdc5638",
-          "diagnosisSpreadsheet": "Ca related anemia Ca related trombositopenia Neutropenia Adenocarcinoma paru",
+          "diagnosisSpreadsheet": "Ca related anemia Ca related trombositopenia Neutropenia Adenocarcinoma paru | Ca related anemia Ca related trombositopenia Leukopenia Adenocarcinoma paru",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -51439,7 +52125,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Abd pain"
+            "Abd pain",
+            "Abd pain ec nefrolitiasis dextra kista ginjal sinistra"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -51450,7 +52137,7 @@
           "age": "44 th",
           "mrHash": "0df42fb2377fbfe9",
           "nameHash": "cb24ec9b7a06e096",
-          "diagnosisSpreadsheet": "Abd pain",
+          "diagnosisSpreadsheet": "Abd pain | Abd pain ec nefrolitiasis dextra kista ginjal sinistra",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -51482,6 +52169,258 @@
           "exclusionCategory": "DM_NON_CKD",
           "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
           "exclusionCategoryColor": "#f59e0b"
+        },
+        {
+          "key": "0f4fb9070bde57db",
+          "mrNo": "0031****",
+          "name": "Ny. T*** L*** T***",
+          "bedLatest": "4.4",
+          "doctor": "dr. Yustar Mulyadi, Sp.PD",
+          "admissionDate": "08/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Anemia Hemtosckezia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 4,
+          "gender": "P",
+          "age": "",
+          "mrHash": "0f4fb9070bde57db",
+          "nameHash": "3b5c05e9c7a46556",
+          "diagnosisSpreadsheet": "Anemia Hemtosckezia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "c3b203fc4b29d408",
+          "mrNo": "0027****",
+          "name": "Ny. D*** S***",
+          "bedLatest": "6.3",
+          "doctor": "EKO RUSTIANTO SUHARDIMAN, DR. SP.B(K) ONK.",
+          "admissionDate": "11/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "ca. mammae ca. related pain ca related anemia (Hb: 7,1)"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "44 th",
+          "mrHash": "c3b203fc4b29d408",
+          "nameHash": "dc5a2986e0c27a3f",
+          "diagnosisSpreadsheet": "ca. mammae ca. related pain ca related anemia (Hb: 7,1)",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "7d1435b88386cad6",
+          "mrNo": "0024****",
+          "name": "Tn. S*** H***",
+          "bedLatest": "8.1",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "11/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Susp ISK dd BPH"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "7d1435b88386cad6",
+          "nameHash": "7bc5edbc3c54262c",
+          "diagnosisSpreadsheet": "Susp ISK dd BPH",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "4ffa7e7f6030b71b",
+          "mrNo": "0031****",
+          "name": "Tn. M***",
+          "bedLatest": "8.2",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "11/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Ascites ec susp sirosis hepatis Hepatitis B HBSAG REAKTIF"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "4ffa7e7f6030b71b",
+          "nameHash": "501158d2a6645052",
+          "diagnosisSpreadsheet": "Ascites ec susp sirosis hepatis Hepatitis B HBSAG REAKTIF",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "9bf10b39e4399fae",
+          "mrNo": "0027****",
+          "name": "Tn. N*** F***",
+          "bedLatest": "8.3",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "11/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CNF on kemotherapi Neutropenia (1440) Cancer erlated anemia (hb 8.9) Hipokalemia (3.2)"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "9bf10b39e4399fae",
+          "nameHash": "724695d961cc4e13",
+          "diagnosisSpreadsheet": "CNF on kemotherapi Neutropenia (1440) Cancer erlated anemia (hb 8.9) Hipokalemia (3.2)",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "251e02f98b024d18",
+          "mrNo": "0029****",
+          "name": "Tn. Y***",
+          "bedLatest": "8.4",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "01/02/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Cancer related pain Massa leher dg susp metastase hepar"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 314,
+          "gender": "L",
+          "age": "",
+          "mrHash": "251e02f98b024d18",
+          "nameHash": "f95c43bdd9b68cc4",
+          "diagnosisSpreadsheet": "Cancer related pain Massa leher dg susp metastase hepar",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "cbc5a34169accecf",
+          "mrNo": "0030****",
+          "name": "Ny. L*** S*** K***",
+          "bedLatest": "10.1",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "11/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CHF,ALO Febris 1 minggu susp tifoid HT Dyspepsia post op colesistectomi"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "54 th",
+          "mrHash": "cbc5a34169accecf",
+          "nameHash": "dc1b39edc95b3a4d",
+          "diagnosisSpreadsheet": "CHF,ALO Febris 1 minggu susp tifoid HT Dyspepsia post op colesistectomi",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "c46250e94d47549c",
+          "mrNo": "0030****",
+          "name": "Ny. F***",
+          "bedLatest": "10.2",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "11/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Ca related anemia Leukositosis Leukimia Akut (AML)"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "31 th",
+          "mrHash": "c46250e94d47549c",
+          "nameHash": "cc17fcc4b1cfb5ef",
+          "diagnosisSpreadsheet": "Ca related anemia Leukositosis Leukimia Akut (AML)",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "d1ea129dc75449c2",
+          "mrNo": "0025****",
+          "name": "Sdr. G*** M*** A***",
+          "bedLatest": "ISOLASI",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "11/12/2026",
+          "datesSeen": [
+            "2026-12-11"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Germ cell carcinoma dg metastase Otak dan Liver on kemo Ca related pain Dyspepsia Ulkus dekubitus"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "d1ea129dc75449c2",
+          "nameHash": "26e1f02be09d8325",
+          "diagnosisSpreadsheet": "Germ cell carcinoma dg metastase Otak dan Liver on kemo Ca related pain Dyspepsia Ulkus dekubitus",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     }
@@ -70524,8 +71463,8 @@
         "Sheet 2026-12-10",
         "Sheet 2026-12-11"
       ],
-      "totalUniqueInpatients": 282,
-      "totalObservations": 1508,
+      "totalUniqueInpatients": 291,
+      "totalObservations": 1514,
       "auditedWithSimrs": 24
     },
     "realSummary": {
@@ -75793,7 +76732,7 @@
         "date": "2026-12-11",
         "sheetTab": "Tab 2026-12-11",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 281,
+        "totalInpatients": 290,
         "denominator": 28,
         "nominator": 0,
         "complianceRatePct": 0.0,
