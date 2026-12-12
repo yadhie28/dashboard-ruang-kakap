@@ -67,6 +67,7 @@
     }).join('');
 
     const hasExplicitToggle = incidents.some(i => i.explicit_sub_unit);
+    const explicitChipLabel = String(data.unit_display || '').includes('Enggang Gading 2') ? 'Eksplisit EG 2' : 'Eksplisit Unit';
     const chipBtn = (key, label) => {
       const isAct = activeFilter === key;
       return `<button type="button" data-ikp-filter="${esc(key)}" style="padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid ${isAct ? '#0d9488' : 'var(--border-color, #cbd5e1)'};background:${isAct ? '#0d9488' : 'transparent'};color:${isAct ? '#ffffff' : 'var(--text-main, #334155)'};">${esc(label)}</button>`;
@@ -167,7 +168,7 @@
           ${chipBtn('all', `Semua (${incidents.length})`)}
           ${chipBtn('pelapor', `Unit Pelapor (${u.as_reporter ?? 0})`)}
           ${chipBtn('lokasi', `Ruangan Terkait (${u.as_location ?? 0})`)}
-          ${hasExplicitToggle ? chipBtn('explicit', 'Eksplisit EG 2') : ''}
+          ${hasExplicitToggle ? chipBtn('explicit', explicitChipLabel) : ''}
           ${chipBtn('KTD', `KTD (${u.by_type?.KTD ?? 0})`)}
           ${chipBtn('KTC', `KTC (${u.by_type?.KTC ?? 0})`)}
           ${chipBtn('KNC', `KNC (${u.by_type?.KNC ?? 0})`)}
@@ -204,20 +205,66 @@
     });
   }
 
+  function renderSummaryStrip(stripEl, data) {
+    if (!stripEl) return;
+    const u = data.unit_summary || {};
+    const bt = u.by_type || {};
+    const incidents = Array.isArray(data.incidents) ? data.incidents : [];
+    const latest = incidents.length ? incidents[incidents.length - 1] : null;
+    const ktdSent = (bt.KTD || 0) + (bt.Sentinel || 0);
+
+    stripEl.innerHTML = `
+      <div class="analytics-card" style="padding:12px 16px;border-radius:14px;border:1px solid var(--border-color,#e2e8f0);background:var(--bg-card,#ffffff);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;line-height:1.4;">
+          <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-weight:800;font-size:11.5px;background:${ktdSent > 0 ? '#ffedd5' : 'rgba(13,148,136,0.12)'};color:${ktdSent > 0 ? '#9a3412' : '#0f766e'};border:1px solid ${ktdSent > 0 ? '#fdba74' : 'rgba(13,148,136,0.28)'};">
+            IKP SIDEKAP ${esc(data.year)}
+          </span>
+          <span style="font-weight:700;color:var(--text-main,#0f172a);">
+            Insiden Keselamatan Pasien (${esc(data.unit_display)}): ${esc(u.total_unique ?? 0)} insiden
+          </span>
+          <span style="color:var(--text-muted,#475569);font-variant-numeric:tabular-nums;">
+            (KTD ${esc(bt.KTD ?? 0)} · KTC ${esc(bt.KTC ?? 0)} · KNC ${esc(bt.KNC ?? 0)} · KPCS ${esc(bt.KPCS ?? 0)} · Sentinel ${esc(bt.Sentinel ?? 0)})
+          </span>
+          ${latest ? `<span style="color:var(--text-muted,#64748b);">· Terbaru #${esc(latest.id)}: ${esc(latest.title)}</span>` : ''}
+        </div>
+        <button type="button" data-ikp-jump="1" style="padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid rgba(13,148,136,0.35);background:rgba(13,148,136,0.1);color:#0f766e;white-space:nowrap;">
+          Lihat Rincian IKP &rarr;
+        </button>
+      </div>
+    `;
+
+    const jumpBtn = stripEl.querySelector('[data-ikp-jump]');
+    if (jumpBtn) {
+      jumpBtn.addEventListener('click', () => {
+        const tabBtn = document.getElementById('btnTabPpiMutu');
+        if (tabBtn) tabBtn.click();
+        setTimeout(() => {
+          const target = document.getElementById('sidekapIkpRoot');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      });
+    }
+  }
+
   async function initSidekapIkp() {
     const root = document.getElementById('sidekapIkpRoot');
-    if (!root) return;
+    const strip = document.getElementById('sidekapIkpSummaryStrip');
+    if (!root && !strip) return;
     if (cachedData) {
-      renderPanel(root, cachedData);
+      if (strip) renderSummaryStrip(strip, cachedData);
+      if (root) renderPanel(root, cachedData);
       return;
     }
     try {
-      const resp = await fetch('sidekap_ikp_data.json?v=20261212-1', { cache: 'no-cache' });
+      const resp = await fetch('sidekap_ikp_data.json?v=20261212-2', { cache: 'no-cache' });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       cachedData = await resp.json();
-      renderPanel(root, cachedData);
+      if (strip) renderSummaryStrip(strip, cachedData);
+      if (root) renderPanel(root, cachedData);
     } catch (err) {
-      root.innerHTML = `<div class="analytics-card" style="padding:16px;color:var(--text-muted,#64748b);font-size:13px;">Data Insiden Keselamatan Pasien (SIDEKAP) belum dapat dimuat (${esc(err && err.message ? err.message : err)}).</div>`;
+      if (root) {
+        root.innerHTML = `<div class="analytics-card" style="padding:16px;color:var(--text-muted,#64748b);font-size:13px;">Data Insiden Keselamatan Pasien (SIDEKAP) belum dapat dimuat (${esc(err && err.message ? err.message : err)}).</div>`;
+      }
     }
   }
 

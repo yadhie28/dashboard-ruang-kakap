@@ -20,6 +20,7 @@ REQUIRED_JSON_FILES = [
     "amprah_data.json",
     "simrs_erm_status.json",
     "simrs_cppt_instruksi.json",
+    "sidekap_ikp_data.json",
 ]
 
 REQUIRED_JS_FILES = [
@@ -29,6 +30,7 @@ REQUIRED_JS_FILES = [
     "cppt_generator.js",
     "sdki_siki_slki_data.js",
     "tugas_pasien.js",
+    "sidekap_ikp_module.js",
 ]
 
 
