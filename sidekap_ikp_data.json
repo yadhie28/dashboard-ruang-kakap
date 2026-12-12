@@ -1,0 +1,90 @@
+{
+  "source": "SIDEKAP RSUD dr. Soedarso",
+  "source_url": "https://mutursds.id/sidekap/",
+  "as_of": "2026-12-12",
+  "as_of_label": "12 Desember 2026",
+  "year": 2026,
+  "unit_display": "Ruang Kakap",
+  "sidekap_unit_name": "Ruangan Kakap",
+  "unit_scope_note": "Data resmi SIDEKAP 2026 untuk unit master 'Ruangan Kakap' (tanpa identitas/PII pasien).",
+  "unit_summary": {
+    "total_unique": 1,
+    "as_reporter": 1,
+    "as_location": 0,
+    "explicit_sub_unit": 1,
+    "by_type": {
+      "KPCS": 0,
+      "KTD": 0,
+      "KTC": 1,
+      "KNC": 0,
+      "Sentinel": 0
+    },
+    "by_outcome": {
+      "Tidak Ada Cedera": 0,
+      "Cedera Ringan": 1,
+      "Cedera Sedang": 0,
+      "Cedera Berat": 0,
+      "Kematian": 0
+    }
+  },
+  "hospital_summary_2026": {
+    "total_entries": 1058,
+    "by_type": {
+      "KPCS": 656,
+      "KTD": 150,
+      "KTC": 138,
+      "KNC": 113,
+      "Sentinel": 1
+    },
+    "by_outcome": {
+      "Tidak Ada Cedera": 929,
+      "Cedera Ringan": 88,
+      "Cedera Sedang": 24,
+      "Cedera Berat": 8,
+      "Kematian": 9
+    }
+  },
+  "monthly_2026": [
+    { "month": "2026-01", "label": "Jan", "unit_reporter": 0, "unit_involved": 0, "rs_total": 0 },
+    { "month": "2026-02", "label": "Feb", "unit_reporter": 0, "unit_involved": 0, "rs_total": 0 },
+    { "month": "2026-03", "label": "Mar", "unit_reporter": 0, "unit_involved": 0, "rs_total": 14 },
+    { "month": "2026-04", "label": "Apr", "unit_reporter": 0, "unit_involved": 0, "rs_total": 185 },
+    { "month": "2026-05", "label": "Mei", "unit_reporter": 0, "unit_involved": 0, "rs_total": 103 },
+    { "month": "2026-06", "label": "Jun", "unit_reporter": 0, "unit_involved": 0, "rs_total": 34 },
+    { "month": "2026-07", "label": "Jul", "unit_reporter": 0, "unit_involved": 0, "rs_total": 125 },
+    { "month": "2026-08", "label": "Agu", "unit_reporter": 0, "unit_involved": 0, "rs_total": 82 },
+    { "month": "2026-09", "label": "Sep", "unit_reporter": 0, "unit_involved": 0, "rs_total": 138 },
+    { "month": "2026-10", "label": "Okt", "unit_reporter": 0, "unit_involved": 0, "rs_total": 164 },
+    { "month": "2026-11", "label": "Nov", "unit_reporter": 1, "unit_involved": 1, "rs_total": 134 },
+    { "month": "2026-12", "label": "Des*", "unit_reporter": 0, "unit_involved": 0, "rs_total": 79 }
+  ],
+  "incidents": [
+    {
+      "id": 982,
+      "report_month": "2026-11",
+      "incident_date": "2026-11-15",
+      "report_date": "2026-11-27",
+      "reporter_unit": "Ruangan Kakap",
+      "location_unit": "IGD",
+      "role": "pelapor",
+      "type": "KTC",
+      "outcome": "Cedera Ringan",
+      "title": "Pasien terpasang transfusi dari IGD",
+      "recurring": "Ya",
+      "patient_group": "Pasien Rawat Inap (Penyakit Dalam & Subspesialisnya)",
+      "sub_unit_note": "Ruangan Kakap"
+    }
+  ],
+  "related_chronology_notes": [
+    {
+      "id": 471,
+      "report_month": "2026-07",
+      "reporter_unit": "Ruangan Cendana",
+      "location_unit": "Ruangan Cendana",
+      "type": "KPCS",
+      "outcome": "Tidak Ada Cedera",
+      "title": "SC a/i kala 2 lama dipimpin meneran sejak jam 10.25",
+      "note": "Menyebut kata 'kakap' di dalam kronologi laporan unit lain (bukan insiden yang dilaporkan/berlokasi di Ruangan Kakap)."
+    }
+  ]
+}
