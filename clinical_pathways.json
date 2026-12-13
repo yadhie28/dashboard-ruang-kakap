@@ -9,7 +9,7 @@
   },
   "screening": {
     "allTabs": {
-      "spreadsheetRange": "2026-11-03 s/d 2026-12-12 (40 Tab Sensus Spreadsheet)",
+      "spreadsheetRange": "2026-11-03 s/d 2026-12-13 (41 Tab Sensus Spreadsheet)",
       "dates": [
         "2026-11-03",
         "2026-11-04",
@@ -50,15 +50,16 @@
         "2026-12-09",
         "2026-12-10",
         "2026-12-11",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-13"
       ],
-      "totalObservations": 1556,
+      "totalObservations": 1597,
       "observationsIncludedCount": 165,
-      "observationsExcludedCount": 1391,
-      "totalUniquePatients": 299,
+      "observationsExcludedCount": 1432,
+      "totalUniquePatients": 304,
       "uniqueIncludedCount": 29,
-      "uniqueExcludedCount": 270,
-      "uniqueCoveragePct": 9.7,
+      "uniqueExcludedCount": 275,
+      "uniqueCoveragePct": 9.5,
       "perCpSummary": {
         "CP-MAMMAE-001": {
           "templateId": "CP-MAMMAE-001",
@@ -75,7 +76,7 @@
           "kodeIcd10": "E11.22",
           "uniqueCount": 25,
           "pctOfIncluded": 86.2,
-          "pctOfTotal": 8.4,
+          "pctOfTotal": 8.2,
           "patients": [
             {
               "mrNo": "0030****",
@@ -443,7 +444,8 @@
                 "2026-12-09",
                 "2026-12-10",
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87)",
               "reason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)"
@@ -478,8 +480,7 @@
               "datesSeen": [
                 "2026-12-09",
                 "2026-12-10",
-                "2026-12-11",
-                "2026-12-12"
+                "2026-12-11"
               ],
               "diagnosis": "CKD stg V DM HT",
               "reason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)"
@@ -588,7 +589,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 182,
+          "count": 185,
           "patients": [
             {
               "mrNo": "0026****",
@@ -2219,7 +2220,8 @@
                 "2026-12-09",
                 "2026-12-10",
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "anemia ec? | anemia e | anemia ec | anemia ec Dx Susp Peritonitis TB"
             },
@@ -2452,7 +2454,8 @@
                 "2026-12-07",
                 "2026-12-08",
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria | Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia | Anemia Low intake Dyspepsia susp ISK"
             },
@@ -2470,7 +2473,8 @@
                 "2026-12-09",
                 "2026-12-10",
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "herpes zosterfasialis | HERPES ZOSTER DENGAN INFEKSI SEKUNDER | herpes zoster facialis dengan infeksi sekunder menunggu hasil ct scan suspek TIA"
             },
@@ -2635,7 +2639,8 @@
                 "2026-12-09",
                 "2026-12-10",
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "Bledding tendency dg trombositopenia susp ITP | ITP"
             },
@@ -2670,7 +2675,8 @@
                 "2026-12-09",
                 "2026-12-10",
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "AML Ca related anemia Ca related trombositopenia | Ca related anemia Neutropenia Trmbositopenia AML"
             },
@@ -2692,7 +2698,8 @@
                 "2026-12-09",
                 "2026-12-10",
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "susp hepatoma | Susp hepatoma DD liver metastase"
             },
@@ -2725,8 +2732,7 @@
               "datesSeen": [
                 "2026-12-09",
                 "2026-12-10",
-                "2026-12-11",
-                "2026-12-12"
+                "2026-12-11"
               ],
               "diagnosis": "Ca buli relaps; Ca related anemia; Leukopenia; Hipokalemia | Ca related anemia Ca related trombositopenia Leukopenia Hipokalemia Ca buli relaps"
             },
@@ -2748,9 +2754,10 @@
               "datesSeen": [
                 "2026-12-10",
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
-              "diagnosis": "- | KNF Pro Radioterapi Ca related Anemia"
+              "diagnosis": "- | KNF Pro Radioterapi Ca related Anemia | KNF Stable Disease Pro Radiasi Ca related Anemia"
             },
             {
               "mrNo": "0021****",
@@ -2759,7 +2766,8 @@
               "datesSeen": [
                 "2026-12-10",
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "Obs vomitus Profuse HT grade II HCC"
             },
@@ -2770,7 +2778,8 @@
               "datesSeen": [
                 "2026-12-10",
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "dyspepsia obs chest pain"
             },
@@ -2781,7 +2790,8 @@
               "datesSeen": [
                 "2026-12-10",
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "polisitemia obs chest pain retention of urine susp LBP | Pansitopenia CML Trombositosis Retensi Urine ec ?"
             },
@@ -2792,7 +2802,8 @@
               "datesSeen": [
                 "2026-12-10",
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "Ca related anemia Ca related trombositopenia Neutropenia Adenocarcinoma paru | Ca related anemia Ca related trombositopenia Leukopenia Adenocarcinoma paru"
             },
@@ -2802,8 +2813,7 @@
               "bed": "9.4",
               "datesSeen": [
                 "2026-12-10",
-                "2026-12-11",
-                "2026-12-12"
+                "2026-12-11"
               ],
               "diagnosis": "Abd pain | Abd pain ec nefrolitiasis dextra kista ginjal sinistra"
             },
@@ -2813,7 +2823,8 @@
               "bed": "4.3",
               "datesSeen": [
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "prolonged fever ec susp. typhoid fever obs. vomitus"
             },
@@ -2823,7 +2834,8 @@
               "bed": "4.4",
               "datesSeen": [
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "Anemia Hemtosckezia"
             },
@@ -2833,7 +2845,8 @@
               "bed": "5.3",
               "datesSeen": [
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "abdominal pain"
             },
@@ -2843,7 +2856,8 @@
               "bed": "6.3",
               "datesSeen": [
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "ca. mammae ca. related pain ca related anemia (Hb: 7,1)"
             },
@@ -2853,7 +2867,8 @@
               "bed": "8.1",
               "datesSeen": [
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "Susp ISK dd BPH"
             },
@@ -2863,7 +2878,8 @@
               "bed": "8.2",
               "datesSeen": [
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "Ascites ec susp sirosis hepatis Hepatitis B HBSAG REAKTIF"
             },
@@ -2873,7 +2889,8 @@
               "bed": "8.3",
               "datesSeen": [
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "CNF on kemotherapi Neutropenia (1440) Cancer erlated anemia (hb 8.9) Hipokalemia (3.2)"
             },
@@ -2883,7 +2900,8 @@
               "bed": "8.4",
               "datesSeen": [
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "Cancer related pain Massa leher dg susp metastase hepar"
             },
@@ -2893,7 +2911,8 @@
               "bed": "10.1",
               "datesSeen": [
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "CHF,ALO Febris 1 minggu susp tifoid HT Dyspepsia post op colesistectomi"
             },
@@ -2903,7 +2922,8 @@
               "bed": "10.2",
               "datesSeen": [
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "Ca related anemia Leukositosis Leukimia Akut (AML)"
             },
@@ -2913,7 +2933,8 @@
               "bed": "ISOLASI",
               "datesSeen": [
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "Germ cell carcinoma dg metastase Otak dan Liver on kemo Ca related pain Dyspepsia Ulkus dekubitus"
             },
@@ -2922,7 +2943,8 @@
               "name": "Nn. R***",
               "bed": "2.1",
               "datesSeen": [
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "DHF pre syok insuf liver"
             },
@@ -2931,36 +2953,69 @@
               "name": "Ny. H***",
               "bed": "2.2",
               "datesSeen": [
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "Anemia ( Hb 4,7)"
             },
             {
-              "mrNo": "****",
-              "name": "A*** F*** P*** N*** M*** M*** D*** A***",
+              "mrNo": "0031****",
+              "name": "Ny. F***",
               "bed": "2.3",
               "datesSeen": [
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
-              "diagnosis": "-"
+              "diagnosis": "GE dgn Dehidrasi"
+            },
+            {
+              "mrNo": "0031****",
+              "name": "Nn. N*** M*** M***",
+              "bed": "2.4",
+              "datesSeen": [
+                "2026-12-12",
+                "2026-12-13"
+              ],
+              "diagnosis": "anemia hipokalemi Dyspepsia"
             },
             {
               "mrNo": "0030****",
               "name": "Ny. S***",
               "bed": "6.1",
               "datesSeen": [
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "HCC syok hipovolemik vomitus HBSAG REAKTIF"
+            },
+            {
+              "mrNo": "0031****",
+              "name": "Tn. P***",
+              "bed": "7.2",
+              "datesSeen": [
+                "2026-12-12",
+                "2026-12-13"
+              ],
+              "diagnosis": "Melena ec Susp PSCBA Anemia"
+            },
+            {
+              "mrNo": "0028****",
+              "name": "Tn. M***",
+              "bed": "7.4",
+              "datesSeen": [
+                "2026-12-12",
+                "2026-12-13"
+              ],
+              "diagnosis": "ca coli sinistra on chemo ca related pain AKI hipokalemia"
             }
           ],
-          "pct": 67.4
+          "pct": 67.3
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
           "label": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "color": "#ef4444",
-          "count": 63,
+          "count": 64,
           "patients": [
             {
               "mrNo": "0030****",
@@ -3648,7 +3703,8 @@
                 "2026-12-09",
                 "2026-12-10",
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "sindrom uremikum CKD st v pro hd inisiasi anemia renal HT hiperkalemia"
             },
@@ -3702,7 +3758,8 @@
                 "2026-12-09",
                 "2026-12-10",
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "GEA + Vomitus riw. post PCNL (Selasa, 1/12/2026) AKI dd/ CKD hiponatremia hipokalemia"
             },
@@ -3757,8 +3814,7 @@
               "datesSeen": [
                 "2026-12-09",
                 "2026-12-10",
-                "2026-12-11",
-                "2026-12-12"
+                "2026-12-11"
               ],
               "diagnosis": "CKD on CAPD Hipertensi Anemia"
             },
@@ -3769,7 +3825,8 @@
               "datesSeen": [
                 "2026-12-10",
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "CKD on HD Hiperkalium | CKD on HD Hiperkalium right leg pain due to susp lumbal canal stenosis"
             },
@@ -3779,9 +3836,19 @@
               "bed": "4.2",
               "datesSeen": [
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "Melena ec susp. PSCBA CKD Anemia Riw. stroke"
+            },
+            {
+              "mrNo": "0029****",
+              "name": "Ny. H***",
+              "bed": "5.4",
+              "datesSeen": [
+                "2026-12-13"
+              ],
+              "diagnosis": "Obstruksi Nefropati + ca cervix"
             }
           ],
           "pct": 23.3
@@ -3790,7 +3857,7 @@
           "category": "DM_NON_CKD",
           "label": "DM Tipe II tanpa Komplikasi CKD/DKD",
           "color": "#f59e0b",
-          "count": 25,
+          "count": 26,
           "patients": [
             {
               "mrNo": "0030****",
@@ -4042,7 +4109,8 @@
                 "2026-12-09",
                 "2026-12-10",
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "HHS Kolik abdomen Gastropati DM DM ALERGI RANITIDIN"
             },
@@ -4075,7 +4143,8 @@
                 "2026-12-09",
                 "2026-12-10",
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "DM2 HHS BPH AKI post Renal | DM2 HHS Sititis AKI post Renal"
             },
@@ -4087,7 +4156,8 @@
                 "2026-12-09",
                 "2026-12-10",
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "DM t2 Ulkus diabetikum pedis sn CLTI ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad | ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad"
             },
@@ -4097,21 +4167,33 @@
               "bed": "1.2",
               "datesSeen": [
                 "2026-12-11",
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "DM type 2 dg Hiperglikemia dd HHS dd KAD • Ulcus dorsalis pedis bilateral dg paraparese inf ec CLTI?"
+            },
+            {
+              "mrNo": "0026****",
+              "name": "Tn. J*** A***",
+              "bed": "9.4",
+              "datesSeen": [
+                "2026-12-12",
+                "2026-12-13"
+              ],
+              "diagnosis": "GEA ec vomitus profus HT terkontrol DM terkontrol abses pedis AKI"
             },
             {
               "mrNo": "0018****",
               "name": "Ny. H*** D*** C***",
               "bed": "10.3",
               "datesSeen": [
-                "2026-12-12"
+                "2026-12-12",
+                "2026-12-13"
               ],
               "diagnosis": "gastropati DM DM T II"
             }
           ],
-          "pct": 9.3
+          "pct": 9.5
         }
       },
       "dailyBreakdown": [
@@ -4391,9 +4473,16 @@
         {
           "date": "2026-12-12",
           "total": 41,
-          "included": 2,
-          "excluded": 39,
-          "coveragePct": 4.9
+          "included": 1,
+          "excluded": 40,
+          "coveragePct": 2.4
+        },
+        {
+          "date": "2026-12-13",
+          "total": 41,
+          "included": 1,
+          "excluded": 40,
+          "coveragePct": 2.4
         }
       ],
       "uniquePatientsList": [
@@ -16924,9 +17013,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 11,
+          "daysInWard": 12,
           "diagnoses": [
             "anemia ec?",
             "anemia e",
@@ -16937,7 +17027,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 12,
+          "losLatest": 13,
           "gender": "P",
           "age": "",
           "mrHash": "ef1052ae57461db5",
@@ -18245,9 +18335,10 @@
             "2026-12-07",
             "2026-12-08",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 8,
+          "daysInWard": 9,
           "diagnoses": [
             "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria",
             "Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia",
@@ -18257,7 +18348,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "P",
           "age": "50 th",
           "mrHash": "c60d82c3feb1806e",
@@ -18284,9 +18375,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 10,
+          "daysInWard": 11,
           "diagnoses": [
             "herpes zosterfasialis",
             "HERPES ZOSTER DENGAN INFEKSI SEKUNDER",
@@ -18296,7 +18388,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 10,
+          "losLatest": 11,
           "gender": "L",
           "age": "",
           "mrHash": "2964292eda3bacd5",
@@ -18322,9 +18414,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 9,
+          "daysInWard": 10,
           "diagnoses": [
             "sindrom uremikum CKD st v pro hd inisiasi anemia renal HT hiperkalemia"
           ],
@@ -18332,7 +18425,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 9,
+          "losLatest": 10,
           "gender": "P",
           "age": "",
           "mrHash": "751e3c1e41bb56d6",
@@ -18576,9 +18669,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 8,
+          "daysInWard": 9,
           "diagnoses": [
             "HHS Kolik abdomen Gastropati DM DM ALERGI RANITIDIN"
           ],
@@ -18586,7 +18680,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 8,
+          "losLatest": 9,
           "gender": "P",
           "age": "",
           "mrHash": "51f88fbb5c2deebd",
@@ -18737,9 +18831,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 7,
+          "daysInWard": 8,
           "diagnoses": [
             "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87)"
           ],
@@ -18747,7 +18842,7 @@
           "cpId": "CP-DMCKD-002",
           "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
           "reason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)",
-          "losLatest": 7,
+          "losLatest": 8,
           "gender": "P",
           "age": "",
           "mrHash": "4a6443081e8af01e",
@@ -18798,9 +18893,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 7,
+          "daysInWard": 8,
           "diagnoses": [
             "GEA + Vomitus riw. post PCNL (Selasa, 1/12/2026) AKI dd/ CKD hiponatremia hipokalemia"
           ],
@@ -18808,7 +18904,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 6,
+          "losLatest": 7,
           "gender": "P",
           "age": "",
           "mrHash": "f9b85881487def67",
@@ -19108,9 +19204,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 5,
+          "daysInWard": 6,
           "diagnoses": [
             "Bledding tendency dg trombositopenia susp ITP",
             "ITP"
@@ -19119,7 +19216,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 5,
+          "losLatest": 6,
           "gender": "P",
           "age": "",
           "mrHash": "f8a0903f5e7000f6",
@@ -19256,9 +19353,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 5,
+          "daysInWard": 6,
           "diagnoses": [
             "AML Ca related anemia Ca related trombositopenia",
             "Ca related anemia Neutropenia Trmbositopenia AML"
@@ -19267,7 +19365,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 5,
+          "losLatest": 6,
           "gender": "P",
           "age": "37 th",
           "mrHash": "05ca900eb479783a",
@@ -19345,9 +19443,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 4,
+          "daysInWard": 5,
           "diagnoses": [
             "susp hepatoma",
             "Susp hepatoma DD liver metastase"
@@ -19356,7 +19455,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 4,
+          "losLatest": 5,
           "gender": "L",
           "age": "",
           "mrHash": "2a8e2ad19c385032",
@@ -19406,10 +19505,9 @@
           "datesSeen": [
             "2026-12-09",
             "2026-12-10",
-            "2026-12-11",
-            "2026-12-12"
+            "2026-12-11"
           ],
-          "daysInWard": 4,
+          "daysInWard": 3,
           "diagnoses": [
             "CKD stg V DM HT"
           ],
@@ -19417,7 +19515,7 @@
           "cpId": "CP-DMCKD-002",
           "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
           "reason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "P",
           "age": "",
           "mrHash": "c8afde0c303bcd59",
@@ -19464,10 +19562,9 @@
           "datesSeen": [
             "2026-12-09",
             "2026-12-10",
-            "2026-12-11",
-            "2026-12-12"
+            "2026-12-11"
           ],
-          "daysInWard": 4,
+          "daysInWard": 3,
           "diagnoses": [
             "CKD on CAPD Hipertensi Anemia"
           ],
@@ -19475,7 +19572,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "L",
           "age": "31 th",
           "mrHash": "c4503d20fd44a047",
@@ -19495,10 +19592,9 @@
           "datesSeen": [
             "2026-12-09",
             "2026-12-10",
-            "2026-12-11",
-            "2026-12-12"
+            "2026-12-11"
           ],
-          "daysInWard": 4,
+          "daysInWard": 3,
           "diagnoses": [
             "Ca buli relaps; Ca related anemia; Leukopenia; Hipokalemia",
             "Ca related anemia Ca related trombositopenia Leukopenia Hipokalemia Ca buli relaps"
@@ -19507,7 +19603,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "475019406807cb5f",
@@ -19528,9 +19624,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 4,
+          "daysInWard": 5,
           "diagnoses": [
             "DM2 HHS BPH AKI post Renal",
             "DM2 HHS Sititis AKI post Renal"
@@ -19539,7 +19636,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 4,
+          "losLatest": 5,
           "gender": "L",
           "age": "52 th",
           "mrHash": "68aca4372604e95f",
@@ -19560,9 +19657,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 4,
+          "daysInWard": 5,
           "diagnoses": [
             "DM t2 Ulkus diabetikum pedis sn CLTI ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad",
             "ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad"
@@ -19571,7 +19669,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 4,
+          "losLatest": 5,
           "gender": "L",
           "age": "60 th",
           "mrHash": "93920ad83ab82f5a",
@@ -19622,23 +19720,25 @@
           "datesSeen": [
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 3,
+          "daysInWard": 4,
           "diagnoses": [
             "-",
-            "KNF Pro Radioterapi Ca related Anemia"
+            "KNF Pro Radioterapi Ca related Anemia",
+            "KNF Stable Disease Pro Radiasi Ca related Anemia"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 3,
+          "losLatest": 4,
           "gender": "L",
           "age": "",
           "mrHash": "8836c4bbdb98135b",
           "nameHash": "42f5992d21aafec0",
-          "diagnosisSpreadsheet": "- | KNF Pro Radioterapi Ca related Anemia",
+          "diagnosisSpreadsheet": "- | KNF Pro Radioterapi Ca related Anemia | KNF Stable Disease Pro Radiasi Ca related Anemia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -19653,9 +19753,10 @@
           "datesSeen": [
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 3,
+          "daysInWard": 4,
           "diagnoses": [
             "Obs vomitus Profuse HT grade II HCC"
           ],
@@ -19663,7 +19764,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "P",
           "age": "",
           "mrHash": "b5c51b42dd0a0d75",
@@ -19683,9 +19784,10 @@
           "datesSeen": [
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 3,
+          "daysInWard": 4,
           "diagnoses": [
             "CKD on HD Hiperkalium",
             "CKD on HD Hiperkalium right leg pain due to susp lumbal canal stenosis"
@@ -19694,7 +19796,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "P",
           "age": "",
           "mrHash": "edcdb2fc44721905",
@@ -19714,9 +19816,10 @@
           "datesSeen": [
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 3,
+          "daysInWard": 4,
           "diagnoses": [
             "dyspepsia obs chest pain"
           ],
@@ -19724,7 +19827,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 3,
+          "losLatest": 4,
           "gender": "P",
           "age": "",
           "mrHash": "78529d9f48250f0c",
@@ -19744,9 +19847,10 @@
           "datesSeen": [
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 3,
+          "daysInWard": 4,
           "diagnoses": [
             "polisitemia obs chest pain retention of urine susp LBP",
             "Pansitopenia CML Trombositosis Retensi Urine ec ?"
@@ -19755,7 +19859,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "340fdec91100d941",
@@ -19775,9 +19879,10 @@
           "datesSeen": [
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 3,
+          "daysInWard": 4,
           "diagnoses": [
             "Ca related anemia Ca related trombositopenia Neutropenia Adenocarcinoma paru",
             "Ca related anemia Ca related trombositopenia Leukopenia Adenocarcinoma paru"
@@ -19786,7 +19891,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 3,
+          "losLatest": 4,
           "gender": "L",
           "age": "67 th",
           "mrHash": "0cd430dee3b69f58",
@@ -19805,10 +19910,9 @@
           "admissionDate": "10/12/2026",
           "datesSeen": [
             "2026-12-10",
-            "2026-12-11",
-            "2026-12-12"
+            "2026-12-11"
           ],
-          "daysInWard": 3,
+          "daysInWard": 2,
           "diagnoses": [
             "Abd pain",
             "Abd pain ec nefrolitiasis dextra kista ginjal sinistra"
@@ -19817,7 +19921,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 3,
+          "losLatest": 2,
           "gender": "L",
           "age": "44 th",
           "mrHash": "0df42fb2377fbfe9",
@@ -19836,9 +19940,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "DM type 2 dg Hiperglikemia dd HHS dd KAD • Ulcus dorsalis pedis bilateral dg paraparese inf ec CLTI?"
           ],
@@ -19846,7 +19951,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "3d4bfa1906799884",
@@ -19865,9 +19970,10 @@
           "admissionDate": "12/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "Melena ec susp. PSCBA CKD Anemia Riw. stroke"
           ],
@@ -19875,7 +19981,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 1,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "4c2491c0c7418d01",
@@ -19894,9 +20000,10 @@
           "admissionDate": "12/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "prolonged fever ec susp. typhoid fever obs. vomitus"
           ],
@@ -19904,7 +20011,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 1,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "e6997e62558b0836",
@@ -19923,9 +20030,10 @@
           "admissionDate": "08/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "Anemia Hemtosckezia"
           ],
@@ -19933,7 +20041,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 5,
+          "losLatest": 6,
           "gender": "P",
           "age": "",
           "mrHash": "0f4fb9070bde57db",
@@ -19952,9 +20060,10 @@
           "admissionDate": "12/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "abdominal pain"
           ],
@@ -19962,7 +20071,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 1,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "a333b0b3b6006cb1",
@@ -19981,9 +20090,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "ca. mammae ca. related pain ca related anemia (Hb: 7,1)"
           ],
@@ -19991,7 +20101,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "P",
           "age": "44 th",
           "mrHash": "c3b203fc4b29d408",
@@ -20010,9 +20120,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "Susp ISK dd BPH"
           ],
@@ -20020,7 +20131,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "7d1435b88386cad6",
@@ -20039,9 +20150,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "Ascites ec susp sirosis hepatis Hepatitis B HBSAG REAKTIF"
           ],
@@ -20049,7 +20161,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "4ffa7e7f6030b71b",
@@ -20068,9 +20180,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "CNF on kemotherapi Neutropenia (1440) Cancer erlated anemia (hb 8.9) Hipokalemia (3.2)"
           ],
@@ -20078,7 +20191,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "9bf10b39e4399fae",
@@ -20097,9 +20210,10 @@
           "admissionDate": "01/02/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "Cancer related pain Massa leher dg susp metastase hepar"
           ],
@@ -20107,7 +20221,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 315,
+          "losLatest": 316,
           "gender": "L",
           "age": "",
           "mrHash": "251e02f98b024d18",
@@ -20126,9 +20240,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "CHF,ALO Febris 1 minggu susp tifoid HT Dyspepsia post op colesistectomi"
           ],
@@ -20136,7 +20251,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "P",
           "age": "54 th",
           "mrHash": "cbc5a34169accecf",
@@ -20155,9 +20270,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "Ca related anemia Leukositosis Leukimia Akut (AML)"
           ],
@@ -20165,7 +20281,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "P",
           "age": "31 th",
           "mrHash": "c46250e94d47549c",
@@ -20184,9 +20300,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "Germ cell carcinoma dg metastase Otak dan Liver on kemo Ca related pain Dyspepsia Ulkus dekubitus"
           ],
@@ -20194,7 +20311,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "d1ea129dc75449c2",
@@ -20212,9 +20329,10 @@
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
           "admissionDate": "12/12/2026",
           "datesSeen": [
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 1,
+          "daysInWard": 2,
           "diagnoses": [
             "DHF pre syok insuf liver"
           ],
@@ -20222,7 +20340,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 1,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "811d6e00226ada49",
@@ -20240,9 +20358,10 @@
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
           "admissionDate": "12/12/2026",
           "datesSeen": [
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 1,
+          "daysInWard": 2,
           "diagnoses": [
             "Anemia ( Hb 4,7)"
           ],
@@ -20250,7 +20369,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 1,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "b61c698f715b0fce",
@@ -20261,18 +20380,19 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
-          "key": "ddd71c1606a4747b",
-          "mrNo": "****",
-          "name": "A*** F*** P*** N*** M*** M*** D*** A***",
+          "key": "81ce0f42d648bb80",
+          "mrNo": "0031****",
+          "name": "Ny. F***",
           "bedLatest": "2.3",
-          "doctor": "-",
-          "admissionDate": "2026-12-12",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "13/12/2026",
           "datesSeen": [
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 1,
+          "daysInWard": 2,
           "diagnoses": [
-            "-"
+            "GE dgn Dehidrasi"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -20281,9 +20401,38 @@
           "losLatest": 1,
           "gender": "P",
           "age": "",
-          "mrHash": "ddd71c1606a4747b",
-          "nameHash": "11454125dbc130e5",
-          "diagnosisSpreadsheet": "-",
+          "mrHash": "81ce0f42d648bb80",
+          "nameHash": "dadcead722495e48",
+          "diagnosisSpreadsheet": "GE dgn Dehidrasi",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "22415252609f7ee6",
+          "mrNo": "0031****",
+          "name": "Nn. N*** M*** M***",
+          "bedLatest": "2.4",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "13/12/2026",
+          "datesSeen": [
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "daysInWard": 2,
+          "diagnoses": [
+            "anemia hipokalemi Dyspepsia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "22415252609f7ee6",
+          "nameHash": "4902731e3848e768",
+          "diagnosisSpreadsheet": "anemia hipokalemi Dyspepsia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -20296,9 +20445,10 @@
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
           "admissionDate": "12/12/2026",
           "datesSeen": [
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 1,
+          "daysInWard": 2,
           "diagnoses": [
             "HCC syok hipovolemik vomitus HBSAG REAKTIF"
           ],
@@ -20306,7 +20456,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 1,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "85e3e4cfa734142a",
@@ -20317,6 +20467,93 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "7d08ba6f8e87ca89",
+          "mrNo": "0031****",
+          "name": "Tn. P***",
+          "bedLatest": "7.2",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "13/12/2026",
+          "datesSeen": [
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "daysInWard": 2,
+          "diagnoses": [
+            "Melena ec Susp PSCBA Anemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "7d08ba6f8e87ca89",
+          "nameHash": "749c9071e195bcb2",
+          "diagnosisSpreadsheet": "Melena ec Susp PSCBA Anemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "1d4bf26298a3222f",
+          "mrNo": "0028****",
+          "name": "Tn. M***",
+          "bedLatest": "7.4",
+          "doctor": "EKO RUSTIANTO SUHARDIMAN, DR. SP.B(K) ONK",
+          "admissionDate": "12/12/2026",
+          "datesSeen": [
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "daysInWard": 2,
+          "diagnoses": [
+            "ca coli sinistra on chemo ca related pain AKI hipokalemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 2,
+          "gender": "L",
+          "age": "",
+          "mrHash": "1d4bf26298a3222f",
+          "nameHash": "b0482b606b263240",
+          "diagnosisSpreadsheet": "ca coli sinistra on chemo ca related pain AKI hipokalemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "cca9530d662f7026",
+          "mrNo": "0026****",
+          "name": "Tn. J*** A***",
+          "bedLatest": "9.4",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "12/12/2026",
+          "datesSeen": [
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "daysInWard": 2,
+          "diagnoses": [
+            "GEA ec vomitus profus HT terkontrol DM terkontrol abses pedis AKI"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 2,
+          "gender": "L",
+          "age": "",
+          "mrHash": "cca9530d662f7026",
+          "nameHash": "cbe5f7fef92776aa",
+          "diagnosisSpreadsheet": "GEA ec vomitus profus HT terkontrol DM terkontrol abses pedis AKI",
+          "exclusionCategory": "DM_NON_CKD",
+          "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
+          "exclusionCategoryColor": "#f59e0b"
+        },
+        {
           "key": "87da31777d8a6e3f",
           "mrNo": "0018****",
           "name": "Ny. H*** D*** C***",
@@ -20324,9 +20561,10 @@
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
           "admissionDate": "12/12/2026",
           "datesSeen": [
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 1,
+          "daysInWard": 2,
           "diagnoses": [
             "gastropati DM DM T II"
           ],
@@ -20334,7 +20572,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 1,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "87da31777d8a6e3f",
@@ -20343,6 +20581,34 @@
           "exclusionCategory": "DM_NON_CKD",
           "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
           "exclusionCategoryColor": "#f59e0b"
+        },
+        {
+          "key": "59941ea6f7b654ab",
+          "mrNo": "0029****",
+          "name": "Ny. H***",
+          "bedLatest": "5.4",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "13/12/2026",
+          "datesSeen": [
+            "2026-12-13"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Obstruksi Nefropati + ca cervix"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "59941ea6f7b654ab",
+          "nameHash": "f36e728850f5f9a5",
+          "diagnosisSpreadsheet": "Obstruksi Nefropati + ca cervix",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
         },
         {
           "key": "6d8afdc848fba0f8",
@@ -27502,9 +27768,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 7,
+          "daysInWard": 8,
           "diagnoses": [
             "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87)"
           ],
@@ -27512,7 +27779,7 @@
           "cpId": "CP-DMCKD-002",
           "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
           "reason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)",
-          "losLatest": 7,
+          "losLatest": 8,
           "gender": "P",
           "age": "",
           "mrHash": "4a6443081e8af01e",
@@ -27583,10 +27850,9 @@
           "datesSeen": [
             "2026-12-09",
             "2026-12-10",
-            "2026-12-11",
-            "2026-12-12"
+            "2026-12-11"
           ],
-          "daysInWard": 4,
+          "daysInWard": 3,
           "diagnoses": [
             "CKD stg V DM HT"
           ],
@@ -27594,7 +27860,7 @@
           "cpId": "CP-DMCKD-002",
           "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
           "reason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "P",
           "age": "",
           "mrHash": "c8afde0c303bcd59",
@@ -33891,9 +34157,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 11,
+          "daysInWard": 12,
           "diagnoses": [
             "anemia ec?",
             "anemia e",
@@ -33904,7 +34171,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 12,
+          "losLatest": 13,
           "gender": "P",
           "age": "",
           "mrHash": "ef1052ae57461db5",
@@ -34623,9 +34890,10 @@
             "2026-12-07",
             "2026-12-08",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 8,
+          "daysInWard": 9,
           "diagnoses": [
             "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria",
             "Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia",
@@ -34635,7 +34903,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "P",
           "age": "50 th",
           "mrHash": "c60d82c3feb1806e",
@@ -34662,9 +34930,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 10,
+          "daysInWard": 11,
           "diagnoses": [
             "herpes zosterfasialis",
             "HERPES ZOSTER DENGAN INFEKSI SEKUNDER",
@@ -34674,7 +34943,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 10,
+          "losLatest": 11,
           "gender": "L",
           "age": "",
           "mrHash": "2964292eda3bacd5",
@@ -34700,9 +34969,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 9,
+          "daysInWard": 10,
           "diagnoses": [
             "sindrom uremikum CKD st v pro hd inisiasi anemia renal HT hiperkalemia"
           ],
@@ -34710,7 +34980,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 9,
+          "losLatest": 10,
           "gender": "P",
           "age": "",
           "mrHash": "751e3c1e41bb56d6",
@@ -34954,9 +35224,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 8,
+          "daysInWard": 9,
           "diagnoses": [
             "HHS Kolik abdomen Gastropati DM DM ALERGI RANITIDIN"
           ],
@@ -34964,7 +35235,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 8,
+          "losLatest": 9,
           "gender": "P",
           "age": "",
           "mrHash": "51f88fbb5c2deebd",
@@ -35145,9 +35416,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 7,
+          "daysInWard": 8,
           "diagnoses": [
             "GEA + Vomitus riw. post PCNL (Selasa, 1/12/2026) AKI dd/ CKD hiponatremia hipokalemia"
           ],
@@ -35155,7 +35427,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 6,
+          "losLatest": 7,
           "gender": "P",
           "age": "",
           "mrHash": "f9b85881487def67",
@@ -35426,9 +35698,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 5,
+          "daysInWard": 6,
           "diagnoses": [
             "Bledding tendency dg trombositopenia susp ITP",
             "ITP"
@@ -35437,7 +35710,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 5,
+          "losLatest": 6,
           "gender": "P",
           "age": "",
           "mrHash": "f8a0903f5e7000f6",
@@ -35549,9 +35822,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 5,
+          "daysInWard": 6,
           "diagnoses": [
             "AML Ca related anemia Ca related trombositopenia",
             "Ca related anemia Neutropenia Trmbositopenia AML"
@@ -35560,7 +35834,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 5,
+          "losLatest": 6,
           "gender": "P",
           "age": "37 th",
           "mrHash": "05ca900eb479783a",
@@ -35638,9 +35912,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 4,
+          "daysInWard": 5,
           "diagnoses": [
             "susp hepatoma",
             "Susp hepatoma DD liver metastase"
@@ -35649,7 +35924,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 4,
+          "losLatest": 5,
           "gender": "L",
           "age": "",
           "mrHash": "2a8e2ad19c385032",
@@ -35729,10 +36004,9 @@
           "datesSeen": [
             "2026-12-09",
             "2026-12-10",
-            "2026-12-11",
-            "2026-12-12"
+            "2026-12-11"
           ],
-          "daysInWard": 4,
+          "daysInWard": 3,
           "diagnoses": [
             "CKD on CAPD Hipertensi Anemia"
           ],
@@ -35740,7 +36014,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "L",
           "age": "31 th",
           "mrHash": "c4503d20fd44a047",
@@ -35760,10 +36034,9 @@
           "datesSeen": [
             "2026-12-09",
             "2026-12-10",
-            "2026-12-11",
-            "2026-12-12"
+            "2026-12-11"
           ],
-          "daysInWard": 4,
+          "daysInWard": 3,
           "diagnoses": [
             "Ca buli relaps; Ca related anemia; Leukopenia; Hipokalemia",
             "Ca related anemia Ca related trombositopenia Leukopenia Hipokalemia Ca buli relaps"
@@ -35772,7 +36045,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "475019406807cb5f",
@@ -35793,9 +36066,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 4,
+          "daysInWard": 5,
           "diagnoses": [
             "DM2 HHS BPH AKI post Renal",
             "DM2 HHS Sititis AKI post Renal"
@@ -35804,7 +36078,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 4,
+          "losLatest": 5,
           "gender": "L",
           "age": "52 th",
           "mrHash": "68aca4372604e95f",
@@ -35825,9 +36099,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 4,
+          "daysInWard": 5,
           "diagnoses": [
             "DM t2 Ulkus diabetikum pedis sn CLTI ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad",
             "ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad"
@@ -35836,7 +36111,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 4,
+          "losLatest": 5,
           "gender": "L",
           "age": "60 th",
           "mrHash": "93920ad83ab82f5a",
@@ -35887,23 +36162,25 @@
           "datesSeen": [
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 3,
+          "daysInWard": 4,
           "diagnoses": [
             "-",
-            "KNF Pro Radioterapi Ca related Anemia"
+            "KNF Pro Radioterapi Ca related Anemia",
+            "KNF Stable Disease Pro Radiasi Ca related Anemia"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 3,
+          "losLatest": 4,
           "gender": "L",
           "age": "",
           "mrHash": "8836c4bbdb98135b",
           "nameHash": "42f5992d21aafec0",
-          "diagnosisSpreadsheet": "- | KNF Pro Radioterapi Ca related Anemia",
+          "diagnosisSpreadsheet": "- | KNF Pro Radioterapi Ca related Anemia | KNF Stable Disease Pro Radiasi Ca related Anemia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -35918,9 +36195,10 @@
           "datesSeen": [
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 3,
+          "daysInWard": 4,
           "diagnoses": [
             "Obs vomitus Profuse HT grade II HCC"
           ],
@@ -35928,7 +36206,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "P",
           "age": "",
           "mrHash": "b5c51b42dd0a0d75",
@@ -35948,9 +36226,10 @@
           "datesSeen": [
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 3,
+          "daysInWard": 4,
           "diagnoses": [
             "CKD on HD Hiperkalium",
             "CKD on HD Hiperkalium right leg pain due to susp lumbal canal stenosis"
@@ -35959,7 +36238,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "P",
           "age": "",
           "mrHash": "edcdb2fc44721905",
@@ -35979,9 +36258,10 @@
           "datesSeen": [
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 3,
+          "daysInWard": 4,
           "diagnoses": [
             "dyspepsia obs chest pain"
           ],
@@ -35989,7 +36269,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 3,
+          "losLatest": 4,
           "gender": "P",
           "age": "",
           "mrHash": "78529d9f48250f0c",
@@ -36009,9 +36289,10 @@
           "datesSeen": [
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 3,
+          "daysInWard": 4,
           "diagnoses": [
             "polisitemia obs chest pain retention of urine susp LBP",
             "Pansitopenia CML Trombositosis Retensi Urine ec ?"
@@ -36020,7 +36301,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "340fdec91100d941",
@@ -36040,9 +36321,10 @@
           "datesSeen": [
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 3,
+          "daysInWard": 4,
           "diagnoses": [
             "Ca related anemia Ca related trombositopenia Neutropenia Adenocarcinoma paru",
             "Ca related anemia Ca related trombositopenia Leukopenia Adenocarcinoma paru"
@@ -36051,7 +36333,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 3,
+          "losLatest": 4,
           "gender": "L",
           "age": "67 th",
           "mrHash": "0cd430dee3b69f58",
@@ -36070,10 +36352,9 @@
           "admissionDate": "10/12/2026",
           "datesSeen": [
             "2026-12-10",
-            "2026-12-11",
-            "2026-12-12"
+            "2026-12-11"
           ],
-          "daysInWard": 3,
+          "daysInWard": 2,
           "diagnoses": [
             "Abd pain",
             "Abd pain ec nefrolitiasis dextra kista ginjal sinistra"
@@ -36082,7 +36363,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 3,
+          "losLatest": 2,
           "gender": "L",
           "age": "44 th",
           "mrHash": "0df42fb2377fbfe9",
@@ -36101,9 +36382,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "DM type 2 dg Hiperglikemia dd HHS dd KAD • Ulcus dorsalis pedis bilateral dg paraparese inf ec CLTI?"
           ],
@@ -36111,7 +36393,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "3d4bfa1906799884",
@@ -36130,9 +36412,10 @@
           "admissionDate": "12/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "Melena ec susp. PSCBA CKD Anemia Riw. stroke"
           ],
@@ -36140,7 +36423,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 1,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "4c2491c0c7418d01",
@@ -36159,9 +36442,10 @@
           "admissionDate": "12/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "prolonged fever ec susp. typhoid fever obs. vomitus"
           ],
@@ -36169,7 +36453,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 1,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "e6997e62558b0836",
@@ -36188,9 +36472,10 @@
           "admissionDate": "08/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "Anemia Hemtosckezia"
           ],
@@ -36198,7 +36483,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 5,
+          "losLatest": 6,
           "gender": "P",
           "age": "",
           "mrHash": "0f4fb9070bde57db",
@@ -36217,9 +36502,10 @@
           "admissionDate": "12/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "abdominal pain"
           ],
@@ -36227,7 +36513,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 1,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "a333b0b3b6006cb1",
@@ -36246,9 +36532,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "ca. mammae ca. related pain ca related anemia (Hb: 7,1)"
           ],
@@ -36256,7 +36543,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "P",
           "age": "44 th",
           "mrHash": "c3b203fc4b29d408",
@@ -36275,9 +36562,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "Susp ISK dd BPH"
           ],
@@ -36285,7 +36573,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "7d1435b88386cad6",
@@ -36304,9 +36592,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "Ascites ec susp sirosis hepatis Hepatitis B HBSAG REAKTIF"
           ],
@@ -36314,7 +36603,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "4ffa7e7f6030b71b",
@@ -36333,9 +36622,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "CNF on kemotherapi Neutropenia (1440) Cancer erlated anemia (hb 8.9) Hipokalemia (3.2)"
           ],
@@ -36343,7 +36633,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "9bf10b39e4399fae",
@@ -36362,9 +36652,10 @@
           "admissionDate": "01/02/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "Cancer related pain Massa leher dg susp metastase hepar"
           ],
@@ -36372,7 +36663,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 315,
+          "losLatest": 316,
           "gender": "L",
           "age": "",
           "mrHash": "251e02f98b024d18",
@@ -36391,9 +36682,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "CHF,ALO Febris 1 minggu susp tifoid HT Dyspepsia post op colesistectomi"
           ],
@@ -36401,7 +36693,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "P",
           "age": "54 th",
           "mrHash": "cbc5a34169accecf",
@@ -36420,9 +36712,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "Ca related anemia Leukositosis Leukimia Akut (AML)"
           ],
@@ -36430,7 +36723,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "P",
           "age": "31 th",
           "mrHash": "c46250e94d47549c",
@@ -36449,9 +36742,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "Germ cell carcinoma dg metastase Otak dan Liver on kemo Ca related pain Dyspepsia Ulkus dekubitus"
           ],
@@ -36459,7 +36753,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "d1ea129dc75449c2",
@@ -36477,9 +36771,10 @@
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
           "admissionDate": "12/12/2026",
           "datesSeen": [
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 1,
+          "daysInWard": 2,
           "diagnoses": [
             "DHF pre syok insuf liver"
           ],
@@ -36487,7 +36782,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 1,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "811d6e00226ada49",
@@ -36505,9 +36800,10 @@
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
           "admissionDate": "12/12/2026",
           "datesSeen": [
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 1,
+          "daysInWard": 2,
           "diagnoses": [
             "Anemia ( Hb 4,7)"
           ],
@@ -36515,7 +36811,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 1,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "b61c698f715b0fce",
@@ -36526,18 +36822,19 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
-          "key": "ddd71c1606a4747b",
-          "mrNo": "****",
-          "name": "A*** F*** P*** N*** M*** M*** D*** A***",
+          "key": "81ce0f42d648bb80",
+          "mrNo": "0031****",
+          "name": "Ny. F***",
           "bedLatest": "2.3",
-          "doctor": "-",
-          "admissionDate": "2026-12-12",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "13/12/2026",
           "datesSeen": [
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 1,
+          "daysInWard": 2,
           "diagnoses": [
-            "-"
+            "GE dgn Dehidrasi"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -36546,9 +36843,38 @@
           "losLatest": 1,
           "gender": "P",
           "age": "",
-          "mrHash": "ddd71c1606a4747b",
-          "nameHash": "11454125dbc130e5",
-          "diagnosisSpreadsheet": "-",
+          "mrHash": "81ce0f42d648bb80",
+          "nameHash": "dadcead722495e48",
+          "diagnosisSpreadsheet": "GE dgn Dehidrasi",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "22415252609f7ee6",
+          "mrNo": "0031****",
+          "name": "Nn. N*** M*** M***",
+          "bedLatest": "2.4",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "13/12/2026",
+          "datesSeen": [
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "daysInWard": 2,
+          "diagnoses": [
+            "anemia hipokalemi Dyspepsia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "22415252609f7ee6",
+          "nameHash": "4902731e3848e768",
+          "diagnosisSpreadsheet": "anemia hipokalemi Dyspepsia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -36561,9 +36887,10 @@
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
           "admissionDate": "12/12/2026",
           "datesSeen": [
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 1,
+          "daysInWard": 2,
           "diagnoses": [
             "HCC syok hipovolemik vomitus HBSAG REAKTIF"
           ],
@@ -36571,7 +36898,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 1,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "85e3e4cfa734142a",
@@ -36582,6 +36909,93 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "7d08ba6f8e87ca89",
+          "mrNo": "0031****",
+          "name": "Tn. P***",
+          "bedLatest": "7.2",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "13/12/2026",
+          "datesSeen": [
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "daysInWard": 2,
+          "diagnoses": [
+            "Melena ec Susp PSCBA Anemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "7d08ba6f8e87ca89",
+          "nameHash": "749c9071e195bcb2",
+          "diagnosisSpreadsheet": "Melena ec Susp PSCBA Anemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "1d4bf26298a3222f",
+          "mrNo": "0028****",
+          "name": "Tn. M***",
+          "bedLatest": "7.4",
+          "doctor": "EKO RUSTIANTO SUHARDIMAN, DR. SP.B(K) ONK",
+          "admissionDate": "12/12/2026",
+          "datesSeen": [
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "daysInWard": 2,
+          "diagnoses": [
+            "ca coli sinistra on chemo ca related pain AKI hipokalemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 2,
+          "gender": "L",
+          "age": "",
+          "mrHash": "1d4bf26298a3222f",
+          "nameHash": "b0482b606b263240",
+          "diagnosisSpreadsheet": "ca coli sinistra on chemo ca related pain AKI hipokalemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "cca9530d662f7026",
+          "mrNo": "0026****",
+          "name": "Tn. J*** A***",
+          "bedLatest": "9.4",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "12/12/2026",
+          "datesSeen": [
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "daysInWard": 2,
+          "diagnoses": [
+            "GEA ec vomitus profus HT terkontrol DM terkontrol abses pedis AKI"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 2,
+          "gender": "L",
+          "age": "",
+          "mrHash": "cca9530d662f7026",
+          "nameHash": "cbe5f7fef92776aa",
+          "diagnosisSpreadsheet": "GEA ec vomitus profus HT terkontrol DM terkontrol abses pedis AKI",
+          "exclusionCategory": "DM_NON_CKD",
+          "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
+          "exclusionCategoryColor": "#f59e0b"
+        },
+        {
           "key": "87da31777d8a6e3f",
           "mrNo": "0018****",
           "name": "Ny. H*** D*** C***",
@@ -36589,9 +37003,10 @@
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
           "admissionDate": "12/12/2026",
           "datesSeen": [
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 1,
+          "daysInWard": 2,
           "diagnoses": [
             "gastropati DM DM T II"
           ],
@@ -36599,7 +37014,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 1,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "87da31777d8a6e3f",
@@ -36608,49 +37023,61 @@
           "exclusionCategory": "DM_NON_CKD",
           "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
           "exclusionCategoryColor": "#f59e0b"
+        },
+        {
+          "key": "59941ea6f7b654ab",
+          "mrNo": "0029****",
+          "name": "Ny. H***",
+          "bedLatest": "5.4",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "13/12/2026",
+          "datesSeen": [
+            "2026-12-13"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Obstruksi Nefropati + ca cervix"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "59941ea6f7b654ab",
+          "nameHash": "f36e728850f5f9a5",
+          "diagnosisSpreadsheet": "Obstruksi Nefropati + ca cervix",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
         }
       ]
     },
     "today": {
       "totalInpatients": 41,
-      "denominatorIncluded": 2,
-      "totalExcluded": 39,
-      "wardCoveragePct": 4.9,
+      "denominatorIncluded": 1,
+      "totalExcluded": 40,
+      "wardCoveragePct": 2.4,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
-        "CP-DMCKD-002": 2,
+        "CP-DMCKD-002": 1,
         "CP-HIV-003": 0,
         "CP-STROKE-NON-004": 0,
         "CP-STROKE-PERD-005": 0
       },
       "includedPatients": [
         {
-          "bed": "2.4",
-          "name": "Ny. H***",
-          "mrNo": "0030****",
-          "diagnosis": "CKD stg V DM HT",
-          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
-          "los": 4,
-          "gender": "P",
-          "age": "",
-          "admissionDate": "09/12/2026",
-          "date": "2026-12-12",
-          "cpId": "CP-DMCKD-002",
-          "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
-          "status": "INCLUDED",
-          "inclusionReason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)"
-        },
-        {
           "bed": "5.2",
           "name": "Ny. Y***",
           "mrNo": "0027****",
           "diagnosis": "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87)",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "los": 7,
+          "los": 8,
           "gender": "P",
           "age": "",
           "admissionDate": "06/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "cpId": "CP-DMCKD-002",
           "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
           "status": "INCLUDED",
@@ -36662,13 +37089,13 @@
           "bed": "1.1",
           "name": "Tn. F***",
           "mrNo": "0027****",
-          "diagnosis": "KNF Pro Radioterapi Ca related Anemia",
+          "diagnosis": "KNF Stable Disease Pro Radiasi Ca related Anemia",
           "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
-          "los": 3,
+          "los": 4,
           "gender": "L",
           "age": "",
           "admissionDate": "10/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
@@ -36678,11 +37105,11 @@
           "mrNo": "0031****",
           "diagnosis": "DM type 2 dg Hiperglikemia dd HHS dd KAD • Ulcus dorsalis pedis bilateral dg paraparese inf ec CLTI?",
           "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
-          "los": 2,
+          "los": 3,
           "gender": "L",
           "age": "",
           "admissionDate": "11/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
@@ -36692,11 +37119,11 @@
           "mrNo": "0031****",
           "diagnosis": "Susp hepatoma DD liver metastase",
           "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
-          "los": 4,
+          "los": 5,
           "gender": "L",
           "age": "",
           "admissionDate": "09/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
@@ -36706,11 +37133,11 @@
           "mrNo": "0023****",
           "diagnosis": "herpes zoster facialis dengan infeksi sekunder menunggu hasil ct scan suspek TIA",
           "doctor": "dr. Retno Mustikaningsih, M.Kes., Sp.K",
-          "los": 10,
+          "los": 11,
           "gender": "L",
           "age": "",
           "admissionDate": "03/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
@@ -36719,12 +37146,12 @@
           "name": "Nn. R***",
           "mrNo": "0031****",
           "diagnosis": "DHF pre syok insuf liver",
-          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
-          "los": 1,
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "los": 2,
           "gender": "P",
           "age": "",
           "admissionDate": "12/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
@@ -36734,25 +37161,39 @@
           "mrNo": "0021****",
           "diagnosis": "Anemia ( Hb 4,7)",
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
-          "los": 1,
+          "los": 2,
           "gender": "P",
           "age": "",
           "admissionDate": "12/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "2.3",
-          "name": "A*** F*** P*** N*** M*** M*** D*** A***",
-          "mrNo": "****",
-          "diagnosis": "-",
-          "doctor": "-",
+          "name": "Ny. F***",
+          "mrNo": "0031****",
+          "diagnosis": "GE dgn Dehidrasi",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
           "los": 1,
           "gender": "P",
           "age": "",
-          "admissionDate": "2026-12-12",
-          "date": "2026-12-12",
+          "admissionDate": "13/12/2026",
+          "date": "2026-12-13",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
+          "bed": "2.4",
+          "name": "Nn. N*** M*** M***",
+          "mrNo": "0031****",
+          "diagnosis": "anemia hipokalemi Dyspepsia",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "los": 1,
+          "gender": "P",
+          "age": "",
+          "admissionDate": "13/12/2026",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
@@ -36762,11 +37203,11 @@
           "mrNo": "0029****",
           "diagnosis": "sindrom uremikum CKD st v pro hd inisiasi anemia renal HT hiperkalemia",
           "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
-          "los": 9,
+          "los": 10,
           "gender": "P",
           "age": "",
           "admissionDate": "04/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
@@ -36776,11 +37217,11 @@
           "mrNo": "0021****",
           "diagnosis": "Obs vomitus Profuse HT grade II HCC",
           "doctor": "dr. Yustar Mulyadi, Sp.PD",
-          "los": 2,
+          "los": 3,
           "gender": "P",
           "age": "",
           "admissionDate": "11/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
@@ -36790,11 +37231,11 @@
           "mrNo": "0029****",
           "diagnosis": "HHS Kolik abdomen Gastropati DM DM ALERGI RANITIDIN",
           "doctor": "dr. Yustar Mulyadi, Sp.PD",
-          "los": 8,
+          "los": 9,
           "gender": "P",
           "age": "",
           "admissionDate": "05/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
@@ -36804,11 +37245,11 @@
           "mrNo": "0017****",
           "diagnosis": "CKD on HD Hiperkalium right leg pain due to susp lumbal canal stenosis",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "los": 2,
+          "los": 3,
           "gender": "P",
           "age": "",
           "admissionDate": "11/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
@@ -36818,11 +37259,11 @@
           "mrNo": "0031****",
           "diagnosis": "ITP",
           "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
-          "los": 5,
+          "los": 6,
           "gender": "P",
           "age": "",
           "admissionDate": "08/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
@@ -36832,11 +37273,11 @@
           "mrNo": "0029****",
           "diagnosis": "Melena ec susp. PSCBA CKD Anemia Riw. stroke",
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
-          "los": 1,
+          "los": 2,
           "gender": "P",
           "age": "",
           "admissionDate": "12/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
@@ -36846,11 +37287,11 @@
           "mrNo": "0022****",
           "diagnosis": "prolonged fever ec susp. typhoid fever obs. vomitus",
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
-          "los": 1,
+          "los": 2,
           "gender": "P",
           "age": "",
           "admissionDate": "12/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
@@ -36860,11 +37301,11 @@
           "mrNo": "0031****",
           "diagnosis": "Anemia Hemtosckezia",
           "doctor": "dr. Yustar Mulyadi, Sp.PD",
-          "los": 5,
+          "los": 6,
           "gender": "P",
           "age": "",
           "admissionDate": "08/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
@@ -36874,11 +37315,11 @@
           "mrNo": "0030****",
           "diagnosis": "anemia ec Dx Susp Peritonitis TB",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "los": 12,
+          "los": 13,
           "gender": "P",
           "age": "",
           "admissionDate": "01/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
@@ -36888,27 +37329,27 @@
           "mrNo": "0005****",
           "diagnosis": "abdominal pain",
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
-          "los": 1,
+          "los": 2,
           "gender": "P",
           "age": "",
           "admissionDate": "12/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "5.4",
-          "name": "Ny. A*** N***",
-          "mrNo": "0030****",
-          "diagnosis": "susp. ikterus obstruktif ec susp choledocolithasis abdominal pain",
-          "doctor": "DENNY KRYSTIAN TANDI OSE, DR, SP.B-KBD.",
-          "los": 4,
+          "name": "Ny. H***",
+          "mrNo": "0029****",
+          "diagnosis": "Obstruksi Nefropati + ca cervix",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "los": 1,
           "gender": "P",
           "age": "",
-          "admissionDate": "09/12/2026",
-          "date": "2026-12-12",
+          "admissionDate": "13/12/2026",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
         {
           "bed": "6.1",
@@ -36916,11 +37357,11 @@
           "mrNo": "0030****",
           "diagnosis": "HCC syok hipovolemik vomitus HBSAG REAKTIF",
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
-          "los": 1,
+          "los": 2,
           "gender": "P",
           "age": "",
           "admissionDate": "12/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
@@ -36930,11 +37371,11 @@
           "mrNo": "0031****",
           "diagnosis": "dyspepsia obs chest pain",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "los": 3,
+          "los": 4,
           "gender": "P",
           "age": "",
           "admissionDate": "10/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
@@ -36944,11 +37385,11 @@
           "mrNo": "0027****",
           "diagnosis": "ca. mammae ca. related pain ca related anemia (Hb: 7,1)",
           "doctor": "EKO RUSTIANTO SUHARDIMAN, DR. SP.B(K) ONK.",
-          "los": 2,
+          "los": 3,
           "gender": "P",
           "age": "44 th",
           "admissionDate": "11/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
@@ -36958,11 +37399,11 @@
           "mrNo": "0027****",
           "diagnosis": "GEA + Vomitus riw. post PCNL (Selasa, 1/12/2026) AKI dd/ CKD hiponatremia hipokalemia",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "los": 6,
+          "los": 7,
           "gender": "P",
           "age": "",
           "admissionDate": "07/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
@@ -36972,27 +37413,27 @@
           "mrNo": "0031****",
           "diagnosis": "Pansitopenia CML Trombositosis Retensi Urine ec ?",
           "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
-          "los": 2,
+          "los": 3,
           "gender": "L",
           "age": "",
           "admissionDate": "11/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "7.2",
-          "name": "Sdr. M*** Z***",
-          "mrNo": "0020****",
-          "diagnosis": "CKD on CAPD Hipertensi Anemia",
-          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
-          "los": 4,
+          "name": "Tn. P***",
+          "mrNo": "0031****",
+          "diagnosis": "Melena ec Susp PSCBA Anemia",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "los": 1,
           "gender": "L",
-          "age": "31 th",
-          "admissionDate": "09/12/2026",
-          "date": "2026-12-12",
+          "age": "",
+          "admissionDate": "13/12/2026",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "7.3",
@@ -37000,25 +37441,25 @@
           "mrNo": "****",
           "diagnosis": "Ca related anemia Ca related trombositopenia Leukopenia Adenocarcinoma paru",
           "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
-          "los": 3,
+          "los": 4,
           "gender": "L",
           "age": "67 th",
           "admissionDate": "10/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "7.4",
-          "name": "Tn. H*** S***",
-          "mrNo": "0021****",
-          "diagnosis": "Ca related anemia Ca related trombositopenia Leukopenia Hipokalemia Ca buli relaps",
-          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
-          "los": 4,
+          "name": "Tn. M***",
+          "mrNo": "0028****",
+          "diagnosis": "ca coli sinistra on chemo ca related pain AKI hipokalemia",
+          "doctor": "EKO RUSTIANTO SUHARDIMAN, DR. SP.B(K) ONK",
+          "los": 2,
           "gender": "L",
           "age": "",
-          "admissionDate": "09/12/2026",
-          "date": "2026-12-12",
+          "admissionDate": "12/12/2026",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
@@ -37028,11 +37469,11 @@
           "mrNo": "0024****",
           "diagnosis": "Susp ISK dd BPH",
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
-          "los": 2,
+          "los": 3,
           "gender": "L",
           "age": "",
           "admissionDate": "11/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
@@ -37042,11 +37483,11 @@
           "mrNo": "0031****",
           "diagnosis": "Ascites ec susp sirosis hepatis Hepatitis B HBSAG REAKTIF",
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
-          "los": 2,
+          "los": 3,
           "gender": "L",
           "age": "",
           "admissionDate": "11/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
@@ -37056,11 +37497,11 @@
           "mrNo": "0027****",
           "diagnosis": "CNF on kemotherapi Neutropenia (1440) Cancer erlated anemia (hb 8.9) Hipokalemia (3.2)",
           "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
-          "los": 2,
+          "los": 3,
           "gender": "L",
           "age": "",
           "admissionDate": "11/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
@@ -37070,11 +37511,11 @@
           "mrNo": "0029****",
           "diagnosis": "Cancer related pain Massa leher dg susp metastase hepar",
           "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
-          "los": 315,
+          "los": 316,
           "gender": "L",
           "age": "",
           "admissionDate": "01/02/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
@@ -37084,11 +37525,11 @@
           "mrNo": "0030****",
           "diagnosis": "DM2 HHS Sititis AKI post Renal",
           "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
-          "los": 4,
+          "los": 5,
           "gender": "L",
           "age": "52 th",
           "admissionDate": "09/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
@@ -37098,11 +37539,11 @@
           "mrNo": "0030****",
           "diagnosis": "Ca related anemia Neutropenia Trmbositopenia AML",
           "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
-          "los": 5,
+          "los": 6,
           "gender": "L",
           "age": "37 th",
           "admissionDate": "08/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
@@ -37112,27 +37553,27 @@
           "mrNo": "0030****",
           "diagnosis": "ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad",
           "doctor": "AMANDA T. HARDIGALOEH, DR., SP.PD (K) KEMD-FINASIM",
-          "los": 4,
+          "los": 5,
           "gender": "L",
           "age": "60 th",
           "admissionDate": "09/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
         {
           "bed": "9.4",
-          "name": "Tn. K*** K***",
-          "mrNo": "0031****",
-          "diagnosis": "Abd pain ec nefrolitiasis dextra kista ginjal sinistra",
-          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
-          "los": 3,
+          "name": "Tn. J*** A***",
+          "mrNo": "0026****",
+          "diagnosis": "GEA ec vomitus profus HT terkontrol DM terkontrol abses pedis AKI",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "los": 2,
           "gender": "L",
-          "age": "44 th",
-          "admissionDate": "10/12/2026",
-          "date": "2026-12-12",
+          "age": "",
+          "admissionDate": "12/12/2026",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+          "exclusionReason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
         {
           "bed": "10.1",
@@ -37140,11 +37581,11 @@
           "mrNo": "0030****",
           "diagnosis": "CHF,ALO Febris 1 minggu susp tifoid HT Dyspepsia post op colesistectomi",
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
-          "los": 2,
+          "los": 3,
           "gender": "P",
           "age": "54 th",
           "admissionDate": "11/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
@@ -37154,11 +37595,11 @@
           "mrNo": "0030****",
           "diagnosis": "Ca related anemia Leukositosis Leukimia Akut (AML)",
           "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
-          "los": 2,
+          "los": 3,
           "gender": "P",
           "age": "31 th",
           "admissionDate": "11/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
@@ -37168,11 +37609,11 @@
           "mrNo": "0018****",
           "diagnosis": "gastropati DM DM T II",
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
-          "los": 1,
+          "los": 2,
           "gender": "P",
           "age": "",
           "admissionDate": "12/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
@@ -37182,11 +37623,11 @@
           "mrNo": "0030****",
           "diagnosis": "Anemia Low intake Dyspepsia susp ISK",
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
-          "los": 2,
+          "los": 3,
           "gender": "P",
           "age": "50 th",
           "admissionDate": "11/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
@@ -37196,20 +37637,20 @@
           "mrNo": "0025****",
           "diagnosis": "Germ cell carcinoma dg metastase Otak dan Liver on kemo Ca related pain Dyspepsia Ulkus dekubitus",
           "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
-          "los": 2,
+          "los": 3,
           "gender": "L",
           "age": "",
           "admissionDate": "11/12/2026",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         }
       ]
     },
     "historical": {
-      "totalRecords": 1556,
+      "totalRecords": 1597,
       "uniqueIncludedCount": 29,
-      "totalExcludedRecords": 1391,
+      "totalExcludedRecords": 1432,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 25,
@@ -44217,9 +44658,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 7,
+          "daysInWard": 8,
           "diagnoses": [
             "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87)"
           ],
@@ -44227,7 +44669,7 @@
           "cpId": "CP-DMCKD-002",
           "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
           "reason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)",
-          "losLatest": 7,
+          "losLatest": 8,
           "gender": "P",
           "age": "",
           "mrHash": "4a6443081e8af01e",
@@ -44298,10 +44740,9 @@
           "datesSeen": [
             "2026-12-09",
             "2026-12-10",
-            "2026-12-11",
-            "2026-12-12"
+            "2026-12-11"
           ],
-          "daysInWard": 4,
+          "daysInWard": 3,
           "diagnoses": [
             "CKD stg V DM HT"
           ],
@@ -44309,7 +44750,7 @@
           "cpId": "CP-DMCKD-002",
           "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
           "reason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "P",
           "age": "",
           "mrHash": "c8afde0c303bcd59",
@@ -50606,9 +51047,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 11,
+          "daysInWard": 12,
           "diagnoses": [
             "anemia ec?",
             "anemia e",
@@ -50619,7 +51061,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 12,
+          "losLatest": 13,
           "gender": "P",
           "age": "",
           "mrHash": "ef1052ae57461db5",
@@ -51338,9 +51780,10 @@
             "2026-12-07",
             "2026-12-08",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 8,
+          "daysInWard": 9,
           "diagnoses": [
             "Obs vomitus Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria",
             "Obs vomitus , low intake Riw STEMI AKI Hiponatremia Hipokalemia Hipokalsemia Hipokloria Dyspepsia",
@@ -51350,7 +51793,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "P",
           "age": "50 th",
           "mrHash": "c60d82c3feb1806e",
@@ -51377,9 +51820,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 10,
+          "daysInWard": 11,
           "diagnoses": [
             "herpes zosterfasialis",
             "HERPES ZOSTER DENGAN INFEKSI SEKUNDER",
@@ -51389,7 +51833,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 10,
+          "losLatest": 11,
           "gender": "L",
           "age": "",
           "mrHash": "2964292eda3bacd5",
@@ -51415,9 +51859,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 9,
+          "daysInWard": 10,
           "diagnoses": [
             "sindrom uremikum CKD st v pro hd inisiasi anemia renal HT hiperkalemia"
           ],
@@ -51425,7 +51870,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 9,
+          "losLatest": 10,
           "gender": "P",
           "age": "",
           "mrHash": "751e3c1e41bb56d6",
@@ -51669,9 +52114,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 8,
+          "daysInWard": 9,
           "diagnoses": [
             "HHS Kolik abdomen Gastropati DM DM ALERGI RANITIDIN"
           ],
@@ -51679,7 +52125,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 8,
+          "losLatest": 9,
           "gender": "P",
           "age": "",
           "mrHash": "51f88fbb5c2deebd",
@@ -51860,9 +52306,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 7,
+          "daysInWard": 8,
           "diagnoses": [
             "GEA + Vomitus riw. post PCNL (Selasa, 1/12/2026) AKI dd/ CKD hiponatremia hipokalemia"
           ],
@@ -51870,7 +52317,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 6,
+          "losLatest": 7,
           "gender": "P",
           "age": "",
           "mrHash": "f9b85881487def67",
@@ -52141,9 +52588,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 5,
+          "daysInWard": 6,
           "diagnoses": [
             "Bledding tendency dg trombositopenia susp ITP",
             "ITP"
@@ -52152,7 +52600,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 5,
+          "losLatest": 6,
           "gender": "P",
           "age": "",
           "mrHash": "f8a0903f5e7000f6",
@@ -52264,9 +52712,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 5,
+          "daysInWard": 6,
           "diagnoses": [
             "AML Ca related anemia Ca related trombositopenia",
             "Ca related anemia Neutropenia Trmbositopenia AML"
@@ -52275,7 +52724,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 5,
+          "losLatest": 6,
           "gender": "P",
           "age": "37 th",
           "mrHash": "05ca900eb479783a",
@@ -52353,9 +52802,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 4,
+          "daysInWard": 5,
           "diagnoses": [
             "susp hepatoma",
             "Susp hepatoma DD liver metastase"
@@ -52364,7 +52814,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 4,
+          "losLatest": 5,
           "gender": "L",
           "age": "",
           "mrHash": "2a8e2ad19c385032",
@@ -52444,10 +52894,9 @@
           "datesSeen": [
             "2026-12-09",
             "2026-12-10",
-            "2026-12-11",
-            "2026-12-12"
+            "2026-12-11"
           ],
-          "daysInWard": 4,
+          "daysInWard": 3,
           "diagnoses": [
             "CKD on CAPD Hipertensi Anemia"
           ],
@@ -52455,7 +52904,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "L",
           "age": "31 th",
           "mrHash": "c4503d20fd44a047",
@@ -52475,10 +52924,9 @@
           "datesSeen": [
             "2026-12-09",
             "2026-12-10",
-            "2026-12-11",
-            "2026-12-12"
+            "2026-12-11"
           ],
-          "daysInWard": 4,
+          "daysInWard": 3,
           "diagnoses": [
             "Ca buli relaps; Ca related anemia; Leukopenia; Hipokalemia",
             "Ca related anemia Ca related trombositopenia Leukopenia Hipokalemia Ca buli relaps"
@@ -52487,7 +52935,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "475019406807cb5f",
@@ -52508,9 +52956,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 4,
+          "daysInWard": 5,
           "diagnoses": [
             "DM2 HHS BPH AKI post Renal",
             "DM2 HHS Sititis AKI post Renal"
@@ -52519,7 +52968,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 4,
+          "losLatest": 5,
           "gender": "L",
           "age": "52 th",
           "mrHash": "68aca4372604e95f",
@@ -52540,9 +52989,10 @@
             "2026-12-09",
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 4,
+          "daysInWard": 5,
           "diagnoses": [
             "DM t2 Ulkus diabetikum pedis sn CLTI ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad",
             "ulkus pedis susp osteomielitis DM tipe 2 AKI susp pad"
@@ -52551,7 +53001,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 4,
+          "losLatest": 5,
           "gender": "L",
           "age": "60 th",
           "mrHash": "93920ad83ab82f5a",
@@ -52602,23 +53052,25 @@
           "datesSeen": [
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 3,
+          "daysInWard": 4,
           "diagnoses": [
             "-",
-            "KNF Pro Radioterapi Ca related Anemia"
+            "KNF Pro Radioterapi Ca related Anemia",
+            "KNF Stable Disease Pro Radiasi Ca related Anemia"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 3,
+          "losLatest": 4,
           "gender": "L",
           "age": "",
           "mrHash": "8836c4bbdb98135b",
           "nameHash": "42f5992d21aafec0",
-          "diagnosisSpreadsheet": "- | KNF Pro Radioterapi Ca related Anemia",
+          "diagnosisSpreadsheet": "- | KNF Pro Radioterapi Ca related Anemia | KNF Stable Disease Pro Radiasi Ca related Anemia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -52633,9 +53085,10 @@
           "datesSeen": [
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 3,
+          "daysInWard": 4,
           "diagnoses": [
             "Obs vomitus Profuse HT grade II HCC"
           ],
@@ -52643,7 +53096,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "P",
           "age": "",
           "mrHash": "b5c51b42dd0a0d75",
@@ -52663,9 +53116,10 @@
           "datesSeen": [
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 3,
+          "daysInWard": 4,
           "diagnoses": [
             "CKD on HD Hiperkalium",
             "CKD on HD Hiperkalium right leg pain due to susp lumbal canal stenosis"
@@ -52674,7 +53128,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "P",
           "age": "",
           "mrHash": "edcdb2fc44721905",
@@ -52694,9 +53148,10 @@
           "datesSeen": [
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 3,
+          "daysInWard": 4,
           "diagnoses": [
             "dyspepsia obs chest pain"
           ],
@@ -52704,7 +53159,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 3,
+          "losLatest": 4,
           "gender": "P",
           "age": "",
           "mrHash": "78529d9f48250f0c",
@@ -52724,9 +53179,10 @@
           "datesSeen": [
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 3,
+          "daysInWard": 4,
           "diagnoses": [
             "polisitemia obs chest pain retention of urine susp LBP",
             "Pansitopenia CML Trombositosis Retensi Urine ec ?"
@@ -52735,7 +53191,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "340fdec91100d941",
@@ -52755,9 +53211,10 @@
           "datesSeen": [
             "2026-12-10",
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 3,
+          "daysInWard": 4,
           "diagnoses": [
             "Ca related anemia Ca related trombositopenia Neutropenia Adenocarcinoma paru",
             "Ca related anemia Ca related trombositopenia Leukopenia Adenocarcinoma paru"
@@ -52766,7 +53223,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 3,
+          "losLatest": 4,
           "gender": "L",
           "age": "67 th",
           "mrHash": "0cd430dee3b69f58",
@@ -52785,10 +53242,9 @@
           "admissionDate": "10/12/2026",
           "datesSeen": [
             "2026-12-10",
-            "2026-12-11",
-            "2026-12-12"
+            "2026-12-11"
           ],
-          "daysInWard": 3,
+          "daysInWard": 2,
           "diagnoses": [
             "Abd pain",
             "Abd pain ec nefrolitiasis dextra kista ginjal sinistra"
@@ -52797,7 +53253,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 3,
+          "losLatest": 2,
           "gender": "L",
           "age": "44 th",
           "mrHash": "0df42fb2377fbfe9",
@@ -52816,9 +53272,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "DM type 2 dg Hiperglikemia dd HHS dd KAD • Ulcus dorsalis pedis bilateral dg paraparese inf ec CLTI?"
           ],
@@ -52826,7 +53283,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "3d4bfa1906799884",
@@ -52845,9 +53302,10 @@
           "admissionDate": "12/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "Melena ec susp. PSCBA CKD Anemia Riw. stroke"
           ],
@@ -52855,7 +53313,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 1,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "4c2491c0c7418d01",
@@ -52874,9 +53332,10 @@
           "admissionDate": "12/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "prolonged fever ec susp. typhoid fever obs. vomitus"
           ],
@@ -52884,7 +53343,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 1,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "e6997e62558b0836",
@@ -52903,9 +53362,10 @@
           "admissionDate": "08/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "Anemia Hemtosckezia"
           ],
@@ -52913,7 +53373,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 5,
+          "losLatest": 6,
           "gender": "P",
           "age": "",
           "mrHash": "0f4fb9070bde57db",
@@ -52932,9 +53392,10 @@
           "admissionDate": "12/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "abdominal pain"
           ],
@@ -52942,7 +53403,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 1,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "a333b0b3b6006cb1",
@@ -52961,9 +53422,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "ca. mammae ca. related pain ca related anemia (Hb: 7,1)"
           ],
@@ -52971,7 +53433,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "P",
           "age": "44 th",
           "mrHash": "c3b203fc4b29d408",
@@ -52990,9 +53452,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "Susp ISK dd BPH"
           ],
@@ -53000,7 +53463,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "7d1435b88386cad6",
@@ -53019,9 +53482,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "Ascites ec susp sirosis hepatis Hepatitis B HBSAG REAKTIF"
           ],
@@ -53029,7 +53493,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "4ffa7e7f6030b71b",
@@ -53048,9 +53512,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "CNF on kemotherapi Neutropenia (1440) Cancer erlated anemia (hb 8.9) Hipokalemia (3.2)"
           ],
@@ -53058,7 +53523,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "9bf10b39e4399fae",
@@ -53077,9 +53542,10 @@
           "admissionDate": "01/02/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "Cancer related pain Massa leher dg susp metastase hepar"
           ],
@@ -53087,7 +53553,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 315,
+          "losLatest": 316,
           "gender": "L",
           "age": "",
           "mrHash": "251e02f98b024d18",
@@ -53106,9 +53572,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "CHF,ALO Febris 1 minggu susp tifoid HT Dyspepsia post op colesistectomi"
           ],
@@ -53116,7 +53583,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "P",
           "age": "54 th",
           "mrHash": "cbc5a34169accecf",
@@ -53135,9 +53602,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "Ca related anemia Leukositosis Leukimia Akut (AML)"
           ],
@@ -53145,7 +53613,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "P",
           "age": "31 th",
           "mrHash": "c46250e94d47549c",
@@ -53164,9 +53632,10 @@
           "admissionDate": "11/12/2026",
           "datesSeen": [
             "2026-12-11",
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 2,
+          "daysInWard": 3,
           "diagnoses": [
             "Germ cell carcinoma dg metastase Otak dan Liver on kemo Ca related pain Dyspepsia Ulkus dekubitus"
           ],
@@ -53174,7 +53643,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "d1ea129dc75449c2",
@@ -53192,9 +53661,10 @@
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
           "admissionDate": "12/12/2026",
           "datesSeen": [
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 1,
+          "daysInWard": 2,
           "diagnoses": [
             "DHF pre syok insuf liver"
           ],
@@ -53202,7 +53672,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 1,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "811d6e00226ada49",
@@ -53220,9 +53690,10 @@
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
           "admissionDate": "12/12/2026",
           "datesSeen": [
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 1,
+          "daysInWard": 2,
           "diagnoses": [
             "Anemia ( Hb 4,7)"
           ],
@@ -53230,7 +53701,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 1,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "b61c698f715b0fce",
@@ -53241,18 +53712,19 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
-          "key": "ddd71c1606a4747b",
-          "mrNo": "****",
-          "name": "A*** F*** P*** N*** M*** M*** D*** A***",
+          "key": "81ce0f42d648bb80",
+          "mrNo": "0031****",
+          "name": "Ny. F***",
           "bedLatest": "2.3",
-          "doctor": "-",
-          "admissionDate": "2026-12-12",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "13/12/2026",
           "datesSeen": [
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 1,
+          "daysInWard": 2,
           "diagnoses": [
-            "-"
+            "GE dgn Dehidrasi"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -53261,9 +53733,38 @@
           "losLatest": 1,
           "gender": "P",
           "age": "",
-          "mrHash": "ddd71c1606a4747b",
-          "nameHash": "11454125dbc130e5",
-          "diagnosisSpreadsheet": "-",
+          "mrHash": "81ce0f42d648bb80",
+          "nameHash": "dadcead722495e48",
+          "diagnosisSpreadsheet": "GE dgn Dehidrasi",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "22415252609f7ee6",
+          "mrNo": "0031****",
+          "name": "Nn. N*** M*** M***",
+          "bedLatest": "2.4",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "13/12/2026",
+          "datesSeen": [
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "daysInWard": 2,
+          "diagnoses": [
+            "anemia hipokalemi Dyspepsia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "22415252609f7ee6",
+          "nameHash": "4902731e3848e768",
+          "diagnosisSpreadsheet": "anemia hipokalemi Dyspepsia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -53276,9 +53777,10 @@
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
           "admissionDate": "12/12/2026",
           "datesSeen": [
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 1,
+          "daysInWard": 2,
           "diagnoses": [
             "HCC syok hipovolemik vomitus HBSAG REAKTIF"
           ],
@@ -53286,7 +53788,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 1,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "85e3e4cfa734142a",
@@ -53297,6 +53799,93 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "7d08ba6f8e87ca89",
+          "mrNo": "0031****",
+          "name": "Tn. P***",
+          "bedLatest": "7.2",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "13/12/2026",
+          "datesSeen": [
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "daysInWard": 2,
+          "diagnoses": [
+            "Melena ec Susp PSCBA Anemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "7d08ba6f8e87ca89",
+          "nameHash": "749c9071e195bcb2",
+          "diagnosisSpreadsheet": "Melena ec Susp PSCBA Anemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "1d4bf26298a3222f",
+          "mrNo": "0028****",
+          "name": "Tn. M***",
+          "bedLatest": "7.4",
+          "doctor": "EKO RUSTIANTO SUHARDIMAN, DR. SP.B(K) ONK",
+          "admissionDate": "12/12/2026",
+          "datesSeen": [
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "daysInWard": 2,
+          "diagnoses": [
+            "ca coli sinistra on chemo ca related pain AKI hipokalemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 2,
+          "gender": "L",
+          "age": "",
+          "mrHash": "1d4bf26298a3222f",
+          "nameHash": "b0482b606b263240",
+          "diagnosisSpreadsheet": "ca coli sinistra on chemo ca related pain AKI hipokalemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "cca9530d662f7026",
+          "mrNo": "0026****",
+          "name": "Tn. J*** A***",
+          "bedLatest": "9.4",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "12/12/2026",
+          "datesSeen": [
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "daysInWard": 2,
+          "diagnoses": [
+            "GEA ec vomitus profus HT terkontrol DM terkontrol abses pedis AKI"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 2,
+          "gender": "L",
+          "age": "",
+          "mrHash": "cca9530d662f7026",
+          "nameHash": "cbe5f7fef92776aa",
+          "diagnosisSpreadsheet": "GEA ec vomitus profus HT terkontrol DM terkontrol abses pedis AKI",
+          "exclusionCategory": "DM_NON_CKD",
+          "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
+          "exclusionCategoryColor": "#f59e0b"
+        },
+        {
           "key": "87da31777d8a6e3f",
           "mrNo": "0018****",
           "name": "Ny. H*** D*** C***",
@@ -53304,9 +53893,10 @@
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
           "admissionDate": "12/12/2026",
           "datesSeen": [
-            "2026-12-12"
+            "2026-12-12",
+            "2026-12-13"
           ],
-          "daysInWard": 1,
+          "daysInWard": 2,
           "diagnoses": [
             "gastropati DM DM T II"
           ],
@@ -53314,7 +53904,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 1,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "87da31777d8a6e3f",
@@ -53323,6 +53913,34 @@
           "exclusionCategory": "DM_NON_CKD",
           "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
           "exclusionCategoryColor": "#f59e0b"
+        },
+        {
+          "key": "59941ea6f7b654ab",
+          "mrNo": "0029****",
+          "name": "Ny. H***",
+          "bedLatest": "5.4",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "13/12/2026",
+          "datesSeen": [
+            "2026-12-13"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Obstruksi Nefropati + ca cervix"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "59941ea6f7b654ab",
+          "nameHash": "f36e728850f5f9a5",
+          "diagnosisSpreadsheet": "Obstruksi Nefropati + ca cervix",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
         }
       ]
     }
@@ -58409,7 +59027,7 @@
       "avgRealLos": 10.5,
       "totalEpisodes": 25,
       "auditedEpisodes": 21,
-      "realInpatientActive": 2,
+      "realInpatientActive": 1,
       "realInpatientHistorical": 25,
       "rawAvg": 67.1,
       "adjAvg": 72.5,
@@ -67999,7 +68617,7 @@
           }
         },
         {
-          "episodeId": "EP-REAL-5.2-20261212",
+          "episodeId": "EP-REAL-5.2-20261213",
           "mrNo": "0027****",
           "mrHash": "4a6443081e8af01e",
           "namaPasien": "Ny. Y***",
@@ -68014,8 +68632,8 @@
           "alasanKeluar": null,
           "hariTerakhirCp": 7,
           "targetLos": 7,
-          "realLos": 7,
-          "losTotal": 7,
+          "realLos": 8,
+          "losTotal": 8,
           "tglMasuk": "06/12/2026",
           "tglKeluar": null,
           "executions": {},
@@ -68046,18 +68664,18 @@
             "isNominator": false,
             "nominatorStatus": "NON_NOMINATOR_PARSIAL",
             "nominatorBadgeText": "NON-NOMINATOR (DEVIASI)",
-            "compliantAspectsCount": 1,
+            "compliantAspectsCount": 0,
             "totalAspects": 6,
-            "aspectsScorePct": 16.7,
+            "aspectsScorePct": 0.0,
             "aspects": {
               "los": {
                 "aspectCode": "LOS",
                 "aspectName": "Kontrol Lama Rawat (LOS)",
-                "isCompliant": true,
-                "score": 100.0,
-                "realLos": 7,
+                "isCompliant": false,
+                "score": 0.0,
+                "realLos": 8,
                 "targetLos": 7,
-                "details": "Lama rawat 7 hari (aktif berjalan) ≤ Target LOS 7 hari"
+                "details": "Lama rawat 8 hari melebihi Target LOS 7 hari (Deviasi LOS)"
               },
               "diagnostik": {
                 "aspectCode": "PEN",
@@ -68149,13 +68767,14 @@
               }
             },
             "deviations": [
+              "LOS melebihi target (8 hari > 7 hari)",
               "Diagnostik belum diaudit",
               "Terapi belum diaudit",
               "Asuhan keperawatan/medis belum diaudit",
               "Asuhan gizi belum diaudit",
               "Edukasi/discharge belum diaudit"
             ],
-            "summaryText": "Belum memenuhi seluruh aspek (5 aspek deviasi: Diagnostik belum diaudit, Terapi belum diaudit, Asuhan keperawatan/medis belum diaudit, Asuhan gizi belum diaudit, Edukasi/discharge belum diaudit)"
+            "summaryText": "Belum memenuhi seluruh aspek (6 aspek deviasi: LOS melebihi target (8 hari > 7 hari), Diagnostik belum diaudit, Terapi belum diaudit, Asuhan keperawatan/medis belum diaudit, Asuhan gizi belum diaudit, Edukasi/discharge belum diaudit)"
           }
         },
         {
@@ -68476,7 +69095,7 @@
           }
         },
         {
-          "episodeId": "EP-REAL-2.4-20261212",
+          "episodeId": "EP-REAL-2.4-20261211",
           "mrNo": "0030****",
           "mrHash": "c8afde0c303bcd59",
           "namaPasien": "Ny. H***",
@@ -68487,14 +69106,14 @@
           "templateId": "CP-DMCKD-002",
           "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
           "caseProfile": "PASIEN_RIIL_BANGSAL",
-          "statusEnrollment": "AKTIF",
+          "statusEnrollment": "SELESAI",
           "alasanKeluar": null,
-          "hariTerakhirCp": 4,
+          "hariTerakhirCp": 3,
           "targetLos": 7,
-          "realLos": 4,
-          "losTotal": 4,
+          "realLos": 3,
+          "losTotal": 3,
           "tglMasuk": "09/12/2026",
-          "tglKeluar": null,
+          "tglKeluar": "2026-12-11",
           "executions": {},
           "variances": [],
           "isRealPatient": true,
@@ -68506,11 +69125,11 @@
           "auditSource": "MENUNGGU_AUDIT_SIMRS",
           "simrsEvidence": null,
           "compliance": {
-            "totalWajibScheduled": 44,
+            "totalWajibScheduled": 34,
             "totalTerlaksana": 0,
             "totalNaJustified": 0,
             "totalTidakTerlaksana": 0,
-            "totalBelumDiaudit": 44,
+            "totalBelumDiaudit": 34,
             "rawScore": null,
             "adjScore": null,
             "criticalBundlePassed": false,
@@ -68532,17 +69151,17 @@
                 "aspectName": "Kontrol Lama Rawat (LOS)",
                 "isCompliant": true,
                 "score": 100.0,
-                "realLos": 4,
+                "realLos": 3,
                 "targetLos": 7,
-                "details": "Lama rawat 4 hari (aktif berjalan) ≤ Target LOS 7 hari"
+                "details": "Lama rawat 3 hari (selesai) ≤ Target LOS 7 hari"
               },
               "diagnostik": {
                 "aspectCode": "PEN",
                 "aspectName": "Pemeriksaan Diagnostik & Penunjang",
                 "isCompliant": null,
                 "score": null,
-                "details": "Belum diaudit (11 item terjadwal)",
-                "scheduled": 11,
+                "details": "Belum diaudit (9 item terjadwal)",
+                "scheduled": 9,
                 "terlaksana": 0,
                 "naJustified": 0,
                 "audited": 0,
@@ -68550,8 +69169,8 @@
                   "○ Pemeriksaan GDS serial harian (pre-pra (H1) - Belum Diaudit",
                   "○ Pemeriksaan GDS serial harian (pre-pra (H2) - Belum Diaudit",
                   "○ Pemeriksaan GDS serial harian (pre-pra (H3) - Belum Diaudit",
-                  "○ Pemeriksaan GDS serial harian (pre-pra (H4) - Belum Diaudit",
-                  "○ Pemeriksaan fungsi ginjal serial: Ureu (H1) - Belum Diaudit"
+                  "○ Pemeriksaan fungsi ginjal serial: Ureu (H1) - Belum Diaudit",
+                  "○ Pemeriksaan Elektrolit (Na, K, Cl) & A (H1) - Belum Diaudit"
                 ]
               },
               "terapi": {
@@ -68559,8 +69178,8 @@
                 "aspectName": "Terapi Medikamentosa & Farmasi",
                 "isCompliant": null,
                 "score": null,
-                "details": "Belum diaudit (12 item terjadwal)",
-                "scheduled": 12,
+                "details": "Belum diaudit (9 item terjadwal)",
+                "scheduled": 9,
                 "terlaksana": 0,
                 "naJustified": 0,
                 "audited": 0,
@@ -68569,7 +69188,7 @@
                   "○ Antihiperglikemi: Injeksi Insulin (Reg (H1) - Belum Diaudit",
                   "○ Antihiperglikemi: Injeksi Insulin (Reg (H2) - Belum Diaudit",
                   "○ Antihiperglikemi: Injeksi Insulin (Reg (H3) - Belum Diaudit",
-                  "○ Antihiperglikemi: Injeksi Insulin (Reg (H4) - Belum Diaudit"
+                  "○ Antihiperglikemi: Obat Hipoglikemik Or (H1) - Belum Diaudit"
                 ]
               },
               "keperawatan": {
@@ -68577,8 +69196,8 @@
                 "aspectName": "Asuhan Medis & Keperawatan",
                 "isCompliant": null,
                 "score": null,
-                "details": "Belum diaudit (17 item terjadwal)",
-                "scheduled": 17,
+                "details": "Belum diaudit (13 item terjadwal)",
+                "scheduled": 13,
                 "terlaksana": 0,
                 "naJustified": 0,
                 "audited": 0,
@@ -68587,7 +69206,7 @@
                   "○ Visite harian DPJP dan penyesuaian dos (H1) - Belum Diaudit",
                   "○ Visite harian DPJP dan penyesuaian dos (H2) - Belum Diaudit",
                   "○ Visite harian DPJP dan penyesuaian dos (H3) - Belum Diaudit",
-                  "○ Visite harian DPJP dan penyesuaian dos (H4) - Belum Diaudit"
+                  "○ Asesmen keperawatan, pemantauan tanda  (H1) - Belum Diaudit"
                 ]
               },
               "nutrisi": {
@@ -68595,14 +69214,13 @@
                 "aspectName": "Asesmen & Edukasi Nutrisi Gizi",
                 "isCompliant": null,
                 "score": null,
-                "details": "Belum diaudit (2 item terjadwal)",
-                "scheduled": 2,
+                "details": "Belum diaudit (1 item terjadwal)",
+                "scheduled": 1,
                 "terlaksana": 0,
                 "naJustified": 0,
                 "audited": 0,
                 "itemsSummary": [
-                  "○ Asesmen gizi & penetapan diet DM Ginja (H1) - Belum Diaudit",
-                  "○ Monitoring dan evaluasi (Monev) asupan (H4) - Belum Diaudit"
+                  "○ Asesmen gizi & penetapan diet DM Ginja (H1) - Belum Diaudit"
                 ]
               },
               "discharge": {
@@ -72320,12 +72938,12 @@
   "dailyMorningAudit": {
     "metadata": {
       "schedule": "Sekali Sehari Setiap Pagi Hari (Pukul 07:00 WIB)",
-      "auditTimestamp": "2026-12-12 07:00:00 WIB",
-      "latestDate": "2026-12-12",
+      "auditTimestamp": "2026-12-13 07:00:00 WIB",
+      "latestDate": "2026-12-13",
       "runMode": "DAILY_MORNING_SIMRS_VERIFIED",
-      "spreadsheetScope": "Total Kumulatif Spreadsheet & SIMRS (2026-11-03 s/d 2026-12-12)",
-      "spreadsheetRange": "2026-11-03 s/d 2026-12-12",
-      "totalTabs": 40,
+      "spreadsheetScope": "Total Kumulatif Spreadsheet & SIMRS (2026-11-03 s/d 2026-12-13)",
+      "spreadsheetRange": "2026-11-03 s/d 2026-12-13",
+      "totalTabs": 41,
       "tabsList": [
         "Sheet 2026-11-03",
         "Sheet 2026-11-04",
@@ -72366,10 +72984,11 @@
         "Sheet 2026-12-09",
         "Sheet 2026-12-10",
         "Sheet 2026-12-11",
-        "Sheet 2026-12-12"
+        "Sheet 2026-12-12",
+        "Sheet 2026-12-13"
       ],
-      "totalUniqueInpatients": 299,
-      "totalObservations": 1556,
+      "totalUniqueInpatients": 304,
+      "totalObservations": 1597,
       "auditedWithSimrs": 24
     },
     "realSummary": {
@@ -72387,9 +73006,9 @@
           "code": "LOS",
           "label": "Kontrol Lama Rawat (LOS Control)",
           "standard": "LOS Ruangan ≤ Target LOS Dokumen CP",
-          "compliantCount": 18,
+          "compliantCount": 17,
           "totalCount": 29,
-          "pct": 62.1,
+          "pct": 58.6,
           "status": "SUBSTANDAR"
         },
         "diagnostik": {
@@ -76520,7 +77139,7 @@
         "summaryText": "Belum memenuhi seluruh aspek (2 aspek deviasi: Asuhan gizi belum terpenuhi (0.0%), Item kritis mandatory CP terlewat)"
       },
       {
-        "episodeId": "EP-REAL-5.2-20261212",
+        "episodeId": "EP-REAL-5.2-20261213",
         "mrNo": "0027****",
         "mrHash": "4a6443081e8af01e",
         "name": "Ny. Y***",
@@ -76528,8 +77147,8 @@
         "dpjp": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
         "cpId": "CP-DMCKD-002",
         "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
-        "realLos": 7,
-        "losTotal": 7,
+        "realLos": 8,
+        "losTotal": 8,
         "targetLos": 7,
         "tglMasuk": "06/12/2026",
         "tglKeluar": null,
@@ -76543,18 +77162,18 @@
         "adjScore": null,
         "isNominator": false,
         "nominatorBadgeText": "NON-NOMINATOR (DEVIASI)",
-        "aspectsScorePct": 16.7,
-        "compliantAspectsCount": 1,
+        "aspectsScorePct": 0.0,
+        "compliantAspectsCount": 0,
         "totalAspects": 6,
         "aspects": {
           "los": {
             "aspectCode": "LOS",
             "aspectName": "Kontrol Lama Rawat (LOS)",
-            "isCompliant": true,
-            "score": 100.0,
-            "realLos": 7,
+            "isCompliant": false,
+            "score": 0.0,
+            "realLos": 8,
             "targetLos": 7,
-            "details": "Lama rawat 7 hari (aktif berjalan) ≤ Target LOS 7 hari"
+            "details": "Lama rawat 8 hari melebihi Target LOS 7 hari (Deviasi LOS)"
           },
           "diagnostik": {
             "aspectCode": "PEN",
@@ -76646,13 +77265,14 @@
           }
         },
         "deviations": [
+          "LOS melebihi target (8 hari > 7 hari)",
           "Diagnostik belum diaudit",
           "Terapi belum diaudit",
           "Asuhan keperawatan/medis belum diaudit",
           "Asuhan gizi belum diaudit",
           "Edukasi/discharge belum diaudit"
         ],
-        "summaryText": "Belum memenuhi seluruh aspek (5 aspek deviasi: Diagnostik belum diaudit, Terapi belum diaudit, Asuhan keperawatan/medis belum diaudit, Asuhan gizi belum diaudit, Edukasi/discharge belum diaudit)"
+        "summaryText": "Belum memenuhi seluruh aspek (6 aspek deviasi: LOS melebihi target (8 hari > 7 hari), Diagnostik belum diaudit, Terapi belum diaudit, Asuhan keperawatan/medis belum diaudit, Asuhan gizi belum diaudit, Edukasi/discharge belum diaudit)"
       },
       {
         "episodeId": "EP-REAL-9.4-20261209",
@@ -76922,7 +77542,7 @@
         "summaryText": "Belum memenuhi seluruh aspek (6 aspek deviasi: LOS melebihi target (88 hari > 7 hari), Diagnostik belum diaudit, Terapi belum diaudit, Asuhan keperawatan/medis belum diaudit, Asuhan gizi belum diaudit, Edukasi/discharge belum diaudit)"
       },
       {
-        "episodeId": "EP-REAL-2.4-20261212",
+        "episodeId": "EP-REAL-2.4-20261211",
         "mrNo": "0030****",
         "mrHash": "c8afde0c303bcd59",
         "name": "Ny. H***",
@@ -76930,13 +77550,13 @@
         "dpjp": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
         "cpId": "CP-DMCKD-002",
         "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
-        "realLos": 4,
-        "losTotal": 4,
+        "realLos": 3,
+        "losTotal": 3,
         "targetLos": 7,
         "tglMasuk": "09/12/2026",
-        "tglKeluar": null,
+        "tglKeluar": "2026-12-11",
         "caraKeluar": null,
-        "statusEnrollment": "AKTIF",
+        "statusEnrollment": "SELESAI",
         "auditSource": "MENUNGGU_AUDIT_SIMRS",
         "icd10Codes": [],
         "diagnosisOfficial": "CKD stg V DM HT",
@@ -76954,17 +77574,17 @@
             "aspectName": "Kontrol Lama Rawat (LOS)",
             "isCompliant": true,
             "score": 100.0,
-            "realLos": 4,
+            "realLos": 3,
             "targetLos": 7,
-            "details": "Lama rawat 4 hari (aktif berjalan) ≤ Target LOS 7 hari"
+            "details": "Lama rawat 3 hari (selesai) ≤ Target LOS 7 hari"
           },
           "diagnostik": {
             "aspectCode": "PEN",
             "aspectName": "Pemeriksaan Diagnostik & Penunjang",
             "isCompliant": null,
             "score": null,
-            "details": "Belum diaudit (11 item terjadwal)",
-            "scheduled": 11,
+            "details": "Belum diaudit (9 item terjadwal)",
+            "scheduled": 9,
             "terlaksana": 0,
             "naJustified": 0,
             "audited": 0,
@@ -76972,8 +77592,8 @@
               "○ Pemeriksaan GDS serial harian (pre-pra (H1) - Belum Diaudit",
               "○ Pemeriksaan GDS serial harian (pre-pra (H2) - Belum Diaudit",
               "○ Pemeriksaan GDS serial harian (pre-pra (H3) - Belum Diaudit",
-              "○ Pemeriksaan GDS serial harian (pre-pra (H4) - Belum Diaudit",
-              "○ Pemeriksaan fungsi ginjal serial: Ureu (H1) - Belum Diaudit"
+              "○ Pemeriksaan fungsi ginjal serial: Ureu (H1) - Belum Diaudit",
+              "○ Pemeriksaan Elektrolit (Na, K, Cl) & A (H1) - Belum Diaudit"
             ]
           },
           "terapi": {
@@ -76981,8 +77601,8 @@
             "aspectName": "Terapi Medikamentosa & Farmasi",
             "isCompliant": null,
             "score": null,
-            "details": "Belum diaudit (12 item terjadwal)",
-            "scheduled": 12,
+            "details": "Belum diaudit (9 item terjadwal)",
+            "scheduled": 9,
             "terlaksana": 0,
             "naJustified": 0,
             "audited": 0,
@@ -76991,7 +77611,7 @@
               "○ Antihiperglikemi: Injeksi Insulin (Reg (H1) - Belum Diaudit",
               "○ Antihiperglikemi: Injeksi Insulin (Reg (H2) - Belum Diaudit",
               "○ Antihiperglikemi: Injeksi Insulin (Reg (H3) - Belum Diaudit",
-              "○ Antihiperglikemi: Injeksi Insulin (Reg (H4) - Belum Diaudit"
+              "○ Antihiperglikemi: Obat Hipoglikemik Or (H1) - Belum Diaudit"
             ]
           },
           "keperawatan": {
@@ -76999,8 +77619,8 @@
             "aspectName": "Asuhan Medis & Keperawatan",
             "isCompliant": null,
             "score": null,
-            "details": "Belum diaudit (17 item terjadwal)",
-            "scheduled": 17,
+            "details": "Belum diaudit (13 item terjadwal)",
+            "scheduled": 13,
             "terlaksana": 0,
             "naJustified": 0,
             "audited": 0,
@@ -77009,7 +77629,7 @@
               "○ Visite harian DPJP dan penyesuaian dos (H1) - Belum Diaudit",
               "○ Visite harian DPJP dan penyesuaian dos (H2) - Belum Diaudit",
               "○ Visite harian DPJP dan penyesuaian dos (H3) - Belum Diaudit",
-              "○ Visite harian DPJP dan penyesuaian dos (H4) - Belum Diaudit"
+              "○ Asesmen keperawatan, pemantauan tanda  (H1) - Belum Diaudit"
             ]
           },
           "nutrisi": {
@@ -77017,14 +77637,13 @@
             "aspectName": "Asesmen & Edukasi Nutrisi Gizi",
             "isCompliant": null,
             "score": null,
-            "details": "Belum diaudit (2 item terjadwal)",
-            "scheduled": 2,
+            "details": "Belum diaudit (1 item terjadwal)",
+            "scheduled": 1,
             "terlaksana": 0,
             "naJustified": 0,
             "audited": 0,
             "itemsSummary": [
-              "○ Asesmen gizi & penetapan diet DM Ginja (H1) - Belum Diaudit",
-              "○ Monitoring dan evaluasi (Monev) asupan (H4) - Belum Diaudit"
+              "○ Asesmen gizi & penetapan diet DM Ginja (H1) - Belum Diaudit"
             ]
           },
           "discharge": {
@@ -77588,7 +78207,7 @@
         "denominator": 26,
         "nominator": 0,
         "complianceRatePct": 0.0,
-        "aspectCompliancePct": 42.3,
+        "aspectCompliancePct": 41.7,
         "pts": []
       },
       {
@@ -77599,7 +78218,7 @@
         "denominator": 26,
         "nominator": 0,
         "complianceRatePct": 0.0,
-        "aspectCompliancePct": 42.3,
+        "aspectCompliancePct": 41.7,
         "pts": []
       },
       {
@@ -77610,7 +78229,7 @@
         "denominator": 27,
         "nominator": 0,
         "complianceRatePct": 0.0,
-        "aspectCompliancePct": 42.3,
+        "aspectCompliancePct": 41.7,
         "pts": []
       },
       {
@@ -77621,7 +78240,7 @@
         "denominator": 28,
         "nominator": 0,
         "complianceRatePct": 0.0,
-        "aspectCompliancePct": 41.4,
+        "aspectCompliancePct": 40.7,
         "pts": []
       },
       {
@@ -77632,7 +78251,7 @@
         "denominator": 28,
         "nominator": 0,
         "complianceRatePct": 0.0,
-        "aspectCompliancePct": 41.4,
+        "aspectCompliancePct": 40.7,
         "pts": []
       },
       {
@@ -77643,18 +78262,29 @@
         "denominator": 28,
         "nominator": 0,
         "complianceRatePct": 0.0,
-        "aspectCompliancePct": 41.4,
+        "aspectCompliancePct": 40.7,
         "pts": []
       },
       {
         "date": "2026-12-12",
         "sheetTab": "Tab 2026-12-12",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 298,
+        "totalInpatients": 302,
         "denominator": 28,
         "nominator": 0,
         "complianceRatePct": 0.0,
-        "aspectCompliancePct": 41.4,
+        "aspectCompliancePct": 40.7,
+        "pts": []
+      },
+      {
+        "date": "2026-12-13",
+        "sheetTab": "Tab 2026-12-13",
+        "morningRunTime": "07:00 WIB",
+        "totalInpatients": 303,
+        "denominator": 28,
+        "nominator": 0,
+        "complianceRatePct": 0.0,
+        "aspectCompliancePct": 40.7,
         "pts": []
       }
     ]
