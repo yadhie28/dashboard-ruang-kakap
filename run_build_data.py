@@ -333,10 +333,11 @@ def categorize_diagnosis(diag_str):
         return "Dermatologi"
     return "Penyakit Dalam (Umum)"
 
-def extract_tags(notes_dict, diag_str, is_empty=False, is_colored=False):
+def extract_tags(notes_dict, diag_str, is_empty=False, is_colored=False, doctor_str=""):
     if is_empty: return []
     tags = []
     combined = f"{diag_str}\n{notes_dict.get('pagi', '')}\n{notes_dict.get('sore', '')}\n{notes_dict.get('malam', '')}".upper()
+    doctor_u = str(doctor_str or "").upper()
 
     if any(k in combined for k in ["PULANG HARI INI", "ACC BLPL", "ACC PULANG", "ACC RAWAT JALAN", "KRS HARI INI"]) or re.search(r'\b(?:BLPL\s+JAM|PULANG\s*$|PULANG\s*\n)\b', combined):
         tags.append({"label": "Pulang Hari Ini", "color": "emerald"})
@@ -347,12 +348,12 @@ def extract_tags(notes_dict, diag_str, is_empty=False, is_colored=False):
         tags.append({"label": "Hemodialisa (HD)", "color": "purple"})
     if any(k in combined for k in ["TRANSFUSI", "PRC", "TF ", "TF:", "KOLF", "TC ", "TROMBO"]):
         tags.append({"label": "Transfusi Darah", "color": "red"})
-    if any(k in combined for k in ["POST OP", "PRO OP", "POD", "OPERASI", "DEBRIDEMENT", "BEDAH"]):
-        tags.append({"label": "Bedah / Operasi", "color": "orange"})
+    # Ruang Kakap adalah ruang Penyakit Dalam (tidak ada tindakan bedah/operasi aktif);
+    # tag hanya diberikan untuk pasien perbaikan keadaan umum dengan DPJP spesialis bedah.
+    if re.search(r'\bSP\.?\s*(?:B(?:TKV|S|P|A)?|OT|U)\b', doctor_u):
+        tags.append({"label": "Perbaikan KU (DPJP Bedah)", "color": "orange"})
     if any(k in combined for k in ["CA ", "CANCER", "KANKER", "CHEMO", "KEMO", "ONKOLOGI", "RADIOTERAPI"]):
         tags.append({"label": "Onkologi", "color": "pink"})
-    if any(k in combined for k in ["PUASA", "PRE OP", "PRE-OP"]):
-        tags.append({"label": "Puasa Pre-Op", "color": "amber"})
     if any(k in combined for k in ["ISOLASI"]):
         tags.append({"label": "Bed Isolasi", "color": "purple"})
 
@@ -514,7 +515,7 @@ def parse_patient_block(row_cells, current_room, current_iso_date, xf_to_color):
     insurance = clean_insurance(jaminan_raw)
     diag_clean = normalize_diagnosis_text(diag_raw)
     category = categorize_diagnosis(diag_clean) if not is_empty else "-"
-    tags = extract_tags(notes, diag_clean, is_empty, is_colored)
+    tags = extract_tags(notes, diag_clean, is_empty, is_colored, dpjp_primary)
     ews = calculate_ews(notes, diag_clean) if not is_empty else {"score": 0, "level": "normal", "parameters": {}}
 
     # Deteksi status keluar pasien (BLPL, APS, Pindah, Meninggal) BERDASARKAN WARNA SEL (tidak selalu hijau — warna apa pun pada kolom D/G/H/I/J menandakan pasien pulang/keluar)

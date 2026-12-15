@@ -1517,8 +1517,9 @@ function updateKpiMetrics(dayData) {
   const dischargeCount = (tags['Pulang Hari Ini'] || 0) + (tags['Rencana Pulang'] || 0) || sum.dischargedToday || 0;
   document.getElementById('kpiHdCount').textContent = tags['Hemodialisa (HD)'] || 0;
   document.getElementById('kpiTransfusionCount').textContent = `HD | ${tags['Transfusi Darah'] || 0} TF`;
-  document.getElementById('kpiSurgeryCount').textContent = tags['Bedah / Operasi'] || tags['Tindakan Bedah'] || 0;
-  document.getElementById('kpiDischargeCount').textContent = `Operasi | ${dischargeCount} KRS`;
+  const kuBedahCount = tags['Perbaikan KU (DPJP Bedah)'] || 0;
+  document.getElementById('kpiSurgeryCount').textContent = dischargeCount;
+  document.getElementById('kpiDischargeCount').textContent = `KRS | ${kuBedahCount} DPJP Bedah`;
 
   // Update wing meta
   const metaA = document.getElementById('metaWingA');
@@ -2308,7 +2309,7 @@ function highlightClinicalKeywords(text) {
   const keywords = [
     { pattern: /\b(GDS|Gula Darah)\b[:\s]*([0-9]+)/gi, class: 'tag-blue' },
     { pattern: /\b(HB|Hemoglobin)\b[:\s]*([0-9.,]+)/gi, class: 'tag-red' },
-    { pattern: /\b(Post Op|Pre Op|Operasi|Laparaskopi|TKR|ORIF)\b/gi, class: 'tag-orange' },
+    { pattern: /\b(Perbaikan KU|Konsul Bedah|Sp\.B(?:-[A-Z]+|\(K\))?)\b/gi, class: 'tag-orange' },
     { pattern: /\b(HD|Hemodialisa|CDL)\b/gi, class: 'tag-purple' },
     { pattern: /\b(Transfusi|PRC|WB|Kolf)\b/gi, class: 'tag-red' },
     { pattern: /\b(BLPL|Pulang|Rajal|KRS)\b/gi, class: 'tag-emerald' },
@@ -5279,7 +5280,7 @@ function renderChronologyTimeline(patientKey) {
     const allNotes = ((p.notes?.pagi || '') + ' ' + (p.notes?.sore || '') + ' ' + (p.notes?.malam || '')).toUpperCase();
     if (allNotes.includes('HEMODIALISA') || allNotes.includes(' HD ')) procSet.add('Hemodialisa');
     if (allNotes.includes('TRANSFUSI') || allNotes.includes('PRC') || allNotes.includes('KOLF')) procSet.add('Transfusi Darah');
-    if (allNotes.includes('OPERASI') || allNotes.includes('POST OP') || allNotes.includes('DEBRIDEMENT')) procSet.add('Bedah / Post-Op');
+    if (/\bSP\.?\s*(?:B(?:TKV|S|P|A)?|OT|U)\b/i.test(p.doctor || '')) procSet.add('Perbaikan KU (DPJP Bedah)');
   });
 
   const latestDate = state.data.metadata?.latestDate || state.currentDate;

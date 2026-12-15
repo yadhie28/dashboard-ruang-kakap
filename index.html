@@ -297,10 +297,8 @@
         <button class="filter-chip active" data-filter="all">Semua Pasien</button>
         <button class="filter-chip" data-filter="HD">Hemodialisa</button>
         <button class="filter-chip" data-filter="Transfusi Darah">Transfusi Darah</button>
-        <button class="filter-chip" data-filter="Tindakan Bedah">Tindakan Bedah</button>
         <button class="filter-chip" data-filter="Onkologi">Onkologi / Kanker</button>
         <button class="filter-chip" data-filter="Rencana Pulang">Rencana Pulang</button>
-        <button class="filter-chip" data-filter="Monitoring DM">Monitoring DM</button>
         <button class="filter-chip" data-filter="empty">Bed Kosong / BAU</button>
       </div>
     </section>
@@ -402,20 +400,20 @@
 
         <div class="kpi-card card-glow-orange">
           <div class="kpi-header">
-            <span class="kpi-label">TINDAKAN BEDAH & PULANG</span>
+            <span class="kpi-label">RENCANA PULANG &amp; PERBAIKAN KU</span>
             <div class="kpi-icon-badge bg-orange-soft">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path
-                  d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
               </svg>
             </div>
           </div>
           <div class="kpi-value-row">
             <span class="kpi-value" id="kpiSurgeryCount">--</span>
-            <span class="kpi-sub" id="kpiDischargeCount">Operasi | -- KRS</span>
+            <span class="kpi-sub" id="kpiDischargeCount">KRS | -- DPJP Bedah</span>
           </div>
           <div class="kpi-footer">
-            <span class="caption-text">Jadwal OK IBS & ACC Rencana Rajal</span>
+            <span class="caption-text">ACC Rencana Pulang &amp; Perbaikan KU (DPJP Bedah)</span>
           </div>
         </div>
       </section>
@@ -478,7 +476,7 @@
         <div class="bed-legend">
           <span class="legend-item"><span class="legend-dot status-occupied"></span> Terisi</span>
           <span class="legend-item"><span class="legend-dot status-hd"></span> Hemodialisa</span>
-          <span class="legend-item"><span class="legend-dot status-surgery"></span> Bedah / Post-Op</span>
+          <span class="legend-item"><span class="legend-dot status-surgery"></span> Perbaikan KU (DPJP Bedah)</span>
           <span class="legend-item"><span class="legend-dot status-transfusion"></span> Transfusi</span>
           <span class="legend-item"><span class="legend-dot status-discharge"></span> Rencana Pulang</span>
           <span class="legend-item"><span class="legend-dot status-empty"></span> Kosong / BAU</span>
@@ -2942,8 +2940,8 @@
               <label class="proc-check"><input type="checkbox" value="HD" id="chkProcHd"> Hemodialisa (HD)</label>
               <label class="proc-check"><input type="checkbox" value="Transfusi" id="chkProcTf"> Transfusi Darah
                 (PRC/WB)</label>
-              <label class="proc-check"><input type="checkbox" value="Bedah" id="chkProcSurgery"> Tindakan Bedah /
-                Operasi</label>
+              <label class="proc-check"><input type="checkbox" value="Perbaikan KU Bedah" id="chkProcSurgery"> Perbaikan KU
+                (DPJP Bedah)</label>
               <label class="proc-check"><input type="checkbox" value="DM" id="chkProcDm"> Monitoring GDS /
                 Insulin</label>
               <label class="proc-check"><input type="checkbox" value="KRS" id="chkProcKrs"> Rencana / ACC KRS
