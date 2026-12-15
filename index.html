@@ -275,6 +275,20 @@
           </svg>
           <span>Amprah Logistik &amp; Farmasi</span>
         </button>
+        <button class="tab-btn" data-tab="tabLayarPerawat" id="btnTabLayarPerawat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+          </svg>
+          <span>Layar Perawat (3S &amp; EWS)</span>
+        </button>
+        <button class="tab-btn" data-tab="tabSuratKeluar" id="btnTabSuratKeluar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          <span>Surat Keluar</span>
+          <span class="lb-tab-badge" id="suratKeluarCountBadge" style="display:none;">0</span>
+        </button>
       </div>
 
       <!-- Quick Filter Chips (Shown when Bed Map or Directory is active) -->
@@ -2602,6 +2616,14 @@
     <!-- TAB 12: AMPRAH LOGISTIK, ATIK & FARMASI -->
     <section id="tabAmprah" class="tab-content"></section>
 
+    <!-- TAB 13: LAYAR PERAWAT TERINTEGRASI (ERD 3S, EWS, CPPT, HANDOVER SBAR) -->
+    <section id="tabLayarPerawat" class="tab-content">
+      <div id="layarPerawatRoot"></div>
+    </section>
+
+    <!-- TAB 14: PENGARSIPAN SURAT KELUAR RUANG KAKAP -->
+    <section id="tabSuratKeluar" class="tab-content"></section>
+
     <!-- FOOTER SUMBER DATA RESMI (OTOMATIS DARI DATA NYATA) -->
     <footer id="globalDataSourceFooter"
       style="margin:24px 0 10px 0;padding:10px 14px;border-radius:8px;border:1px solid var(--border-color);background:var(--bg-surface);font-size:0.8rem;color:var(--text-muted);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
@@ -3425,6 +3447,8 @@
   <script defer src="live_last_col.js?v=20261209-sec1"></script>
   <script defer src="amprah_module.js?v=20261210-1"></script>
   <script defer src="sidekap_ikp_module.js?v=20261212-2"></script>
+  <script defer src="surat_keluar_module.js?v=20261215-1"></script>
+  <script defer src="layar_perawat_3s.js?v=20261211-erd1"></script>
   <script defer src="app.js?v=20261209-sec1"></script>
 </body>
 

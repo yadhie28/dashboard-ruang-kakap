@@ -1151,6 +1151,9 @@ function setupEventListeners() {
       if (targetId === 'tabAmprah' && window.AmprahModule) {
         window.AmprahModule.init();
       }
+      if (targetId === 'tabSuratKeluar' && window.SuratKeluarModule) {
+        window.SuratKeluarModule.init();
+      }
     });
   });
 

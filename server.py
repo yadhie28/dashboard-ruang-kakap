@@ -16,9 +16,12 @@ import threading
 import time
 import urllib.parse
 from datetime import datetime, timedelta, timezone
+import kakap_clinical_db as cdb
 
 DEFAULT_PORT = 3000
 DIRECTORY = os.path.dirname(os.path.abspath(__file__))
+CLINICAL_DB_PATH = os.path.join(DIRECTORY, "kakap_clinical.db")
+SDKI_JS_PATH = os.path.join(DIRECTORY, "sdki_siki_slki_data.js")
 SYNC_INFO_FILE = os.path.join(DIRECTORY, "sync_info.json")
 SPREADSHEET_URL = "https://docs.google.com/spreadsheets/d/1-5y9GuHIFbHE0OwS5_tfvdC9j9DMLO55i7uQyKpAKhY/export?format=xlsx"
 
@@ -231,7 +234,157 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
         self.send_header("Expires", "0")
         super().end_headers()
 
+    def _send_json(self, status_code, payload):
+        self.send_response(status_code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-cache")
+        self.end_headers()
+        self.wfile.write(json.dumps(payload, ensure_ascii=False).encode("utf-8"))
+
+    def _read_json_body(self):
+        content_length = int(self.headers.get("Content-Length", 0))
+        post_data = self.rfile.read(content_length) if content_length > 0 else b"{}"
+        try:
+            return json.loads(post_data.decode("utf-8"))
+        except Exception:
+            return {}
+
     def do_GET(self):
+        parsed = urllib.parse.urlparse(self.path)
+        req_path = parsed.path
+
+        if req_path == "/api/erd/master":
+            conn = cdb.get_conn(CLINICAL_DB_PATH)
+            try:
+                sdki = [dict(r) for r in conn.execute("SELECT * FROM master_sdki ORDER BY kode_sdki").fetchall()]
+                gejala = [dict(r) for r in conn.execute("SELECT * FROM master_sdki_gejala").fetchall()]
+                etiologi = [dict(r) for r in conn.execute("SELECT * FROM master_sdki_etiologi").fetchall()]
+                slki = [dict(r) for r in conn.execute("SELECT * FROM master_slki ORDER BY kode_slki").fetchall()]
+                kriteria = [dict(r) for r in conn.execute("SELECT * FROM master_slki_kriteria").fetchall()]
+                siki = [dict(r) for r in conn.execute("SELECT * FROM master_siki ORDER BY kode_siki").fetchall()]
+                tindakan = [dict(r) for r in conn.execute("SELECT * FROM master_siki_tindakan").fetchall()]
+                mapping = [dict(r) for r in conn.execute("SELECT * FROM map_sdki_slki_siki").fetchall()]
+                return self._send_json(200, {
+                    "checklist": cdb.PHYSICAL_CHECKLIST_CATALOG,
+                    "master_sdki": sdki,
+                    "master_sdki_gejala": gejala,
+                    "master_sdki_etiologi": etiologi,
+                    "master_slki": slki,
+                    "master_slki_kriteria": kriteria,
+                    "master_siki": siki,
+                    "master_siki_tindakan": tindakan,
+                    "map_sdki_slki_siki": mapping,
+                })
+            finally:
+                conn.close()
+
+        if req_path.startswith("/api/asesmen/"):
+            no_rawat = urllib.parse.unquote(req_path[len("/api/asesmen/"):])
+            conn = cdb.get_conn(CLINICAL_DB_PATH)
+            try:
+                rows = [dict(r) for r in conn.execute(
+                    "SELECT * FROM trx_asesmen_keperawatan WHERE no_rawat = ? ORDER BY id DESC LIMIT 10",
+                    (no_rawat,)
+                ).fetchall()]
+                return self._send_json(200, {"no_rawat": no_rawat, "items": rows})
+            finally:
+                conn.close()
+
+        if req_path.startswith("/api/askep/"):
+            no_rawat = urllib.parse.unquote(req_path[len("/api/askep/"):])
+            conn = cdb.get_conn(CLINICAL_DB_PATH)
+            try:
+                headers = [dict(r) for r in conn.execute(
+                    """
+                    SELECT h.*, s.kode_sdki, s.nama_diagnosis, l.kode_slki, l.nama_luaran
+                    FROM trx_askep_header h
+                    JOIN master_sdki s ON s.id = h.sdki_id
+                    JOIN master_slki l ON l.id = h.slki_id
+                    WHERE h.no_rawat = ? ORDER BY h.id DESC
+                    """,
+                    (no_rawat,)
+                ).fetchall()]
+                for h in headers:
+                    h["slki_details"] = [dict(r) for r in conn.execute(
+                        """
+                        SELECT d.*, k.nama_kriteria, k.label_skor_1, k.label_skor_5
+                        FROM trx_askep_slki_detail d
+                        JOIN master_slki_kriteria k ON k.id = d.kriteria_id
+                        WHERE d.askep_header_id = ?
+                        """,
+                        (h["id"],)
+                    ).fetchall()]
+                    h["siki_rencana"] = [dict(r) for r in conn.execute(
+                        """
+                        SELECT r.*, t.kelompok, t.deskripsi_tindakan
+                        FROM trx_askep_siki_rencana r
+                        JOIN master_siki_tindakan t ON t.id = r.tindakan_id
+                        WHERE r.askep_header_id = ?
+                        """,
+                        (h["id"],)
+                    ).fetchall()]
+                    for r_item in h["siki_rencana"]:
+                        r_item["implementasi"] = [dict(im) for im in conn.execute(
+                            "SELECT * FROM trx_askep_implementasi WHERE rencana_siki_id = ? ORDER BY id DESC LIMIT 5",
+                            (r_item["id"],)
+                        ).fetchall()]
+                return self._send_json(200, {"no_rawat": no_rawat, "items": headers})
+            finally:
+                conn.close()
+
+        if req_path.startswith("/api/cppt/draft/"):
+            no_rawat = urllib.parse.unquote(req_path[len("/api/cppt/draft/"):])
+            conn = cdb.get_conn(CLINICAL_DB_PATH)
+            try:
+                return self._send_json(200, cdb.generate_cppt_draft(conn, no_rawat))
+            finally:
+                conn.close()
+
+        if req_path.startswith("/api/cppt/"):
+            no_rawat = urllib.parse.unquote(req_path[len("/api/cppt/"):])
+            conn = cdb.get_conn(CLINICAL_DB_PATH)
+            try:
+                rows = [dict(r) for r in conn.execute(
+                    "SELECT * FROM trx_cppt WHERE no_rawat = ? ORDER BY id DESC",
+                    (no_rawat,)
+                ).fetchall()]
+                return self._send_json(200, {"no_rawat": no_rawat, "items": rows})
+            finally:
+                conn.close()
+
+        if req_path.startswith("/api/handover/generate/"):
+            no_rawat = urllib.parse.unquote(req_path[len("/api/handover/generate/"):])
+            qs = urllib.parse.parse_qs(parsed.query)
+            meta = {
+                "nama": qs.get("nama", [f"Pasien {no_rawat}"])[0],
+                "bed": qs.get("bed", ["-"])[0],
+                "dpjp": qs.get("dpjp", ["-"])[0],
+            }
+            conn = cdb.get_conn(CLINICAL_DB_PATH)
+            try:
+                return self._send_json(200, cdb.generate_handover_sbar(conn, no_rawat, meta))
+            finally:
+                conn.close()
+
+        if req_path == "/api/handover/ward":
+            conn = cdb.get_conn(CLINICAL_DB_PATH)
+            try:
+                rows = [dict(r) for r in conn.execute(
+                    "SELECT * FROM trx_handover ORDER BY id DESC LIMIT 100"
+                ).fetchall()]
+                ews_rows = [dict(r) for r in conn.execute(
+                    """
+                    SELECT a.no_rawat, a.skor_ews, a.ews_risk_level, a.alergi, a.skor_risiko_jatuh, a.status_puasa
+                    FROM trx_asesmen_keperawatan a
+                    INNER JOIN (
+                        SELECT no_rawat, MAX(id) AS max_id FROM trx_asesmen_keperawatan GROUP BY no_rawat
+                    ) latest ON latest.max_id = a.id
+                    """
+                ).fetchall()]
+                return self._send_json(200, {"handovers": rows, "latest_asesmen": {r["no_rawat"]: r for r in ews_rows}})
+            finally:
+                conn.close()
+
         if self.path.startswith("/api/simrs-status"):
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -275,6 +428,226 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_POST(self):
+        parsed = urllib.parse.urlparse(self.path)
+        req_path = parsed.path
+
+        if req_path == "/api/simrs/sync-to-erd":
+            body = self._read_json_body()
+            relasional_beds = body.get("relasional_beds") if isinstance(body, dict) else None
+            conn = cdb.get_conn(CLINICAL_DB_PATH)
+            try:
+                cppt_path = os.path.join(DIRECTORY, "simrs_cppt_instruksi.json")
+                dash_path = os.path.join(DIRECTORY, "dashboard_data.json")
+                res = cdb.import_simrs_to_erd(conn, cppt_path, dash_path, relasional_beds=relasional_beds)
+                return self._send_json(200 if res.get("ok") else 404, res)
+            finally:
+                conn.close()
+
+        if req_path == "/api/asesmen":
+            body = self._read_json_body()
+            no_rawat = str(body.get("no_rawat") or "").strip()
+            if not no_rawat:
+                return self._send_json(400, {"ok": False, "error": "no_rawat wajib diisi"})
+
+            def to_int(v):
+                try:
+                    return int(float(v)) if v not in (None, "") else None
+                except Exception:
+                    return None
+
+            def to_float(v):
+                try:
+                    return float(v) if v not in (None, "") else None
+                except Exception:
+                    return None
+
+            td_sis = to_int(body.get("td_sistolik"))
+            td_dia = to_int(body.get("td_diastolik"))
+            nadi = to_int(body.get("nadi"))
+            rr = to_int(body.get("rr"))
+            suhu = to_float(body.get("suhu"))
+            spo2 = to_int(body.get("spo2"))
+            nyeri = to_int(body.get("skor_nyeri")) or 0
+            jatuh = to_int(body.get("skor_risiko_jatuh")) or 0
+            gejala_ids = body.get("gejala_ids") or []
+            keluhan = str(body.get("keluhan_utama") or "").strip()
+
+            ews = cdb.calculate_ews(td_sis, nadi, rr, suhu, spo2)
+            conn = cdb.get_conn(CLINICAL_DB_PATH)
+            try:
+                cur = conn.execute(
+                    """
+                    INSERT INTO trx_asesmen_keperawatan (
+                        no_rawat, waktu_asesmen, perawat_id, keluhan_utama,
+                        td_sistolik, td_diastolik, nadi, suhu, rr, spo2,
+                        skor_nyeri, skor_risiko_jatuh, skor_ews, ews_risk_level,
+                        alergi, status_puasa, data_fokus_json
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        no_rawat,
+                        cdb.now_wib_iso(),
+                        str(body.get("perawat_id") or "Perawat"),
+                        keluhan,
+                        td_sis, td_dia, nadi, suhu, rr, spo2,
+                        nyeri, jatuh, ews["total_score"], ews["risk_level"],
+                        str(body.get("alergi") or "Tidak ada"),
+                        str(body.get("status_puasa") or "Tidak Puasa"),
+                        json.dumps(gejala_ids, ensure_ascii=False),
+                    ),
+                )
+                conn.commit()
+                recs = cdb.match_sdki_recommendations(conn, gejala_ids, keluhan)
+                return self._send_json(200, {
+                    "ok": True,
+                    "asesmen_id": cur.lastrowid,
+                    "ews": ews,
+                    "recommendations": recs,
+                })
+            finally:
+                conn.close()
+
+        if req_path == "/api/askep":
+            body = self._read_json_body()
+            no_rawat = str(body.get("no_rawat") or "").strip()
+            sdki_id = body.get("sdki_id")
+            slki_id = body.get("slki_id")
+            if not no_rawat or not sdki_id or not slki_id:
+                return self._send_json(400, {"ok": False, "error": "no_rawat, sdki_id, dan slki_id wajib diisi"})
+            conn = cdb.get_conn(CLINICAL_DB_PATH)
+            try:
+                cur = conn.execute(
+                    """
+                    INSERT INTO trx_askep_header (
+                        no_rawat, sdki_id, etiologi_terpilih, slki_id, target_waktu_jam, status, created_by, created_at
+                    ) VALUES (?, ?, ?, ?, ?, 'Aktif', ?, ?)
+                    """,
+                    (
+                        no_rawat,
+                        int(sdki_id),
+                        str(body.get("etiologi_terpilih") or ""),
+                        int(slki_id),
+                        int(body.get("target_waktu_jam") or 24),
+                        str(body.get("created_by") or "Perawat"),
+                        cdb.now_wib_iso(),
+                    ),
+                )
+                header_id = cur.lastrowid
+                for sd in (body.get("slki_details") or []):
+                    conn.execute(
+                        """
+                        INSERT INTO trx_askep_slki_detail (askep_header_id, kriteria_id, skor_awal, skor_target, skor_evaluasi_terakhir)
+                        VALUES (?, ?, ?, ?, ?)
+                        """,
+                        (header_id, int(sd["kriteria_id"]), int(sd["skor_awal"]), int(sd["skor_target"]), int(sd["skor_awal"])),
+                    )
+                for tid in (body.get("tindakan_ids") or []):
+                    conn.execute(
+                        "INSERT INTO trx_askep_siki_rencana (askep_header_id, tindakan_id, is_aktif) VALUES (?, ?, 1)",
+                        (header_id, int(tid)),
+                    )
+                conn.commit()
+                return self._send_json(200, {"ok": True, "askep_header_id": header_id})
+            finally:
+                conn.close()
+
+        if req_path == "/api/askep/implementasi":
+            body = self._read_json_body()
+            rencana_id = body.get("rencana_siki_id")
+            respon = str(body.get("respon_pasien") or "").strip()
+            if not rencana_id or not respon:
+                return self._send_json(400, {"ok": False, "error": "rencana_siki_id dan respon_pasien wajib diisi"})
+            conn = cdb.get_conn(CLINICAL_DB_PATH)
+            try:
+                waktu = cdb.now_wib_iso()
+                cur = conn.execute(
+                    "INSERT INTO trx_askep_implementasi (rencana_siki_id, waktu_pelaksanaan, respon_pasien, perawat_id) VALUES (?, ?, ?, ?)",
+                    (int(rencana_id), waktu, respon, str(body.get("perawat_id") or "Perawat")),
+                )
+                conn.commit()
+                return self._send_json(200, {"ok": True, "implementasi_id": cur.lastrowid, "waktu_pelaksanaan": waktu})
+            finally:
+                conn.close()
+
+        if req_path == "/api/cppt":
+            body = self._read_json_body()
+            no_rawat = str(body.get("no_rawat") or "").strip()
+            if not no_rawat:
+                return self._send_json(400, {"ok": False, "error": "no_rawat wajib diisi"})
+            profesi = body.get("profesi") or "Perawat"
+            if profesi not in ("Perawat", "Dokter", "Apoteker", "Gizi"):
+                profesi = "Perawat"
+            conn = cdb.get_conn(CLINICAL_DB_PATH)
+            try:
+                cur = conn.execute(
+                    """
+                    INSERT INTO trx_cppt (no_rawat, waktu_catat, profesi, user_id, subjektif, objektif, asesmen, plan, instruksi_ppa)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        no_rawat,
+                        cdb.now_wib_iso(),
+                        profesi,
+                        str(body.get("user_id") or "PPA"),
+                        str(body.get("subjektif") or ""),
+                        str(body.get("objektif") or ""),
+                        str(body.get("asesmen") or ""),
+                        str(body.get("plan") or ""),
+                        str(body.get("instruksi_ppa") or ""),
+                    ),
+                )
+                conn.commit()
+                return self._send_json(200, {"ok": True, "cppt_id": cur.lastrowid})
+            finally:
+                conn.close()
+
+        if req_path == "/api/handover":
+            body = self._read_json_body()
+            no_rawat = str(body.get("no_rawat") or "").strip()
+            if not no_rawat:
+                return self._send_json(400, {"ok": False, "error": "no_rawat wajib diisi"})
+            action = str(body.get("action") or "send")
+            pin = str(body.get("pin") or "").strip()
+            if not pin:
+                return self._send_json(400, {"ok": False, "error": "PIN / Password perawat wajib diisi untuk validasi operan"})
+            conn = cdb.get_conn(CLINICAL_DB_PATH)
+            try:
+                now_str = cdb.now_wib_iso()
+                tanggal = now_str[:10]
+                if action == "receive" and body.get("handover_id"):
+                    conn.execute(
+                        "UPDATE trx_handover SET status = 'Diterima', penerima_id = ?, waktu_terima = ? WHERE id = ?",
+                        (str(body.get("perawat_id") or "Perawat Penerima"), now_str, int(body["handover_id"])),
+                    )
+                    conn.commit()
+                    return self._send_json(200, {"ok": True, "status": "Diterima", "waktu_terima": now_str})
+                else:
+                    cur = conn.execute(
+                        """
+                        INSERT INTO trx_handover (
+                            no_rawat, tanggal, shift_asal, shift_tujuan,
+                            sbar_situation, sbar_background, sbar_assessment, sbar_recommendation,
+                            pengirim_id, waktu_kirim, status
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Terkirim')
+                        """,
+                        (
+                            no_rawat,
+                            tanggal,
+                            body.get("shift_asal") or "Pagi",
+                            body.get("shift_tujuan") or "Sore",
+                            str(body.get("sbar_situation") or ""),
+                            str(body.get("sbar_background") or ""),
+                            str(body.get("sbar_assessment") or ""),
+                            str(body.get("sbar_recommendation") or ""),
+                            str(body.get("perawat_id") or "Perawat Pengirim"),
+                            now_str,
+                        ),
+                    )
+                    conn.commit()
+                    return self._send_json(200, {"ok": True, "handover_id": cur.lastrowid, "status": "Terkirim", "waktu_kirim": now_str})
+            finally:
+                conn.close()
+
         if self.path == "/api/simrs-sync":
             result = execute_simrs_sync(trigger_type="manual_web")
             status_code = 200 if result.get("success") else (401 if result.get("needs_auth") else 500)
@@ -354,6 +727,13 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
 
 def run_server():
     load_sync_info()
+    # Inisialisasi database relasional klinis (ERD 15 tabel + seed master 149 SDKI)
+    conn = cdb.get_conn(CLINICAL_DB_PATH)
+    try:
+        cdb.init_schema(conn)
+        cdb.seed_master_from_js(conn, SDKI_JS_PATH)
+    finally:
+        conn.close()
     # Penjadwalan lokal khusus tarik data SIMRS pagi (07:05 WIB) karena IP 192.168.234.100 hanya dapat diakses dari jaringan lokal.
     threading.Thread(target=simrs_morning_scheduler_loop, daemon=True).start()
 

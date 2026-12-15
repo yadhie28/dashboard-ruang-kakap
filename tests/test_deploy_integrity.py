@@ -21,6 +21,7 @@ REQUIRED_JSON_FILES = [
     "simrs_erm_status.json",
     "simrs_cppt_instruksi.json",
     "sidekap_ikp_data.json",
+    "surat_keluar_data.json",
 ]
 
 REQUIRED_JS_FILES = [
@@ -31,6 +32,7 @@ REQUIRED_JS_FILES = [
     "sdki_siki_slki_data.js",
     "tugas_pasien.js",
     "sidekap_ikp_module.js",
+    "surat_keluar_module.js",
 ]
 
 
@@ -107,3 +109,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
