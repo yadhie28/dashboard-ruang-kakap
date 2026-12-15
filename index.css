@@ -8758,3 +8758,92 @@ i.rel-bu-bed--empty { border-width: 1.5px; }
 .sk-table-footer a:hover {
   text-decoration: underline;
 }
+
+
+/* =====================================================================
+   MODUL TINGKAT KETERGANTUNGAN PASIEN & RUMUS DOUGLAS (.kt-*)
+   ===================================================================== */
+.kt-guide-box {
+  background: var(--bg-card, #ffffff);
+  border: 1px solid rgba(2, 132, 199, 0.35);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-main, #0f172a);
+}
+
+.kt-guide-box ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.kt-douglas-card {
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kt-douglas-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.kt-num-in {
+  width: 60px;
+  text-align: center;
+  padding: 4px 6px;
+  border-radius: 7px;
+  border: 1px solid var(--border-color, #cbd5e1);
+  background: var(--bg-surface, var(--bg-card, #ffffff));
+  color: var(--text-main, #0f172a);
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+
+.kt-btn-group {
+  display: inline-flex;
+  gap: 5px;
+  justify-content: center;
+}
+
+.kt-kat-btn {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color, #cbd5e1);
+  background: transparent;
+  color: var(--text-secondary, #475569);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.kt-kat-btn:hover {
+  border-color: var(--primary, #0284c7);
+}
+
+.kt-kat-btn.active.kt-minimal {
+  background: #059669;
+  border-color: #059669;
+  color: #ffffff;
+}
+
+.kt-kat-btn.active.kt-partial {
+  background: #d97706;
+  border-color: #d97706;
+  color: #ffffff;
+}
+
+.kt-kat-btn.active.kt-total {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}

@@ -1154,6 +1154,9 @@ function setupEventListeners() {
       if (targetId === 'tabSuratKeluar' && window.SuratKeluarModule) {
         window.SuratKeluarModule.init();
       }
+      if (targetId === 'tabKetergantungan' && window.KetergantunganModule) {
+        window.KetergantunganModule.init();
+      }
     });
   });
 

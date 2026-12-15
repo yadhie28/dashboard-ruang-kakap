@@ -22,6 +22,7 @@ REQUIRED_JSON_FILES = [
     "simrs_cppt_instruksi.json",
     "sidekap_ikp_data.json",
     "surat_keluar_data.json",
+    "ketergantungan_data.json",
 ]
 
 REQUIRED_JS_FILES = [
@@ -33,6 +34,7 @@ REQUIRED_JS_FILES = [
     "tugas_pasien.js",
     "sidekap_ikp_module.js",
     "surat_keluar_module.js",
+    "ketergantungan_module.js",
 ]
 
 
