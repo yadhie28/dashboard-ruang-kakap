@@ -451,7 +451,7 @@
                 "2026-12-14",
                 "2026-12-15"
               ],
-              "diagnosis": "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87)",
+              "diagnosis": "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87) | CKD 3B CHF efusi pleura dextra on WSD DM tipe II hipoalbumin (Alb: 2,87)",
               "reason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)"
             },
             {
@@ -2241,7 +2241,7 @@
                 "2026-12-14",
                 "2026-12-15"
               ],
-              "diagnosis": "anemia ec? | anemia e | anemia ec | anemia ec Dx Susp Peritonitis TB"
+              "diagnosis": "anemia ec? | anemia e | anemia ec | anemia ec Dx Susp Peritonitis TB | Anemia gravis Susp Peritonitis TB"
             },
             {
               "mrNo": "0030****",
@@ -3072,7 +3072,7 @@
                 "2026-12-14",
                 "2026-12-15"
               ],
-              "diagnosis": "febris obs vommitus melena ec susp pscba"
+              "diagnosis": "febris obs vommitus melena ec susp pscba | melena ec pscba"
             },
             {
               "mrNo": "0021****",
@@ -3977,7 +3977,7 @@
                 "2026-12-14",
                 "2026-12-15"
               ],
-              "diagnosis": "CKR CKD on HD hipoglikemi (gds 34)"
+              "diagnosis": "CKR CKD on HD hipoglikemi (gds 34) | CKD 5 HD CKR"
             },
             {
               "mrNo": "0031****",
@@ -3987,7 +3987,7 @@
                 "2026-12-14",
                 "2026-12-15"
               ],
-              "diagnosis": "AKI dd/ CKD dgn Sindrome Uremikum ADHF dg pneumonia? Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 )"
+              "diagnosis": "AKI dd/ CKD dgn Sindrome Uremikum ADHF dg pneumonia? Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 ) | CKD 5 BELUM HD Susp Gangguan Psikotik Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 )"
             }
           ],
           "pct": 23.4
@@ -17190,7 +17190,8 @@
             "anemia ec?",
             "anemia e",
             "anemia ec",
-            "anemia ec Dx Susp Peritonitis TB"
+            "anemia ec Dx Susp Peritonitis TB",
+            "Anemia gravis Susp Peritonitis TB"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -17201,7 +17202,7 @@
           "age": "",
           "mrHash": "ef1052ae57461db5",
           "nameHash": "b52c160865725a9e",
-          "diagnosisSpreadsheet": "anemia ec? | anemia e | anemia ec | anemia ec Dx Susp Peritonitis TB",
+          "diagnosisSpreadsheet": "anemia ec? | anemia e | anemia ec | anemia ec Dx Susp Peritonitis TB | Anemia gravis Susp Peritonitis TB",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -19013,7 +19014,8 @@
           ],
           "daysInWard": 10,
           "diagnoses": [
-            "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87)"
+            "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87)",
+            "CKD 3B CHF efusi pleura dextra on WSD DM tipe II hipoalbumin (Alb: 2,87)"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -19024,7 +19026,7 @@
           "age": "",
           "mrHash": "4a6443081e8af01e",
           "nameHash": "b5ed2c8a6b399246",
-          "diagnosisSpreadsheet": "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87)"
+          "diagnosisSpreadsheet": "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87) | CKD 3B CHF efusi pleura dextra on WSD DM tipe II hipoalbumin (Alb: 2,87)"
         },
         {
           "key": "9110c95e5908873b",
@@ -20863,7 +20865,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "febris obs vommitus melena ec susp pscba"
+            "febris obs vommitus melena ec susp pscba",
+            "melena ec pscba"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -20874,7 +20877,7 @@
           "age": "",
           "mrHash": "b63e648eb210f8ac",
           "nameHash": "00d2b5cc1a173198",
-          "diagnosisSpreadsheet": "febris obs vommitus melena ec susp pscba",
+          "diagnosisSpreadsheet": "febris obs vommitus melena ec susp pscba | melena ec pscba",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -20953,7 +20956,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "CKR CKD on HD hipoglikemi (gds 34)"
+            "CKR CKD on HD hipoglikemi (gds 34)",
+            "CKD 5 HD CKR"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -20964,7 +20968,7 @@
           "age": "",
           "mrHash": "55a98747cf97610f",
           "nameHash": "9a2b92785daed22f",
-          "diagnosisSpreadsheet": "CKR CKD on HD hipoglikemi (gds 34)",
+          "diagnosisSpreadsheet": "CKR CKD on HD hipoglikemi (gds 34) | CKD 5 HD CKR",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -21069,7 +21073,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "AKI dd/ CKD dgn Sindrome Uremikum ADHF dg pneumonia? Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 )"
+            "AKI dd/ CKD dgn Sindrome Uremikum ADHF dg pneumonia? Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 )",
+            "CKD 5 BELUM HD Susp Gangguan Psikotik Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 )"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -21080,7 +21085,7 @@
           "age": "",
           "mrHash": "be6e5d22948043a9",
           "nameHash": "84d8e4cde91511ad",
-          "diagnosisSpreadsheet": "AKI dd/ CKD dgn Sindrome Uremikum ADHF dg pneumonia? Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 )",
+          "diagnosisSpreadsheet": "AKI dd/ CKD dgn Sindrome Uremikum ADHF dg pneumonia? Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 ) | CKD 5 BELUM HD Susp Gangguan Psikotik Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 )",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -28250,7 +28255,8 @@
           ],
           "daysInWard": 10,
           "diagnoses": [
-            "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87)"
+            "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87)",
+            "CKD 3B CHF efusi pleura dextra on WSD DM tipe II hipoalbumin (Alb: 2,87)"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -28261,7 +28267,7 @@
           "age": "",
           "mrHash": "4a6443081e8af01e",
           "nameHash": "b5ed2c8a6b399246",
-          "diagnosisSpreadsheet": "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87)"
+          "diagnosisSpreadsheet": "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87) | CKD 3B CHF efusi pleura dextra on WSD DM tipe II hipoalbumin (Alb: 2,87)"
         },
         {
           "key": "4e72c653813b5efb",
@@ -34676,7 +34682,8 @@
             "anemia ec?",
             "anemia e",
             "anemia ec",
-            "anemia ec Dx Susp Peritonitis TB"
+            "anemia ec Dx Susp Peritonitis TB",
+            "Anemia gravis Susp Peritonitis TB"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -34687,7 +34694,7 @@
           "age": "",
           "mrHash": "ef1052ae57461db5",
           "nameHash": "b52c160865725a9e",
-          "diagnosisSpreadsheet": "anemia ec? | anemia e | anemia ec | anemia ec Dx Susp Peritonitis TB",
+          "diagnosisSpreadsheet": "anemia ec? | anemia e | anemia ec | anemia ec Dx Susp Peritonitis TB | Anemia gravis Susp Peritonitis TB",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -37617,7 +37624,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "febris obs vommitus melena ec susp pscba"
+            "febris obs vommitus melena ec susp pscba",
+            "melena ec pscba"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -37628,7 +37636,7 @@
           "age": "",
           "mrHash": "b63e648eb210f8ac",
           "nameHash": "00d2b5cc1a173198",
-          "diagnosisSpreadsheet": "febris obs vommitus melena ec susp pscba",
+          "diagnosisSpreadsheet": "febris obs vommitus melena ec susp pscba | melena ec pscba",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -37707,7 +37715,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "CKR CKD on HD hipoglikemi (gds 34)"
+            "CKR CKD on HD hipoglikemi (gds 34)",
+            "CKD 5 HD CKR"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -37718,7 +37727,7 @@
           "age": "",
           "mrHash": "55a98747cf97610f",
           "nameHash": "9a2b92785daed22f",
-          "diagnosisSpreadsheet": "CKR CKD on HD hipoglikemi (gds 34)",
+          "diagnosisSpreadsheet": "CKR CKD on HD hipoglikemi (gds 34) | CKD 5 HD CKR",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -37823,7 +37832,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "AKI dd/ CKD dgn Sindrome Uremikum ADHF dg pneumonia? Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 )"
+            "AKI dd/ CKD dgn Sindrome Uremikum ADHF dg pneumonia? Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 )",
+            "CKD 5 BELUM HD Susp Gangguan Psikotik Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 )"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -37834,7 +37844,7 @@
           "age": "",
           "mrHash": "be6e5d22948043a9",
           "nameHash": "84d8e4cde91511ad",
-          "diagnosisSpreadsheet": "AKI dd/ CKD dgn Sindrome Uremikum ADHF dg pneumonia? Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 )",
+          "diagnosisSpreadsheet": "AKI dd/ CKD dgn Sindrome Uremikum ADHF dg pneumonia? Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 ) | CKD 5 BELUM HD Susp Gangguan Psikotik Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 )",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -37874,7 +37884,7 @@
           "bed": "5.2",
           "name": "Ny. Y***",
           "mrNo": "0027****",
-          "diagnosis": "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87)",
+          "diagnosis": "CKD 3B CHF efusi pleura dextra on WSD DM tipe II hipoalbumin (Alb: 2,87)",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "los": 10,
           "gender": "P",
@@ -37920,7 +37930,7 @@
           "bed": "1.3",
           "name": "Tn. D*** S*** L***",
           "mrNo": "0029****",
-          "diagnosis": "CKR CKD on HD hipoglikemi (gds 34)",
+          "diagnosis": "CKD 5 HD CKR",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "los": 2,
           "gender": "L",
@@ -38086,9 +38096,9 @@
         },
         {
           "bed": "4.4",
-          "name": "A*** S***",
+          "name": "A*** S*** A*** C***",
           "mrNo": "0031****",
-          "diagnosis": "febris obs vommitus melena ec susp pscba",
+          "diagnosis": "melena ec pscba",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "los": 3,
           "gender": "P",
@@ -38102,7 +38112,7 @@
           "bed": "5.1",
           "name": "Ny. S***",
           "mrNo": "0030****",
-          "diagnosis": "anemia ec Dx Susp Peritonitis TB",
+          "diagnosis": "Anemia gravis Susp Peritonitis TB",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "los": 15,
           "gender": "P",
@@ -38424,7 +38434,7 @@
           "bed": "ISOLASI",
           "name": "Tn. D*** K***",
           "mrNo": "0031****",
-          "diagnosis": "AKI dd/ CKD dgn Sindrome Uremikum ADHF dg pneumonia? Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 )",
+          "diagnosis": "CKD 5 BELUM HD Susp Gangguan Psikotik Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 )",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "los": 2,
           "gender": "L",
@@ -45454,7 +45464,8 @@
           ],
           "daysInWard": 10,
           "diagnoses": [
-            "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87)"
+            "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87)",
+            "CKD 3B CHF efusi pleura dextra on WSD DM tipe II hipoalbumin (Alb: 2,87)"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -45465,7 +45476,7 @@
           "age": "",
           "mrHash": "4a6443081e8af01e",
           "nameHash": "b5ed2c8a6b399246",
-          "diagnosisSpreadsheet": "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87)"
+          "diagnosisSpreadsheet": "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87) | CKD 3B CHF efusi pleura dextra on WSD DM tipe II hipoalbumin (Alb: 2,87)"
         },
         {
           "key": "4e72c653813b5efb",
@@ -51880,7 +51891,8 @@
             "anemia ec?",
             "anemia e",
             "anemia ec",
-            "anemia ec Dx Susp Peritonitis TB"
+            "anemia ec Dx Susp Peritonitis TB",
+            "Anemia gravis Susp Peritonitis TB"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -51891,7 +51903,7 @@
           "age": "",
           "mrHash": "ef1052ae57461db5",
           "nameHash": "b52c160865725a9e",
-          "diagnosisSpreadsheet": "anemia ec? | anemia e | anemia ec | anemia ec Dx Susp Peritonitis TB",
+          "diagnosisSpreadsheet": "anemia ec? | anemia e | anemia ec | anemia ec Dx Susp Peritonitis TB | Anemia gravis Susp Peritonitis TB",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -54821,7 +54833,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "febris obs vommitus melena ec susp pscba"
+            "febris obs vommitus melena ec susp pscba",
+            "melena ec pscba"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -54832,7 +54845,7 @@
           "age": "",
           "mrHash": "b63e648eb210f8ac",
           "nameHash": "00d2b5cc1a173198",
-          "diagnosisSpreadsheet": "febris obs vommitus melena ec susp pscba",
+          "diagnosisSpreadsheet": "febris obs vommitus melena ec susp pscba | melena ec pscba",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -54911,7 +54924,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "CKR CKD on HD hipoglikemi (gds 34)"
+            "CKR CKD on HD hipoglikemi (gds 34)",
+            "CKD 5 HD CKR"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -54922,7 +54936,7 @@
           "age": "",
           "mrHash": "55a98747cf97610f",
           "nameHash": "9a2b92785daed22f",
-          "diagnosisSpreadsheet": "CKR CKD on HD hipoglikemi (gds 34)",
+          "diagnosisSpreadsheet": "CKR CKD on HD hipoglikemi (gds 34) | CKD 5 HD CKR",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -55027,7 +55041,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "AKI dd/ CKD dgn Sindrome Uremikum ADHF dg pneumonia? Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 )"
+            "AKI dd/ CKD dgn Sindrome Uremikum ADHF dg pneumonia? Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 )",
+            "CKD 5 BELUM HD Susp Gangguan Psikotik Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 )"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -55038,7 +55053,7 @@
           "age": "",
           "mrHash": "be6e5d22948043a9",
           "nameHash": "84d8e4cde91511ad",
-          "diagnosisSpreadsheet": "AKI dd/ CKD dgn Sindrome Uremikum ADHF dg pneumonia? Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 )",
+          "diagnosisSpreadsheet": "AKI dd/ CKD dgn Sindrome Uremikum ADHF dg pneumonia? Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 ) | CKD 5 BELUM HD Susp Gangguan Psikotik Hiperkalemia (K 6.17 ) Hiponatremia ( Na 126.30 )",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -69742,8 +69757,8 @@
           "isRealPatient": true,
           "denominatorStatus": "INCLUDED",
           "inclusionReason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)",
-          "diagnosisSpreadsheet": "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87)",
-          "diagnosisOfficial": "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87)",
+          "diagnosisSpreadsheet": "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87) | CKD 3B CHF efusi pleura dextra on WSD DM tipe II hipoalbumin (Alb: 2,87)",
+          "diagnosisOfficial": "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87) | CKD 3B CHF efusi pleura dextra on WSD DM tipe II hipoalbumin (Alb: 2,87)",
           "icd10Codes": [],
           "auditSource": "MENUNGGU_AUDIT_SIMRS",
           "simrsEvidence": null,
@@ -78414,7 +78429,7 @@
         "statusEnrollment": "AKTIF",
         "auditSource": "MENUNGGU_AUDIT_SIMRS",
         "icd10Codes": [],
-        "diagnosisOfficial": "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87)",
+        "diagnosisOfficial": "CKD st 3 CHF efusi pleura dextra DM tipe II hipoalbumin (Alb: 2,87) | CKD 3B CHF efusi pleura dextra on WSD DM tipe II hipoalbumin (Alb: 2,87)",
         "simrsEvidence": null,
         "rawScore": null,
         "adjScore": null,
