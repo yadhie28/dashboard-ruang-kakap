@@ -733,8 +733,24 @@
     });
   }
 
+  function refreshSimrsData() {
+    if (state.simrsLoading) return;
+    state.simrsLoading = true;
+    fetch('simrs_cppt_instruksi.json?t=' + Date.now(), { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && Array.isArray(d.patients)) state.simrsData = d;
+      })
+      .catch(() => {})
+      .finally(() => {
+        state.simrsLoading = false;
+        render();
+      });
+  }
+
   window.KakapSimrsPatterns = {
     init: render,
+    refresh: refreshSimrsData,
     render,
   };
 })();

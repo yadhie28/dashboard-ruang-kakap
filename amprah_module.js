@@ -75,8 +75,8 @@
     return `<span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.74rem;font-weight:600;background:${bg};color:${color};white-space:nowrap;">${esc(k)}</span>`;
   }
 
-  async function ensureDataLoaded() {
-    if (state.loaded || state.loading) return;
+  async function ensureDataLoaded(force = false) {
+    if ((state.loaded && !force) || state.loading) return;
     state.loading = true;
     render();
     try {
@@ -544,6 +544,7 @@
 
   window.AmprahModule = {
     init: ensureDataLoaded,
+    refresh: () => ensureDataLoaded(true),
     render,
   };
 })();

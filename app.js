@@ -196,8 +196,109 @@ document.addEventListener('DOMContentLoaded', () => {
   if (window.KakapPortalAuth && typeof window.KakapPortalAuth.init === 'function') {
     window.KakapPortalAuth.init();
   }
-  loadData();
+  loadData().then(() => {
+    triggerAutoSyncOnOpen('on_open');
+  });
 });
+
+function refreshAllExternalModules(force = true) {
+  try {
+    if (window.KakapLiveLastCol && typeof window.KakapLiveLastCol.refresh === 'function') {
+      window.KakapLiveLastCol.refresh(force);
+    }
+  } catch (_) {}
+  try {
+    if (window.KetergantunganModule && typeof window.KetergantunganModule.refresh === 'function') {
+      window.KetergantunganModule.refresh();
+    }
+  } catch (_) {}
+  try {
+    if (window.SuratKeluarModule && typeof window.SuratKeluarModule.refresh === 'function') {
+      window.SuratKeluarModule.refresh();
+    }
+  } catch (_) {}
+  try {
+    if (window.AmprahModule && typeof window.AmprahModule.refresh === 'function') {
+      window.AmprahModule.refresh();
+    }
+  } catch (_) {}
+  try {
+    if (typeof window.initSidekapIkp === 'function') {
+      window.initSidekapIkp(force);
+    }
+  } catch (_) {}
+  try {
+    if (window.KakapSimrsPatterns && typeof window.KakapSimrsPatterns.refresh === 'function') {
+      window.KakapSimrsPatterns.refresh();
+    }
+  } catch (_) {}
+}
+
+let _autoSyncPollTimer = null;
+
+async function triggerAutoSyncOnOpen(trigger = 'on_open') {
+  // 1. Di SEMUA komputer (lokal maupun GitHub Pages), langsung tarik ulang modul live Google Sheets & JSON terbaru
+  refreshAllExternalModules(true);
+
+  // 2. Jika berjalan di server lokal (localhost / 127.0.0.1 / LAN server Python), picu auto-sync backend (Sheets + SIMRS + Amprah + Auto-Publish)
+  const host = (window.location && window.location.hostname) || '';
+  const isStaticCloud = host.endsWith('github.io') || host === '';
+  if (isStaticCloud) return;
+
+  try {
+    const resp = await fetch('/api/auto-sync-all', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ trigger, force: false, publish: true })
+    });
+    if (!resp.ok) return;
+    const ct = (resp.headers.get('content-type') || '').toLowerCase();
+    if (!ct.includes('application/json')) return;
+    const data = await resp.json();
+    if (!data || (!data.started && !data.already_running)) return;
+
+    if (data.started) {
+      showToast('🔄 Sinkronisasi otomatis sumber data (Google Sheets, SIMRS, Amprah) berjalan di latar belakang...', 'info');
+    }
+
+    if (_autoSyncPollTimer) {
+      clearInterval(_autoSyncPollTimer);
+      _autoSyncPollTimer = null;
+    }
+
+    let attempts = 0;
+    _autoSyncPollTimer = setInterval(async () => {
+      attempts += 1;
+      if (attempts > 45) {
+        clearInterval(_autoSyncPollTimer);
+        _autoSyncPollTimer = null;
+        return;
+      }
+      try {
+        const stRes = await fetch('/api/auto-sync-status?t=' + Date.now(), { cache: 'no-store' });
+        if (!stRes.ok) return;
+        const st = await stRes.json();
+        if (!st.is_syncing) {
+          clearInterval(_autoSyncPollTimer);
+          _autoSyncPollTimer = null;
+          await loadData({
+            silent: true,
+            onlyIfUpdated: false,
+            reason: st.last_published
+              ? '✅ Data terbaru selesai disinkronkan & dipublikasikan ke semua komputer'
+              : '✅ Sinkronisasi otomatis sumber data selesai'
+          });
+          refreshAllExternalModules(true);
+        }
+      } catch (_) {}
+    }, 4000);
+  } catch (_) {
+    // Endpoint /api/auto-sync-all tidak tersedia (mode statis) -> tetap aman, modul live sudah direfresh di langkah 1
+  }
+}
+
+window.refreshAllExternalModules = refreshAllExternalModules;
+window.triggerAutoSyncOnOpen = triggerAutoSyncOnOpen;
 
 // Theme Management
 function initTheme() {
@@ -3327,6 +3428,7 @@ async function checkShiftAutoRefresh(fromVisibilityWakeup = false) {
         onlyIfUpdated: true,
         reason: '🔄 Data sensus terbaru dimuat otomatis'
       });
+      refreshAllExternalModules(true);
     }
   }
 }

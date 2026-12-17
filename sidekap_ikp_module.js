@@ -246,17 +246,17 @@
     }
   }
 
-  async function initSidekapIkp() {
+  async function initSidekapIkp(force = false) {
     const root = document.getElementById('sidekapIkpRoot');
     const strip = document.getElementById('sidekapIkpSummaryStrip');
     if (!root && !strip) return;
-    if (cachedData) {
+    if (cachedData && !force) {
       if (strip) renderSummaryStrip(strip, cachedData);
       if (root) renderPanel(root, cachedData);
       return;
     }
     try {
-      const resp = await fetch('sidekap_ikp_data.json?v=20261212-2', { cache: 'no-cache' });
+      const resp = await fetch('sidekap_ikp_data.json?t=' + Date.now(), { cache: 'no-store' });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       cachedData = await resp.json();
       if (strip) renderSummaryStrip(strip, cachedData);

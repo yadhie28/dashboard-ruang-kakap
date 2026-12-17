@@ -187,8 +187,18 @@ def execute_sync(trigger_type="manual"):
 
         print(f"[SYNC] Menjalankan parser data (run_build_data.py)...")
         script_path = os.path.join(DIRECTORY, "run_build_data.py")
-        res = subprocess.run([sys.executable, script_path], cwd=DIRECTORY, capture_output=True, text=True, check=True)
+        res = subprocess.run([sys.executable, script_path, "--no-download"], cwd=DIRECTORY, capture_output=True, text=True, check=True)
         print(f"[SYNC] Hasil build:\n{res.stdout.strip()}")
+
+        # Sinkronkan juga Google Sheets pendukung (Surat Keluar & Ketergantungan)
+        for aux_script in ("sync_surat_keluar.py", "sync_ketergantungan.py"):
+            aux_path = os.path.join(DIRECTORY, aux_script)
+            if os.path.exists(aux_path):
+                try:
+                    aux_res = subprocess.run([sys.executable, aux_path], cwd=DIRECTORY, capture_output=True, text=True, timeout=60)
+                    print(f"[SYNC] {aux_script} (rc={aux_res.returncode}): {(aux_res.stdout or '').strip()[:160]}")
+                except Exception as aux_err:
+                    print(f"[SYNC WARN] {aux_script}: {aux_err}")
 
         duration = (datetime.now() - start_time).total_seconds()
         sync_state["last_sync"] = log_time_str
@@ -223,6 +233,146 @@ def execute_sync(trigger_type="manual"):
     finally:
         sync_state["is_syncing"] = False
         sync_lock.release()
+
+
+AUTO_SYNC_COOLDOWN_SECONDS = int(os.getenv("KAKAP_AUTO_SYNC_COOLDOWN", "600"))
+AUTO_SYNC_PUBLISH_FILES = [
+    "dashboard_data.json",
+    "hospital_indicators.json",
+    "clinical_pathways.json",
+    "surat_keluar_data.json",
+    "ketergantungan_data.json",
+    "simrs_daily_status.json",
+    "simrs_daily_status.js",
+    "simrs_erm_status.json",
+    "simrs_cppt_instruksi.json",
+    "amprah_data.json",
+    "sidekap_ikp_data.json",
+]
+
+auto_sync_all_lock = threading.Lock()
+auto_sync_all_state = {
+    "is_syncing": False,
+    "last_started_ts": 0.0,
+    "last_completed_ts": 0.0,
+    "last_completed_wib": None,
+    "last_trigger": None,
+    "last_published": False,
+    "last_publish_message": "",
+    "sources": {},
+}
+
+
+def _publish_data_to_github(trigger_type="on_open"):
+    """Commit & push file data JSON yang berubah agar komputer lain (GitHub Pages) langsung terupdate."""
+    try:
+        existing_files = [f for f in AUTO_SYNC_PUBLISH_FILES if os.path.exists(os.path.join(DIRECTORY, f))]
+        if not existing_files:
+            return False, "Tidak ada file data untuk dipublikasikan."
+        st = subprocess.run(
+            ["git", "status", "--porcelain", "--"] + existing_files,
+            cwd=DIRECTORY,
+            capture_output=True,
+            text=True,
+            timeout=20,
+        )
+        if st.returncode != 0 or not st.stdout.strip():
+            return False, "Data sudah sama dengan repositori (tidak perlu push)."
+
+        subprocess.run(["git", "add", "--"] + existing_files, cwd=DIRECTORY, check=True, capture_output=True, text=True, timeout=20)
+        now_wib = datetime.now(timezone.utc).astimezone(WIB_TZ).strftime("%Y-%m-%d %H:%M WIB")
+        msg = f"chore(auto-sync-all): perbarui data Dashboard Kakap ({trigger_type}, {now_wib})"
+        cm = subprocess.run(["git", "commit", "-m", msg], cwd=DIRECTORY, capture_output=True, text=True, timeout=30)
+        if cm.returncode != 0:
+            return False, (cm.stderr or cm.stdout or "Commit dilewati").strip()[:160]
+        ps = subprocess.run(["git", "push", "origin", "main"], cwd=DIRECTORY, capture_output=True, text=True, timeout=60)
+        if ps.returncode != 0:
+            return False, f"Push gagal: {(ps.stderr or ps.stdout or '').strip()[:160]}"
+        return True, f"Dipublikasikan ke GitHub Pages pada {now_wib}"
+    except Exception as e:
+        return False, f"Publish dilewati: {e}"
+
+
+def _auto_sync_all_worker(trigger_type="on_open", auto_publish=True):
+    try:
+        sources = {}
+
+        # 1. Google Sheets (Sensus Harian + Surat Keluar + Ketergantungan)
+        gs_res = execute_sync(trigger_type=f"auto_all:{trigger_type}")
+        sources["google_sheets"] = {
+            "ok": bool(gs_res.get("success")),
+            "detail": gs_res.get("duration") or gs_res.get("error") or "selesai",
+        }
+
+        # 2. SIMRS Rawat Inap (LAN RSUD 192.168.234.100)
+        simrs_res = execute_simrs_sync(trigger_type=f"auto_all:{trigger_type}")
+        sources["simrs"] = {
+            "ok": bool(simrs_res.get("success")),
+            "needs_auth": bool(simrs_res.get("needs_auth")),
+            "detail": simrs_res.get("fetchedAtWib") or simrs_res.get("error") or "selesai",
+        }
+
+        # 3. Sensi Logistik & Amprah (LAN RSUD 192.168.234.14 & 192.168.234.100)
+        amprah_script = os.path.join(DIRECTORY, "sync_amprah_data.py")
+        if os.path.exists(amprah_script):
+            try:
+                amp_res = subprocess.run([sys.executable, amprah_script], cwd=DIRECTORY, capture_output=True, text=True, timeout=60)
+                sources["amprah"] = {
+                    "ok": amp_res.returncode == 0,
+                    "detail": (amp_res.stdout or amp_res.stderr or "").strip().splitlines()[-1][:160] if (amp_res.stdout or amp_res.stderr) else f"rc={amp_res.returncode}",
+                }
+            except Exception as amp_err:
+                sources["amprah"] = {"ok": False, "detail": str(amp_err)[:160]}
+
+        published = False
+        publish_msg = "Auto-publish dimatikan."
+        if auto_publish:
+            published, publish_msg = _publish_data_to_github(trigger_type=trigger_type)
+
+        now_wib = datetime.now(timezone.utc).astimezone(WIB_TZ).strftime("%Y-%m-%d %H:%M:%S WIB")
+        auto_sync_all_state["sources"] = sources
+        auto_sync_all_state["last_completed_ts"] = time.time()
+        auto_sync_all_state["last_completed_wib"] = now_wib
+        auto_sync_all_state["last_published"] = published
+        auto_sync_all_state["last_publish_message"] = publish_msg
+        print(f"[AUTO-SYNC-ALL] Selesai pada {now_wib} | publish={published} ({publish_msg})")
+    except Exception as e:
+        print(f"[AUTO-SYNC-ALL ERROR] {e}")
+    finally:
+        auto_sync_all_state["is_syncing"] = False
+        auto_sync_all_lock.release()
+
+
+def trigger_auto_sync_all(trigger_type="on_open", force=False, auto_publish=True):
+    now_ts = time.time()
+    elapsed = now_ts - float(auto_sync_all_state.get("last_completed_ts") or 0.0)
+    if not force and auto_sync_all_state.get("last_completed_ts") and elapsed < AUTO_SYNC_COOLDOWN_SECONDS:
+        rem = int(AUTO_SYNC_COOLDOWN_SECONDS - elapsed)
+        return {
+            "started": False,
+            "skipped_cooldown": True,
+            "cooldown_remaining_seconds": rem,
+            "status": dict(auto_sync_all_state),
+        }
+    if not auto_sync_all_lock.acquire(blocking=False):
+        return {
+            "started": False,
+            "already_running": True,
+            "status": dict(auto_sync_all_state),
+        }
+    auto_sync_all_state["is_syncing"] = True
+    auto_sync_all_state["last_started_ts"] = now_ts
+    auto_sync_all_state["last_trigger"] = trigger_type
+    threading.Thread(
+        target=_auto_sync_all_worker,
+        args=(trigger_type, auto_publish),
+        daemon=True,
+    ).start()
+    return {
+        "started": True,
+        "skipped_cooldown": False,
+        "status": dict(auto_sync_all_state),
+    }
 
 class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
@@ -404,6 +554,15 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
             }
             self.wfile.write(json.dumps(payload, ensure_ascii=False).encode("utf-8"))
             return
+
+        if req_path == "/api/auto-sync-status":
+            now_ts = time.time()
+            elapsed = now_ts - float(auto_sync_all_state.get("last_completed_ts") or 0.0)
+            rem = max(0, int(AUTO_SYNC_COOLDOWN_SECONDS - elapsed)) if auto_sync_all_state.get("last_completed_ts") else 0
+            payload = dict(auto_sync_all_state)
+            payload["cooldown_remaining_seconds"] = rem
+            payload["cooldown_seconds"] = AUTO_SYNC_COOLDOWN_SECONDS
+            return self._send_json(200, payload)
 
         if self.path.startswith("/api/sync-schedule"):
             self.send_response(200)
@@ -702,6 +861,14 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(json.dumps({"success": True, "removed": removed}, ensure_ascii=False).encode("utf-8"))
             return
+
+        if req_path == "/api/auto-sync-all":
+            body = self._read_json_body()
+            force = bool(body.get("force", False))
+            trigger = str(body.get("trigger") or "on_open")
+            auto_publish = bool(body.get("publish", True))
+            result = trigger_auto_sync_all(trigger_type=trigger, force=force, auto_publish=auto_publish)
+            return self._send_json(200, result)
 
         if self.path == "/api/sync":
             content_length = int(self.headers.get("Content-Length", 0))
