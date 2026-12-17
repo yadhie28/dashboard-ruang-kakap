@@ -515,7 +515,7 @@
                 "2026-12-16",
                 "2026-12-17"
               ],
-              "diagnosis": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4",
+              "diagnosis": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4",
               "reason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)"
             },
             {
@@ -3210,7 +3210,7 @@
                 "2026-12-16",
                 "2026-12-17"
               ],
-              "diagnosis": "Susp. Hepatoma GEA HipoNa HipoK Hipoca"
+              "diagnosis": "Susp. Hepatoma GEA HipoNa HipoK Hipoca | Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca"
             },
             {
               "mrNo": "0008****",
@@ -4094,7 +4094,7 @@
                 "2026-12-16",
                 "2026-12-17"
               ],
-              "diagnosis": "Obstruksi Nefropati + ca cervix | Obstruksi Nefropati // ca cervix"
+              "diagnosis": "Obstruksi Nefropati + ca cervix | Obstruksi Nefropati // ca cervix | Obstruksi Nefropati // ca cervix pro radiasi"
             },
             {
               "mrNo": "0029****",
@@ -4158,7 +4158,7 @@
                 "2026-12-16",
                 "2026-12-17"
               ],
-              "diagnosis": "CKD Std V Pro HD + CDL Cholelitiasis"
+              "diagnosis": "CKD Std V Pro HD + CDL Cholelitiasis | //CKD Std V - HD //Cholelitiasis pro op //HT"
             },
             {
               "mrNo": "0031****",
@@ -21144,7 +21144,8 @@
           "daysInWard": 5,
           "diagnoses": [
             "Obstruksi Nefropati + ca cervix",
-            "Obstruksi Nefropati // ca cervix"
+            "Obstruksi Nefropati // ca cervix",
+            "Obstruksi Nefropati // ca cervix pro radiasi"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -21155,7 +21156,7 @@
           "age": "",
           "mrHash": "59941ea6f7b654ab",
           "nameHash": "f36e728850f5f9a5",
-          "diagnosisSpreadsheet": "Obstruksi Nefropati + ca cervix | Obstruksi Nefropati // ca cervix",
+          "diagnosisSpreadsheet": "Obstruksi Nefropati + ca cervix | Obstruksi Nefropati // ca cervix | Obstruksi Nefropati // ca cervix pro radiasi",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -21569,7 +21570,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "CKD Std V Pro HD + CDL Cholelitiasis"
+            "CKD Std V Pro HD + CDL Cholelitiasis",
+            "//CKD Std V - HD //Cholelitiasis pro op //HT"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -21580,7 +21582,7 @@
           "age": "",
           "mrHash": "6a8414124df45554",
           "nameHash": "fee9c18e1b64fe09",
-          "diagnosisSpreadsheet": "CKD Std V Pro HD + CDL Cholelitiasis",
+          "diagnosisSpreadsheet": "CKD Std V Pro HD + CDL Cholelitiasis | //CKD Std V - HD //Cholelitiasis pro op //HT",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -21598,7 +21600,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4"
+            "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4",
+            "Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -21609,7 +21612,7 @@
           "age": "",
           "mrHash": "d852c6572b5b7d53",
           "nameHash": "421a629b775ba545",
-          "diagnosisSpreadsheet": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4"
+          "diagnosisSpreadsheet": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4"
         },
         {
           "key": "3ac93615681b2fe2",
@@ -21624,7 +21627,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Susp. Hepatoma GEA HipoNa HipoK Hipoca"
+            "Susp. Hepatoma GEA HipoNa HipoK Hipoca",
+            "Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -21635,7 +21639,7 @@
           "age": "",
           "mrHash": "3ac93615681b2fe2",
           "nameHash": "8451beb7fde40f3d",
-          "diagnosisSpreadsheet": "Susp. Hepatoma GEA HipoNa HipoK Hipoca",
+          "diagnosisSpreadsheet": "Susp. Hepatoma GEA HipoNa HipoK Hipoca | Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -29033,7 +29037,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4"
+            "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4",
+            "Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -29044,7 +29049,7 @@
           "age": "",
           "mrHash": "d852c6572b5b7d53",
           "nameHash": "421a629b775ba545",
-          "diagnosisSpreadsheet": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4"
+          "diagnosisSpreadsheet": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4"
         },
         {
           "key": "6d8afdc848fba0f8",
@@ -38366,7 +38371,8 @@
           "daysInWard": 5,
           "diagnoses": [
             "Obstruksi Nefropati + ca cervix",
-            "Obstruksi Nefropati // ca cervix"
+            "Obstruksi Nefropati // ca cervix",
+            "Obstruksi Nefropati // ca cervix pro radiasi"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -38377,7 +38383,7 @@
           "age": "",
           "mrHash": "59941ea6f7b654ab",
           "nameHash": "f36e728850f5f9a5",
-          "diagnosisSpreadsheet": "Obstruksi Nefropati + ca cervix | Obstruksi Nefropati // ca cervix",
+          "diagnosisSpreadsheet": "Obstruksi Nefropati + ca cervix | Obstruksi Nefropati // ca cervix | Obstruksi Nefropati // ca cervix pro radiasi",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -38791,7 +38797,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "CKD Std V Pro HD + CDL Cholelitiasis"
+            "CKD Std V Pro HD + CDL Cholelitiasis",
+            "//CKD Std V - HD //Cholelitiasis pro op //HT"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -38802,7 +38809,7 @@
           "age": "",
           "mrHash": "6a8414124df45554",
           "nameHash": "fee9c18e1b64fe09",
-          "diagnosisSpreadsheet": "CKD Std V Pro HD + CDL Cholelitiasis",
+          "diagnosisSpreadsheet": "CKD Std V Pro HD + CDL Cholelitiasis | //CKD Std V - HD //Cholelitiasis pro op //HT",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -38820,7 +38827,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Susp. Hepatoma GEA HipoNa HipoK Hipoca"
+            "Susp. Hepatoma GEA HipoNa HipoK Hipoca",
+            "Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -38831,7 +38839,7 @@
           "age": "",
           "mrHash": "3ac93615681b2fe2",
           "nameHash": "8451beb7fde40f3d",
-          "diagnosisSpreadsheet": "Susp. Hepatoma GEA HipoNa HipoK Hipoca",
+          "diagnosisSpreadsheet": "Susp. Hepatoma GEA HipoNa HipoK Hipoca | Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -38974,7 +38982,7 @@
           "bed": "6.1",
           "name": "Ny. L***",
           "mrNo": "0031****",
-          "diagnosis": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4",
+          "diagnosis": "Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4",
           "doctor": "dr. Decky Andrea, Sp.PD",
           "los": 2,
           "gender": "P",
@@ -39104,7 +39112,7 @@
           "bed": "3.2",
           "name": "Ny. K***",
           "mrNo": "0031****",
-          "diagnosis": "CKD Std V Pro HD + CDL Cholelitiasis",
+          "diagnosis": "//CKD Std V - HD //Cholelitiasis pro op //HT",
           "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
           "los": 2,
           "gender": "P",
@@ -39202,7 +39210,7 @@
           "bed": "5.4",
           "name": "Ny. H***",
           "mrNo": "0029****",
-          "diagnosis": "Obstruksi Nefropati // ca cervix",
+          "diagnosis": "Obstruksi Nefropati // ca cervix pro radiasi",
           "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
           "los": 5,
           "gender": "P",
@@ -39272,7 +39280,7 @@
           "bed": "7.2",
           "name": "Tn. S***",
           "mrNo": "0010****",
-          "diagnosis": "Susp. Hepatoma GEA HipoNa HipoK Hipoca",
+          "diagnosis": "Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca",
           "doctor": "dr. Decky Andrea, Sp.PD",
           "los": 2,
           "gender": "L",
@@ -46639,7 +46647,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4"
+            "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4",
+            "Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -46650,7 +46659,7 @@
           "age": "",
           "mrHash": "d852c6572b5b7d53",
           "nameHash": "421a629b775ba545",
-          "diagnosisSpreadsheet": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4"
+          "diagnosisSpreadsheet": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4"
         },
         {
           "key": "6d8afdc848fba0f8",
@@ -55972,7 +55981,8 @@
           "daysInWard": 5,
           "diagnoses": [
             "Obstruksi Nefropati + ca cervix",
-            "Obstruksi Nefropati // ca cervix"
+            "Obstruksi Nefropati // ca cervix",
+            "Obstruksi Nefropati // ca cervix pro radiasi"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -55983,7 +55993,7 @@
           "age": "",
           "mrHash": "59941ea6f7b654ab",
           "nameHash": "f36e728850f5f9a5",
-          "diagnosisSpreadsheet": "Obstruksi Nefropati + ca cervix | Obstruksi Nefropati // ca cervix",
+          "diagnosisSpreadsheet": "Obstruksi Nefropati + ca cervix | Obstruksi Nefropati // ca cervix | Obstruksi Nefropati // ca cervix pro radiasi",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -56397,7 +56407,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "CKD Std V Pro HD + CDL Cholelitiasis"
+            "CKD Std V Pro HD + CDL Cholelitiasis",
+            "//CKD Std V - HD //Cholelitiasis pro op //HT"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -56408,7 +56419,7 @@
           "age": "",
           "mrHash": "6a8414124df45554",
           "nameHash": "fee9c18e1b64fe09",
-          "diagnosisSpreadsheet": "CKD Std V Pro HD + CDL Cholelitiasis",
+          "diagnosisSpreadsheet": "CKD Std V Pro HD + CDL Cholelitiasis | //CKD Std V - HD //Cholelitiasis pro op //HT",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -56426,7 +56437,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Susp. Hepatoma GEA HipoNa HipoK Hipoca"
+            "Susp. Hepatoma GEA HipoNa HipoK Hipoca",
+            "Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -56437,7 +56449,7 @@
           "age": "",
           "mrHash": "3ac93615681b2fe2",
           "nameHash": "8451beb7fde40f3d",
-          "diagnosisSpreadsheet": "Susp. Hepatoma GEA HipoNa HipoK Hipoca",
+          "diagnosisSpreadsheet": "Susp. Hepatoma GEA HipoNa HipoK Hipoca | Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -72019,8 +72031,8 @@
           "isRealPatient": true,
           "denominatorStatus": "INCLUDED",
           "inclusionReason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)",
-          "diagnosisSpreadsheet": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4",
-          "diagnosisOfficial": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4",
+          "diagnosisSpreadsheet": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4",
+          "diagnosisOfficial": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4",
           "icd10Codes": [],
           "auditSource": "MENUNGGU_AUDIT_SIMRS",
           "simrsEvidence": null,
@@ -80726,7 +80738,7 @@
         "statusEnrollment": "AKTIF",
         "auditSource": "MENUNGGU_AUDIT_SIMRS",
         "icd10Codes": [],
-        "diagnosisOfficial": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4",
+        "diagnosisOfficial": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4",
         "simrsEvidence": null,
         "rawScore": null,
         "adjScore": null,
