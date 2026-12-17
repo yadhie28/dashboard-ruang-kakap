@@ -57,12 +57,12 @@
         "2026-12-16",
         "2026-12-17"
       ],
-      "totalObservations": 1758,
+      "totalObservations": 1760,
       "observationsIncludedCount": 175,
-      "observationsExcludedCount": 1583,
-      "totalUniquePatients": 325,
+      "observationsExcludedCount": 1585,
+      "totalUniquePatients": 327,
       "uniqueIncludedCount": 31,
-      "uniqueExcludedCount": 294,
+      "uniqueExcludedCount": 296,
       "uniqueCoveragePct": 9.5,
       "perCpSummary": {
         "CP-MAMMAE-001": {
@@ -622,7 +622,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 197,
+          "count": 199,
           "patients": [
             {
               "mrNo": "0026****",
@@ -3220,7 +3220,7 @@
                 "2026-12-16",
                 "2026-12-17"
               ],
-              "diagnosis": "hematemesis ec pscba"
+              "diagnosis": "hematemesis ec pscba | Hematemesis ec PSCBA HBSAG REAKTIF"
             },
             {
               "mrNo": "0031****",
@@ -3231,9 +3231,27 @@
                 "2026-12-17"
               ],
               "diagnosis": "hepatomegaly ringan dengan nodul solid multiple di kedua lobus, splenomegali ringan, ascites"
+            },
+            {
+              "mrNo": "0030****",
+              "name": "Tn. B*** S***",
+              "bed": "1.4",
+              "datesSeen": [
+                "2026-12-17"
+              ],
+              "diagnosis": "anemia hipokalemia hipoalbumin posr orif femur"
+            },
+            {
+              "mrNo": "0011****",
+              "name": "Nn. P***",
+              "bed": "4.1",
+              "datesSeen": [
+                "2026-12-17"
+              ],
+              "diagnosis": "AIHA"
             }
           ],
-          "pct": 67.0
+          "pct": 67.2
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -4168,10 +4186,10 @@
                 "2026-12-16",
                 "2026-12-17"
               ],
-              "diagnosis": "melena Anemia AKI dd CKD"
+              "diagnosis": "melena Anemia AKI dd CKD | Melena Anemia AKI dd CKD"
             }
           ],
-          "pct": 24.1
+          "pct": 24.0
         },
         "DM_NON_CKD": {
           "category": "DM_NON_CKD",
@@ -4471,7 +4489,7 @@
                 "2026-12-16",
                 "2026-12-17"
               ],
-              "diagnosis": "DM2 HHS BPH AKI post Renal | DM2 HHS Sititis AKI post Renal | `1 | DM2 // HHS // Sititis // AKI post Renal | DM2 // HHS // Sititis // AKI post Renal // Phlebitis"
+              "diagnosis": "DM2 HHS BPH AKI post Renal | DM2 HHS Sititis AKI post Renal | `1 | DM2 // HHS // Sititis // AKI post Renal | DM2 // HHS // Sititis // AKI post Renal // Phlebitis | DM2 // HHS // Sititis // AKI post Renal // retensi urin ec neuropati otonom"
             },
             {
               "mrNo": "0030****",
@@ -4842,10 +4860,10 @@
         },
         {
           "date": "2026-12-17",
-          "total": 38,
+          "total": 40,
           "included": 3,
-          "excluded": 35,
-          "coveragePct": 7.9
+          "excluded": 37,
+          "coveragePct": 7.5
         }
       ],
       "uniquePatientsList": [
@@ -20029,7 +20047,8 @@
             "DM2 HHS Sititis AKI post Renal",
             "`1",
             "DM2 // HHS // Sititis // AKI post Renal",
-            "DM2 // HHS // Sititis // AKI post Renal // Phlebitis"
+            "DM2 // HHS // Sititis // AKI post Renal // Phlebitis",
+            "DM2 // HHS // Sititis // AKI post Renal // retensi urin ec neuropati otonom"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -20040,7 +20059,7 @@
           "age": "52 th",
           "mrHash": "68aca4372604e95f",
           "nameHash": "84697e9bd775550a",
-          "diagnosisSpreadsheet": "DM2 HHS BPH AKI post Renal | DM2 HHS Sititis AKI post Renal | `1 | DM2 // HHS // Sititis // AKI post Renal | DM2 // HHS // Sititis // AKI post Renal // Phlebitis",
+          "diagnosisSpreadsheet": "DM2 HHS BPH AKI post Renal | DM2 HHS Sititis AKI post Renal | `1 | DM2 // HHS // Sititis // AKI post Renal | DM2 // HHS // Sititis // AKI post Renal // Phlebitis | DM2 // HHS // Sititis // AKI post Renal // retensi urin ec neuropati otonom",
           "exclusionCategory": "DM_NON_CKD",
           "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
           "exclusionCategoryColor": "#f59e0b"
@@ -21657,7 +21676,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "hematemesis ec pscba"
+            "hematemesis ec pscba",
+            "Hematemesis ec PSCBA HBSAG REAKTIF"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -21668,7 +21688,7 @@
           "age": "",
           "mrHash": "879c3ba7c5ef4f01",
           "nameHash": "72e4caf9af63cb7b",
-          "diagnosisSpreadsheet": "hematemesis ec pscba",
+          "diagnosisSpreadsheet": "hematemesis ec pscba | Hematemesis ec PSCBA HBSAG REAKTIF",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -21715,7 +21735,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "melena Anemia AKI dd CKD"
+            "melena Anemia AKI dd CKD",
+            "Melena Anemia AKI dd CKD"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -21726,10 +21747,66 @@
           "age": "",
           "mrHash": "a4a6d725b2602f48",
           "nameHash": "56b4f02c8e4abad3",
-          "diagnosisSpreadsheet": "melena Anemia AKI dd CKD",
+          "diagnosisSpreadsheet": "melena Anemia AKI dd CKD | Melena Anemia AKI dd CKD",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "7ef3672170cf7a8a",
+          "mrNo": "0030****",
+          "name": "Tn. B*** S***",
+          "bedLatest": "1.4",
+          "doctor": "dr. Decky Andrea, Sp.PD",
+          "admissionDate": "17/12/2026",
+          "datesSeen": [
+            "2026-12-17"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "anemia hipokalemia hipoalbumin posr orif femur"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "7ef3672170cf7a8a",
+          "nameHash": "c8e9308420da4ba7",
+          "diagnosisSpreadsheet": "anemia hipokalemia hipoalbumin posr orif femur",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "369600532b5ab8d6",
+          "mrNo": "0011****",
+          "name": "Nn. P***",
+          "bedLatest": "4.1",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "17/12/2026",
+          "datesSeen": [
+            "2026-12-17"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "AIHA"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "369600532b5ab8d6",
+          "nameHash": "23c9f485e72d285f",
+          "diagnosisSpreadsheet": "AIHA",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         },
         {
           "key": "6d8afdc848fba0f8",
@@ -37287,7 +37364,8 @@
             "DM2 HHS Sititis AKI post Renal",
             "`1",
             "DM2 // HHS // Sititis // AKI post Renal",
-            "DM2 // HHS // Sititis // AKI post Renal // Phlebitis"
+            "DM2 // HHS // Sititis // AKI post Renal // Phlebitis",
+            "DM2 // HHS // Sititis // AKI post Renal // retensi urin ec neuropati otonom"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -37298,7 +37376,7 @@
           "age": "52 th",
           "mrHash": "68aca4372604e95f",
           "nameHash": "84697e9bd775550a",
-          "diagnosisSpreadsheet": "DM2 HHS BPH AKI post Renal | DM2 HHS Sititis AKI post Renal | `1 | DM2 // HHS // Sititis // AKI post Renal | DM2 // HHS // Sititis // AKI post Renal // Phlebitis",
+          "diagnosisSpreadsheet": "DM2 HHS BPH AKI post Renal | DM2 HHS Sititis AKI post Renal | `1 | DM2 // HHS // Sititis // AKI post Renal | DM2 // HHS // Sititis // AKI post Renal // Phlebitis | DM2 // HHS // Sititis // AKI post Renal // retensi urin ec neuropati otonom",
           "exclusionCategory": "DM_NON_CKD",
           "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
           "exclusionCategoryColor": "#f59e0b"
@@ -38857,7 +38935,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "hematemesis ec pscba"
+            "hematemesis ec pscba",
+            "Hematemesis ec PSCBA HBSAG REAKTIF"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -38868,7 +38947,7 @@
           "age": "",
           "mrHash": "879c3ba7c5ef4f01",
           "nameHash": "72e4caf9af63cb7b",
-          "diagnosisSpreadsheet": "hematemesis ec pscba",
+          "diagnosisSpreadsheet": "hematemesis ec pscba | Hematemesis ec PSCBA HBSAG REAKTIF",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -38915,7 +38994,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "melena Anemia AKI dd CKD"
+            "melena Anemia AKI dd CKD",
+            "Melena Anemia AKI dd CKD"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -38926,18 +39006,74 @@
           "age": "",
           "mrHash": "a4a6d725b2602f48",
           "nameHash": "56b4f02c8e4abad3",
-          "diagnosisSpreadsheet": "melena Anemia AKI dd CKD",
+          "diagnosisSpreadsheet": "melena Anemia AKI dd CKD | Melena Anemia AKI dd CKD",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "7ef3672170cf7a8a",
+          "mrNo": "0030****",
+          "name": "Tn. B*** S***",
+          "bedLatest": "1.4",
+          "doctor": "dr. Decky Andrea, Sp.PD",
+          "admissionDate": "17/12/2026",
+          "datesSeen": [
+            "2026-12-17"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "anemia hipokalemia hipoalbumin posr orif femur"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "7ef3672170cf7a8a",
+          "nameHash": "c8e9308420da4ba7",
+          "diagnosisSpreadsheet": "anemia hipokalemia hipoalbumin posr orif femur",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "369600532b5ab8d6",
+          "mrNo": "0011****",
+          "name": "Nn. P***",
+          "bedLatest": "4.1",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "17/12/2026",
+          "datesSeen": [
+            "2026-12-17"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "AIHA"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "369600532b5ab8d6",
+          "nameHash": "23c9f485e72d285f",
+          "diagnosisSpreadsheet": "AIHA",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     },
     "today": {
-      "totalInpatients": 38,
+      "totalInpatients": 40,
       "denominatorIncluded": 3,
-      "totalExcluded": 35,
-      "wardCoveragePct": 7.9,
+      "totalExcluded": 37,
+      "wardCoveragePct": 7.5,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 3,
@@ -39037,6 +39173,20 @@
           "date": "2026-12-17",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+        },
+        {
+          "bed": "1.4",
+          "name": "Tn. B*** S***",
+          "mrNo": "0030****",
+          "diagnosis": "anemia hipokalemia hipoalbumin posr orif femur",
+          "doctor": "dr. Decky Andrea, Sp.PD",
+          "los": 1,
+          "gender": "L",
+          "age": "",
+          "admissionDate": "17/12/2026",
+          "date": "2026-12-17",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "2.1",
@@ -39149,6 +39299,20 @@
           "date": "2026-12-17",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+        },
+        {
+          "bed": "4.1",
+          "name": "Nn. P***",
+          "mrNo": "0011****",
+          "diagnosis": "AIHA",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "los": 1,
+          "gender": "P",
+          "age": "",
+          "admissionDate": "17/12/2026",
+          "date": "2026-12-17",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "4.2",
@@ -39336,7 +39500,7 @@
           "bed": "8.2",
           "name": "Tn. A***",
           "mrNo": "0008****",
-          "diagnosis": "hematemesis ec pscba",
+          "diagnosis": "Hematemesis ec PSCBA HBSAG REAKTIF",
           "doctor": "dr. Decky Andrea, Sp.PD",
           "los": 1,
           "gender": "L",
@@ -39378,7 +39542,7 @@
           "bed": "9.1",
           "name": "Tn. J***",
           "mrNo": "0030****",
-          "diagnosis": "DM2 // HHS // Sititis // AKI post Renal // Phlebitis",
+          "diagnosis": "DM2 // HHS // Sititis // AKI post Renal // retensi urin ec neuropati otonom",
           "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
           "los": 9,
           "gender": "L",
@@ -39406,7 +39570,7 @@
           "bed": "9.3",
           "name": "Tn. A*** S***",
           "mrNo": "0031****",
-          "diagnosis": "melena Anemia AKI dd CKD",
+          "diagnosis": "Melena Anemia AKI dd CKD",
           "doctor": "dr. Decky Andrea, Sp.PD",
           "los": 2,
           "gender": "L",
@@ -39489,9 +39653,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 1758,
+      "totalRecords": 1760,
       "uniqueIncludedCount": 31,
-      "totalExcludedRecords": 1583,
+      "totalExcludedRecords": 1585,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 27,
@@ -54897,7 +55061,8 @@
             "DM2 HHS Sititis AKI post Renal",
             "`1",
             "DM2 // HHS // Sititis // AKI post Renal",
-            "DM2 // HHS // Sititis // AKI post Renal // Phlebitis"
+            "DM2 // HHS // Sititis // AKI post Renal // Phlebitis",
+            "DM2 // HHS // Sititis // AKI post Renal // retensi urin ec neuropati otonom"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -54908,7 +55073,7 @@
           "age": "52 th",
           "mrHash": "68aca4372604e95f",
           "nameHash": "84697e9bd775550a",
-          "diagnosisSpreadsheet": "DM2 HHS BPH AKI post Renal | DM2 HHS Sititis AKI post Renal | `1 | DM2 // HHS // Sititis // AKI post Renal | DM2 // HHS // Sititis // AKI post Renal // Phlebitis",
+          "diagnosisSpreadsheet": "DM2 HHS BPH AKI post Renal | DM2 HHS Sititis AKI post Renal | `1 | DM2 // HHS // Sititis // AKI post Renal | DM2 // HHS // Sititis // AKI post Renal // Phlebitis | DM2 // HHS // Sititis // AKI post Renal // retensi urin ec neuropati otonom",
           "exclusionCategory": "DM_NON_CKD",
           "exclusionCategoryLabel": "DM Tipe II tanpa Komplikasi CKD/DKD",
           "exclusionCategoryColor": "#f59e0b"
@@ -56467,7 +56632,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "hematemesis ec pscba"
+            "hematemesis ec pscba",
+            "Hematemesis ec PSCBA HBSAG REAKTIF"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -56478,7 +56644,7 @@
           "age": "",
           "mrHash": "879c3ba7c5ef4f01",
           "nameHash": "72e4caf9af63cb7b",
-          "diagnosisSpreadsheet": "hematemesis ec pscba",
+          "diagnosisSpreadsheet": "hematemesis ec pscba | Hematemesis ec PSCBA HBSAG REAKTIF",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -56525,7 +56691,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "melena Anemia AKI dd CKD"
+            "melena Anemia AKI dd CKD",
+            "Melena Anemia AKI dd CKD"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -56536,10 +56703,66 @@
           "age": "",
           "mrHash": "a4a6d725b2602f48",
           "nameHash": "56b4f02c8e4abad3",
-          "diagnosisSpreadsheet": "melena Anemia AKI dd CKD",
+          "diagnosisSpreadsheet": "melena Anemia AKI dd CKD | Melena Anemia AKI dd CKD",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "7ef3672170cf7a8a",
+          "mrNo": "0030****",
+          "name": "Tn. B*** S***",
+          "bedLatest": "1.4",
+          "doctor": "dr. Decky Andrea, Sp.PD",
+          "admissionDate": "17/12/2026",
+          "datesSeen": [
+            "2026-12-17"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "anemia hipokalemia hipoalbumin posr orif femur"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "7ef3672170cf7a8a",
+          "nameHash": "c8e9308420da4ba7",
+          "diagnosisSpreadsheet": "anemia hipokalemia hipoalbumin posr orif femur",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "369600532b5ab8d6",
+          "mrNo": "0011****",
+          "name": "Nn. P***",
+          "bedLatest": "4.1",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "17/12/2026",
+          "datesSeen": [
+            "2026-12-17"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "AIHA"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "369600532b5ab8d6",
+          "nameHash": "23c9f485e72d285f",
+          "diagnosisSpreadsheet": "AIHA",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     }
@@ -75903,8 +76126,8 @@
         "Sheet 2026-12-16",
         "Sheet 2026-12-17"
       ],
-      "totalUniqueInpatients": 325,
-      "totalObservations": 1758,
+      "totalUniqueInpatients": 327,
+      "totalObservations": 1760,
       "auditedWithSimrs": 24
     },
     "realSummary": {
@@ -81503,7 +81726,7 @@
         "date": "2026-12-17",
         "sheetTab": "Tab 2026-12-17",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 324,
+        "totalInpatients": 326,
         "denominator": 30,
         "nominator": 0,
         "complianceRatePct": 0.0,
