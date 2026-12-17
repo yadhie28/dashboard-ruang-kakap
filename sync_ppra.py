@@ -42,16 +42,6 @@ def strip_html(raw):
     return re.sub(r"\s+", " ", s).strip()
 
 
-def mask_patient_text(raw):
-    """Samarkan nomor RM (sisakan 4 digit akhir) dan nama lengkap pasien untuk keamanan UU PDP."""
-    s = strip_html(raw)
-    if not s:
-        return ""
-    # Samarkan nomor RM 6-10 digit menjadi ••••XXXX
-    s = re.sub(r"\b\d{4,6}(\d{4})\b", r"••••\1", s)
-    return s
-
-
 def build_opener():
     cj = http.cookiejar.MozillaCookieJar(COOKIE_FILE)
     if os.path.exists(COOKIE_FILE):
@@ -163,7 +153,7 @@ def fetch_permintaan_tab(opener, tab_name="aktif"):
 
 def normalize_row(row, tab_name):
     permintaan_txt = strip_html(row.get("permintaan_info") or row.get("nomor_permintaan") or "")
-    pasien_txt = mask_patient_text(row.get("pasien_info") or row.get("nama_pasien") or "")
+    pasien_txt = strip_html(row.get("pasien_info") or row.get("nama_pasien") or "")
     lokasi_txt = strip_html(row.get("lokasi_dokter") or row.get("nama_dokter") or "")
     regimen_txt = strip_html(row.get("regimen_summary") or "")
     status_txt = strip_html(row.get("status_badge") or row.get("status_verifikasi") or "")
