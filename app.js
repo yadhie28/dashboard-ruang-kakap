@@ -232,6 +232,11 @@ function refreshAllExternalModules(force = true) {
       window.KakapSimrsPatterns.refresh();
     }
   } catch (_) {}
+  try {
+    if (window.PpraModule && typeof window.PpraModule.refresh === 'function') {
+      window.PpraModule.refresh();
+    }
+  } catch (_) {}
 }
 
 let _autoSyncPollTimer = null;

@@ -248,6 +248,8 @@ AUTO_SYNC_PUBLISH_FILES = [
     "simrs_cppt_instruksi.json",
     "amprah_data.json",
     "sidekap_ikp_data.json",
+    "ppra_data.json",
+    "mutu_selimuthijau_data.json",
 ]
 
 auto_sync_all_lock = threading.Lock()
@@ -323,6 +325,30 @@ def _auto_sync_all_worker(trigger_type="on_open", auto_publish=True):
                 }
             except Exception as amp_err:
                 sources["amprah"] = {"ok": False, "detail": str(amp_err)[:160]}
+
+        # 4. Portal Mutu RSDS — SELIMUT HIJAU (https://mutursds.id/selimuthijau/)
+        try:
+            import sync_mutu_selimuthijau
+            mutu_res = sync_mutu_selimuthijau.run_sync()
+            sources["portal_mutu"] = {
+                "ok": bool(mutu_res.get("success")),
+                "needs_auth": bool(mutu_res.get("needs_auth")),
+                "detail": mutu_res.get("fetchedAtWib") or mutu_res.get("error") or "selesai",
+            }
+        except Exception as mutu_err:
+            sources["portal_mutu"] = {"ok": False, "detail": str(mutu_err)[:160]}
+
+        # 5. PPRA Konsultasi Antimikroba (https://ppra.sehatlink.cloud/ppra/permintaan)
+        try:
+            import sync_ppra
+            ppra_res = sync_ppra.run_sync()
+            sources["ppra"] = {
+                "ok": bool(ppra_res.get("success")),
+                "needs_auth": bool(ppra_res.get("needs_auth")),
+                "detail": ppra_res.get("fetchedAtWib") or ppra_res.get("error") or "selesai",
+            }
+        except Exception as ppra_err:
+            sources["ppra"] = {"ok": False, "detail": str(ppra_err)[:160]}
 
         published = False
         publish_msg = "Auto-publish dimatikan."
@@ -869,6 +895,36 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
             auto_publish = bool(body.get("publish", True))
             result = trigger_auto_sync_all(trigger_type=trigger, force=force, auto_publish=auto_publish)
             return self._send_json(200, result)
+
+        if req_path == "/api/ppra-login-sync":
+            body = self._read_json_body()
+            email = str(body.get("email") or "").strip()
+            password = str(body.get("password") or "").strip()
+            try:
+                import sync_ppra
+                res = sync_ppra.run_sync(email=email, password=password)
+                if res.get("success") and body.get("publish", True):
+                    pub_ok, pub_msg = _publish_data_to_github(trigger_type="ppra_login_sync")
+                    res["published"] = pub_ok
+                    res["publish_message"] = pub_msg
+                return self._send_json(200 if res.get("success") else (401 if res.get("needs_auth") else 500), res)
+            except Exception as e:
+                return self._send_json(500, {"success": False, "error": str(e)})
+
+        if req_path == "/api/mutu-login-sync":
+            body = self._read_json_body()
+            username = str(body.get("username") or "").strip()
+            password = str(body.get("password") or "").strip()
+            try:
+                import sync_mutu_selimuthijau
+                res = sync_mutu_selimuthijau.run_sync(username=username, password=password)
+                if res.get("success") and body.get("publish", True):
+                    pub_ok, pub_msg = _publish_data_to_github(trigger_type="mutu_login_sync")
+                    res["published"] = pub_ok
+                    res["publish_message"] = pub_msg
+                return self._send_json(200 if res.get("success") else (401 if res.get("needs_auth") else 500), res)
+            except Exception as e:
+                return self._send_json(500, {"success": False, "error": str(e)})
 
         if self.path == "/api/sync":
             content_length = int(self.headers.get("Content-Length", 0))
