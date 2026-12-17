@@ -2420,9 +2420,15 @@
               <option value="">-- Pilih Template Diagnosa --</option>
             </select>
           </div>
-          <div class="lb-field" style="justify-content:flex-end;">
+          <div class="lb-field" style="justify-content:flex-end;display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:flex-end;">
             <button type="button" class="btn btn-primary lb-touch-btn" onclick="KakapCPPT.openTemplateEditor('')">+ Buat
               Template Baru Sendiri</button>
+            <button type="button" id="btnCpptDeathArrest" class="btn lb-touch-btn"
+              style="background:#b91c1c;color:#ffffff;border:1px solid #991b1b;font-weight:700;"
+              onclick="KakapCPPT.applyDeathCardiacArrestTemplate()"
+              title="Isi otomatis draf SOAPIER terstruktur untuk kejadian Henti Jantung / Code Blue / Kematian">
+              🚨 Buat CPPT Kematian / Henti Jantung
+            </button>
           </div>
         </div>
 
@@ -3460,7 +3466,7 @@
   <script defer src="logo_asset.js?v=20261204-bersih1"></script>
   <script defer src="sdki_siki_slki_data.js?v=20261204-bersih1"></script>
   <script defer src="elogbook_kakap.js?v=20261209-sec1"></script>
-  <script defer src="cppt_generator.js?v=20261210-sdki149"></script>
+  <script defer src="cppt_generator.js?v=20261217-kematian1"></script>
   <script defer src="portal_auth.js?v=20261209-sec1"></script>
   <script defer src="tugas_pasien.js?v=20261209-sec1"></script>
   <script defer src="instruksi_simrs_module.js?v=20261210-1"></script>

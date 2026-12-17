@@ -600,6 +600,77 @@
     setVal('cpptFieldRevised', tpl.revised);
   }
 
+  function applyDeathCardiacArrestTemplate() {
+    const pt = findSelectedPatient();
+    const wib = getWibNow();
+    const tglJamNow = `${pad2(wib.getDate())}/${pad2(wib.getMonth() + 1)}/${wib.getFullYear()} ${pad2(wib.getHours())}:${pad2(wib.getMinutes())}`;
+    const jamNow = `${pad2(wib.getHours())}:${pad2(wib.getMinutes())}`;
+
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+    setVal('cpptDateTimeInput', tglJamNow);
+    setVal('cpptVitalTd', 'Tidak terukur');
+    setVal('cpptVitalHr', '0');
+    setVal('cpptVitalRr', '0');
+    setVal('cpptVitalSpo2', '0');
+    setVal('cpptVitalGcs', 'E1V1M1 (Tidak ada respons)');
+
+    const ptHeader = pt
+      ? `Pasien Bed ${pt.bed || '-'} (${pt.name || '-'} / RM ${pt.mrNo || '-'}), DPJP: ${pt.doctor || '[ISI]'}, Diagnosa: ${pt.diagnosis || '[ISI]'}.\n`
+      : '';
+    const dpjpName = (pt && pt.doctor) ? pt.doctor : '[ISI Nama DPJP]';
+
+    const subjek =
+      `Keluarga/perawat melaporkan pasien tiba-tiba tidak merespons / tampak henti napas pada pukul [ISI] WIB. ` +
+      `Keluhan/kondisi sebelum perburukan: [ISI]. ` +
+      `Status persetujuan tindakan resusitasi: [ISI: RJP penuh / DNR sesuai formulir informed consent keluarga].`;
+
+    const objek =
+      `${ptHeader}` +
+      `KU: Tidak sadar, tidak ada respons terhadap rangsang suara maupun nyeri (GCS E1V1M1).\n` +
+      `TTV: TD tidak terukur, Nadi karotis tidak teraba (0 x/mnt), Napas tidak ada / apnea (0 x/mnt), SpO2 tidak terbaca, Suhu [ISI] °C.\n` +
+      `Pemeriksaan klinis: Pupil dilatasi maksimal / midriasis bilateral ([ISI] mm), refleks cahaya (-/-), refleks kornea (-/-), akral dingin/sianosis.\n` +
+      `Monitor EKG: [ISI: Asistol (flat) / PEA / VF / VT tanpa nadi].`;
+
+    const asesmen =
+      `Henti Jantung / Henti Napas (Cardiac Arrest — Code Blue) | SDKI D.0008 Penurunan Curah Jantung / D.0003 Gangguan Pertukaran Gas → Pasien dinyatakan meninggal dunia (Exitus).`;
+
+    const planning =
+      `1. Aktivasi Code Blue dan kolaborasi dokter jaga ruangan / DPJP (${dpjpName}).\n` +
+      `2. Pelaksanaan Resusitasi Jantung Paru (RJP) sesuai algoritma ACLS (atau perawatan akhir hayat bermartabat bila status DNR).\n` +
+      `3. Penyampaian berita duka secara empatik dan pendampingan keluarga.\n` +
+      `4. Pelepasan alat medis invasif, perawatan jenazah sesuai standar PPI, dan pelengkapan administrasi kematian (Surat Keterangan Kematian & serah terima ke Instalasi Pemulasaraan Jenazah).`;
+
+    const implementation =
+      `- Pukul [ISI] WIB: Menilai kesadaran, pernapasan, dan nadi karotis (tidak teraba); mengaktifkan Code Blue serta menghubungi dokter jaga ruangan (dr. [ISI]) dan DPJP (${dpjpName}).\n` +
+      `- Pukul [ISI] WIB: Melakukan kompresi dada berkualitas tinggi (RJP 30:2) dan ventilasi bagging O2 100% / intubasi [ISI] (atau: RJP tidak dilakukan sesuai formulir DNR yang ditandatangani keluarga).\n` +
+      `- Pukul [ISI] WIB: Evaluasi irama EKG ([ISI: Asistol/PEA/VF/VT]), pemberian obat emergensi sesuai instruksi dokter (Epinefrin 1 mg IV tiap 3–5 menit sebanyak [ISI] kali; obat lain: [ISI]).\n` +
+      `- Pukul ${jamNow} WIB (sesuaikan [ISI]): Setelah RJP selama [ISI] menit tanpa tanda ROSC (EKG flat/asistol, nadi karotis negatif, napas negatif, pupil midriasis bilateral, refleks cahaya -/-), dokter jaga dr. [ISI] menyatakan pasien meninggal dunia.\n` +
+      `- Pukul [ISI] WIB: Memberikan pendampingan psikologis/spiritual kepada keluarga, melepas alat invasif ([ISI: infus/kateter/NGT/ETT]), melakukan perawatan jenazah sesuai SOP PPI, melengkapi berkas kematian, serta mengantar jenazah ke Instalasi Pemulasaraan Jenazah.`;
+
+    const evaluation =
+      `S: Keluarga telah menerima penjelasan mengenai kondisi akhir dan waktu kematian pasien ([ISI]).\n` +
+      `O: Pasien dinyatakan meninggal dunia oleh dr. [ISI] pada pukul [ISI] WIB; EKG flat/asistol, nadi karotis (-), napas (-), pupil midriasis bilateral (-/-); alat invasif dilepas dan perawatan jenazah selesai.\n` +
+      `A: Masalah keperawatan berakhir — pasien meninggal dunia (Exitus).\n` +
+      `P: Asuhan keperawatan dihentikan; dokumentasi kematian dilengkapi dan status keluar (Meninggal) diperbarui pada sensus Ruang Kakap.`;
+
+    const revised =
+      `Tidak ada revisi rencana asuhan (pasien meninggal dunia). Catat kategori mortalitas ruangan ([ISI: <48 jam / ≥48 jam rawat inap]) dan pastikan serah terima jenazah ke Instalasi Pemulasaraan Jenazah terdokumentasi.`;
+
+    setVal('cpptFieldSubjek', subjek);
+    setVal('cpptFieldObjek', objek);
+    setVal('cpptFieldAsesmen', asesmen);
+    setVal('cpptFieldPlanning', planning);
+    setVal('cpptFieldImplementation', implementation);
+    setVal('cpptFieldEvaluation', evaluation);
+    setVal('cpptFieldRevised', revised);
+
+    const targetBox = document.getElementById('cpptFieldSubjek');
+    if (targetBox && typeof targetBox.scrollIntoView === 'function') {
+      targetBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    toast('🚨 Draf CPPT Kematian / Henti Jantung (SOAPIER) telah diisikan. Wajib lengkapi semua bagian [ISI] sebelum disalin ke SIMRS.', 'warning');
+  }
+
   function duplicateFromPrevious() {
     if (!cpptState.selectedPatientKey) {
       toast('Pilih pasien terlebih dahulu.', 'warning');
@@ -1230,6 +1301,7 @@ setTimeout(function(){
     removeExaminer,
     updateObjekFromVitals,
     applySelectedTemplate,
+    applyDeathCardiacArrestTemplate,
     duplicateFromPrevious,
     copySingleField,
     copyAllPackage,
