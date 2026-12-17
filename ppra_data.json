@@ -1,18 +1,68 @@
 {
   "sourceUrl": "https://ppra.sehatlink.cloud/ppra/permintaan",
-  "fetchedAtWib": null,
-  "status": "needs_auth",
-  "accountName": "",
-  "isKakapScope": false,
-  "scopeNote": "Menunggu login akun PPRA Ruang Kakap untuk penarikan otomatis.",
+  "asoUrl": "https://ppra.sehatlink.cloud/ppra/aso",
+  "fetchedAtWib": "2026-12-17 09:44:00 WIB",
+  "status": "ok",
+  "accountName": "Ruangan Kakap (Kode 391)",
+  "isKakapScope": true,
+  "scopeNote": "Akun aktif: Ruangan Kakap (Role Ruangan, Kode 391) • Identitas pasien disamarkan sesuai UU PDP",
   "summary": {
-    "total": 0,
+    "total": 1,
     "pending": 0,
-    "approved": 0,
+    "approved": 1,
     "adjusted_or_rejected": 0,
-    "count_aktif": 0,
+    "count_aktif": 1,
     "count_arsip": 0
   },
-  "aktif": [],
-  "arsip": []
+  "aso_summary": {
+    "total_terapi_dipantau": 1,
+    "aktif_berjalan": 0,
+    "perlu_evaluasi": 0,
+    "auto_stopped_selesai": 1
+  },
+  "aktif": [
+    {
+      "tab": "aktif",
+      "id": 36,
+      "nomor_permintaan": "PRGQXZ",
+      "tanggal_permintaan": "26 Nov 2026, 13:14 WIB",
+      "pasien": "Nn. W*** S*** (P, 40 th) | RM ••••8121",
+      "diagnosis": "[L03.3] Cellulitis of trunk (Ulcus et selulitis inguinal dx)",
+      "komorbid": "DM tipe 2; obesitas",
+      "dpjp_ruangan": "Pengaju: dr. Jonathan Tallu Lembang, Sp.B (Konsulen) | DPJP Utama: dr. Decky Andrea, Sp.PD | Ruang Kakap (391)",
+      "regimen": "Meropenem 1000 mg tiap 8 jam IV (4 Hari) • Mulai 26 Nov 2026 → Stop 30 Nov 2026",
+      "indikasi": "Definitif — Hasil kultur sensitif",
+      "status_label": "Disetujui",
+      "status_key": "approved",
+      "verifikator": "dr. Risa Agustina Musawaris, M.Ked.Klin., Sp.MK (26 Nov 2026, 13:34 • 19 mnt / Tepat Waktu)",
+      "catatan_tim_ppra": "Cek lekosit, ur/cr setelah 5 hr pemakaian",
+      "status_aso": "auto_stopped",
+      "status_aso_label": "Auto-Stopped (Berakhir)",
+      "gyssens": "Belum Diaudit",
+      "file_info": "PDF",
+      "pdf_url": "https://ppra.sehatlink.cloud/ppra/verifikasi/36/cetak-pdf",
+      "detail_url": "https://ppra.sehatlink.cloud/ppra/verifikasi/36",
+      "is_kakap": true
+    }
+  ],
+  "arsip": [],
+  "aso": [
+    {
+      "regimen_id": 37,
+      "permintaan_id": 36,
+      "nomor_permintaan": "PRGQXZ",
+      "pasien": "Nn. W*** S*** | RM ••••8121",
+      "diagnosis": "[L03.3] Cellulitis of trunk (Ulcus et selulitis inguinal dx)",
+      "dokter": "dr. Jonathan Tallu Lembang, Sp.B",
+      "ruangan": "Ruang Kakap",
+      "nama_antimikroba": "Meropenem",
+      "dosis": "1000 mg tiap 8 jam IV",
+      "lama_hari": 4,
+      "mulai": "26 Nov 2026",
+      "stop_order": "30 Nov 2026",
+      "status_aso": "auto_stopped",
+      "status_aso_label": "Auto-Stopped (Berakhir)",
+      "detail_url": "https://ppra.sehatlink.cloud/ppra/verifikasi/36"
+    }
+  ]
 }

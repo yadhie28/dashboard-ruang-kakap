@@ -85,13 +85,15 @@
 
   function getFilteredRows() {
     if (!state.data) return [];
-    const list = state.activeTab === 'arsip' ? (state.data.arsip || []) : (state.data.aktif || []);
+    const list = state.activeTab === 'arsip'
+      ? (state.data.arsip || [])
+      : (state.activeTab === 'aso' ? (state.data.aso || []) : (state.data.aktif || []));
     const q = state.search.trim().toLowerCase();
     const sf = state.statusFilter;
     return list.filter((r) => {
-      if (sf && r.status_key !== sf) return false;
+      if (state.activeTab !== 'aso' && sf && r.status_key !== sf) return false;
       if (!q) return true;
-      const hay = `${r.nomor_permintaan || ''} ${r.pasien || ''} ${r.dpjp_ruangan || ''} ${r.regimen || ''} ${r.status_label || ''}`.toLowerCase();
+      const hay = `${r.nomor_permintaan || ''} ${r.pasien || ''} ${r.diagnosis || ''} ${r.dpjp_ruangan || ''} ${r.dokter || ''} ${r.regimen || ''} ${r.nama_antimikroba || ''} ${r.status_label || ''} ${r.status_aso_label || ''}`.toLowerCase();
       return hay.includes(q);
     });
   }
@@ -138,6 +140,7 @@
 
     const d = state.data || {};
     const sum = d.summary || { total: 0, pending: 0, approved: 0, adjusted_or_rejected: 0, count_aktif: 0, count_arsip: 0 };
+    const asoSum = d.aso_summary || { total_terapi_dipantau: 0, aktif_berjalan: 0, perlu_evaluasi: 0, auto_stopped_selesai: 0 };
     const rows = getFilteredRows();
     const isLocal = !isStaticCloudHost();
 
@@ -199,32 +202,81 @@
 
       <div class="analytics-card" style="padding:16px;">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-          <div style="display:flex;gap:8px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-sm ${state.activeTab === 'aktif' ? 'btn-primary' : 'btn-secondary'}" data-ppra-tab="aktif">Pengajuan Aktif (${sum.count_aktif || 0})</button>
             <button type="button" class="btn btn-sm ${state.activeTab === 'arsip' ? 'btn-primary' : 'btn-secondary'}" data-ppra-tab="arsip">Arsip (${sum.count_arsip || 0})</button>
+            <button type="button" class="btn btn-sm ${state.activeTab === 'aso' ? 'btn-primary' : 'btn-secondary'}" data-ppra-tab="aso">⏱️ Auto-Stop Order (${asoSum.total_terapi_dipantau || 0})</button>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <input id="ppraSearchInput" type="search" class="form-control" placeholder="Cari No. RM, Pasien, Obat, DPJP..." value="${esc(state.search)}" style="min-width:220px;" />
-            <select id="ppraStatusSelect" class="form-control" style="min-width:170px;">
-              <option value="" ${state.statusFilter === '' ? 'selected' : ''}>Semua Status</option>
-              <option value="pending" ${state.statusFilter === 'pending' ? 'selected' : ''}>Menunggu Verifikasi</option>
-              <option value="approved" ${state.statusFilter === 'approved' ? 'selected' : ''}>Disetujui</option>
-              <option value="adjusted" ${state.statusFilter === 'adjusted' ? 'selected' : ''}>Disesuaikan / Ditolak / Ditunda</option>
-            </select>
+            <input id="ppraSearchInput" type="search" class="form-control" placeholder="Cari No. Permintaan, Obat, Diagnosis, DPJP..." value="${esc(state.search)}" style="min-width:220px;" />
+            ${state.activeTab !== 'aso' ? `
+              <select id="ppraStatusSelect" class="form-control" style="min-width:170px;">
+                <option value="" ${state.statusFilter === '' ? 'selected' : ''}>Semua Status</option>
+                <option value="pending" ${state.statusFilter === 'pending' ? 'selected' : ''}>Menunggu Verifikasi</option>
+                <option value="approved" ${state.statusFilter === 'approved' ? 'selected' : ''}>Disetujui</option>
+                <option value="adjusted" ${state.statusFilter === 'adjusted' ? 'selected' : ''}>Disesuaikan / Ditolak / Ditunda</option>
+              </select>
+            ` : ''}
           </div>
         </div>
 
+        ${state.activeTab === 'aso' ? `
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:0.8rem;">
+            <span style="padding:4px 10px;border-radius:999px;background:var(--bg-muted,#f1f5f9);">Dipantau: <strong>${asoSum.total_terapi_dipantau || 0}</strong></span>
+            <span style="padding:4px 10px;border-radius:999px;background:rgba(16,185,129,0.12);color:#047857;">Aktif Berjalan: <strong>${asoSum.aktif_berjalan || 0}</strong></span>
+            <span style="padding:4px 10px;border-radius:999px;background:rgba(245,158,11,0.14);color:#b45309;">Perlu Evaluasi: <strong>${asoSum.perlu_evaluasi || 0}</strong></span>
+            <span style="padding:4px 10px;border-radius:999px;background:rgba(100,116,139,0.14);">Auto-Stopped / Selesai: <strong>${asoSum.auto_stopped_selesai || 0}</strong></span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table" style="width:100%;border-collapse:collapse;font-size:0.84rem;">
+              <thead>
+                <tr>
+                  <th style="text-align:center;width:44px;">No</th>
+                  <th>No. Permintaan</th>
+                  <th>Pasien &amp; Diagnosis</th>
+                  <th>Antimikroba &amp; Dosis</th>
+                  <th>Mulai → Stop Order</th>
+                  <th>Status ASO</th>
+                  <th style="text-align:center;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.length === 0 ? `
+                  <tr><td colspan="7" style="text-align:center;padding:24px;color:var(--text-secondary);">Belum ada data Auto-Stop Order untuk Ruang Kakap.</td></tr>
+                ` : rows.map((r, idx) => `
+                  <tr>
+                    <td style="text-align:center;">${idx + 1}</td>
+                    <td><strong>${esc(r.nomor_permintaan || '-')}</strong></td>
+                    <td>
+                      <div><strong>${esc(r.pasien || '-')}</strong></div>
+                      <div style="font-size:0.78rem;color:var(--text-secondary);">${esc(r.diagnosis || '-')}</div>
+                    </td>
+                    <td>
+                      <div><strong>${esc(r.nama_antimikroba || '-')}</strong> — ${esc(r.dosis || '-')}</div>
+                      <div style="font-size:0.78rem;color:var(--text-secondary);">Lama: ${esc(r.lama_hari || '-')} hari &bull; ${esc(r.dokter || '-')}</div>
+                    </td>
+                    <td>${esc(r.mulai || '-')} &rarr; <strong>${esc(r.stop_order || '-')}</strong></td>
+                    <td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.75rem;font-weight:700;background:rgba(100,116,139,0.15);color:var(--text-primary);">${esc(r.status_aso_label || r.status_aso || '-')}</span></td>
+                    <td style="text-align:center;">
+                      ${r.detail_url ? `<a href="${esc(r.detail_url)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Detail</a>` : '-'}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        ` : `
         <div style="overflow-x:auto;">
           <table class="data-table" style="width:100%;border-collapse:collapse;font-size:0.84rem;">
             <thead>
               <tr>
                 <th style="text-align:center;width:44px;">No</th>
                 <th>No. Permintaan</th>
-                <th>Pasien &amp; Rekam Medis</th>
+                <th>Pasien &amp; Diagnosis</th>
                 <th>DPJP &amp; Ruangan</th>
-                <th>Regimen Diminta</th>
-                <th>Otorisasi</th>
-                <th>Status Gyssens</th>
+                <th>Regimen &amp; Indikasi</th>
+                <th>Otorisasi &amp; Catatan PPRA</th>
+                <th>Gyssens</th>
                 <th style="text-align:center;">Aksi</th>
               </tr>
             </thead>
@@ -240,13 +292,29 @@
               ` : rows.map((r, idx) => `
                 <tr>
                   <td style="text-align:center;">${idx + 1}</td>
-                  <td><strong>${esc(r.nomor_permintaan || '-')}</strong></td>
-                  <td>${esc(r.pasien || '-')}</td>
-                  <td>${esc(r.dpjp_ruangan || '-')}</td>
-                  <td>${esc(r.regimen || '-')}</td>
-                  <td>${statusBadgeHtml(r)}</td>
+                  <td>
+                    <div><strong>${esc(r.nomor_permintaan || '-')}</strong></div>
+                    ${r.tanggal_permintaan ? `<div style="font-size:0.76rem;color:var(--text-secondary);">${esc(r.tanggal_permintaan)}</div>` : ''}
+                  </td>
+                  <td>
+                    <div><strong>${esc(r.pasien || '-')}</strong></div>
+                    ${r.diagnosis ? `<div style="font-size:0.78rem;color:var(--text-secondary);">${esc(r.diagnosis)}</div>` : ''}
+                    ${r.komorbid ? `<div style="font-size:0.75rem;color:var(--text-muted);">Komorbid: ${esc(r.komorbid)}</div>` : ''}
+                  </td>
+                  <td style="font-size:0.8rem;">${esc(r.dpjp_ruangan || '-')}</td>
+                  <td>
+                    <div><strong>${esc(r.regimen || '-')}</strong></div>
+                    ${r.indikasi ? `<div style="font-size:0.77rem;color:var(--text-secondary);">${esc(r.indikasi)}</div>` : ''}
+                    ${r.status_aso_label ? `<div style="font-size:0.74rem;margin-top:2px;"><span style="padding:1px 6px;border-radius:6px;background:rgba(100,116,139,0.14);">ASO: ${esc(r.status_aso_label)}</span></div>` : ''}
+                  </td>
+                  <td>
+                    <div>${statusBadgeHtml(r)}</div>
+                    ${r.verifikator ? `<div style="font-size:0.76rem;color:var(--text-secondary);margin-top:3px;">${esc(r.verifikator)}</div>` : ''}
+                    ${r.catatan_tim_ppra ? `<div style="font-size:0.76rem;color:#0369a1;margin-top:3px;">💬 ${esc(r.catatan_tim_ppra)}</div>` : ''}
+                  </td>
                   <td>${esc(r.gyssens || '-')}</td>
-                  <td style="text-align:center;">
+                  <td style="text-align:center;white-space:nowrap;">
+                    ${r.pdf_url ? `<a href="${esc(r.pdf_url)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="margin-right:4px;">PDF</a>` : ''}
                     ${r.detail_url ? `<a href="${esc(r.detail_url)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Detail</a>` : '-'}
                   </td>
                 </tr>
@@ -254,6 +322,7 @@
             </tbody>
           </table>
         </div>
+        `}
       </div>
     `;
 
@@ -315,3 +384,4 @@
     render,
   };
 })(window, document);
+
