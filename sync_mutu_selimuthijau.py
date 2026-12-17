@@ -182,3 +182,4 @@ if __name__ == "__main__":
     res = run_sync()
     print(json.dumps(res, ensure_ascii=False))
     sys.exit(0 if res.get("success") else 1)
+
