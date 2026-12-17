@@ -358,20 +358,42 @@ def run_sync(username: str = "", password: str = "") -> dict:
         times_today, pagi_count = parse_cppt_today_times(cppt_rows, today_label)
         has_cppt_pagi = pagi_count > 0
 
-        # 2. Form Edukasi
+        # 2. Form Edukasi (toleran terhadap variasi format JSON SIMRS: dict, list, atau wrapper data)
+        def _has_edu_record(obj, expected_pend):
+            if not obj:
+                return False
+            if isinstance(obj, list):
+                return len(obj) > 0
+            if isinstance(obj, dict):
+                if isinstance(obj.get("data"), list):
+                    return len(obj["data"]) > 0
+                if isinstance(obj.get("data"), dict):
+                    return bool(obj["data"])
+                # Jika ada NoPendaftaran dan cocok, atau ada field ID/tanggal terisi
+                np_val = str(obj.get("NoPendaftaran") or obj.get("no_pendaftaran") or "").strip()
+                if np_val:
+                    return np_val == expected_pend
+                return any(v not in (None, "", False, 0, [], {}) for k, v in obj.items() if str(k).lower() not in ("status", "ok", "message", "error"))
+            return False
+
         q_edu = urllib.parse.urlencode({"NoPendaftaran": no_pend, "NoCM": no_cm})
         asesmen_resp = fetch_json(opener, f"{SIMRS_BASE_URL}/InformasiEdukasi/riwayatAsesmenEdukasi?{q_edu}")
         q_mat = urllib.parse.urlencode({"NoPendaftaran": no_pend, "KdRuangan": KD_RUANGAN_KAKAP, "NoCM": no_cm})
         materi_resp = fetch_json(opener, f"{SIMRS_BASE_URL}/InformasiEdukasi/KebutuhanMateriEdukasi_getData?{q_mat}")
 
-        asesmen = asesmen_resp.get("asesmen") if isinstance(asesmen_resp, dict) else None
+        asesmen = asesmen_resp.get("asesmen") if isinstance(asesmen_resp, dict) else (asesmen_resp if isinstance(asesmen_resp, list) else None)
         kebutuhan = asesmen_resp.get("kebutuhan") if isinstance(asesmen_resp, dict) else None
         perencanaan = asesmen_resp.get("perencanaan") if isinstance(asesmen_resp, dict) else None
 
-        has_asesmen = bool(asesmen and str(asesmen.get("NoPendaftaran") or "") == no_pend)
-        has_kebutuhan = bool(kebutuhan and str(kebutuhan.get("NoPendaftaran") or "") == no_pend)
-        has_perencanaan = bool(perencanaan and str(perencanaan.get("NoPendaftaran") or "") == no_pend)
-        materi_count = len(materi_resp) if isinstance(materi_resp, list) else 0
+        has_asesmen = _has_edu_record(asesmen, no_pend)
+        has_kebutuhan = _has_edu_record(kebutuhan, no_pend)
+        has_perencanaan = _has_edu_record(perencanaan, no_pend)
+        if isinstance(materi_resp, list):
+            materi_count = len(materi_resp)
+        elif isinstance(materi_resp, dict) and isinstance(materi_resp.get("data"), list):
+            materi_count = len(materi_resp["data"])
+        else:
+            materi_count = 0
         has_form_edukasi = has_asesmen or has_kebutuhan or has_perencanaan or materi_count > 0
 
         if not has_cppt_pagi:
@@ -429,6 +451,8 @@ def run_sync(username: str = "", password: str = "") -> dict:
                 "asesmen": has_asesmen,
                 "kebutuhan": has_kebutuhan,
                 "perencanaan": has_perencanaan,
+                "materiCount": materi_count,
+                "any": has_form_edukasi,
             },
         })
 
