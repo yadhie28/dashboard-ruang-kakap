@@ -23,6 +23,8 @@ REQUIRED_JSON_FILES = [
     "sidekap_ikp_data.json",
     "surat_keluar_data.json",
     "ketergantungan_data.json",
+    "ppra_data.json",
+    "mutu_selimuthijau_data.json",
 ]
 
 REQUIRED_JS_FILES = [
@@ -35,6 +37,7 @@ REQUIRED_JS_FILES = [
     "sidekap_ikp_module.js",
     "surat_keluar_module.js",
     "ketergantungan_module.js",
+    "ppra_module.js",
 ]
 
 
@@ -92,13 +95,24 @@ def main() -> int:
         if "PPNI_3S_DATA.SDKI_CATALOG" not in cppt_txt or "buildTemplateFromSdki" not in cppt_txt:
             errors.append("cppt_generator.js tidak lagi memuat seluruh katalog SDKI (PPNI_3S_DATA.SDKI_CATALOG)")
 
-    # 5. Pastikan rekonsiliasi e-RM & CPPT via mrHash/nameHash tetap utuh
+    # 5. Pastikan rekonsiliasi e-RM & CPPT via mrHash/nameHash serta anti-false-alarm guard tetap utuh
     app_path = os.path.join(TARGET_DIR, "app.js")
     if os.path.exists(app_path):
         with open(app_path, "r", encoding="utf-8") as f:
             app_txt = f.read()
         if "loadSimrsErmStatus" not in app_txt or "evaluateErmCompliance" not in app_txt:
             errors.append("app.js kehilangan fungsi notifikasi e-RM Perawat (loadSimrsErmStatus/evaluateErmCompliance)")
+        for guard_tok in ("_isSimrsSnapshotFreshAndValid", "anyCpptTodayWard", "anyEduWard", "materiCount"):
+            if guard_tok not in app_txt:
+                errors.append(f"app.js kehilangan guardrail anti-false-alarm e-RM ({guard_tok})")
+
+    sync_py_path = os.path.join(ROOT, "simrs_morning_sync.py")
+    if os.path.exists(sync_py_path):
+        with open(sync_py_path, "r", encoding="utf-8") as f:
+            sync_txt = f.read()
+        for tok in ("_has_edu_record", '"materiCount": materi_count', '"any": has_form_edukasi'):
+            if tok not in sync_txt:
+                errors.append(f"simrs_morning_sync.py kehilangan proteksi parser Form Edukasi ({tok})")
 
     if errors:
         for err in errors:
