@@ -758,7 +758,42 @@
         color: var(--text-muted, #64748b);
         background: var(--bg-surface, #f8fafc);
       }
+      .pp-card-swap-bar {
+        padding: 8px 15px;
+        border-top: 1px solid var(--border-color, #e2e8f0);
+        background: var(--bg-card, #ffffff);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .pp-swap-badge {
+        font-size: 0.7rem;
+        font-weight: 800;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(37, 99, 235, 0.10);
+        color: #1d4ed8;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .pp-swap-select {
+        flex: 1;
+        min-width: 0;
+        padding: 5px 8px;
+        border-radius: 8px;
+        border: 1px solid var(--border-color, #cbd5e1);
+        background: var(--bg-surface, #f8fafc);
+        color: var(--text-primary, #0f172a);
+        font-size: 0.76rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
 
+      .pp-manage-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+        gap: 12px;
+      }
       .pp-add-bar {
         display: flex;
         flex-wrap: wrap;
@@ -768,6 +803,20 @@
         border-radius: 14px;
         border: 1px dashed var(--border-color, #cbd5e1);
         background: var(--bg-surface, #f8fafc);
+      }
+      .pp-remove-bar {
+        border-color: rgba(220, 38, 38, 0.35);
+        background: rgba(254, 242, 242, 0.55);
+      }
+      .pp-manage-status {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        padding: 0 4px;
       }
       .pp-reminder-card {
         background: var(--bg-card, #ffffff);
@@ -1105,6 +1154,35 @@
                             .join('')}
                         </div>
 
+                        <div class="pp-card-swap-bar">
+                          <span class="pp-swap-badge" title="Ganti petugas jika bertukar shift atau digantikan">🔄 Ganti / Tukar</span>
+                          <select class="pp-swap-select" data-pp-swap-idx="${idx}" aria-label="Ganti atau tukar petugas untuk ${esc(g.nurseName)}">
+                            <option value="">-- Ganti dengan perawat lain --</option>
+                            ${
+                              addableStaff.length
+                                ? `<optgroup label="Digantikan / Tukar Shift (Petugas Lain)">
+                                    ${addableStaff
+                                      .map((s) => {
+                                        const sh = s.shifts[dayNum - 1] || '-';
+                                        return `<option value="replace:${esc(s.id)}">${esc(s.shortName)} (Jadwal: ${esc(sh)})</option>`;
+                                      })
+                                      .join('')}
+                                  </optgroup>`
+                                : ''
+                            }
+                            ${
+                              groups.length > 1
+                                ? `<optgroup label="Tukar Blok Bed dengan PJ Pagi Lain">
+                                    ${groups
+                                      .filter((other) => other.index !== idx)
+                                      .map((other) => `<option value="swap:${other.index}">⇄ Tukar dengan PJ #${other.index + 1} (${esc(other.nurseName)})</option>`)
+                                      .join('')}
+                                  </optgroup>`
+                                : ''
+                            }
+                          </select>
+                        </div>
+
                         <div class="pp-nurse-foot">
                           <strong>Jumlah: ${esc(g.countLabel)}</strong>
                           <span>${occCount !== null ? `🟢 ${occCount}/${g.beds.length} bed terisi` : '41 TT • Ruang Kakap'}</span>
@@ -1116,22 +1194,36 @@
           }
         </div>
 
-        <!-- TAMBAH / TUKAR PETUGAS PAGI -->
-        <div class="pp-add-bar">
-          <span style="font-size:0.82rem;font-weight:700;color:var(--text-primary);">➕ Tukar Dinas / Tambah Petugas Pagi:</span>
-          <select id="ppAddNurseSelect" class="pp-date-select" style="font-size:0.82rem;padding:6px 10px;min-width:240px;">
-            <option value="">-- Pilih perawat untuk ditambahkan --</option>
-            ${addableStaff
-              .map((s) => {
-                const sh = s.shifts[dayNum - 1] || '-';
-                return `<option value="${s.id}">${esc(s.shortName)} (Jadwal: ${esc(sh)})</option>`;
-              })
-              .join('')}
-          </select>
-          <button type="button" class="btn btn-primary btn-sm" id="ppAddNurseBtn">Tambah ke PJ Pagi</button>
-          <span style="font-size:0.75rem;color:var(--text-muted);margin-left:auto;">
-            ${assignment.isCustomized ? '✏️ Menggunakan penyesuaian manual untuk tanggal ini.' : '✅ Sesuai jadwal dinas resmi Desember 2026.'}
-          </span>
+        <!-- TAMBAH & PENGURANGAN PETUGAS PAGI -->
+        <div class="pp-manage-grid">
+          <div class="pp-add-bar">
+            <span style="font-size:0.82rem;font-weight:700;color:var(--text-primary);width:100%;">➕ Tukar Dinas / Tambah Petugas Pagi:</span>
+            <select id="ppAddNurseSelect" class="pp-date-select" style="font-size:0.82rem;padding:6px 10px;flex:1;min-width:190px;">
+              <option value="">-- Pilih perawat untuk ditambahkan --</option>
+              ${addableStaff
+                .map((s) => {
+                  const sh = s.shifts[dayNum - 1] || '-';
+                  return `<option value="${s.id}">${esc(s.shortName)} (Jadwal: ${esc(sh)})</option>`;
+                })
+                .join('')}
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="ppAddNurseBtn">Tambah ke PJ Pagi</button>
+          </div>
+
+          <div class="pp-add-bar pp-remove-bar">
+            <span style="font-size:0.82rem;font-weight:700;color:#b91c1c;width:100%;">➖ Pengurangan / Izin Petugas Pagi:</span>
+            <select id="ppRemoveNurseSelect" class="pp-date-select" style="font-size:0.82rem;padding:6px 10px;flex:1;min-width:190px;" ${groups.length === 0 ? 'disabled' : ''}>
+              <option value="">-- Pilih perawat untuk dikurangi --</option>
+              ${groups
+                .map((g, idx) => `<option value="${esc(g.nurseId)}">PJ #${idx + 1} • ${esc(g.nurseName)} (${esc(g.countLabel)})</option>`)
+                .join('')}
+            </select>
+            <button type="button" class="btn btn-secondary btn-sm" id="ppRemoveNurseBtn" style="color:#dc2626;border-color:#fca5a5;font-weight:700;" ${groups.length === 0 ? 'disabled' : ''}>Kurangi dari PJ Pagi</button>
+          </div>
+        </div>
+        <div class="pp-manage-status">
+          <span>${assignment.isCustomized ? '✏️ Menggunakan penyesuaian manual untuk tanggal ini (tersimpan otomatis).' : '✅ Sesuai jadwal dinas resmi Desember 2026.'}</span>
+          <span>Pembagian 41 bed otomatis dihitung ulang setiap ada penambahan atau pengurangan petugas.</span>
         </div>
 
         ${
@@ -1278,6 +1370,22 @@
       });
     }
 
+    const remBtn = document.getElementById('ppRemoveNurseBtn');
+    const remSel = document.getElementById('ppRemoveNurseSelect');
+    if (remBtn && remSel) {
+      remBtn.addEventListener('click', () => {
+        const uid = remSel.value;
+        if (!uid) return;
+        const staffObj = getStaffById(uid);
+        mutateDayOverride((ov) => {
+          ov.nurseIds = ov.nurseIds.filter((id) => id !== uid);
+        });
+        if (typeof window.showToast === 'function' && staffObj) {
+          window.showToast(`➖ ${staffObj.shortName} dikurangi dari PJ Pagi. Pembagian bed diperbarui otomatis.`, 'info');
+        }
+      });
+    }
+
     container.querySelectorAll('[data-pp-day]').forEach((chip) => {
       chip.addEventListener('click', () => {
         state.selectedDay = Number(chip.getAttribute('data-pp-day')) || 1;
@@ -1306,6 +1414,42 @@
         mutateDayOverride((ov) => {
           ov.nurseIds = ov.nurseIds.filter((id) => id !== uid);
         });
+      });
+    });
+
+    container.querySelectorAll('[data-pp-swap-idx]').forEach((sel) => {
+      sel.addEventListener('change', () => {
+        const val = String(sel.value || '');
+        if (!val) return;
+        const idx = Number(sel.getAttribute('data-pp-swap-idx'));
+        if (val.startsWith('replace:')) {
+          const newUid = val.slice('replace:'.length);
+          const oldStaff = getStaffById(getActiveAssignment(state.selectedDay).nurseIds[idx]);
+          const newStaff = getStaffById(newUid);
+          mutateDayOverride((ov) => {
+            if (idx >= 0 && idx < ov.nurseIds.length && newUid) {
+              ov.nurseIds[idx] = newUid;
+            }
+          });
+          if (typeof window.showToast === 'function' && newStaff) {
+            window.showToast(
+              `🔄 ${oldStaff ? oldStaff.shortName : 'Petugas'} digantikan oleh ${newStaff.shortName} pada blok bed yang sama.`,
+              'success'
+            );
+          }
+        } else if (val.startsWith('swap:')) {
+          const otherIdx = Number(val.slice('swap:'.length));
+          mutateDayOverride((ov) => {
+            if (idx >= 0 && otherIdx >= 0 && idx < ov.nurseIds.length && otherIdx < ov.nurseIds.length) {
+              const tmp = ov.nurseIds[idx];
+              ov.nurseIds[idx] = ov.nurseIds[otherIdx];
+              ov.nurseIds[otherIdx] = tmp;
+            }
+          });
+          if (typeof window.showToast === 'function') {
+            window.showToast('⇄ Blok bed antar PJ Pagi berhasil ditukar.', 'info');
+          }
+        }
       });
     });
   }
@@ -1348,3 +1492,4 @@
     buildWhatsAppText,
   };
 })(window, document);
+
