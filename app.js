@@ -1289,6 +1289,17 @@ function setupEventListeners() {
       const targetContent = document.getElementById(targetId);
       if (targetContent) targetContent.classList.add('active');
 
+      // Update compact breadcrumb & close mobile sidebar drawer
+      const bcGroup = document.getElementById('kakapBcGroup');
+      const bcTitle = document.getElementById('kakapBcTitle');
+      if (bcGroup) bcGroup.textContent = btn.getAttribute('data-group-label') || 'Ruang Kakap';
+      if (bcTitle) {
+        const lblEl = btn.querySelector('.tab-label');
+        bcTitle.textContent = (lblEl ? lblEl.textContent : btn.textContent || '').trim();
+      }
+      const shellEl = document.getElementById('kakapAppShell');
+      if (shellEl) shellEl.classList.remove('sidebar-mobile-open');
+
       // Manage Quick Filter Bar visibility
       const filterBar = document.querySelector('.quick-filter-bar');
       if (filterBar) {
@@ -1366,6 +1377,113 @@ function setupEventListeners() {
       }
     });
   });
+
+  // Collapsible Left Sidebar & Quick Menu Search (⌘K / ⌘B)
+  (function initCollapsibleSidebar() {
+    const shell = document.getElementById('kakapAppShell');
+    const toggleBtn = document.getElementById('sidebarToggleBtn');
+    const collapseBtn = document.getElementById('sidebarCollapseBtn');
+    const backdrop = document.getElementById('kakapSidebarBackdrop');
+    const searchWrap = document.querySelector('.kakap-sidebar-search');
+    const searchInput = document.getElementById('sidebarMenuSearch');
+    const navEl = document.getElementById('kakapSidebarNav');
+    if (!shell) return;
+
+    const STORAGE_KEY = 'kakap_sidebar_collapsed_v1';
+    const isMobile = () => window.innerWidth <= 1024;
+
+    const applyDesktopCollapsed = (collapsed) => {
+      shell.classList.toggle('sidebar-collapsed', collapsed);
+      if (toggleBtn) toggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      try { localStorage.setItem(STORAGE_KEY, collapsed ? '1' : '0'); } catch (_) {}
+    };
+
+    try {
+      if (localStorage.getItem(STORAGE_KEY) === '1' && !isMobile()) {
+        shell.classList.add('sidebar-collapsed');
+        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    } catch (_) {}
+
+    const handleToggle = () => {
+      if (isMobile()) {
+        shell.classList.toggle('sidebar-mobile-open');
+      } else {
+        applyDesktopCollapsed(!shell.classList.contains('sidebar-collapsed'));
+      }
+    };
+
+    if (toggleBtn) toggleBtn.addEventListener('click', handleToggle);
+    if (collapseBtn) collapseBtn.addEventListener('click', handleToggle);
+    if (backdrop) {
+      backdrop.addEventListener('click', () => shell.classList.remove('sidebar-mobile-open'));
+    }
+
+    if (searchWrap && searchInput) {
+      searchWrap.addEventListener('click', () => {
+        if (!isMobile() && shell.classList.contains('sidebar-collapsed')) {
+          applyDesktopCollapsed(false);
+        }
+        searchInput.focus();
+      });
+
+      const filterMenu = () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!navEl) return;
+        navEl.querySelectorAll('.kakap-nav-group').forEach((grp) => {
+          let visibleCount = 0;
+          grp.querySelectorAll('.tab-btn').forEach((b) => {
+            if (b.hidden) return; // hormati hak akses role (mis. Surat Keluar)
+            const txt = `${b.textContent || ''} ${b.getAttribute('title') || ''}`.toLowerCase();
+            const match = !q || txt.includes(q);
+            b.style.display = match ? '' : 'none';
+            if (match) visibleCount++;
+          });
+          grp.style.display = visibleCount > 0 ? '' : 'none';
+        });
+      };
+
+      searchInput.addEventListener('input', filterMenu);
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && navEl) {
+          const first = Array.from(navEl.querySelectorAll('.tab-btn')).find(
+            (b) => !b.hidden && b.style.display !== 'none'
+          );
+          if (first) {
+            first.click();
+            searchInput.value = '';
+            filterMenu();
+            searchInput.blur();
+          }
+        } else if (e.key === 'Escape') {
+          searchInput.value = '';
+          filterMenu();
+          searchInput.blur();
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const key = String(e.key || '').toLowerCase();
+      if ((e.metaKey || e.ctrlKey) && key === 'k') {
+        e.preventDefault();
+        if (isMobile()) {
+          shell.classList.add('sidebar-mobile-open');
+        } else if (shell.classList.contains('sidebar-collapsed')) {
+          applyDesktopCollapsed(false);
+        }
+        if (searchInput) {
+          searchInput.focus();
+          searchInput.select();
+        }
+      } else if ((e.metaKey || e.ctrlKey) && key === 'b') {
+        e.preventDefault();
+        handleToggle();
+      } else if (key === 'escape') {
+        shell.classList.remove('sidebar-mobile-open');
+      }
+    });
+  })();
 
   // Responsive redraw on window resize / orientation change
   let resizeTimer;
@@ -5182,6 +5300,7 @@ function extractAllPatientsList() {
 }
 
 function initChronologyModule() {
+  ensureChronologySimrsArchiveLoaded();
   const patientSelect = document.getElementById('chronologyPatientSelect');
   const searchInput = document.getElementById('chronologySearchInput');
   const searchResults = document.getElementById('chronologySearchResults');
@@ -5458,6 +5577,192 @@ function getPatientChronologyData(patientKey) {
   };
 }
 
+const CHRONO_MONTH_MAP = {
+  januari: '01', jan: '01',
+  februari: '02', feb: '02',
+  maret: '03', mar: '03',
+  april: '04', apr: '04',
+  mei: '05',
+  juni: '06', jun: '06',
+  juli: '07', jul: '07',
+  agustus: '08', agu: '08', agt: '08',
+  september: '09', sep: '09',
+  oktober: '10', okt: '10',
+  november: '11', nov: '11',
+  desember: '12', des: '12'
+};
+
+function ensureChronologySimrsArchiveLoaded() {
+  if (state.simrsCpptArchiveLoading) return;
+  if (state.simrsCpptArchive && state.simrsCpptArchive.loaded) return;
+  state.simrsCpptArchiveLoading = true;
+  fetch('simrs_cppt_instruksi.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(res => (res.ok ? res.json() : null))
+    .then(data => {
+      const byMrHash = {};
+      const byNameHash = {};
+      if (data && Array.isArray(data.patients)) {
+        data.patients.forEach(p => {
+          if (p.mrHash) byMrHash[String(p.mrHash)] = p;
+          if (p.nameHash) byNameHash[String(p.nameHash)] = p;
+        });
+      }
+      state.simrsCpptArchive = { loaded: true, byMrHash, byNameHash };
+      if (state.chronologyPatient) {
+        renderChronologyTimeline(state.chronologyPatient);
+      }
+    })
+    .catch(() => {
+      state.simrsCpptArchive = { loaded: true, byMrHash: {}, byNameHash: {} };
+    })
+    .finally(() => {
+      state.simrsCpptArchiveLoading = false;
+    });
+}
+
+function parseSimrsCpptDateShift(tglStr) {
+  const s = String(tglStr || '').trim();
+  if (!s) return null;
+  let dateIso = '';
+  let hour = null;
+  let minute = '00';
+
+  const isoM = s.match(/(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?/);
+  if (isoM) {
+    dateIso = `${isoM[1]}-${isoM[2]}-${isoM[3]}`;
+    if (isoM[4] != null) {
+      hour = parseInt(isoM[4], 10);
+      minute = isoM[5];
+    }
+  } else {
+    const idM = s.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+    if (idM) {
+      const dd = String(parseInt(idM[1], 10)).padStart(2, '0');
+      const mm = CHRONO_MONTH_MAP[idM[2].toLowerCase()];
+      if (mm) dateIso = `${idM[3]}-${mm}-${dd}`;
+    }
+    const tmM = s.match(/(?:jam\s*[:.]?\s*|\b)(\d{1,2})[:.](\d{2})\b/i);
+    if (tmM) {
+      hour = parseInt(tmM[1], 10);
+      minute = tmM[2];
+    }
+  }
+
+  if (!dateIso) return null;
+  let shift = 'pagi';
+  let timeStr = '';
+  if (hour !== null && !Number.isNaN(hour)) {
+    timeStr = `${String(hour).padStart(2, '0')}:${minute}`;
+    if (hour >= 7 && hour < 14) shift = 'pagi';
+    else if (hour >= 14 && hour < 21) shift = 'sore';
+    else shift = 'malam';
+  }
+  return { dateIso, timeStr, shift };
+}
+
+function extractVitalsFromText(rawText) {
+  const txt = String(rawText || '').replace(/\r/g, '\n');
+  if (!txt.trim()) return '';
+  const parts = [];
+
+  const tdM = txt.match(/(?:tekanan\s*darah|tensi|\btd)\s*[:=]?\s*(\d{2,3}\s*\/\s*\d{2,3})/i);
+  if (tdM) parts.push(`TD ${tdM[1].replace(/\s+/g, '')} mmHg`);
+
+  const nM = txt.match(/(?:\bnadi|\bn)\s*[:=]?\s*(\d{2,3})\s*(?:x\s*\/\s*(?:menit|mnt|m)|\/\s*(?:menit|mnt)|bpm|\b)/i);
+  if (nM) {
+    const nv = parseInt(nM[1], 10);
+    if (nv >= 30 && nv <= 240) parts.push(`N ${nv} x/mnt`);
+  }
+
+  const rrM = txt.match(/(?:pernapasan|pernafasan|respirasi|\brr)\s*[:=]?\s*(\d{1,2}(?:\s*-\s*\d{1,2})?)\s*(?:x\s*\/\s*(?:menit|mnt|m)|\/\s*(?:menit|mnt)|\b)/i);
+  if (rrM) {
+    const firstRr = parseInt(rrM[1], 10);
+    if (firstRr >= 8 && firstRr <= 60) parts.push(`RR ${rrM[1].replace(/\s+/g, '')} x/mnt`);
+  }
+
+  const tM = txt.match(/(?:\bsuhu|\btemp|\bt)\s*[:=]?\s*(3[4-9](?:[.,]\d)?|4[0-2](?:[.,]\d)?)\s*(?:°|0|o)?\s*c?\b/i);
+  if (tM) parts.push(`S ${tM[1].replace(',', '.')} °C`);
+
+  const spoM = txt.match(/(?:spo2|saturasi)\s*[:=]?\s*(\d{2,3})\s*%/i);
+  if (spoM) {
+    const sv = parseInt(spoM[1], 10);
+    if (sv >= 50 && sv <= 100) parts.push(`SpO2 ${sv}%`);
+  }
+
+  const gcsM = txt.match(/\bgcs\s*[:=]?\s*(E\d\s*V\d\s*M\d|\d{1,2})\b/i);
+  if (gcsM) parts.push(`GCS ${gcsM[1].replace(/\s+/g, '')}`);
+
+  if (parts.length < 2) return '';
+  return parts.join(', ');
+}
+
+function getChronologyVitalsMap(profile, days) {
+  const vitalsByDateShift = {};
+  const archive = state.simrsCpptArchive;
+  if (!archive || !archive.loaded) return vitalsByDateShift;
+
+  let mrHash = profile && profile.mrHash ? String(profile.mrHash) : '';
+  let nameHash = profile && profile.nameHash ? String(profile.nameHash) : '';
+  if ((!mrHash || !nameHash) && Array.isArray(days)) {
+    for (let i = days.length - 1; i >= 0; i--) {
+      const p = days[i] && days[i].patient;
+      if (p) {
+        if (!mrHash && p.mrHash) mrHash = String(p.mrHash);
+        if (!nameHash && p.nameHash) nameHash = String(p.nameHash);
+        if (mrHash && nameHash) break;
+      }
+    }
+  }
+
+  const simrsRec = (mrHash && archive.byMrHash[mrHash]) || (nameHash && archive.byNameHash[nameHash]) || null;
+  if (!simrsRec || !Array.isArray(simrsRec.cppt)) return vitalsByDateShift;
+
+  const entries = [];
+  simrsRec.cppt.forEach(c => {
+    const parsed = parseSimrsCpptDateShift(c.tglCPPT);
+    if (!parsed) return;
+    const det = c.detail || {};
+    const vitals = extractVitalsFromText(det.objek) || extractVitalsFromText(det.subjek);
+    if (!vitals) return;
+    entries.push({
+      dateIso: parsed.dateIso,
+      shift: parsed.shift,
+      timeStr: parsed.timeStr,
+      vitals
+    });
+  });
+
+  // Urutkan kronologis berdasarkan tanggal & jam
+  entries.sort((a, b) => `${a.dateIso} ${a.timeStr}`.localeCompare(`${b.dateIso} ${b.timeStr}`));
+
+  entries.forEach(item => {
+    if (!vitalsByDateShift[item.dateIso]) {
+      vitalsByDateShift[item.dateIso] = { pagi: [], sore: [], malam: [] };
+    }
+    const bucket = vitalsByDateShift[item.dateIso][item.shift];
+    const line = item.timeStr ? `TTV (${item.timeStr} WIB): ${item.vitals}` : `TTV: ${item.vitals}`;
+    if (!bucket.some(existing => existing.endsWith(item.vitals))) {
+      bucket.push(line);
+    }
+  });
+
+  return vitalsByDateShift;
+}
+
+function composeShiftUraianWithVitals(baseText, vitalsList) {
+  const cleanBase = String(baseText || '').trim();
+  const hasBase = cleanBase.length >= 3 && cleanBase !== '-';
+  const vList = Array.isArray(vitalsList) ? vitalsList.filter(Boolean) : [];
+  if (vList.length === 0) return hasBase ? cleanBase : '';
+
+  // Hindari duplikasi jika catatan shift sudah memuat TD lengkap
+  const baseAlreadyHasTd = hasBase && /\b(?:TD|Tekanan\s*Darah)\s*[:=]?\s*\d{2,3}\s*\/\s*\d{2,3}/i.test(cleanBase);
+  if (baseAlreadyHasTd) return cleanBase;
+
+  const vitalsBlock = vList.join('\n');
+  return hasBase ? `${cleanBase}\n${vitalsBlock}` : vitalsBlock;
+}
+
 function renderChronologyTimeline(patientKey) {
   const container = document.getElementById('chronologyTimelineContainer');
   const patientCard = document.getElementById('chronologyPatientCard');
@@ -5573,6 +5878,7 @@ function renderChronologyTimeline(patientKey) {
   if (state.chronologySort === 'desc') {
     displayDays.reverse();
   }
+  const vitalsMap = getChronologyVitalsMap(profile, days);
 
   // Render Timeline Day Cards
   let timelineHtml = '';
@@ -5580,6 +5886,10 @@ function renderChronologyTimeline(patientKey) {
   displayDays.forEach(d => {
     const pt = d.patient;
     const formattedDate = formatIndonesianDate(d.date);
+    const dayVitals = vitalsMap[d.date] || { pagi: [], sore: [], malam: [] };
+    const pagiText = composeShiftUraianWithVitals(pt.notes?.pagi, dayVitals.pagi);
+    const soreText = composeShiftUraianWithVitals(pt.notes?.sore, dayVitals.sore);
+    const malamText = composeShiftUraianWithVitals(pt.notes?.malam, dayVitals.malam);
 
     // Filter custom entries for this date
     const dayCustomEntries = customEntries.filter(c => c.date === d.date);
@@ -5615,8 +5925,8 @@ function renderChronologyTimeline(patientKey) {
               <span class="shift-time-pill">07.00 - 14.00</span>
             </div>
             <div class="timeline-shift-body">
-              ${pt.notes?.pagi && pt.notes.pagi.trim().length > 0 
-                ? highlightClinicalKeywords(pt.notes.pagi) 
+              ${pagiText
+                ? highlightClinicalKeywords(pagiText)
                 : '<span class="timeline-shift-empty">Tidak ada catatan shift pagi</span>'}
             </div>
           </div>
@@ -5628,8 +5938,8 @@ function renderChronologyTimeline(patientKey) {
               <span class="shift-time-pill">14.00 - 21.00</span>
             </div>
             <div class="timeline-shift-body">
-              ${pt.notes?.sore && pt.notes.sore.trim().length > 0 
-                ? highlightClinicalKeywords(pt.notes.sore) 
+              ${soreText
+                ? highlightClinicalKeywords(soreText)
                 : '<span class="timeline-shift-empty">Tidak ada catatan shift sore</span>'}
             </div>
           </div>
@@ -5641,8 +5951,8 @@ function renderChronologyTimeline(patientKey) {
               <span class="shift-time-pill">21.00 - 07.00</span>
             </div>
             <div class="timeline-shift-body">
-              ${pt.notes?.malam && pt.notes.malam.trim().length > 0 
-                ? highlightClinicalKeywords(pt.notes.malam) 
+              ${malamText
+                ? highlightClinicalKeywords(malamText)
                 : '<span class="timeline-shift-empty">Tidak ada catatan shift malam</span>'}
             </div>
           </div>
@@ -5907,16 +6217,18 @@ function printChronologyResume(patientKey) {
   let rowNum = 1;
   let lastDisplayedShiftText = '';
   let lastRenderedDate = '';
+  const vitalsMap = getChronologyVitalsMap(profile, days);
 
   days.forEach(d => {
     const pt = d.patient;
     const dateFormatted = formatIndonesianDate(d.date);
     const dayCustom = customEntries.filter(c => c.date === d.date);
+    const dayVitals = vitalsMap[d.date] || { pagi: [], sore: [], malam: [] };
 
     const shiftCandidates = [
-      { name: 'Shift Pagi', time: '07.00 - 14.00 WIB', text: (pt.notes?.pagi || '').trim() },
-      { name: 'Shift Sore', time: '14.00 - 21.00 WIB', text: (pt.notes?.sore || '').trim() },
-      { name: 'Shift Malam', time: '21.00 - 07.00 WIB', text: (pt.notes?.malam || '').trim() }
+      { name: 'Shift Pagi', time: '07.00 - 14.00 WIB', text: composeShiftUraianWithVitals(pt.notes?.pagi, dayVitals.pagi) },
+      { name: 'Shift Sore', time: '14.00 - 21.00 WIB', text: composeShiftUraianWithVitals(pt.notes?.sore, dayVitals.sore) },
+      { name: 'Shift Malam', time: '21.00 - 07.00 WIB', text: composeShiftUraianWithVitals(pt.notes?.malam, dayVitals.malam) }
     ];
 
     shiftCandidates.forEach(cand => {
@@ -6142,15 +6454,17 @@ function copyChronologySummary(patientKey) {
   let lastShiftCopy = '';
   let copyIndex = 1;
   let lastCopyDate = '';
+  const vitalsMap = getChronologyVitalsMap(profile, days);
 
   days.forEach(d => {
     const pt = d.patient;
     const dateFormatted = formatIndonesianDate(d.date);
+    const dayVitals = vitalsMap[d.date] || { pagi: [], sore: [], malam: [] };
 
     const candidates = [
-      { name: 'Shift Pagi (07.00 - 14.00 WIB)', text: (pt.notes?.pagi || '').trim() },
-      { name: 'Shift Sore (14.00 - 21.00 WIB)', text: (pt.notes?.sore || '').trim() },
-      { name: 'Shift Malam (21.00 - 07.00 WIB)', text: (pt.notes?.malam || '').trim() }
+      { name: 'Shift Pagi (07.00 - 14.00 WIB)', text: composeShiftUraianWithVitals(pt.notes?.pagi, dayVitals.pagi) },
+      { name: 'Shift Sore (14.00 - 21.00 WIB)', text: composeShiftUraianWithVitals(pt.notes?.sore, dayVitals.sore) },
+      { name: 'Shift Malam (21.00 - 07.00 WIB)', text: composeShiftUraianWithVitals(pt.notes?.malam, dayVitals.malam) }
     ];
 
     candidates.forEach(c => {
@@ -6216,16 +6530,18 @@ function exportChronologyWord(patientKey) {
   let lastDisplayedShiftText = '';
   let lastRenderedDate = '';
   let rowsHtml = '';
+  const vitalsMap = getChronologyVitalsMap(profile, days);
 
   days.forEach(d => {
     const pt = d.patient;
     const dateFormatted = formatIndonesianDate(d.date);
     const dayCustom = customEntries.filter(c => c.date === d.date);
+    const dayVitals = vitalsMap[d.date] || { pagi: [], sore: [], malam: [] };
 
     const shiftCandidates = [
-      { name: 'Shift Pagi', time: '07.00 - 14.00 WIB', text: (pt.notes?.pagi || '').trim() },
-      { name: 'Shift Sore', time: '14.00 - 21.00 WIB', text: (pt.notes?.sore || '').trim() },
-      { name: 'Shift Malam', time: '21.00 - 07.00 WIB', text: (pt.notes?.malam || '').trim() }
+      { name: 'Shift Pagi', time: '07.00 - 14.00 WIB', text: composeShiftUraianWithVitals(pt.notes?.pagi, dayVitals.pagi) },
+      { name: 'Shift Sore', time: '14.00 - 21.00 WIB', text: composeShiftUraianWithVitals(pt.notes?.sore, dayVitals.sore) },
+      { name: 'Shift Malam', time: '21.00 - 07.00 WIB', text: composeShiftUraianWithVitals(pt.notes?.malam, dayVitals.malam) }
     ];
 
     shiftCandidates.forEach(cand => {

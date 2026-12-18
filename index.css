@@ -8847,3 +8847,453 @@ i.rel-bu-bed--empty { border-width: 1.5px; }
   border-color: #dc2626;
   color: #ffffff;
 }
+
+/* ==========================================================================
+   DENSE CLINICAL DASHBOARD SHELL — COLLAPSIBLE LEFT SIDEBAR (UI CRAFT)
+   ========================================================================== */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+
+.top-nav .nav-container {
+  max-width: 100%;
+  padding: 8px 16px;
+  gap: 12px;
+}
+
+.kakap-sidebar-toggle-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 8px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kakap-sidebar-toggle-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.data-freshness-bar {
+  font-size: 0.78rem;
+  padding: 4px 16px;
+}
+
+/* Shell Layout */
+.kakap-app-shell {
+  display: flex;
+  align-items: flex-start;
+  min-height: calc(100vh - 64px);
+  width: 100%;
+  background: var(--bg-app, var(--bg-main, #f1f5f9));
+}
+
+/* Left Sidebar — subtle neutral tint, crisp 1px border (never heavy dark slab) */
+.kakap-sidebar {
+  position: sticky;
+  top: 58px;
+  height: calc(100vh - 58px);
+  width: 236px;
+  flex: 0 0 236px;
+  background: var(--bg-card, #ffffff);
+  border-right: 1px solid var(--border-color, #e2e8f0);
+  display: flex;
+  flex-direction: column;
+  z-index: 45;
+  transition: width 0.16s ease, flex-basis 0.16s ease, transform 0.18s ease;
+  overflow: hidden;
+}
+
+.kakap-app-shell.sidebar-collapsed .kakap-sidebar {
+  width: 60px;
+  flex-basis: 60px;
+}
+
+/* Sidebar Quick Search */
+.kakap-sidebar-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 12px 8px;
+  padding: 0 8px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color, #cbd5e1);
+  background: var(--bg-surface, #f8fafc);
+  transition: border-color 0.12s ease;
+}
+
+.kakap-sidebar-search:focus-within {
+  border-color: var(--primary, #0f766e);
+  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.12);
+}
+
+.kakap-sb-search-ico {
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted, #64748b);
+  flex-shrink: 0;
+}
+
+.kakap-sidebar-search input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  min-width: 0;
+  font-size: 0.8rem;
+  color: var(--text-primary, #0f172a);
+}
+
+.kakap-kbd {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--text-muted, #64748b);
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-color, #cbd5e1);
+  border-radius: 5px;
+  padding: 1px 5px;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+/* Scrollable Nav Groups */
+.kakap-sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 8px 12px;
+  scrollbar-width: thin;
+}
+
+.kakap-nav-group {
+  margin-bottom: 12px;
+}
+
+.kakap-nav-group:last-child {
+  margin-bottom: 4px;
+}
+
+.kakap-nav-group-label {
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-muted, #64748b);
+  padding: 4px 10px 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Override .tab-btn inside sidebar into crisp operator list rows */
+.kakap-sidebar-nav .tab-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 7px 10px;
+  margin-bottom: 2px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary, #334155);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.09s ease, color 0.09s ease;
+  box-shadow: none;
+}
+
+.kakap-sidebar-nav .tab-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.78;
+}
+
+.kakap-sidebar-nav .tab-btn .tab-label {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kakap-sidebar-nav .tab-btn .lb-tab-badge {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.68rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.kakap-sidebar-nav .tab-btn:hover {
+  background: var(--bg-surface, #f1f5f9);
+  color: var(--text-primary, #0f172a);
+  transform: none;
+}
+
+.kakap-sidebar-nav .tab-btn.active {
+  background: rgba(15, 118, 110, 0.10);
+  color: var(--primary, #0f766e);
+  font-weight: 700;
+  border-color: rgba(15, 118, 110, 0.18);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .kakap-sidebar-nav .tab-btn.active {
+  background: rgba(45, 212, 191, 0.13);
+  color: #2dd4bf;
+  border-color: rgba(45, 212, 191, 0.24);
+}
+
+.kakap-sidebar-nav .tab-btn.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 5px;
+  bottom: 5px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--primary, #0f766e);
+}
+
+[data-theme="dark"] .kakap-sidebar-nav .tab-btn.active::before {
+  background: #2dd4bf;
+}
+
+.kakap-sidebar-nav .tab-btn.active svg {
+  opacity: 1;
+}
+
+/* Sidebar Footer Collapse Button */
+.kakap-sidebar-footer {
+  padding: 8px;
+  border-top: 1px solid var(--border-color, #e2e8f0);
+  background: var(--bg-card, #ffffff);
+}
+
+.kakap-collapse-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  background: var(--bg-surface, #f8fafc);
+  color: var(--text-secondary, #475569);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+
+.kakap-collapse-btn:hover {
+  background: var(--bg-hover, #e2e8f0);
+  color: var(--text-primary, #0f172a);
+}
+
+.kakap-collapse-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  transition: transform 0.16s ease;
+}
+
+/* Collapsed Icon-Only State (Desktop) */
+.kakap-app-shell.sidebar-collapsed .kakap-sidebar-search {
+  margin: 10px 8px 6px;
+  padding: 0;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.kakap-app-shell.sidebar-collapsed .kakap-sidebar-search input,
+.kakap-app-shell.sidebar-collapsed .kakap-sidebar-search .kakap-kbd,
+.kakap-app-shell.sidebar-collapsed .kakap-nav-group-label,
+.kakap-app-shell.sidebar-collapsed .tab-label,
+.kakap-app-shell.sidebar-collapsed .kakap-collapse-btn .kakap-kbd {
+  display: none;
+}
+
+.kakap-app-shell.sidebar-collapsed .kakap-nav-group {
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-color, #e2e8f0);
+}
+
+.kakap-app-shell.sidebar-collapsed .kakap-nav-group:last-child {
+  border-bottom: none;
+}
+
+.kakap-app-shell.sidebar-collapsed .kakap-sidebar-nav .tab-btn {
+  justify-content: center;
+  padding: 9px 0;
+}
+
+.kakap-app-shell.sidebar-collapsed .kakap-sidebar-nav .tab-btn .lb-tab-badge {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  padding: 0 4px;
+  font-size: 0.6rem;
+  min-width: 14px;
+  text-align: center;
+}
+
+.kakap-app-shell.sidebar-collapsed .kakap-collapse-btn {
+  justify-content: center;
+  padding: 7px 0;
+}
+
+.kakap-app-shell.sidebar-collapsed .kakap-collapse-btn svg {
+  transform: rotate(180deg);
+}
+
+/* Workspace Content Area */
+.kakap-workspace {
+  flex: 1;
+  min-width: 0;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 12px 20px 28px !important;
+}
+
+.kakap-workspace-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px !important;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  background: var(--bg-card, #ffffff);
+}
+
+.kakap-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+}
+
+.kakap-bc-group {
+  color: var(--text-muted, #64748b);
+  font-weight: 500;
+}
+
+.kakap-bc-sep {
+  color: var(--text-muted, #94a3b8);
+}
+
+.kakap-bc-title {
+  color: var(--text-primary, #0f172a);
+  font-weight: 700;
+}
+
+.kakap-workspace-bar .quick-filter-bar {
+  margin-top: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Tabular numbers across dense metrics & tables */
+.kpi-value,
+.stat-value,
+.metric-value,
+td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile Slide-Over Drawer */
+.kakap-sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 75;
+}
+
+@media (max-width: 1024px) {
+  .kakap-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    height: 100vh;
+    width: 264px !important;
+    flex-basis: auto !important;
+    transform: translateX(-100%);
+    z-index: 80;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+  }
+
+  .kakap-app-shell.sidebar-mobile-open .kakap-sidebar {
+    transform: translateX(0);
+  }
+
+  .kakap-app-shell.sidebar-mobile-open .kakap-sidebar-backdrop {
+    display: block;
+  }
+
+  /* Di mobile selalu tampilkan label saat drawer dibuka */
+  .kakap-app-shell.sidebar-collapsed .kakap-sidebar-search input,
+  .kakap-app-shell.sidebar-collapsed .kakap-nav-group-label,
+  .kakap-app-shell.sidebar-collapsed .tab-label {
+    display: block;
+  }
+
+  .kakap-app-shell.sidebar-collapsed .kakap-sidebar-nav .tab-btn {
+    justify-content: flex-start;
+    padding: 8px 10px;
+  }
+
+  .kakap-workspace {
+    padding: 10px 12px 24px !important;
+  }
+}
+
+@media (max-width: 1280px) {
+  .sync-widget > .btn-sync-schedule-pill:first-child {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kakap-sidebar,
+  .kakap-sidebar-nav .tab-btn,
+  .kakap-collapse-btn svg {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .kakap-sidebar,
+  .kakap-sidebar-backdrop,
+  .kakap-workspace-bar,
+  .kakap-sidebar-toggle-btn {
+    display: none !important;
+  }
+  .kakap-app-shell {
+    display: block !important;
+  }
+  .kakap-workspace {
+    padding: 0 !important;
+    width: 100% !important;
+  }
+}
+
