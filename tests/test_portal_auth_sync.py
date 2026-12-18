@@ -190,6 +190,10 @@ def test_frontend_and_apps_script_contracts():
     for tok in ("canAccessSuratKeluar", "applyMenuRoleVisibility", "btnTabSuratKeluar"):
         assert tok in js, f"portal_auth.js kehilangan kontrol akses Surat Keluar ({tok})"
 
+    # Pastikan mode snapshot statis tidak menimpa password baru di localStorage
+    assert "mergePasswordsMaps(localMap, snapMap)" in js, "static_json harus di-merge dengan localStorage"
+    assert "parseTimestampMs" in js, "portal_auth.js harus membandingkan timestamp dengan parseTimestampMs"
+
     with open(os.path.join(ROOT, "index.html"), "r", encoding="utf-8") as f:
         html = f.read()
     assert 'id="btnTabSuratKeluar" style="display:none;"' in html, "btnTabSuratKeluar harus tersembunyi default di index.html"

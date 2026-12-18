@@ -138,12 +138,31 @@
     return out;
   }
 
+  function parseTimestampMs(ts) {
+    const s = String(ts || '').trim();
+    if (!s) return 0;
+    // Format SQLite / Apps Script WIB: "YYYY-MM-DD HH:mm:ss" -> tafsirkan sebagai +07:00
+    if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2})?$/.test(s)) {
+      const iso = s.replace(' ', 'T') + (s.length === 16 ? ':00' : '') + '+07:00';
+      const ms = Date.parse(iso);
+      return Number.isFinite(ms) ? ms : 0;
+    }
+    const ms = Date.parse(s);
+    return Number.isFinite(ms) ? ms : 0;
+  }
+
   function mergePasswordsMaps(baseMap, incomingMap) {
     const merged = Object.assign({}, baseMap);
     Object.keys(incomingMap).forEach((uid) => {
       const inc = incomingMap[uid];
       const cur = merged[uid];
-      if (!cur || (inc.updatedAt && inc.updatedAt >= (cur.updatedAt || ''))) {
+      if (!cur) {
+        merged[uid] = inc;
+        return;
+      }
+      const incMs = parseTimestampMs(inc.updatedAt);
+      const curMs = parseTimestampMs(cur.updatedAt);
+      if (incMs > 0 && incMs >= curMs) {
         merged[uid] = inc;
       }
     });
@@ -243,10 +262,14 @@
       }
 
       // 3. Fallback ke snapshot statis sistem (portal_passwords.json di GitHub Pages / server)
+      // PENTING: Snapshot statis bersifat read-only, jadi HARUS di-merge dengan localStorage
+      // agar password yang baru diganti di browser (mode statis) tidak terhapus oleh snapshot kosong!
       if (resolvedMap === null) {
         const snap = await fetchJsonWithTimeout(`portal_passwords.json?t=${Date.now()}`, {}, 3500);
         if (snap.ok && snap.data && snap.data.passwords && typeof snap.data.passwords === 'object') {
-          resolvedMap = normalizePasswordsMap(snap.data.passwords);
+          const snapMap = normalizePasswordsMap(snap.data.passwords);
+          const localMap = getLocalPasswordsMap();
+          resolvedMap = mergePasswordsMaps(localMap, snapMap);
           resolvedSource = 'static_json';
         }
       }
