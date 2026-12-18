@@ -154,12 +154,19 @@ function doPost(e) {
   lock.waitLock(12000);
   try {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
-    if (!ss.getSheetByName(REL_SHEETS.BED)) setupRelationalTabs();
-
     const bodyStr = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
     const req = JSON.parse(bodyStr);
     const action = String(req.action || '');
     const p = req.payload || {};
+
+    if (action === 'change_portal_password') {
+      return jsonOut_(handleChangePortalPassword_(ss, p));
+    }
+    if (action === 'reset_portal_password') {
+      return jsonOut_(handleResetPortalPassword_(ss, p));
+    }
+
+    if (!ss.getSheetByName(REL_SHEETS.BED)) setupRelationalTabs();
 
     let result = { ok: false, error: 'Aksi tidak dikenal: ' + action };
 
@@ -181,10 +188,6 @@ function doPost(e) {
       result = handleSaveShiftMutation_(ss, p);
     } else if (action === 'seed_bulk') {
       result = handleSeedBulk_(ss, p);
-    } else if (action === 'change_portal_password') {
-      result = handleChangePortalPassword_(ss, p);
-    } else if (action === 'reset_portal_password') {
-      result = handleResetPortalPassword_(ss, p);
     }
 
     return jsonOut_(result);

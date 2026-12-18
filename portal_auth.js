@@ -169,13 +169,25 @@
     return merged;
   }
 
+  function getGlobalAuthGasUrl() {
+    try {
+      const cfg = window.KAKAP_PORTAL_CONFIG;
+      if (cfg && typeof cfg.AUTH_GAS_URL === 'string') {
+        return cfg.AUTH_GAS_URL.trim();
+      }
+    } catch (e) {}
+    return '';
+  }
+
   function getAuthGasUrl() {
     try {
       const dedicated = String(localStorage.getItem(AUTH_GAS_URL_KEY) || '').trim();
       if (dedicated) return dedicated;
+      const globalUrl = getGlobalAuthGasUrl();
+      if (globalUrl) return globalUrl;
       return String(localStorage.getItem(RELASIONAL_GAS_URL_KEY) || '').trim();
     } catch (e) {
-      return '';
+      return getGlobalAuthGasUrl();
     }
   }
 
@@ -643,13 +655,40 @@
     const savedMap = getSavedPasswordsMap();
     const isCustomPw = Boolean(savedMap[currentUser.id] && savedMap[currentUser.id].hash);
     const currentGasUrl = getAuthGasUrl();
+    const globalGasUrl = getGlobalAuthGasUrl();
+    const isKaRu = String(currentUser.role || '').trim().toLowerCase() === 'karu';
     const sourceBadgeMap = {
       server: '🟢 Tersinkron ke Sistem (Server Lokal/LAN)',
-      apps_script: '☁️ Tersinkron ke Sistem (Cloud Google Sheets)',
-      static_json: '📄 Mode Snapshot Sistem (GitHub Pages)',
-      local: '⚠️ Mode Lokal Browser'
+      apps_script: '☁️ Tersinkron ke Cloud (Google Sheets — Lintas HP/PC)',
+      static_json: '📄 Mode Snapshot Sistem (GitHub Pages — Belum Tersambung Cloud)',
+      local: '⚠️ Mode Lokal Browser (Hanya PC Ini)'
     };
     const sourceBadge = sourceBadgeMap[activePasswordSource] || sourceBadgeMap.local;
+    const customCount = STAFF_DIRECTORY.filter(s => savedMap[s.id] && savedMap[s.id].hash).length;
+    const karuPanelHtml = isKaRu ? `
+        <details style="margin-top:12px;padding:9px 11px;border-radius:10px;background:var(--bg-surface,#f8fafc);border:1px solid var(--border-color,#e2e8f0);font-size:0.8rem;">
+          <summary style="cursor:pointer;font-weight:700;color:var(--text-primary,#0f172a);">👑 Kelola Password Perawat (${customCount}/${STAFF_DIRECTORY.length} sudah ganti)</summary>
+          <div style="margin-top:8px;color:var(--text-muted);line-height:1.4;margin-bottom:8px;">
+            Reset password petugas ke sandi awal jika ada perawat yang lupa password. Perubahan langsung dikirim ke Cloud/Server.
+          </div>
+          <div style="max-height:210px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;">
+            ${STAFF_DIRECTORY.map(s => {
+              const rec = savedMap[s.id];
+              const hasCustom = Boolean(rec && rec.hash);
+              const updInfo = hasCustom && rec.updatedAt ? ` • ${escapeHtml(String(rec.updatedAt).slice(0, 16))}` : '';
+              return `
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:8px;background:var(--bg-card,#fff);border:1px solid var(--border-color,#e2e8f0);">
+                  <div style="min-width:0;">
+                    <div style="font-weight:700;font-size:0.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(s.shortName)} <span style="font-weight:500;color:var(--text-muted);">(${escapeHtml(s.role)})</span></div>
+                    <div style="font-size:0.72rem;color:${hasCustom ? '#15803d' : '#64748b'};">${hasCustom ? '🔒 Sandi pribadi' + updInfo : '🔓 Sandi awal'}</div>
+                  </div>
+                  ${hasCustom ? `<button type="button" class="btn btn-secondary btn-sm" style="padding:3px 8px;font-size:0.72rem;flex-shrink:0;" onclick="window.KakapPortalAuth.resetUserPasswordByAdmin('${escapeHtml(s.id)}')">↺ Reset</button>` : '<span style="font-size:0.72rem;color:#94a3b8;flex-shrink:0;">Default</span>'}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </details>
+    ` : '';
 
     modal.style.display = 'flex';
     modal.innerHTML = `
@@ -662,7 +701,10 @@
         <div style="padding:10px 12px;border-radius:10px;background:var(--bg-surface,#f8fafc);border:1px solid var(--border-color,#e2e8f0);margin-bottom:14px;font-size:0.86rem;">
           <div style="font-weight:800;">${escapeHtml(currentUser.name)}</div>
           <div style="color:var(--text-muted);margin-top:2px;">Jabatan: <strong>${escapeHtml(currentUser.role)}</strong> • Status Password: <strong>${isCustomPw ? 'Sudah diganti (pribadi)' : 'Password awal'}</strong></div>
-          <div style="color:var(--text-muted);margin-top:4px;font-size:0.78rem;">Status Sinkronisasi: <strong>${escapeHtml(sourceBadge)}</strong></div>
+          <div style="color:var(--text-muted);margin-top:4px;font-size:0.78rem;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+            <span>Status Sinkronisasi: <strong>${escapeHtml(sourceBadge)}</strong></span>
+            <button type="button" id="settingRefreshSyncBtn" class="btn btn-secondary btn-sm" style="padding:2px 8px;font-size:0.72rem;">🔄 Sinkronkan</button>
+          </div>
         </div>
 
         <form id="portalChangePwForm">
@@ -684,16 +726,19 @@
           <button type="submit" id="settingSavePwBtn" class="btn btn-primary" style="width:100%;padding:10px;font-weight:700;">💾 Simpan Password ke Sistem</button>
         </form>
 
-        <details style="margin-top:12px;padding:9px 11px;border-radius:10px;background:var(--bg-surface,#f8fafc);border:1px solid var(--border-color,#e2e8f0);font-size:0.8rem;">
-          <summary style="cursor:pointer;font-weight:700;color:var(--text-primary,#0f172a);">☁️ URL Cloud Sinkronisasi Akun (Opsional untuk GitHub Pages)</summary>
+        <details style="margin-top:12px;padding:9px 11px;border-radius:10px;background:var(--bg-surface,#f8fafc);border:1px solid var(--border-color,#e2e8f0);font-size:0.8rem;" ${!currentGasUrl && activePasswordSource !== 'server' ? 'open' : ''}>
+          <summary style="cursor:pointer;font-weight:700;color:var(--text-primary,#0f172a);">☁️ URL Cloud Sinkronisasi Akun (Lintas HP &amp; PC)</summary>
           <div style="margin-top:8px;color:var(--text-muted);line-height:1.45;">
-            Jika dashboard dibuka lewat GitHub Pages tanpa server lokal, tempel URL Web App Google Apps Script (<code>/exec</code>) agar perubahan password langsung tersinkron lintas perangkat.
+            ${globalGasUrl
+              ? '✅ URL Cloud sudah terpasang global di <code>portal_config.js</code> sehingga otomatis aktif di semua HP &amp; PC.'
+              : 'Agar ganti password langsung tercatat lintas HP/PC di GitHub Pages, pasang URL Web App Google Apps Script (<code>/exec</code>) di <code>portal_config.js</code> atau tempel di sini untuk uji coba.'}
           </div>
           <div style="display:flex;gap:6px;margin-top:8px;">
             <input type="url" id="settingAuthGasUrl" value="${escapeHtml(currentGasUrl)}" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;padding:7px 9px;border-radius:8px;border:1px solid var(--border-color,#cbd5e1);background:var(--bg-card,#fff);color:var(--text-primary,#0f172a);font-size:0.78rem;">
             <button type="button" id="settingSaveGasUrlBtn" class="btn btn-secondary btn-sm">Simpan</button>
           </div>
         </details>
+        ${karuPanelHtml}
 
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border-color,#e2e8f0);">
           <button type="button" class="btn btn-secondary btn-sm" onclick="window.KakapPortalAuth.resetCurrentUserPassword()">↺ Reset ke Awal</button>
@@ -710,6 +755,16 @@
     const saveBtn = document.getElementById('settingSavePwBtn');
     const gasUrlInput = document.getElementById('settingAuthGasUrl');
     const saveGasBtn = document.getElementById('settingSaveGasUrlBtn');
+    const refreshSyncBtn = document.getElementById('settingRefreshSyncBtn');
+
+    if (refreshSyncBtn) {
+      refreshSyncBtn.addEventListener('click', async () => {
+        refreshSyncBtn.disabled = true;
+        refreshSyncBtn.textContent = '⏳...';
+        await syncPasswordsFromSystem({ force: true });
+        openSettingsModal();
+      });
+    }
 
     const showFb = (msg, statusType) => {
       if (!fb) return;
@@ -837,14 +892,17 @@
             }
           }
 
-          // Selalu perbarui cache lokal agar konsisten di browser ini
-          const updatedMap = Object.assign({}, getSavedPasswordsMap());
-          updatedMap[currentUser.id] = {
-            hash: newHash,
-            updatedAt: new Date().toISOString(),
-            updatedBy: currentUser.id
-          };
-          savePasswordsMap(updatedMap);
+          // Perbarui cache lokal jika backend belum mengembalikan peta password lengkap
+          const curMap = getSavedPasswordsMap();
+          if (!(savedServer || savedCloud) || !curMap[currentUser.id] || curMap[currentUser.id].hash !== newHash) {
+            const updatedMap = Object.assign({}, curMap);
+            updatedMap[currentUser.id] = {
+              hash: newHash,
+              updatedAt: new Date().toISOString(),
+              updatedBy: currentUser.id
+            };
+            savePasswordsMap(updatedMap);
+          }
           lastPasswordSyncAt = Date.now();
           pwForm.reset();
 
@@ -920,6 +978,59 @@
           ? 'Password akun Anda dikembalikan ke password awal di seluruh sistem.'
           : 'Password akun Anda dikembalikan ke password awal (lokal browser).',
         'info'
+      );
+    }
+    openSettingsModal();
+  }
+
+  async function resetUserPasswordByAdmin(targetUserId) {
+    if (!currentUser || String(currentUser.role || '').trim().toLowerCase() !== 'karu') return;
+    const target = STAFF_DIRECTORY.find(s => s.id === targetUserId);
+    if (!target) return;
+    if (typeof window.confirm === 'function' && !window.confirm(`Kembalikan password ${target.shortName} (${target.role}) ke password awal di seluruh sistem?`)) {
+      return;
+    }
+    let savedSystem = false;
+
+    const srvRes = await fetchJsonWithTimeout('/api/portal/reset-password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        userId: target.id,
+        updatedBy: currentUser.id,
+        publish: true
+      })
+    }, 15000);
+    if (srvRes.ok && srvRes.data && srvRes.data.ok) {
+      savedSystem = true;
+      if (srvRes.data.passwords) savePasswordsMap(srvRes.data.passwords);
+    }
+
+    const gasUrl = getAuthGasUrl();
+    if (gasUrl) {
+      const cloudRes = await fetchJsonWithTimeout(gasUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'reset_portal_password',
+          payload: { userId: target.id, updatedBy: currentUser.id }
+        })
+      }, 12000);
+      if (cloudRes.ok && cloudRes.data && cloudRes.data.ok) {
+        savedSystem = true;
+        if (cloudRes.data.passwords) savePasswordsMap(cloudRes.data.passwords);
+      }
+    }
+
+    const map = Object.assign({}, getSavedPasswordsMap());
+    delete map[target.id];
+    savePasswordsMap(map);
+    if (typeof window.showToast === 'function') {
+      window.showToast(
+        savedSystem
+          ? `Password ${target.shortName} berhasil direset ke sandi awal di seluruh sistem.`
+          : `Password ${target.shortName} direset secara lokal saja (Cloud belum terhubung).`,
+        savedSystem ? 'success' : 'warning'
       );
     }
     openSettingsModal();
@@ -1022,6 +1133,7 @@
     openSettingsModal,
     closeSettingsModal,
     resetCurrentUserPassword,
+    resetUserPasswordByAdmin,
     logout
   };
 })();
