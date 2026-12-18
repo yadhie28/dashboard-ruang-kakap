@@ -9597,3 +9597,152 @@ body {
 }
 
 
+
+/* ==========================================================================
+   ALUR KERJA OPERASIONAL HARIAN (Dense 4/8px Grid — Zero-Overlap Navigation)
+   ========================================================================== */
+.op-workflow-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  margin: 0 0 12px 0;
+  border-radius: 12px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  font-size: 0.8125rem;
+}
+
+.op-wf-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted, #64748b);
+  margin-right: 4px;
+}
+
+.op-wf-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary, #475569);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 80ms ease, color 80ms ease, border-color 80ms ease;
+}
+
+.op-wf-step:hover {
+  background: var(--bg-surface, #f1f5f9);
+  color: var(--text-primary, #0f172a);
+}
+
+.op-wf-step.active {
+  background: rgba(15, 118, 110, 0.1);
+  border-color: rgba(15, 118, 110, 0.35);
+  color: #0f766e;
+}
+
+[data-theme="dark"] .op-wf-step.active {
+  background: rgba(45, 212, 191, 0.14);
+  border-color: rgba(45, 212, 191, 0.35);
+  color: #5eead4;
+}
+
+.op-wf-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--bg-surface, #e2e8f0);
+  color: var(--text-secondary, #475569);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.op-wf-step.active .op-wf-num {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .op-wf-step.active .op-wf-num {
+  background: #14b8a6;
+  color: #042f2e;
+}
+
+.op-wf-arrow {
+  color: var(--text-muted, #94a3b8);
+  font-size: 0.78rem;
+  user-select: none;
+}
+
+/* Switch Mode Papan Operan & Log SBAR di Operan Jaga Shift */
+.handover-mode-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--bg-surface, #f8fafc);
+  border: 1px solid var(--border-color, #e2e8f0);
+}
+
+.handover-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary, #475569);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 80ms ease, color 80ms ease;
+}
+
+.handover-mode-btn:hover {
+  background: var(--bg-card, #ffffff);
+  color: var(--text-primary, #0f172a);
+}
+
+.handover-mode-btn.active {
+  background: var(--bg-card, #ffffff);
+  border-color: var(--border-color, #cbd5e1);
+  color: var(--text-primary, #0f172a);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.handover-mode-btn--ghost {
+  margin-left: auto;
+  color: #0f766e;
+  border-color: rgba(15, 118, 110, 0.25);
+}
+
+[data-theme="dark"] .handover-mode-btn--ghost {
+  color: #5eead4;
+  border-color: rgba(94, 234, 212, 0.3);
+}
+
+/* Tautan Pintas Sub-Tab di Denah Bed & Mutasi */
+.rel-subtab--link {
+  margin-left: 4px;
+  border-style: dashed !important;
+  opacity: 0.88;
+}
+
+.rel-subtab--link:hover {
+  opacity: 1;
+}

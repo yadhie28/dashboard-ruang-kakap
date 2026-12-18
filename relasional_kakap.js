@@ -821,11 +821,11 @@
     };
 
     const subBtns = [
-      { id: 'bedmap', label: '🛏️ Peta Bed (41)' },
-      { id: 'handover', label: `🔄 Timbang Terima${totalPending ? ` <span class="rel-subtab-badge">${totalPending}</span>` : ''}` },
-      { id: 'analytics', label: '📊 Analitik Mutu' },
-      { id: 'tables', label: '🗂️ Tabel & Ekspor' }
+      { id: 'bedmap', label: '🛏️ Mutasi &amp; Peta Bed (41)', onclick: `window.KakapRelasional.setSubTab('bedmap')` },
+      { id: 'clinical', label: '🔍 Filter Klinis Bed', onclick: `window.KakapOperasional && window.KakapOperasional.openBedMode('clinical')` },
+      { id: 'tables', label: '🗂️ Tabel &amp; Ekspor DB', onclick: `window.KakapRelasional.setSubTab('tables')` }
     ];
+    if (subTab === 'handover' || subTab === 'analytics') subTab = 'bedmap';
 
     root.innerHTML = `
       <!-- Header Modul -->
@@ -833,8 +833,8 @@
         <div class="rel-header-main">
           <div class="rel-header-icon" aria-hidden="true">🏥</div>
           <div>
-            <h2 class="rel-header-title">Pencatatan Relasional &amp; Analitik Keperawatan</h2>
-            <div class="rel-header-sub">Ruang Kakap &bull; RSUD dr. Soedarso Pontianak</div>
+            <h2 class="rel-header-title">Denah Bed &amp; Mutasi Pasien</h2>
+            <div class="rel-header-sub">Ruang Kakap &bull; RSUD dr. Soedarso Pontianak &bull; Sumber Tunggal Sensus &amp; Mutasi Bed</div>
           </div>
         </div>
         <div class="rel-header-meta">
@@ -843,13 +843,19 @@
         </div>
       </div>
 
-      <!-- Sub-Navigasi -->
+      <!-- Sub-Navigasi (Fokus Bed & Mutasi — Tanpa Duplikasi Operan/Analitik) -->
       <div class="rel-subtabs">
         ${subBtns.map(b => `
-          <button type="button" class="rel-subtab${subTab === b.id ? ' active' : ''}" onclick="window.KakapRelasional.setSubTab('${b.id}')">
+          <button type="button" class="rel-subtab${subTab === b.id ? ' active' : ''}" onclick="${b.onclick}">
             ${b.label}
           </button>
         `).join('')}
+        <button type="button" class="rel-subtab rel-subtab--link" onclick="window.KakapOperasional && window.KakapOperasional.openHandoverSbar()" title="Buka Log SBAR di menu Operan Jaga Shift">
+          📝 Log SBAR${totalPending ? ` <span class="rel-subtab-badge">${totalPending}</span>` : ''} →
+        </button>
+        <button type="button" class="rel-subtab rel-subtab--link" onclick="window.KakapOperasional && window.KakapOperasional.goToTab('tabAnalytics')" title="Buka Tren Hunian &amp; Analitik BOR">
+          📊 Analitik BOR →
+        </button>
       </div>
 
       <!-- Strip Ringkasan Mutasi Shift Terakhir (Baru, Pulang, Pindah, Meninggal) -->
@@ -1373,9 +1379,22 @@
 
     const sub = document.getElementById('relasionalSubContent');
     if (subTab === 'bedmap') renderBedMapView(sub, st, liveBedCtx);
-    else if (subTab === 'handover') renderHandoverView(sub, st);
-    else if (subTab === 'analytics') renderAnalyticsView(sub, st);
     else renderTablesView(sub, st);
+
+    // Sinkronkan juga panel Log SBAR di tab Operan Jaga Shift jika sedang terbuka
+    const sbarHost = document.getElementById('handoverSbarView');
+    if (sbarHost && sbarHost.style.display !== 'none') {
+      renderHandoverView(sbarHost, st);
+    }
+  }
+
+  function renderHandoverInto(containerOrId) {
+    const el = typeof containerOrId === 'string'
+      ? document.getElementById(containerOrId)
+      : containerOrId;
+    if (!el) return;
+    const st = getEnrichedState();
+    renderHandoverView(el, st);
   }
 
   function kpiCard(title, val, sub, tone) {
@@ -2653,6 +2672,7 @@
 
   window.KakapRelasional = {
     renderMainTab,
+    renderHandoverInto,
     getLatestBedPatients,
     unlockLastShift,
     getShiftMutations: () => { loadDb(); return (db.shiftMutations || []).slice(); },

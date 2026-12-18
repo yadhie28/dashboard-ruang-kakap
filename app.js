@@ -1344,8 +1344,12 @@ function setupEventListeners() {
       } else if (targetId === 'tabBedMap') {
         renderBedGrids();
       }
-      if (targetId === 'tabHandover' && window.KakapTasks) {
-        window.KakapTasks.renderHandoverPanel();
+      if (targetId === 'tabHandover') {
+        if (window.KakapTasks) window.KakapTasks.renderHandoverPanel();
+        const sbarView = document.getElementById('handoverSbarView');
+        if (sbarView && sbarView.style.display !== 'none' && window.KakapRelasional && typeof window.KakapRelasional.renderHandoverInto === 'function') {
+          window.KakapRelasional.renderHandoverInto(sbarView);
+        }
       }
       if (targetId === 'tabAmprah' && window.AmprahModule) {
         window.AmprahModule.init();
@@ -1375,8 +1379,102 @@ function setupEventListeners() {
       if (targetId === 'tabPembagianPasien' && window.PembagianPasienModule) {
         window.PembagianPasienModule.init();
       }
+      if (window.KakapOperasional && typeof window.KakapOperasional.syncWorkflowBar === 'function') {
+        window.KakapOperasional.syncWorkflowBar(targetId);
+      }
     });
   });
+
+  // Controller Alur Kerja Operasional Harian (Zero-Overlap: Bed+Mutasi -> Bagi Pasien -> PR -> Operan+SBAR)
+  (function initOperasionalWorkflow() {
+    const OP_TABS = new Set(['tabRelasional', 'tabBedMap', 'tabPembagianPasien', 'tabTugasPasien', 'tabHandover']);
+
+    function syncWorkflowBar(activeTabId) {
+      const bar = document.getElementById('operasionalWorkflowBar');
+      if (!bar) return;
+      const inOp = OP_TABS.has(activeTabId);
+      bar.style.display = inOp ? 'flex' : 'none';
+      if (!inOp) return;
+      const mapped = activeTabId === 'tabBedMap' ? 'tabRelasional' : activeTabId;
+      bar.querySelectorAll('.op-wf-step').forEach(step => {
+        step.classList.toggle('active', step.getAttribute('data-wf-tab') === mapped);
+      });
+    }
+
+    function goToTab(tabId) {
+      const btn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+      if (btn) btn.click();
+    }
+
+    function openBedMode(mode) {
+      const relBtn = document.getElementById('btnTabRelasional');
+      const filterBar = document.querySelector('.quick-filter-bar');
+      const bcGroup = document.getElementById('kakapBcGroup');
+      const bcTitle = document.getElementById('kakapBcTitle');
+
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (relBtn) relBtn.classList.add('active');
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+      if (mode === 'clinical') {
+        const bedSec = document.getElementById('tabBedMap');
+        if (bedSec) bedSec.classList.add('active');
+        if (filterBar) filterBar.style.display = 'flex';
+        if (bcGroup) bcGroup.textContent = 'Operasional Harian';
+        if (bcTitle) bcTitle.textContent = 'Denah Bed & Mutasi · Filter Klinis';
+        if (typeof renderBedGrids === 'function') renderBedGrids();
+        syncWorkflowBar('tabBedMap');
+      } else {
+        const relSec = document.getElementById('tabRelasional');
+        if (relSec) relSec.classList.add('active');
+        if (filterBar) filterBar.style.display = 'none';
+        if (bcGroup) bcGroup.textContent = 'Operasional Harian';
+        if (bcTitle) bcTitle.textContent = 'Denah Bed & Mutasi';
+        if (window.KakapRelasional && typeof window.KakapRelasional.setSubTab === 'function') {
+          window.KakapRelasional.setSubTab(mode === 'tables' ? 'tables' : 'bedmap');
+        }
+        syncWorkflowBar('tabRelasional');
+      }
+    }
+
+    function setHandoverMode(mode) {
+      const isSbar = mode === 'sbar';
+      const boardView = document.getElementById('handoverBoardView');
+      const sbarView = document.getElementById('handoverSbarView');
+      if (boardView) boardView.style.display = isSbar ? 'none' : '';
+      if (sbarView) sbarView.style.display = isSbar ? '' : 'none';
+      document.querySelectorAll('#handoverModeBar .handover-mode-btn[data-handover-mode]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-handover-mode') === (isSbar ? 'sbar' : 'board'));
+      });
+      if (isSbar && sbarView && window.KakapRelasional && typeof window.KakapRelasional.renderHandoverInto === 'function') {
+        window.KakapRelasional.renderHandoverInto(sbarView);
+      }
+    }
+
+    function openHandoverSbar() {
+      goToTab('tabHandover');
+      setHandoverMode('sbar');
+    }
+
+    document.querySelectorAll('#operasionalWorkflowBar .op-wf-step').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-wf-tab');
+        if (target === 'tabRelasional') openBedMode('bedmap');
+        else if (target) goToTab(target);
+      });
+    });
+
+    window.KakapOperasional = {
+      syncWorkflowBar,
+      goToTab,
+      openBedMode,
+      setHandoverMode,
+      openHandoverSbar
+    };
+
+    const initialActive = document.querySelector('.tab-content.active');
+    syncWorkflowBar(initialActive ? initialActive.id : 'tabRelasional');
+  })();
 
   // Collapsible Left Sidebar & Quick Menu Search (⌘K / ⌘B)
   (function initCollapsibleSidebar() {

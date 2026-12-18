@@ -18,7 +18,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="index.css?v=20261218-studio1">
+  <link rel="stylesheet" href="index.css?v=20261218-opwf1">
 </head>
 
 <body>
@@ -193,40 +193,21 @@
       </div>
 
       <nav class="kakap-sidebar-nav" id="kakapSidebarNav" role="tablist">
-        <!-- 1. OPERASIONAL HARIAN -->
+        <!-- 1. OPERASIONAL HARIAN (Alur Kerja 1 Shift — 4 Menu Berurutan, Tanpa Overlap) -->
         <div class="kakap-nav-group" data-group="operasional">
           <div class="kakap-nav-group-label">Operasional Harian</div>
           <button class="tab-btn active" data-tab="tabRelasional" data-group-label="Operasional Harian"
-            id="btnTabRelasional" title="Pencatatan Relasional">
+            id="btnTabRelasional" title="1. Denah Bed, Mutasi &amp; Filter Klinis">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="3" width="7" height="7" rx="1" />
               <rect x="14" y="3" width="7" height="7" rx="1" />
               <rect x="3" y="14" width="7" height="7" rx="1" />
               <rect x="14" y="14" width="7" height="7" rx="1" />
             </svg>
-            <span class="tab-label">Pencatatan Relasional</span>
-          </button>
-          <button class="tab-btn" data-tab="tabBedMap" data-group-label="Operasional Harian" id="btnTabBedMap"
-            title="Denah Bed &amp; Sensus Pasien">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="3" width="7" height="7" />
-              <rect x="14" y="3" width="7" height="7" />
-              <rect x="14" y="14" width="7" height="7" />
-              <rect x="3" y="14" width="7" height="7" />
-            </svg>
-            <span class="tab-label">Denah Bed &amp; Sensus</span>
-          </button>
-          <button class="tab-btn" data-tab="tabHandover" data-group-label="Operasional Harian" id="btnTabHandover"
-            title="Papan Operan Jaga Shift">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
-              <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
-              <path d="M9 14l2 2 4-4" />
-            </svg>
-            <span class="tab-label">Operan Jaga Shift</span>
+            <span class="tab-label">Denah Bed &amp; Mutasi</span>
           </button>
           <button class="tab-btn" data-tab="tabPembagianPasien" data-group-label="Operasional Harian"
-            id="btnTabPembagianPasien" title="Pembagian Pasien Shift Pagi">
+            id="btnTabPembagianPasien" title="2. Pembagian Pasien Shift Pagi">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
               <line x1="16" y1="2" x2="16" y2="6" />
@@ -237,13 +218,22 @@
             <span class="tab-label">Pembagian Pasien Pagi</span>
           </button>
           <button class="tab-btn" data-tab="tabTugasPasien" data-group-label="Operasional Harian" id="btnTabTugasPasien"
-            title="Tugas &amp; PR Pasien">
+            title="3. Tugas &amp; PR Pasien">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M9 11l3 3L22 4" />
               <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
             </svg>
             <span class="tab-label">Tugas &amp; PR Pasien</span>
             <span class="lb-tab-badge" id="prTabCountBadge" style="display:none;">0</span>
+          </button>
+          <button class="tab-btn" data-tab="tabHandover" data-group-label="Operasional Harian" id="btnTabHandover"
+            title="4. Operan Jaga Shift &amp; Log SBAR">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+              <path d="M9 14l2 2 4-4" />
+            </svg>
+            <span class="tab-label">Operan Jaga Shift</span>
           </button>
         </div>
 
@@ -404,7 +394,7 @@
         <div class="kakap-breadcrumb" id="kakapActiveBreadcrumb">
           <span class="kakap-bc-group" id="kakapBcGroup">Operasional Harian</span>
           <span class="kakap-bc-sep">/</span>
-          <strong class="kakap-bc-title" id="kakapBcTitle">Pencatatan Relasional</strong>
+          <strong class="kakap-bc-title" id="kakapBcTitle">Denah Bed &amp; Mutasi</strong>
         </div>
 
         <!-- Quick Filter Chips (Shown when Bed Map or Directory is active) -->
@@ -419,6 +409,26 @@
         </div>
       </section>
 
+      <!-- ALUR KERJA OPERASIONAL HARIAN (1 SHIFT: 4 LANGKAH BERURUTAN TANPA OVERLAP) -->
+      <nav id="operasionalWorkflowBar" class="op-workflow-bar" aria-label="Alur Kerja Shift Harian">
+        <span class="op-wf-label">Alur Shift:</span>
+        <button type="button" class="op-wf-step active" data-wf-tab="tabRelasional">
+          <span class="op-wf-num">1</span><span>Bed &amp; Mutasi</span>
+        </button>
+        <span class="op-wf-arrow" aria-hidden="true">→</span>
+        <button type="button" class="op-wf-step" data-wf-tab="tabPembagianPasien">
+          <span class="op-wf-num">2</span><span>Bagi Pasien Pagi</span>
+        </button>
+        <span class="op-wf-arrow" aria-hidden="true">→</span>
+        <button type="button" class="op-wf-step" data-wf-tab="tabTugasPasien">
+          <span class="op-wf-num">3</span><span>Tugas &amp; PR</span>
+        </button>
+        <span class="op-wf-arrow" aria-hidden="true">→</span>
+        <button type="button" class="op-wf-step" data-wf-tab="tabHandover">
+          <span class="op-wf-num">4</span><span>Operan &amp; SBAR</span>
+        </button>
+      </nav>
+
       <!-- RINGKASAN INSIDEN KESELAMATAN PASIEN (IKP) SIDEKAP 2026 -->
       <section id="sidekapIkpSummaryStrip" class="sidekap-ikp-strip" style="margin:0 0 14px 0;">
         <div class="analytics-card"
@@ -428,8 +438,19 @@
         </div>
       </section>
 
-      <!-- TAB 1: DENAH BED & SENSUS PASIEN -->
+      <!-- SUB-MODE FILTER KLINIS BED (TERINTEGRASI DARI MENU DENAH BED & MUTASI) -->
       <section id="tabBedMap" class="tab-content">
+        <div class="rel-subtabs" style="margin-bottom:12px;">
+          <button type="button" class="rel-subtab" onclick="window.KakapOperasional && window.KakapOperasional.openBedMode('bedmap')">
+            🛏️ Mutasi &amp; Peta Bed (41)
+          </button>
+          <button type="button" class="rel-subtab active" onclick="window.KakapOperasional && window.KakapOperasional.openBedMode('clinical')">
+            🔍 Filter Klinis Bed
+          </button>
+          <button type="button" class="rel-subtab" onclick="window.KakapOperasional && window.KakapOperasional.openBedMode('tables')">
+            🗂️ Tabel &amp; Ekspor DB
+          </button>
+        </div>
         <!-- KPI Summary Grid (Daily Census) -->
         <section class="kpi-grid daily-census-kpi-grid">
           <div class="kpi-card card-glow-primary">
@@ -734,6 +755,19 @@
 
         <!-- Unlocked Content for Clinical Role -->
         <div id="handoverUnlockedContent">
+          <div class="handover-mode-bar" id="handoverModeBar" role="tablist" aria-label="Mode Operan Jaga Shift">
+            <button type="button" class="handover-mode-btn active" data-handover-mode="board" onclick="window.KakapOperasional && window.KakapOperasional.setHandoverMode('board')">
+              📋 Papan Operan &amp; Salin WA
+            </button>
+            <button type="button" class="handover-mode-btn" data-handover-mode="sbar" onclick="window.KakapOperasional && window.KakapOperasional.setHandoverMode('sbar')">
+              📝 Log SBAR Terstruktur
+            </button>
+            <button type="button" class="handover-mode-btn handover-mode-btn--ghost" onclick="window.KakapOperasional && window.KakapOperasional.goToTab('tabTugasPasien')">
+              ✅ Kelola PR Pasien →
+            </button>
+          </div>
+          <div id="handoverSbarView" style="display:none;"></div>
+          <div id="handoverBoardView">
           <div id="handoverTasksPanel"></div>
           <div class="handover-controls-card">
             <div class="shift-selector-row">
@@ -785,6 +819,7 @@
           <!-- Handover Cards List -->
           <div class="handover-list-container" id="handoverListContainer">
             <!-- Injected via app.js -->
+          </div>
           </div>
         </div>
       </section>
@@ -3616,7 +3651,7 @@
   <script defer src="portal_auth.js?v=20261218-cloud2"></script>
   <script defer src="tugas_pasien.js?v=20261209-sec1"></script>
   <script defer src="instruksi_simrs_module.js?v=20261210-1"></script>
-  <script defer src="relasional_kakap.js?v=20261209-sec1"></script>
+  <script defer src="relasional_kakap.js?v=20261218-opwf1"></script>
   <script defer src="live_last_col.js?v=20261209-sec1"></script>
   <script defer src="amprah_module.js?v=20261210-1"></script>
   <script defer src="sidekap_ikp_module.js?v=20261212-2"></script>
@@ -3625,7 +3660,7 @@
   <script defer src="ppra_module.js?v=20261217-1"></script>
   <script defer src="pembagian_pasien_module.js?v=20261218-2"></script>
   <script defer src="layar_perawat_3s.js?v=20261211-erd1"></script>
-  <script defer src="app.js?v=20261218-ttv1"></script>
+  <script defer src="app.js?v=20261218-opwf1"></script>
 </body>
 
 </html>
