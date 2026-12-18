@@ -61,9 +61,9 @@
       "totalObservations": 1801,
       "observationsIncludedCount": 180,
       "observationsExcludedCount": 1621,
-      "totalUniquePatients": 337,
+      "totalUniquePatients": 338,
       "uniqueIncludedCount": 32,
-      "uniqueExcludedCount": 305,
+      "uniqueExcludedCount": 306,
       "uniqueCoveragePct": 9.5,
       "perCpSummary": {
         "CP-MAMMAE-001": {
@@ -639,7 +639,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 204,
+          "count": 205,
           "patients": [
             {
               "mrNo": "0026****",
@@ -3311,10 +3311,9 @@
             {
               "mrNo": "0031****",
               "name": "Ny. N*** A***",
-              "bed": "9.1",
+              "bed": "10.1",
               "datesSeen": [
-                "2026-12-17",
-                "2026-12-18"
+                "2026-12-17"
               ],
               "diagnosis": "psoriasis vulgaris"
             },
@@ -3326,9 +3325,18 @@
                 "2026-12-18"
               ],
               "diagnosis": "Hiponatremia Hipoalbumin Hipoglikemia obs tremor pda brain metastases Ca ovarium metastase otak dan tulang"
+            },
+            {
+              "mrNo": "0030****",
+              "name": "Tn. H*** S***",
+              "bed": "9.1",
+              "datesSeen": [
+                "2026-12-18"
+              ],
+              "diagnosis": "abdominal pain dyspepsia hepatitis B LBP"
             }
           ],
-          "pct": 66.9
+          "pct": 67.0
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -4304,7 +4312,7 @@
               "diagnosis": "CKD st 5 anmeia"
             }
           ],
-          "pct": 24.3
+          "pct": 24.2
         },
         "DM_NON_CKD": {
           "category": "DM_NON_CKD",
@@ -4669,7 +4677,7 @@
               "diagnosis": "Artritis ankle dx Hipokalemia IHD CHF EF 19%, DM type 2"
             }
           ],
-          "pct": 8.9
+          "pct": 8.8
         }
       },
       "dailyBreakdown": [
@@ -22116,14 +22124,13 @@
           "key": "49bf51aff80c50e4",
           "mrNo": "0031****",
           "name": "Ny. N*** A***",
-          "bedLatest": "9.1",
+          "bedLatest": "10.1",
           "doctor": "dr. Retno Mustikaningsih, M.Kes., Sp.K",
           "admissionDate": "17/12/2026",
           "datesSeen": [
-            "2026-12-17",
-            "2026-12-18"
+            "2026-12-17"
           ],
-          "daysInWard": 2,
+          "daysInWard": 1,
           "diagnoses": [
             "psoriasis vulgaris"
           ],
@@ -22131,7 +22138,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 1,
           "gender": "P",
           "age": "",
           "mrHash": "49bf51aff80c50e4",
@@ -22248,6 +22255,34 @@
           "mrHash": "3b59eb6685591019",
           "nameHash": "242351c6104d5a02",
           "diagnosisSpreadsheet": "Hiponatremia Hipoalbumin Hipoglikemia obs tremor pda brain metastases Ca ovarium metastase otak dan tulang",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "de68968966e22bfa",
+          "mrNo": "0030****",
+          "name": "Tn. H*** S***",
+          "bedLatest": "9.1",
+          "doctor": "dr. Yustar Mulyadi, Sp.PD",
+          "admissionDate": "18/12/2026",
+          "datesSeen": [
+            "2026-12-18"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "abdominal pain dyspepsia hepatitis B LBP"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "60 th",
+          "mrHash": "de68968966e22bfa",
+          "nameHash": "3a3a39dd37807515",
+          "diagnosisSpreadsheet": "abdominal pain dyspepsia hepatitis B LBP",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -39715,14 +39750,13 @@
           "key": "49bf51aff80c50e4",
           "mrNo": "0031****",
           "name": "Ny. N*** A***",
-          "bedLatest": "9.1",
+          "bedLatest": "10.1",
           "doctor": "dr. Retno Mustikaningsih, M.Kes., Sp.K",
           "admissionDate": "17/12/2026",
           "datesSeen": [
-            "2026-12-17",
-            "2026-12-18"
+            "2026-12-17"
           ],
-          "daysInWard": 2,
+          "daysInWard": 1,
           "diagnoses": [
             "psoriasis vulgaris"
           ],
@@ -39730,7 +39764,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 1,
           "gender": "P",
           "age": "",
           "mrHash": "49bf51aff80c50e4",
@@ -39821,6 +39855,34 @@
           "mrHash": "3b59eb6685591019",
           "nameHash": "242351c6104d5a02",
           "diagnosisSpreadsheet": "Hiponatremia Hipoalbumin Hipoglikemia obs tremor pda brain metastases Ca ovarium metastase otak dan tulang",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "de68968966e22bfa",
+          "mrNo": "0030****",
+          "name": "Tn. H*** S***",
+          "bedLatest": "9.1",
+          "doctor": "dr. Yustar Mulyadi, Sp.PD",
+          "admissionDate": "18/12/2026",
+          "datesSeen": [
+            "2026-12-18"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "abdominal pain dyspepsia hepatitis B LBP"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "60 th",
+          "mrHash": "de68968966e22bfa",
+          "nameHash": "3a3a39dd37807515",
+          "diagnosisSpreadsheet": "abdominal pain dyspepsia hepatitis B LBP",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -40330,14 +40392,14 @@
         },
         {
           "bed": "9.1",
-          "name": "Ny. N*** A***",
-          "mrNo": "0031****",
-          "diagnosis": "psoriasis vulgaris",
-          "doctor": "dr. Retno Mustikaningsih, M.Kes., Sp.K",
-          "los": 2,
-          "gender": "P",
-          "age": "",
-          "admissionDate": "17/12/2026",
+          "name": "Tn. H*** S***",
+          "mrNo": "0030****",
+          "diagnosis": "abdominal pain dyspepsia hepatitis B LBP",
+          "doctor": "dr. Yustar Mulyadi, Sp.PD",
+          "los": 1,
+          "gender": "L",
+          "age": "60 th",
+          "admissionDate": "18/12/2026",
           "date": "2026-12-18",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -57730,14 +57792,13 @@
           "key": "49bf51aff80c50e4",
           "mrNo": "0031****",
           "name": "Ny. N*** A***",
-          "bedLatest": "9.1",
+          "bedLatest": "10.1",
           "doctor": "dr. Retno Mustikaningsih, M.Kes., Sp.K",
           "admissionDate": "17/12/2026",
           "datesSeen": [
-            "2026-12-17",
-            "2026-12-18"
+            "2026-12-17"
           ],
-          "daysInWard": 2,
+          "daysInWard": 1,
           "diagnoses": [
             "psoriasis vulgaris"
           ],
@@ -57745,7 +57806,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 1,
           "gender": "P",
           "age": "",
           "mrHash": "49bf51aff80c50e4",
@@ -57836,6 +57897,34 @@
           "mrHash": "3b59eb6685591019",
           "nameHash": "242351c6104d5a02",
           "diagnosisSpreadsheet": "Hiponatremia Hipoalbumin Hipoglikemia obs tremor pda brain metastases Ca ovarium metastase otak dan tulang",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "de68968966e22bfa",
+          "mrNo": "0030****",
+          "name": "Tn. H*** S***",
+          "bedLatest": "9.1",
+          "doctor": "dr. Yustar Mulyadi, Sp.PD",
+          "admissionDate": "18/12/2026",
+          "datesSeen": [
+            "2026-12-18"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "abdominal pain dyspepsia hepatitis B LBP"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "60 th",
+          "mrHash": "de68968966e22bfa",
+          "nameHash": "3a3a39dd37807515",
+          "diagnosisSpreadsheet": "abdominal pain dyspepsia hepatitis B LBP",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -77359,7 +77448,7 @@
         "Sheet 2026-12-17",
         "Sheet 2026-12-18"
       ],
-      "totalUniqueInpatients": 337,
+      "totalUniqueInpatients": 338,
       "totalObservations": 1801,
       "auditedWithSimrs": 24
     },
@@ -83101,7 +83190,7 @@
         "date": "2026-12-18",
         "sheetTab": "Tab 2026-12-18",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 336,
+        "totalInpatients": 337,
         "denominator": 31,
         "nominator": 0,
         "complianceRatePct": 0.0,
