@@ -988,6 +988,7 @@
     search: '',
     showHiddenLocal: false,
     expandedTaskId: null,
+    focusSkipIndex: 0,
     soundEnabled: false,
     wakeLockActive: false,
     wakeLockSentinel: null,
@@ -1066,6 +1067,16 @@
     }
   }
 
+  function getActiveNurseLabel() {
+    try {
+      if (typeof window !== 'undefined' && window.KakapPortalAuth && typeof window.KakapPortalAuth.getCurrentUser === 'function') {
+        const u = window.KakapPortalAuth.getCurrentUser();
+        if (u && (u.shortName || u.name)) return u.shortName || u.name;
+      }
+    } catch (e) {}
+    return '';
+  }
+
   function toggleTaskCheckedLocally(taskId) {
     if (typeof localStorage === 'undefined') return;
     const map = getLocalCheckedMap();
@@ -1075,13 +1086,58 @@
       const p = getWibParts(getServerNowMs());
       map[taskId] = {
         atWib: `${pad2(p.hour)}.${pad2(p.minute)} WIB`,
-        date: makeWibDateStr(p.year, p.month, p.day)
+        date: makeWibDateStr(p.year, p.month, p.day),
+        by: getActiveNurseLabel()
       };
     }
     try {
       localStorage.setItem(LOCAL_CHECKED_STORAGE_KEY, JSON.stringify(map));
     } catch (e) {}
     refreshAllViews();
+    if (typeof window !== 'undefined' && window.KakapOperasional && typeof window.KakapOperasional.syncWorkflowProgress === 'function') {
+      window.KakapOperasional.syncWorkflowProgress();
+    }
+  }
+
+  function completeAndNext(taskId) {
+    const map = getLocalCheckedMap();
+    if (!map[taskId]) {
+      const p = getWibParts(getServerNowMs());
+      map[taskId] = {
+        atWib: `${pad2(p.hour)}.${pad2(p.minute)} WIB`,
+        date: makeWibDateStr(p.year, p.month, p.day),
+        by: getActiveNurseLabel()
+      };
+      try {
+        localStorage.setItem(LOCAL_CHECKED_STORAGE_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+    uiState.focusSkipIndex = 0;
+    refreshAllViews();
+    if (typeof window !== 'undefined' && window.KakapOperasional && typeof window.KakapOperasional.syncWorkflowProgress === 'function') {
+      window.KakapOperasional.syncWorkflowProgress();
+    }
+    if (typeof showToast === 'function') {
+      showToast('✅ Tugas selesai dicatat. Melanjutkan ke tugas prioritas berikutnya.', 'success');
+    }
+  }
+
+  function skipFocusTask() {
+    uiState.focusSkipIndex = (uiState.focusSkipIndex || 0) + 1;
+    renderMainTasksTab();
+  }
+
+  function getWorkflowProgress() {
+    const ext = getCachedExtraction(false);
+    if (!ext || !ext.ok) return { total: 0, done: 0, remaining: 0, pct: 0, overdue: 0 };
+    const checkedMap = getLocalCheckedMap();
+    const visible = getVisibleActiveTasks();
+    const total = visible.length;
+    const done = visible.filter(t => Boolean(checkedMap[t.id])).length;
+    const remaining = Math.max(0, total - done);
+    const overdue = visible.filter(t => t.status === 'Terlambat' && !checkedMap[t.id]).length;
+    const pct = total > 0 ? Math.round((done / total) * 100) : 100;
+    return { total, done, remaining, pct, overdue };
   }
 
   function getCachedExtraction(forceRecompute) {
@@ -1232,6 +1288,9 @@
 
     updateNavBadge(totalOpen, overdueCount);
     renderGlobalReminderBanner(overdueCount, dueSoonCount);
+    if (typeof window !== 'undefined' && window.KakapOperasional && typeof window.KakapOperasional.syncWorkflowProgress === 'function') {
+      window.KakapOperasional.syncWorkflowProgress();
+    }
     if (uiState.boardModeOpen) renderBoardModeOverlay();
   }
 
@@ -1455,28 +1514,111 @@
       { id: 'riwayat', label: `Riwayat / Selesai (${ext.historyTasks.length})` }
     ];
 
-    root.innerHTML = headerBannerHtml + `
+    const pendingFiltered = uiState.filterQuick === 'riwayat'
+      ? []
+      : filtered.filter(t => !checkedMap[t.id]);
+    const doneFiltered = uiState.filterQuick === 'riwayat'
+      ? filtered
+      : filtered.filter(t => Boolean(checkedMap[t.id]));
+
+    const totalVisible = activeVisible.length;
+    const remainingVisible = Math.max(0, totalVisible - checkedCount);
+    const progressPct = totalVisible > 0 ? Math.round((checkedCount / totalVisible) * 100) : 100;
+
+    // Fokus Kerjakan Satu per Satu (Antrean Prioritas)
+    let focusCardHtml = '';
+    if (uiState.filterQuick !== 'riwayat') {
+      if (pendingFiltered.length > 0) {
+        const focusIdx = (uiState.focusSkipIndex || 0) % pendingFiltered.length;
+        const ft = pendingFiltered[focusIdx];
+        const ftPrio = ft.status === 'Terlambat'
+          ? '<span class="pr-focus-tag pr-focus-tag--danger">TERLAMBAT</span>'
+          : (ft.status === 'Jatuh tempo segera'
+            ? '<span class="pr-focus-tag pr-focus-tag--warn">SEGERA ≤1 JAM</span>'
+            : (ft.priority === 'Segera' ? '<span class="pr-focus-tag pr-focus-tag--danger">SEGERA</span>' : '<span class="pr-focus-tag pr-focus-tag--info">PRIORITAS</span>'));
+        focusCardHtml = `
+          <div class="pr-focus-card" aria-label="Fokus Kerjakan Satu per Satu">
+            <div class="pr-focus-head">
+              <div class="pr-focus-title-row">
+                <span class="pr-focus-step">KERJAKAN SEKARANG #${focusIdx + 1} / ${pendingFiltered.length}</span>
+                ${ftPrio}
+                <span class="pr-focus-meta">Bed ${escapeHtml(ft.bed)} (${escapeHtml(ft.team)}) &bull; ${escapeHtml(ft.patientName)} (RM: ${escapeHtml(ft.mrNo)})</span>
+              </div>
+              <div class="pr-focus-due">⏱ ${escapeHtml(ft.dueLabel)} &bull; ${escapeHtml(ft.type)}</div>
+            </div>
+            <div class="pr-focus-body">
+              <div class="pr-focus-summary">${escapeHtml(ft.summary)}</div>
+              <div class="pr-focus-quote">📝 Catatan asli (${escapeHtml(formatWibDateShort(ft.sourceDate))} · ${escapeHtml(ft.sourceShift)}): "${escapeHtml(ft.quote)}"</div>
+            </div>
+            <div class="pr-focus-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="window.KakapTasks.completeAndNext('${ft.id}')">
+                ✅ Tandai Selesai &amp; Lanjut Berikutnya
+              </button>
+              ${pendingFiltered.length > 1 ? `
+                <button type="button" class="btn btn-secondary btn-sm" onclick="window.KakapTasks.skipFocusTask()">
+                  ⏭️ Lewati Sementara (${focusIdx + 1}/${pendingFiltered.length})
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      } else if (totalVisible > 0 && remainingVisible === 0) {
+        focusCardHtml = `
+          <div class="pr-focus-card pr-focus-card--done">
+            <div class="pr-focus-head">
+              <div class="pr-focus-title-row">
+                <span class="pr-focus-step pr-focus-step--done">✓ SEMUA PR SELESAI (${checkedCount}/${totalVisible})</span>
+                <span class="pr-focus-meta">Seluruh tugas &amp; PR shift ini sudah ditandai selesai. Siap lanjut ke serah terima shift.</span>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="window.KakapOperasional && window.KakapOperasional.goToTab('tabHandover')">
+                Lanjut ke 4. Operan &amp; SBAR →
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    const progressStripHtml = `
+      <div class="pr-progress-strip">
+        <div class="pr-progress-top">
+          <div class="pr-progress-label">
+            <strong>Progress Pengerjaan PR Shift Ini:</strong>
+            <span class="pr-progress-nums">${checkedCount} / ${totalVisible} selesai (${progressPct}%)</span>
+            <span class="pr-progress-rem">${remainingVisible > 0 ? `• Sisa ${remainingVisible} tugas belum dikerjakan` : '• Semua tugas tuntas'}</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="window.KakapOperasional && window.KakapOperasional.goToTab('tabHandover')">
+            Lanjut ke Operan Shift →
+          </button>
+        </div>
+        <div class="pr-progress-track" role="progressbar" aria-valuenow="${progressPct}" aria-valuemin="0" aria-valuemax="100">
+          <div class="pr-progress-fill" style="width:${progressPct}%;"></div>
+        </div>
+      </div>
+    `;
+
+    root.innerHTML = headerBannerHtml + progressStripHtml + focusCardHtml + `
       <!-- KPI Ringkasan -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px;">
         <div style="padding:12px 14px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border-color);">
-          <div style="font-size:0.8rem;color:var(--text-muted);">Tugas Aktif</div>
-          <div style="font-size:1.7rem;font-weight:800;color:#1d4ed8;">${activeVisible.length}</div>
+          <div style="font-size:0.8rem;color:var(--text-muted);">Belum Dikerjakan</div>
+          <div style="font-size:1.7rem;font-weight:800;color:#1d4ed8;font-variant-numeric:tabular-nums;">${remainingVisible}</div>
         </div>
         <div style="padding:12px 14px;border-radius:10px;background:${overdueCount ? '#fef2f2' : 'var(--bg-card)'};border:1px solid ${overdueCount ? '#fca5a5' : 'var(--border-color)'};">
           <div style="font-size:0.8rem;color:${overdueCount ? '#991b1b' : 'var(--text-muted)'};">⚠️ Terlambat</div>
-          <div style="font-size:1.7rem;font-weight:800;color:#dc2626;">${overdueCount}</div>
+          <div style="font-size:1.7rem;font-weight:800;color:#dc2626;font-variant-numeric:tabular-nums;">${overdueCount}</div>
         </div>
         <div style="padding:12px 14px;border-radius:10px;background:${dueSoonCount ? '#fffbeb' : 'var(--bg-card)'};border:1px solid ${dueSoonCount ? '#fcd34d' : 'var(--border-color)'};">
           <div style="font-size:0.8rem;color:${dueSoonCount ? '#92400e' : 'var(--text-muted)'};">⏰ Jatuh Tempo ≤1 Jam</div>
-          <div style="font-size:1.7rem;font-weight:800;color:#d97706;">${dueSoonCount}</div>
+          <div style="font-size:1.7rem;font-weight:800;color:#d97706;font-variant-numeric:tabular-nums;">${dueSoonCount}</div>
         </div>
         <div style="padding:12px 14px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border-color);">
-          <div style="font-size:0.8rem;color:var(--text-muted);">🔍 Perlu Dicek</div>
-          <div style="font-size:1.7rem;font-weight:800;color:#7c3aed;">${checkCount}</div>
+          <div style="font-size:0.8rem;color:var(--text-muted);">✅ Sudah Dikerjakan</div>
+          <div style="font-size:1.7rem;font-weight:800;color:#15803d;font-variant-numeric:tabular-nums;">${checkedCount}</div>
         </div>
       </div>
 
-      <!-- Toolbar Aksi -->
+      <!-- Toolbar Aksi (Tanpa Tombol Duplikat) -->
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px;padding:12px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border-color);">
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
           ${quickPills.map(p => `
@@ -1488,13 +1630,12 @@
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
           <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapTasks.toggleSound()" title="Aktifkan/matikan bunyi pengingat pelan">
-            ${uiState.soundEnabled ? '🔊 Suara Pengingat: Aktif' : '🔇 Aktifkan Suara Pengingat'}
+            ${uiState.soundEnabled ? '🔊 Suara: Aktif' : '🔇 Suara Pengingat'}
           </button>
           <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapTasks.toggleWakeLock()" title="Jaga layar komputer tetap menyala selama shift">
-            ${uiState.wakeLockActive ? '☀️ Layar Tetap Menyala: Aktif' : '🌙 Jaga Layar Tetap Menyala'}
+            ${uiState.wakeLockActive ? '☀️ Layar Menyala: Aktif' : '🌙 Jaga Layar'}
           </button>
           <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapTasks.openBoardMode()">📺 Mode Papan</button>
-          <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapTasks.copyWhatsAppSummary()">📋 Salin Ringkasan Tugas</button>
           <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapTasks.printShiftTasksPdf()">🖨️ Cetak PDF</button>
           <button type="button" class="btn btn-sm btn-secondary" onclick="window.KakapTasks.exportTasksCsv()">📥 Unduh CSV</button>
         </div>
@@ -1519,37 +1660,79 @@
         ` : ''}
       </div>
 
-      <!-- Tabel Tugas -->
-      <div style="overflow-x:auto;border-radius:10px;border:1px solid var(--border-color);background:var(--bg-card);">
-        ${filtered.length === 0 ? `
-          <div style="padding:32px;text-align:center;color:var(--text-muted);font-size:0.95rem;">
-            Belum ada tugas yang terdeteksi dari catatan${q || uiState.filterQuick !== 'semua' || uiState.filterType !== 'semua' ? ' untuk filter yang dipilih.' : '.'}
+      <!-- BAGIAN A: ANTREAN BELUM DIKERJAKAN (BERNOMOR URUT SATU PER SATU) -->
+      ${uiState.filterQuick !== 'riwayat' ? `
+        <div style="overflow-x:auto;border-radius:10px;border:1px solid var(--border-color);background:var(--bg-card);margin-bottom:12px;">
+          <div style="padding:10px 14px;border-bottom:1px solid var(--border-color);background:var(--bg-surface);display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <strong style="font-size:0.88rem;">📌 Antrean Belum Dikerjakan — Urut Prioritas (${pendingFiltered.length})</strong>
+            <span style="font-size:0.76rem;color:var(--text-muted);">Klik baris untuk kutipan asli • Centang untuk memindahkan ke Selesai</span>
           </div>
-        ` : `
-          <table style="width:100%;border-collapse:collapse;font-size:0.92rem;min-width:900px;">
-            <thead>
-              <tr style="background:var(--bg-surface);text-align:left;border-bottom:2px solid var(--border-color);">
-                <th style="padding:10px 12px;width:85px;">Bed / Tim</th>
-                <th style="padding:10px 12px;width:185px;">Pasien &amp; No. RM</th>
-                <th style="padding:10px 12px;">Tugas &amp; Ringkasan (klik baris untuk kutipan asli)</th>
-                <th style="padding:10px 12px;width:140px;">Jenis</th>
-                <th style="padding:10px 12px;width:165px;">Tenggat</th>
-                <th style="padding:10px 12px;width:135px;">Status</th>
-                <th style="padding:10px 12px;width:135px;text-align:center;" title="Penanda ceklis lokal di PC ini (tidak mengubah spreadsheet)">Sudah Dilakukan<br><span style="font-size:0.7rem;font-weight:500;color:var(--text-muted);">(ceklis PC ini${checkedCount ? `: ${checkedCount}` : ''})</span></th>
-                <th style="padding:10px 12px;width:105px;">Keyakinan</th>
-                <th style="padding:10px 12px;width:115px;">Tampilan PC</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${filtered.map(t => renderTaskTableRow(t, hiddenMap, checkedMap)).join('')}
-            </tbody>
-          </table>
-        `}
-      </div>
+          ${pendingFiltered.length === 0 ? `
+            <div style="padding:24px;text-align:center;color:var(--text-muted);font-size:0.9rem;">
+              ${totalVisible > 0 && remainingVisible === 0 ? '🎉 Seluruh tugas pada filter ini sudah selesai dikerjakan.' : `Tidak ada tugas aktif belum dikerjakan${q || uiState.filterQuick !== 'semua' || uiState.filterType !== 'semua' ? ' untuk filter yang dipilih.' : '.'}`}
+            </div>
+          ` : `
+            <table style="width:100%;border-collapse:collapse;font-size:0.9rem;min-width:920px;">
+              <thead>
+                <tr style="background:var(--bg-surface);text-align:left;border-bottom:2px solid var(--border-color);">
+                  <th style="padding:9px 10px;width:44px;text-align:center;">#</th>
+                  <th style="padding:9px 10px;width:85px;">Bed / Tim</th>
+                  <th style="padding:9px 10px;width:180px;">Pasien &amp; No. RM</th>
+                  <th style="padding:9px 10px;">Tugas &amp; Ringkasan</th>
+                  <th style="padding:9px 10px;width:135px;">Jenis</th>
+                  <th style="padding:9px 10px;width:155px;">Tenggat</th>
+                  <th style="padding:9px 10px;width:125px;">Status</th>
+                  <th style="padding:9px 10px;width:130px;text-align:center;">Kerjakan</th>
+                  <th style="padding:9px 10px;width:100px;">Keyakinan</th>
+                  <th style="padding:9px 10px;width:105px;">Tampilan</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${pendingFiltered.map((t, i) => renderTaskTableRow(t, hiddenMap, checkedMap, i + 1)).join('')}
+              </tbody>
+            </table>
+          `}
+        </div>
+      ` : ''}
+
+      <!-- BAGIAN B: SUDAH SELESAI DIKERJAKAN / RIWAYAT -->
+      ${(doneFiltered.length > 0 || uiState.filterQuick === 'riwayat') ? `
+        <details class="pr-done-accordion" ${uiState.filterQuick === 'riwayat' ? 'open' : ''}>
+          <summary class="pr-done-summary">
+            <span>✅ ${uiState.filterQuick === 'riwayat' ? 'Riwayat Tugas Selesai' : 'Sudah Dikerjakan Shift Ini'} (${doneFiltered.length})</span>
+            <span style="font-size:0.76rem;color:var(--text-muted);font-weight:500;">Klik untuk melihat rincian / membatalkan centang</span>
+          </summary>
+          <div style="overflow-x:auto;">
+            ${doneFiltered.length === 0 ? `
+              <div style="padding:20px;text-align:center;color:var(--text-muted);font-size:0.88rem;">Belum ada riwayat tugas selesai.</div>
+            ` : `
+              <table style="width:100%;border-collapse:collapse;font-size:0.88rem;min-width:920px;">
+                <thead>
+                  <tr style="background:var(--bg-surface);text-align:left;border-bottom:1px solid var(--border-color);">
+                    <th style="padding:8px 10px;width:44px;text-align:center;">#</th>
+                    <th style="padding:8px 10px;width:85px;">Bed / Tim</th>
+                    <th style="padding:8px 10px;width:180px;">Pasien &amp; No. RM</th>
+                    <th style="padding:8px 10px;">Tugas &amp; Ringkasan</th>
+                    <th style="padding:8px 10px;width:135px;">Jenis</th>
+                    <th style="padding:8px 10px;width:155px;">Tenggat</th>
+                    <th style="padding:8px 10px;width:125px;">Status</th>
+                    <th style="padding:8px 10px;width:130px;text-align:center;">Selesai</th>
+                    <th style="padding:8px 10px;width:100px;">Keyakinan</th>
+                    <th style="padding:8px 10px;width:105px;">Tampilan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${doneFiltered.map((t, i) => renderTaskTableRow(t, hiddenMap, checkedMap, i + 1)).join('')}
+                </tbody>
+              </table>
+            `}
+          </div>
+        </details>
+      ` : ''}
     `;
   }
 
-  function renderTaskTableRow(t, hiddenMap, checkedMap) {
+  function renderTaskTableRow(t, hiddenMap, checkedMap, orderNum) {
     const isExpanded = uiState.expandedTaskId === t.id;
     const isHidden = Boolean(hiddenMap[t.id]);
     const checkedInfo = (checkedMap && checkedMap[t.id]) ? checkedMap[t.id] : null;
@@ -1564,7 +1747,7 @@
     if (isExpanded) {
       detailRow = `
         <tr style="background:var(--bg-surface);border-bottom:1px solid var(--border-color);">
-          <td colspan="9" style="padding:12px 16px;">
+          <td colspan="10" style="padding:12px 16px;">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:0.86rem;">
               <div>
                 <div style="font-weight:700;margin-bottom:4px;">📝 Kutipan Catatan Asli (Spreadsheet):</div>
@@ -1594,8 +1777,9 @@
     }
 
     return `
-      <tr onclick="window.KakapTasks.toggleExpand('${t.id}')" style="cursor:pointer;border-bottom:1px solid var(--border-color);${isChecked ? 'background:rgba(22,163,74,0.08);' : ''}${isHidden ? 'opacity:0.55;' : ''}">
-        <td style="padding:10px 12px;font-weight:800;">
+      <tr onclick="window.KakapTasks.toggleExpand('${t.id}')" style="cursor:pointer;border-bottom:1px solid var(--border-color);${isChecked ? 'background:rgba(22,163,74,0.06);' : ''}${isHidden ? 'opacity:0.55;' : ''}">
+        <td style="padding:9px 10px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text-muted);">${orderNum ? '#' + orderNum : '•'}</td>
+        <td style="padding:9px 10px;font-weight:800;">
           <div>Bed ${escapeHtml(t.bed)}</div>
           <div style="font-size:0.75rem;font-weight:600;color:var(--text-muted);">${escapeHtml(t.team)}</div>
         </td>
@@ -1616,7 +1800,7 @@
               <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="window.KakapTasks.toggleTaskCheckedLocally('${t.id}')" style="width:18px;height:18px;accent-color:#16a34a;cursor:pointer;">
               ${isChecked ? 'Sudah' : 'Belum'}
             </span>
-            ${isChecked && checkedInfo.atWib ? `<span style="font-size:0.7rem;color:#15803d;">${escapeHtml(checkedInfo.atWib)}</span>` : ''}
+            ${isChecked && checkedInfo.atWib ? `<span style="font-size:0.7rem;color:#15803d;">${escapeHtml(checkedInfo.atWib)}${checkedInfo.by ? ' · ' + escapeHtml(checkedInfo.by) : ''}</span>` : ''}
           </label>
         </td>
         <td style="padding:10px 12px;">${confBadge}</td>
@@ -2166,6 +2350,9 @@
     hideTaskLocally: hideTaskLocallyUntilTomorrow,
     unhideTaskLocally,
     toggleTaskCheckedLocally,
+    completeAndNext,
+    skipFocusTask,
+    getWorkflowProgress,
     getCachedExtraction
   };
 

@@ -1388,6 +1388,32 @@ function setupEventListeners() {
   // Controller Alur Kerja Operasional Harian (Zero-Overlap: Bed+Mutasi -> Bagi Pasien -> PR -> Operan+SBAR)
   (function initOperasionalWorkflow() {
     const OP_TABS = new Set(['tabRelasional', 'tabBedMap', 'tabPembagianPasien', 'tabTugasPasien', 'tabHandover']);
+    const WF_SEQUENCE = [
+      { tab: 'tabRelasional', label: 'Bed & Mutasi' },
+      { tab: 'tabPembagianPasien', label: 'Bagi Pasien Pagi' },
+      { tab: 'tabTugasPasien', label: 'Tugas & PR' },
+      { tab: 'tabHandover', label: 'Operan & SBAR' }
+    ];
+    let currentWfTab = 'tabRelasional';
+
+    function syncWorkflowProgress() {
+      const badge = document.getElementById('opWfPrBadge');
+      if (!badge || !window.KakapTasks || typeof window.KakapTasks.getWorkflowProgress !== 'function') return;
+      const p = window.KakapTasks.getWorkflowProgress();
+      if (p.total <= 0) {
+        badge.style.display = 'none';
+        return;
+      }
+      badge.style.display = 'inline-flex';
+      badge.classList.remove('is-done', 'is-danger');
+      if (p.remaining === 0) {
+        badge.textContent = `✓ ${p.done}/${p.total}`;
+        badge.classList.add('is-done');
+      } else {
+        badge.textContent = `${p.done}/${p.total}`;
+        if (p.overdue > 0) badge.classList.add('is-danger');
+      }
+    }
 
     function syncWorkflowBar(activeTabId) {
       const bar = document.getElementById('operasionalWorkflowBar');
@@ -1396,9 +1422,27 @@ function setupEventListeners() {
       bar.style.display = inOp ? 'flex' : 'none';
       if (!inOp) return;
       const mapped = activeTabId === 'tabBedMap' ? 'tabRelasional' : activeTabId;
-      bar.querySelectorAll('.op-wf-step').forEach(step => {
-        step.classList.toggle('active', step.getAttribute('data-wf-tab') === mapped);
+      currentWfTab = mapped;
+      const curIdx = WF_SEQUENCE.findIndex(s => s.tab === mapped);
+
+      bar.querySelectorAll('.op-wf-step').forEach((step, idx) => {
+        const isActive = step.getAttribute('data-wf-tab') === mapped;
+        step.classList.toggle('active', isActive);
+        step.classList.toggle('is-passed', curIdx > idx);
       });
+
+      const nextBtn = document.getElementById('opWfNextBtn');
+      if (nextBtn) {
+        if (curIdx >= 0 && curIdx < WF_SEQUENCE.length - 1) {
+          const next = WF_SEQUENCE[curIdx + 1];
+          nextBtn.textContent = `Lanjut: ${next.label} →`;
+          nextBtn.setAttribute('data-next-tab', next.tab);
+        } else {
+          nextBtn.textContent = '↺ Mulai Ulang: Bed & Mutasi';
+          nextBtn.setAttribute('data-next-tab', 'tabRelasional');
+        }
+      }
+      syncWorkflowProgress();
     }
 
     function goToTab(tabId) {
@@ -1464,8 +1508,18 @@ function setupEventListeners() {
       });
     });
 
+    const nextBtn = document.getElementById('opWfNextBtn');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const nextTab = nextBtn.getAttribute('data-next-tab');
+        if (nextTab === 'tabRelasional') openBedMode('bedmap');
+        else if (nextTab) goToTab(nextTab);
+      });
+    }
+
     window.KakapOperasional = {
       syncWorkflowBar,
+      syncWorkflowProgress,
       goToTab,
       openBedMode,
       setHandoverMode,

@@ -9746,3 +9746,213 @@ body {
 .rel-subtab--link:hover {
   opacity: 1;
 }
+
+/* Live Progress Pill & Tombol Lanjut di Strip Alur Shift */
+.op-wf-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.op-wf-pill.is-done {
+  background: rgba(22, 163, 74, 0.14);
+  color: #15803d;
+}
+
+.op-wf-pill.is-danger {
+  background: rgba(220, 38, 38, 0.14);
+  color: #b91c1c;
+}
+
+.op-wf-step.is-passed .op-wf-num {
+  background: rgba(22, 163, 74, 0.18);
+  color: #15803d;
+}
+
+.op-wf-next-btn {
+  margin-left: auto;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 118, 110, 0.35);
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 80ms ease;
+}
+
+.op-wf-next-btn:hover {
+  opacity: 0.92;
+}
+
+/* Progress Bar & Kartu Fokus "Kerjakan Satu per Satu" di Tugas & PR Pasien */
+.pr-progress-strip {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+}
+
+.pr-progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.pr-progress-label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.pr-progress-nums {
+  font-weight: 800;
+  color: #0f766e;
+  font-variant-numeric: tabular-nums;
+}
+
+.pr-progress-rem {
+  font-size: 0.8rem;
+  color: var(--text-muted, #64748b);
+}
+
+.pr-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-surface, #e2e8f0);
+  overflow: hidden;
+}
+
+.pr-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0f766e, #16a34a);
+  transition: width 150ms ease;
+}
+
+.pr-focus-card {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid rgba(15, 118, 110, 0.35);
+  border-left: 4px solid #0f766e;
+}
+
+.pr-focus-card--done {
+  border-color: rgba(22, 163, 74, 0.4);
+  border-left-color: #16a34a;
+}
+
+.pr-focus-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.pr-focus-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pr-focus-step {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pr-focus-step--done {
+  background: #16a34a;
+}
+
+.pr-focus-tag {
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.pr-focus-tag--danger { background: #fee2e2; color: #991b1b; }
+.pr-focus-tag--warn   { background: #fef3c7; color: #92400e; }
+.pr-focus-tag--info   { background: #dbeafe; color: #1e40af; }
+
+.pr-focus-meta {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
+}
+
+.pr-focus-due {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted, #64748b);
+  font-variant-numeric: tabular-nums;
+}
+
+.pr-focus-summary {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-primary, #0f172a);
+  margin-bottom: 6px;
+}
+
+.pr-focus-quote {
+  font-size: 0.82rem;
+  color: var(--text-muted, #475569);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--bg-surface, #f8fafc);
+  border-left: 3px solid #94a3b8;
+  margin-bottom: 10px;
+}
+
+.pr-focus-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pr-done-accordion {
+  border-radius: 10px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  background: var(--bg-card, #ffffff);
+  overflow: hidden;
+}
+
+.pr-done-summary {
+  padding: 10px 14px;
+  background: var(--bg-surface, #f8fafc);
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: #15803d;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}

@@ -18,7 +18,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="index.css?v=20261218-opwf1">
+  <link rel="stylesheet" href="index.css?v=20261218-opwf2">
 </head>
 
 <body>
@@ -422,10 +422,14 @@
         <span class="op-wf-arrow" aria-hidden="true">→</span>
         <button type="button" class="op-wf-step" data-wf-tab="tabTugasPasien">
           <span class="op-wf-num">3</span><span>Tugas &amp; PR</span>
+          <span id="opWfPrBadge" class="op-wf-pill" style="display:none;"></span>
         </button>
         <span class="op-wf-arrow" aria-hidden="true">→</span>
         <button type="button" class="op-wf-step" data-wf-tab="tabHandover">
           <span class="op-wf-num">4</span><span>Operan &amp; SBAR</span>
+        </button>
+        <button type="button" id="opWfNextBtn" class="op-wf-next-btn" title="Lanjut ke langkah berikutnya dalam alur shift">
+          Lanjut: Bagi Pasien Pagi →
         </button>
       </nav>
 
@@ -3649,7 +3653,7 @@
   <script defer src="cppt_generator.js?v=20261217-kematian1"></script>
   <script defer src="portal_config.js?v=20261218-cloud2"></script>
   <script defer src="portal_auth.js?v=20261218-cloud2"></script>
-  <script defer src="tugas_pasien.js?v=20261209-sec1"></script>
+  <script defer src="tugas_pasien.js?v=20261218-opwf2"></script>
   <script defer src="instruksi_simrs_module.js?v=20261210-1"></script>
   <script defer src="relasional_kakap.js?v=20261218-opwf1"></script>
   <script defer src="live_last_col.js?v=20261209-sec1"></script>
@@ -3660,7 +3664,7 @@
   <script defer src="ppra_module.js?v=20261217-1"></script>
   <script defer src="pembagian_pasien_module.js?v=20261218-2"></script>
   <script defer src="layar_perawat_3s.js?v=20261211-erd1"></script>
-  <script defer src="app.js?v=20261218-opwf1"></script>
+  <script defer src="app.js?v=20261218-opwf2"></script>
 </body>
 
 </html>
