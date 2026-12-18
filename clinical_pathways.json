@@ -58,13 +58,13 @@
         "2026-12-17",
         "2026-12-18"
       ],
-      "totalObservations": 1799,
+      "totalObservations": 1800,
       "observationsIncludedCount": 180,
-      "observationsExcludedCount": 1619,
-      "totalUniquePatients": 335,
+      "observationsExcludedCount": 1620,
+      "totalUniquePatients": 336,
       "uniqueIncludedCount": 32,
-      "uniqueExcludedCount": 303,
-      "uniqueCoveragePct": 9.6,
+      "uniqueExcludedCount": 304,
+      "uniqueCoveragePct": 9.5,
       "perCpSummary": {
         "CP-MAMMAE-001": {
           "templateId": "CP-MAMMAE-001",
@@ -81,7 +81,7 @@
           "kodeIcd10": "E11.22",
           "uniqueCount": 28,
           "pctOfIncluded": 87.5,
-          "pctOfTotal": 8.4,
+          "pctOfTotal": 8.3,
           "patients": [
             {
               "mrNo": "0030****",
@@ -639,7 +639,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 203,
+          "count": 204,
           "patients": [
             {
               "mrNo": "0026****",
@@ -3317,9 +3317,18 @@
                 "2026-12-18"
               ],
               "diagnosis": "psoriasis vulgaris"
+            },
+            {
+              "mrNo": "0025****",
+              "name": "Ny. L*** D***",
+              "bed": "5.4",
+              "datesSeen": [
+                "2026-12-18"
+              ],
+              "diagnosis": "-"
             }
           ],
-          "pct": 67.0
+          "pct": 67.1
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -4295,7 +4304,7 @@
               "diagnosis": "CKD st 5 anmeia"
             }
           ],
-          "pct": 24.4
+          "pct": 24.3
         },
         "DM_NON_CKD": {
           "category": "DM_NON_CKD",
@@ -4972,10 +4981,10 @@
         },
         {
           "date": "2026-12-18",
-          "total": 38,
+          "total": 39,
           "included": 4,
-          "excluded": 34,
-          "coveragePct": 10.5
+          "excluded": 35,
+          "coveragePct": 10.3
         }
       ],
       "uniquePatientsList": [
@@ -22177,6 +22186,34 @@
           "diagnosisSpreadsheet": "hiperkalemia AKI dd CKD DM HT"
         },
         {
+          "key": "6c2471632f8ec1ab",
+          "mrNo": "0025****",
+          "name": "Ny. L*** D***",
+          "bedLatest": "5.4",
+          "doctor": "dr. Decky Andrea, Sp.PD",
+          "admissionDate": "18/12/2026",
+          "datesSeen": [
+            "2026-12-18"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "-"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "6c2471632f8ec1ab",
+          "nameHash": "c2b1187d98be32d1",
+          "diagnosisSpreadsheet": "-",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "6d8afdc848fba0f8",
           "mrNo": "0019****",
           "name": "Ny. S*** S***",
@@ -39690,14 +39727,42 @@
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "6c2471632f8ec1ab",
+          "mrNo": "0025****",
+          "name": "Ny. L*** D***",
+          "bedLatest": "5.4",
+          "doctor": "dr. Decky Andrea, Sp.PD",
+          "admissionDate": "18/12/2026",
+          "datesSeen": [
+            "2026-12-18"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "-"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "6c2471632f8ec1ab",
+          "nameHash": "c2b1187d98be32d1",
+          "diagnosisSpreadsheet": "-",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     },
     "today": {
-      "totalInpatients": 38,
+      "totalInpatients": 39,
       "denominatorIncluded": 5,
-      "totalExcluded": 33,
-      "wardCoveragePct": 13.2,
+      "totalExcluded": 34,
+      "wardCoveragePct": 12.8,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 5,
@@ -40027,6 +40092,20 @@
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
+          "bed": "5.4",
+          "name": "Ny. L*** D***",
+          "mrNo": "0025****",
+          "diagnosis": "-",
+          "doctor": "dr. Decky Andrea, Sp.PD",
+          "los": 1,
+          "gender": "P",
+          "age": "",
+          "admissionDate": "18/12/2026",
+          "date": "2026-12-18",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
           "bed": "6.3",
           "name": "Ny. D*** A*** T***",
           "mrNo": "0022****",
@@ -40253,9 +40332,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 1799,
+      "totalRecords": 1800,
       "uniqueIncludedCount": 32,
-      "totalExcludedRecords": 1619,
+      "totalExcludedRecords": 1620,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 28,
@@ -57619,6 +57698,34 @@
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "6c2471632f8ec1ab",
+          "mrNo": "0025****",
+          "name": "Ny. L*** D***",
+          "bedLatest": "5.4",
+          "doctor": "dr. Decky Andrea, Sp.PD",
+          "admissionDate": "18/12/2026",
+          "datesSeen": [
+            "2026-12-18"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "-"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "6c2471632f8ec1ab",
+          "nameHash": "c2b1187d98be32d1",
+          "diagnosisSpreadsheet": "-",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     }
@@ -77139,8 +77246,8 @@
         "Sheet 2026-12-17",
         "Sheet 2026-12-18"
       ],
-      "totalUniqueInpatients": 335,
-      "totalObservations": 1799,
+      "totalUniqueInpatients": 336,
+      "totalObservations": 1800,
       "auditedWithSimrs": 24
     },
     "realSummary": {
@@ -82881,7 +82988,7 @@
         "date": "2026-12-18",
         "sheetTab": "Tab 2026-12-18",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 334,
+        "totalInpatients": 335,
         "denominator": 31,
         "nominator": 0,
         "complianceRatePct": 0.0,
