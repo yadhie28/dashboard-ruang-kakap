@@ -5865,6 +5865,32 @@ function isDuplicateUraian(text1, text2) {
 }
 
 // Print Hospital Official Chronology Document
+function formatChronologyPatientInitial(name) {
+  const raw = String(name || '').trim();
+  if (!raw) return 'Pasien';
+  const titleMatch = raw.match(/^(Tn|Ny|An|By|Sdr|Sdri|Nn)\.?\s+(.+)$/i);
+  if (titleMatch) {
+    const rawTitle = titleMatch[1];
+    const title = rawTitle.charAt(0).toUpperCase() + rawTitle.slice(1).toLowerCase() + '.';
+    const rest = titleMatch[2].replace(/[^A-Za-zÀ-ÿ0-9\s]/g, '').trim();
+    const firstLetter = rest ? rest.charAt(0).toUpperCase() : '';
+    return firstLetter ? `${title} ${firstLetter}` : title;
+  }
+  const clean = raw.replace(/[^A-Za-zÀ-ÿ0-9\s]/g, '').trim();
+  return clean ? clean.charAt(0).toUpperCase() : 'Pasien';
+}
+
+function buildChronologySoftfileTitle(profile) {
+  const initial = formatChronologyPatientInitial(profile && profile.name);
+  const mrRaw = String((profile && profile.mrNo) || 'RM').trim();
+  const cleanMr = mrRaw.replace(/[^0-9A-Za-z]/g, '') || 'RM';
+  const SHORT_MONTHS_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const now = new Date();
+  const wib = new Date(now.getTime() + (now.getTimezoneOffset() + 420) * 60000);
+  const printDate = `${wib.getDate()} ${SHORT_MONTHS_ID[wib.getMonth()]} ${wib.getFullYear()}`;
+  return `${initial}_${cleanMr}_Kakap_${printDate}`.replace(/[\/\\:*?"<>|]/g, '').trim();
+}
+
 function printChronologyResume(patientKey) {
   const { days, customEntries, profile } = getPatientChronologyData(patientKey);
   if (!profile) return;
@@ -6075,7 +6101,8 @@ function printChronologyResume(patientKey) {
   `;
 
   const originalTitle = document.title;
-  document.title = ' ';
+  const softfileTitle = buildChronologySoftfileTitle(profile);
+  document.title = softfileTitle;
   document.body.classList.add('printing-chronology');
   window.print();
   window.onafterprint = () => {
@@ -6492,10 +6519,9 @@ function exportChronologyWord(patientKey) {
     });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    const cleanName = (profile.name || 'Pasien').replace(/[^a-zA-Z0-9]/g, '_');
-    const cleanMr = (profile.mrNo || 'RM').replace(/[^a-zA-Z0-9]/g, '_');
+    const softfileTitle = buildChronologySoftfileTitle(profile);
     a.href = url;
-    a.download = `Kronologis_Rawat_${cleanName}_${cleanMr}.doc`;
+    a.download = `${softfileTitle}.doc`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
