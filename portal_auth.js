@@ -654,8 +654,6 @@
 
     const savedMap = getSavedPasswordsMap();
     const isCustomPw = Boolean(savedMap[currentUser.id] && savedMap[currentUser.id].hash);
-    const currentGasUrl = getAuthGasUrl();
-    const globalGasUrl = getGlobalAuthGasUrl();
     const isKaRu = String(currentUser.role || '').trim().toLowerCase() === 'karu';
     const sourceBadgeMap = {
       server: '🟢 Tersinkron ke Sistem (Server Lokal/LAN)',
@@ -725,19 +723,6 @@
 
           <button type="submit" id="settingSavePwBtn" class="btn btn-primary" style="width:100%;padding:10px;font-weight:700;">💾 Simpan Password ke Sistem</button>
         </form>
-
-        <details style="margin-top:12px;padding:9px 11px;border-radius:10px;background:var(--bg-surface,#f8fafc);border:1px solid var(--border-color,#e2e8f0);font-size:0.8rem;" ${!currentGasUrl && activePasswordSource !== 'server' ? 'open' : ''}>
-          <summary style="cursor:pointer;font-weight:700;color:var(--text-primary,#0f172a);">☁️ URL Cloud Sinkronisasi Akun (Lintas HP &amp; PC)</summary>
-          <div style="margin-top:8px;color:var(--text-muted);line-height:1.45;">
-            ${globalGasUrl
-              ? '✅ URL Cloud sudah terpasang global di <code>portal_config.js</code> sehingga otomatis aktif di semua HP &amp; PC.'
-              : 'Agar ganti password langsung tercatat lintas HP/PC di GitHub Pages, pasang URL Web App Google Apps Script (<code>/exec</code>) di <code>portal_config.js</code> atau tempel di sini untuk uji coba.'}
-          </div>
-          <div style="display:flex;gap:6px;margin-top:8px;">
-            <input type="url" id="settingAuthGasUrl" value="${escapeHtml(currentGasUrl)}" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;padding:7px 9px;border-radius:8px;border:1px solid var(--border-color,#cbd5e1);background:var(--bg-card,#fff);color:var(--text-primary,#0f172a);font-size:0.78rem;">
-            <button type="button" id="settingSaveGasUrlBtn" class="btn btn-secondary btn-sm">Simpan</button>
-          </div>
-        </details>
         ${karuPanelHtml}
 
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border-color,#e2e8f0);">
@@ -753,8 +738,6 @@
     const pwForm = document.getElementById('portalChangePwForm');
     const fb = document.getElementById('settingPwFeedback');
     const saveBtn = document.getElementById('settingSavePwBtn');
-    const gasUrlInput = document.getElementById('settingAuthGasUrl');
-    const saveGasBtn = document.getElementById('settingSaveGasUrlBtn');
     const refreshSyncBtn = document.getElementById('settingRefreshSyncBtn');
 
     if (refreshSyncBtn) {
@@ -784,23 +767,6 @@
       }
       fb.textContent = msg;
     };
-
-    if (saveGasBtn && gasUrlInput) {
-      saveGasBtn.addEventListener('click', async () => {
-        setAuthGasUrl(gasUrlInput.value);
-        saveGasBtn.disabled = true;
-        saveGasBtn.textContent = '...';
-        const res = await syncPasswordsFromSystem({ force: true });
-        saveGasBtn.disabled = false;
-        saveGasBtn.textContent = 'Simpan';
-        showFb(
-          res.source === 'apps_script'
-            ? '✅ Terhubung ke Cloud Google Sheets untuk sinkronisasi akun!'
-            : (gasUrlInput.value.trim() ? '⚠️ URL disimpan, tetapi belum bisa menjangkau endpoint get_portal_passwords.' : 'ℹ️ URL Cloud dikosongkan.'),
-          res.source === 'apps_script' ? 'ok' : 'warn'
-        );
-      });
-    }
 
     if (pwForm) {
       pwForm.addEventListener('submit', async (e) => {
@@ -915,7 +881,7 @@
           } else if (savedServer) {
             showFb(`✅ Password baru tersimpan di sistem server (${serverPublishMsg || 'berlaku di semua perangkat yang terhubung ke server ini'}).`, 'ok');
           } else {
-            showFb('⚠️ Password tersimpan di PC ini saja (mode statis). Atur URL Cloud Sheets di bawah atau ganti lewat server lokal agar tersimpan ke sistem.', 'warn');
+            showFb('⚠️ Koneksi ke sistem Cloud sedang terganggu — password tersimpan sementara di perangkat ini. Coba klik Sinkronkan saat koneksi stabil.', 'warn');
           }
         } finally {
           if (saveBtn) {
