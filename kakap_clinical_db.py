@@ -221,6 +221,14 @@ def init_schema(conn: sqlite3.Connection) -> None:
             waktu_terima TEXT,
             status TEXT NOT NULL DEFAULT 'Draft' CHECK(status IN ('Draft', 'Terkirim', 'Diterima'))
         );
+
+        -- C. TABEL AKUN PORTAL PERAWAT (HASH PASSWORD TERPUSAT)
+        CREATE TABLE IF NOT EXISTS portal_accounts (
+            user_id TEXT PRIMARY KEY,
+            password_hash TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            updated_by TEXT NOT NULL DEFAULT ''
+        );
         """
     )
     conn.commit()
@@ -824,3 +832,169 @@ def import_simrs_to_erd(conn: sqlite3.Connection, cppt_json_path: str, dashboard
         "fetched_at": simrs_data.get("fetchedAtWib") or simrs_data.get("fetchedAt") or now_wib_iso(),
         "total_simrs_patients": len(simrs_data.get("patients", [])),
     }
+
+
+# ============================================================================
+# AKUN PORTAL PERAWAT — PENYIMPANAN HASH PASSWORD TERPUSAT (SERVER & SNAPSHOT)
+# ============================================================================
+
+PORTAL_STAFF_IDS = {
+    "rusmulyadi",
+    "tri_herda",
+    "warisya_mifta",
+    "restu_utami",
+    "dipo_wibisono",
+    "khairunnisa",
+    "rillis_arumy",
+    "a_harkel",
+    "bernado",
+    "ruqayyah",
+    "bella_adhitya",
+    "fatimah",
+    "fitri_retno",
+    "ignasius",
+    "lita_sahara",
+    "mega_mardhatillah",
+    "monika_oktaviani",
+    "neni_kurnia",
+    "nensi_astarina",
+    "nur_rahmah",
+    "stepanny_reno",
+    "yuni_hardiyanti",
+}
+
+# SHA-256('2026') — sama dengan DEFAULT_PASS_HASH di portal_auth.js
+PORTAL_DEFAULT_PASS_HASH = "158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab"
+PORTAL_DEFAULT_PASS_HASHES = {PORTAL_DEFAULT_PASS_HASH, "fb:40293d93"}
+_SHA256_RE = re.compile(r"^[0-9a-f]{64}$", re.IGNORECASE)
+_FALLBACK_HASH_RE = re.compile(r"^fb:[0-9a-f]{1,16}$", re.IGNORECASE)
+
+
+def is_valid_password_hash(value: str) -> bool:
+    s = str(value or "").strip()
+    return bool(_SHA256_RE.match(s) or _FALLBACK_HASH_RE.match(s))
+
+
+def get_portal_passwords(conn: sqlite3.Connection) -> dict:
+    rows = conn.execute(
+        "SELECT user_id, password_hash, updated_at, updated_by FROM portal_accounts ORDER BY user_id ASC"
+    ).fetchall()
+    out = {}
+    for r in rows:
+        out[r["user_id"]] = {
+            "hash": r["password_hash"],
+            "updatedAt": r["updated_at"],
+            "updatedBy": r["updated_by"] or r["user_id"],
+        }
+    return out
+
+
+def verify_portal_password_hash(conn: sqlite3.Connection, user_id: str, candidate_hash: str) -> bool:
+    uid = str(user_id or "").strip()
+    cand = str(candidate_hash or "").strip().lower()
+    if uid not in PORTAL_STAFF_IDS or not is_valid_password_hash(cand):
+        return False
+    row = conn.execute(
+        "SELECT password_hash FROM portal_accounts WHERE user_id = ?",
+        (uid,),
+    ).fetchone()
+    if row and row["password_hash"]:
+        return str(row["password_hash"]).strip().lower() == cand
+    return cand in PORTAL_DEFAULT_PASS_HASHES
+
+
+def set_portal_password(conn: sqlite3.Connection, user_id: str, new_hash: str, updated_by: str = "") -> dict:
+    uid = str(user_id or "").strip()
+    clean_hash = str(new_hash or "").strip().lower()
+    if uid not in PORTAL_STAFF_IDS:
+        raise ValueError("Akun petugas tidak dikenal.")
+    if not is_valid_password_hash(clean_hash):
+        raise ValueError("Format hash password tidak valid.")
+    now_str = now_wib_iso()
+    actor = str(updated_by or uid).strip()
+    conn.execute(
+        """
+        INSERT INTO portal_accounts (user_id, password_hash, updated_at, updated_by)
+        VALUES (?, ?, ?, ?)
+        ON CONFLICT(user_id) DO UPDATE SET
+            password_hash = excluded.password_hash,
+            updated_at = excluded.updated_at,
+            updated_by = excluded.updated_by
+        """,
+        (uid, clean_hash, now_str, actor),
+    )
+    conn.commit()
+    return {"userId": uid, "hash": clean_hash, "updatedAt": now_str, "updatedBy": actor}
+
+
+def reset_portal_password(conn: sqlite3.Connection, user_id: str) -> bool:
+    uid = str(user_id or "").strip()
+    if uid not in PORTAL_STAFF_IDS:
+        raise ValueError("Akun petugas tidak dikenal.")
+    cur = conn.execute("DELETE FROM portal_accounts WHERE user_id = ?", (uid,))
+    conn.commit()
+    return cur.rowcount > 0
+
+
+def seed_portal_passwords_from_json(conn: sqlite3.Connection, json_path: str) -> int:
+    """Impor hash password dari portal_passwords.json ke SQLite jika entri lebih baru / belum ada."""
+    if not os.path.exists(json_path):
+        return 0
+    try:
+        with open(json_path, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+    except Exception:
+        return 0
+    pw_map = raw.get("passwords") if isinstance(raw, dict) else None
+    if not isinstance(pw_map, dict):
+        return 0
+
+    existing = get_portal_passwords(conn)
+    imported = 0
+    for uid, entry in pw_map.items():
+        if uid not in PORTAL_STAFF_IDS:
+            continue
+        if isinstance(entry, str):
+            h, upd, by = entry.strip().lower(), "", uid
+        elif isinstance(entry, dict):
+            h = str(entry.get("hash") or "").strip().lower()
+            upd = str(entry.get("updatedAt") or "").strip()
+            by = str(entry.get("updatedBy") or uid).strip()
+        else:
+            continue
+        if not is_valid_password_hash(h):
+            continue
+        cur = existing.get(uid)
+        if not cur or (upd and upd > str(cur.get("updatedAt") or "")):
+            conn.execute(
+                """
+                INSERT INTO portal_accounts (user_id, password_hash, updated_at, updated_by)
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT(user_id) DO UPDATE SET
+                    password_hash = excluded.password_hash,
+                    updated_at = excluded.updated_at,
+                    updated_by = excluded.updated_by
+                """,
+                (uid, h, upd or now_wib_iso(), by),
+            )
+            imported += 1
+    if imported:
+        conn.commit()
+    return imported
+
+
+def export_portal_passwords_json(conn: sqlite3.Connection, json_path: str) -> dict:
+    """Simpan snapshot hash password ke portal_passwords.json secara atomik (tanpa plaintext)."""
+    passwords = get_portal_passwords(conn)
+    payload = {
+        "version": 1,
+        "updatedAt": now_wib_iso(),
+        "passwords": passwords,
+    }
+    tmp_path = json_path + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    os.replace(tmp_path, json_path)
+    return payload
+

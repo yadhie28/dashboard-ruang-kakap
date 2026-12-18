@@ -30,8 +30,12 @@ const REL_SHEETS = {
   EPISODE: 'Registrasi_Pasien',
   LOG: 'Log_Shift_Handover',
   SENSUS: 'Sensus_Harian_Otomatis',
-  MUTASI: 'Riwayat_Mutasi_Shift'
+  MUTASI: 'Riwayat_Mutasi_Shift',
+  PORTAL_AUTH: 'Akun_Portal_Kakap'
 };
+
+// SHA-256('2026') — selaras dengan portal_auth.js & server.py
+const PORTAL_DEFAULT_PASS_HASH = '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab';
 
 // Warna status keluar yang selaras dengan run_build_data.py
 const DISCHARGE_COLORS = {
@@ -122,6 +126,14 @@ function doGet(e) {
       return jsonOut_({ ok: true, app: 'KakapRelasionalBridge', nowWib: fmtWib_(new Date(), 'yyyy-MM-dd HH:mm') });
     }
     const ss = SpreadsheetApp.getActiveSpreadsheet();
+    if (action === 'get_portal_passwords') {
+      return jsonOut_({
+        ok: true,
+        source: 'apps_script',
+        nowWib: fmtWib_(new Date(), 'yyyy-MM-dd HH:mm:ss'),
+        passwords: readPortalPasswords_(ss)
+      });
+    }
     if (!ss.getSheetByName(REL_SHEETS.BED)) setupRelationalTabs();
     return jsonOut_({
       ok: true,
@@ -169,6 +181,10 @@ function doPost(e) {
       result = handleSaveShiftMutation_(ss, p);
     } else if (action === 'seed_bulk') {
       result = handleSeedBulk_(ss, p);
+    } else if (action === 'change_portal_password') {
+      result = handleChangePortalPassword_(ss, p);
+    } else if (action === 'reset_portal_password') {
+      result = handleResetPortalPassword_(ss, p);
     }
 
     return jsonOut_(result);
@@ -484,4 +500,87 @@ function readSheetObjs_(ss, name) {
   }
   return out;
 }
+
+// ============================================================================
+// 4. PENYIMPANAN HASH PASSWORD AKUN PORTAL PERAWAT (LINTAS PERANGKAT)
+// ============================================================================
+function getPortalAuthSheet_(ss) {
+  return getOrCreateRelSheet_(ss, REL_SHEETS.PORTAL_AUTH, [
+    'User_ID', 'Password_Hash', 'Updated_At', 'Updated_By'
+  ]);
+}
+
+function readPortalPasswords_(ss) {
+  const sh = ss.getSheetByName(REL_SHEETS.PORTAL_AUTH);
+  if (!sh || sh.getLastRow() <= 1) return {};
+  const data = sh.getDataRange().getValues();
+  const out = {};
+  for (let i = 1; i < data.length; i++) {
+    const uid = String(data[i][0] || '').trim();
+    const hash = String(data[i][1] || '').trim().toLowerCase();
+    if (!uid || !hash) continue;
+    let upd = data[i][2];
+    if (upd instanceof Date) upd = fmtWib_(upd, 'yyyy-MM-dd HH:mm:ss');
+    out[uid] = {
+      hash: hash,
+      updatedAt: String(upd || ''),
+      updatedBy: String(data[i][3] || uid).trim()
+    };
+  }
+  return out;
+}
+
+function isValidPortalHash_(h) {
+  return /^[0-9a-f]{64}$/i.test(h) || /^fb:[0-9a-f]{1,16}$/i.test(h);
+}
+
+function handleChangePortalPassword_(ss, p) {
+  const uid = String(p.userId || '').trim();
+  const oldHash = String(p.oldHash || '').trim().toLowerCase();
+  const newHash = String(p.newHash || '').trim().toLowerCase();
+  const updatedBy = String(p.updatedBy || uid).trim();
+  if (!uid) return { ok: false, error: 'userId wajib diisi.' };
+  if (!isValidPortalHash_(oldHash) || !isValidPortalHash_(newHash)) {
+    return { ok: false, error: 'Format hash password tidak valid.' };
+  }
+
+  const sh = getPortalAuthSheet_(ss);
+  const rowIdx = findRowByCol1_(sh, uid);
+  const storedHash = rowIdx > 0 ? String(sh.getRange(rowIdx, 2).getValue() || '').trim().toLowerCase() : '';
+  const expectedHash = storedHash || PORTAL_DEFAULT_PASS_HASH;
+  if (oldHash !== expectedHash) {
+    return { ok: false, error: 'Password saat ini tidak sesuai.' };
+  }
+
+  const nowStr = fmtWib_(new Date(), 'yyyy-MM-dd HH:mm:ss');
+  if (rowIdx > 0) {
+    sh.getRange(rowIdx, 2, 1, 3).setValues([[newHash, nowStr, updatedBy]]);
+  } else {
+    sh.appendRow([uid, newHash, nowStr, updatedBy]);
+  }
+  return {
+    ok: true,
+    savedToSystem: true,
+    source: 'apps_script',
+    updatedAt: nowStr,
+    passwords: readPortalPasswords_(ss)
+  };
+}
+
+function handleResetPortalPassword_(ss, p) {
+  const uid = String(p.userId || '').trim();
+  if (!uid) return { ok: false, error: 'userId wajib diisi.' };
+  const sh = getPortalAuthSheet_(ss);
+  const rowIdx = findRowByCol1_(sh, uid);
+  if (rowIdx > 0) {
+    sh.deleteRow(rowIdx);
+  }
+  return {
+    ok: true,
+    savedToSystem: true,
+    source: 'apps_script',
+    passwords: readPortalPasswords_(ss)
+  };
+}
+
 

@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "unit": "Ruang Rawat Inap Kakap",
+  "hospital": "RSUD dr. Soedarso Provinsi Kalimantan Barat",
+  "month": "2026-12",
+  "monthLabel": "Desember 2026",
+  "daysInMonth": 31,
+  "dayNames": [
+    "SL","RB","KM","JM","SB","MG","SN","SL","RB","KM",
+    "JM","SB","MG","SN","SL","RB","KM","JM","SB","MG",
+    "SN","SL","RB","KM","JM","SB","MG","SN","SL","RB","KM"
+  ],
+  "nonWorkdays": [5, 6, 12, 13, 19, 20, 24, 25, 26, 27],
+  "holidayNotes": {
+    "24": "Cuti Bersama Natal",
+    "25": "Hari Raya Natal"
+  },
+  "staff": [
+    {
+      "id": "rusmulyadi",
+      "name": "Ns. RUSMULYADI, S.Kep.,MARS",
+      "shortName": "Ns. Rusmulyadi",
+      "nip": "198212282003121005",
+      "gol": "III/d",
+      "role": "KaRu",
+      "group": "KEPALA RUANGAN",
+      "shifts": ["P","P","P","P","L","L","P","P","P","P","P","L","L","S","P","P","P","P","L","L","P","P","S","CB","L","L","L","P","P","P","P"]
+    },
+    {
+      "id": "tri_herda",
+      "name": "TRI HERDA PERMANASARI, A.Md.Kep",
+      "shortName": "Tri Herda Permanasari",
+      "nip": "198502152010012013",
+      "gol": "III/d",
+      "role": "KaTim I",
+      "group": "PERAWAT",
+      "shifts": ["P","M","L","P","L","LF","P","P","P","P","M","L","L","P","P","P","P","P","L","L","P","P","M","L","CB","L","L","P","P","P","P"]
+    },
+    {
+      "id": "warisya_mifta",
+      "name": "WARISYA MIFTA AMANDA, S.Kep.,Ns",
+      "shortName": "Warisya Mifta Amanda",
+      "nip": "199608282023212013",
+      "gol": "X",
+      "role": "KaTim II",
+      "group": "PERAWAT",
+      "shifts": ["P","P","P","P","L","L","P","P","P","P","P","L","L","P","P","P","P","P","L","L","P","P","P","CB","L","L","L","P","P","P","P"]
+    },
+    {
+      "id": "restu_utami",
+      "name": "RESTU UTAMI, A.Md.Kep",
+      "shortName": "Restu Utami",
+      "nip": "199210102014022001",
+      "gol": "III/b",
+      "role": "Pelaksana",
+      "group": "PERAWAT",
+      "shifts": ["M","L","P","P","S","S","L","L","CB","LF","P","S","M","L","L","LF","P","L","P","S","M","L","L","P","S","M","L","P","S","S","M"]
+    },
+    {
+      "id": "dipo_wibisono",
+      "name": "DIPO WIBISONO, S.Kep.,Ns",
+      "shortName": "Dipo Wibisono",
+      "nip": "199007022023211003",
+      "gol": "X",
+      "role": "Pelaksana",
+      "group": "PERAWAT",
+      "shifts": ["S","M","M","L","S","S","M","M","L","P","P","P","L","LF","S","S","M","M","L","P","P","P","P","CB","LF","L","L","L","P","L","L"]
+    },
+    {
+      "id": "khairunnisa",
+      "name": "KHAIRUNNISA, S.Kep.,Ns",
+      "shortName": "Khairunnisa",
+      "nip": "199503282023212014",
+      "gol": "X",
+      "role": "Pelaksana",
+      "group": "PERAWAT",
+      "shifts": ["S","L","L","L","P","S","M","L","LF","P","S","M","L","P","S","M","L","LF","L","P","CB","S","S","M","L","P","S","M","L","P","S"]
+    },
+    {
+      "id": "rillis_arumy",
+      "name": "RILLIS ARUMY SUSANTO, S.Kep.,Ns",
+      "shortName": "Rillis Arumy Susanto",
+      "nip": "199107162023212012",
+      "gol": "X",
+      "role": "Pelaksana",
+      "group": "PERAWAT",
+      "shifts": ["M","L","L","P","P","L","S","M","L","LF","LF","L","S","S","M","L","CB","P","P","L","P","S","S","M","L","P","S","M","L","P","S"]
+    },
+    {
+      "id": "a_harkel",
+      "name": "A. HARKEL, A.Md.Kep",
+      "shortName": "A. Harkel",
+      "nip": "199007102024211018",
+      "gol": "VII",
+      "role": "Pelaksana",
+      "group": "PERAWAT",
+      "shifts": ["S","M","M","L","L","L","S","S","M","M","L","LF","L","P","P","LF","S","S","M","M","L","P","P","CB","P","L","L","L","P","P","S"]
+    },
+    {
+      "id": "bernado",
+      "name": "BERNADO, A.Md.Kep",
+      "shortName": "Bernado",
+      "nip": "199503122023211003",
+      "gol": "VII",
+      "role": "Pelaksana",
+      "group": "PERAWAT",
+      "shifts": ["P","LF","S","S","M","M","L","L","LF","P","S","S","S","M","L","L","P","P","S","L","S","M","M","L","CB","L","L","P","P","M","L"]
+    },
+    {
+      "id": "ruqayyah",
+      "name": "RUQAYYAH, A.Md.Kep",
+      "shortName": "Ruqayyah",
+      "nip": "198610072025212001",
+      "gol": "VII",
+      "role": "Pelaksana",
+      "group": "PERAWAT",
+      "shifts": ["P","S","L","S","M","L","L","P","S","S","M","L","L","LF","LF","P","S","L","S","S","M","L","CB","P","S","M","L","S","M","L","P"]
+    },
+    {
+      "id": "bella_adhitya",
+      "name": "BELLA ADHITYA, S.Tr.Kep.,Ns",
+      "shortName": "Bella Adhitya",
+      "nip": "BLUD",
+      "gol": "",
+      "role": "Pelaksana",
+      "group": "PERAWAT",
+      "shifts": ["L","P","S","M","L","P","S","S","M","L","L","L","P","LF","LF","P","S","M","L","L","CB","P","P","S","M","L","S","M","L","P","S"]
+    },
+    {
+      "id": "fatimah",
+      "name": "FATIMAH, S.Kep.,Ns",
+      "shortName": "Fatimah",
+      "nip": "BLUD",
+      "gol": "",
+      "role": "Pelaksana",
+      "group": "PERAWAT",
+      "shifts": ["S","L","S","M","L","L","LF","S","S","M","L","L","P","P","LF","L","S","S","M","L","CB","P","P","S","M","L","P","S","M","L","P"]
+    },
+    {
+      "id": "fitri_retno",
+      "name": "FITRI RETNO WIDIHASTUTI, A.Md.Kep.",
+      "shortName": "Fitri Retno Widihastuti",
+      "nip": "BLUD",
+      "gol": "",
+      "role": "Pelaksana",
+      "group": "PERAWAT",
+      "shifts": ["M","M","L","P","P","P","P","LF","S","S","M","M","L","P","P","S","M","M","L","L","P","S","LF","CB","L","L","P","S","L","L","L"]
+    },
+    {
+      "id": "ignasius",
+      "name": "IGNASIUS, S.Kep.,Ns",
+      "shortName": "Ignasius",
+      "nip": "BLUD",
+      "gol": "",
+      "role": "Pelaksana",
+      "group": "PERAWAT",
+      "shifts": ["L","S","M","L","LF","P","S","M","L","CB","P","P","S","S","M","L","LF","P","L","L","S","M","L","P","P","S","M","L","L","S","M"]
+    },
+    {
+      "id": "lita_sahara",
+      "name": "LITA SAHARA, A.Md.Kep",
+      "shortName": "Lita Sahara",
+      "nip": "BLUD",
+      "gol": "",
+      "role": "Pelaksana",
+      "group": "PERAWAT",
+      "shifts": ["LF","S","S","M","L","P","P","S","S","M","L","L","L","LF","P","S","L","P","S","M","L","L","CB","S","M","L","P","S","M","L","P"]
+    },
+    {
+      "id": "mega_mardhatillah",
+      "name": "MEGA MARDHATILLAH, A.Md.Kep",
+      "shortName": "Mega Mardhatillah",
+      "nip": "BLUD",
+      "gol": "",
+      "role": "Pelaksana",
+      "group": "PERAWAT",
+      "shifts": ["L","P","P","L","P","S","L","P","P","S","M","L","L","S","S","M","L","CB","LF","P","S","LF","M","L","P","S","M","L","S","M","L"]
+    },
+    {
+      "id": "monika_oktaviani",
+      "name": "MONIKA OKTAVIANI, S.Kep.,Ns",
+      "shortName": "Monika Oktaviani",
+      "nip": "BLUD",
+      "gol": "",
+      "role": "Pelaksana",
+      "group": "PERAWAT",
+      "shifts": ["P","LF","P","S","M","M","L","L","P","S","S","M","M","L","P","P","P","P","L","P","P","S","LF","CB","L","L","L","L","S","M","L"]
+    },
+    {
+      "id": "neni_kurnia",
+      "name": "NENI KURNIA, S.Kep.,Ns",
+      "shortName": "Neni Kurnia",
+      "nip": "BLUD",
+      "gol": "",
+      "role": "Pelaksana",
+      "group": "PERAWAT",
+      "shifts": ["L","S","L","L","L","L","LF","CB","M","L","P","P","P","LF","S","S","M","L","P","S","M","L","P","P","S","M","L","P","S","S","M"]
+    },
+    {
+      "id": "nur_rahmah",
+      "name": "NUR RAHMAH TIANAWATI, A.Md.Kep",
+      "shortName": "Nur Rahmah Tianawati",
+      "nip": "BLUD",
+      "gol": "",
+      "role": "Pelaksana",
+      "group": "PERAWAT",
+      "shifts": ["P","P","P","P","L","L","P","P","P","L","P","S","S","M","L","LF","P","S","M","L","L","P","S","M","L","S","M","L","CB","L","P"]
+    },
+    {
+      "id": "stepanny_reno",
+      "name": "STEPANNY RENO P., A.Md.Kep",
+      "shortName": "Stepanny Reno P.",
+      "nip": "BLUD",
+      "gol": "",
+      "role": "Pelaksana",
+      "group": "PERAWAT",
+      "shifts": ["L","P","P","S","S","M","M","L","LF","P","S","S","M","M","L","P","P","S","S","M","L","LF","S","CB","L","L","L","P","P","L","L"]
+    },
+    {
+      "id": "yuni_hardiyanti",
+      "name": "YUNI HARDIYANTI, S.Kep.,Ns",
+      "shortName": "Yuni Hardiyanti",
+      "nip": "BLUD",
+      "gol": "",
+      "role": "Pelaksana",
+      "group": "PERAWAT",
+      "shifts": ["P","P","LF","P","S","L","P","P","P","P","CB","P","P","S","M","M","L","L","P","S","S","M","M","L","L","P","L","L","L","S","L"]
+    },
+    {
+      "id": "nensi_astarina",
+      "name": "NENSI ASTARINA, S.Tr.Kep.,Ns",
+      "shortName": "Nensi Astarina",
+      "nip": "BLUD",
+      "gol": "",
+      "role": "Pelaksana",
+      "group": "PERAWAT",
+      "note": "CUTI MELAHIRKAN BULAN I",
+      "shifts": ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]
+    }
+  ]
+}

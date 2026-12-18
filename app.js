@@ -213,7 +213,13 @@ function refreshAllExternalModules(force = true) {
     }
   } catch (_) {}
   try {
-    if (window.SuratKeluarModule && typeof window.SuratKeluarModule.refresh === 'function') {
+    if (
+      window.SuratKeluarModule &&
+      typeof window.SuratKeluarModule.refresh === 'function' &&
+      window.KakapPortalAuth &&
+      typeof window.KakapPortalAuth.canAccessSuratKeluar === 'function' &&
+      window.KakapPortalAuth.canAccessSuratKeluar()
+    ) {
       window.SuratKeluarModule.refresh();
     }
   } catch (_) {}
@@ -479,6 +485,13 @@ function updateRoleUI() {
   }
   if (typeof renderPpiMutuTab === 'function' && state.data) {
     renderPpiMutuTab();
+  }
+  if (window.KakapPortalAuth && typeof window.KakapPortalAuth.applyMenuRoleVisibility === 'function') {
+    window.KakapPortalAuth.applyMenuRoleVisibility();
+  }
+  const ppTab = document.getElementById('tabPembagianPasien');
+  if (ppTab && ppTab.classList.contains('active') && window.PembagianPasienModule && typeof window.PembagianPasienModule.render === 'function') {
+    window.PembagianPasienModule.render();
   }
 }
 
@@ -1251,11 +1264,28 @@ function setupEventListeners() {
   // Tab Switching
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-tab');
+      if (targetId === 'tabSuratKeluar') {
+        const canAccessSk = Boolean(
+          window.KakapPortalAuth &&
+          typeof window.KakapPortalAuth.canAccessSuratKeluar === 'function' &&
+          window.KakapPortalAuth.canAccessSuratKeluar()
+        );
+        if (!canAccessSk) {
+          if (typeof showToast === 'function') {
+            showToast('Menu Surat Keluar hanya dapat diakses oleh Kepala Ruang dan Ketua Tim.', 'warning');
+          }
+          if (window.KakapPortalAuth && typeof window.KakapPortalAuth.applyMenuRoleVisibility === 'function') {
+            window.KakapPortalAuth.applyMenuRoleVisibility();
+          }
+          return;
+        }
+      }
+
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
       
       btn.classList.add('active');
-      const targetId = btn.getAttribute('data-tab');
       const targetContent = document.getElementById(targetId);
       if (targetContent) targetContent.classList.add('active');
 
@@ -1309,11 +1339,30 @@ function setupEventListeners() {
       if (targetId === 'tabAmprah' && window.AmprahModule) {
         window.AmprahModule.init();
       }
-      if (targetId === 'tabSuratKeluar' && window.SuratKeluarModule) {
-        window.SuratKeluarModule.init();
+      if (targetId === 'tabSuratKeluar') {
+        const canAccessSk = Boolean(
+          window.KakapPortalAuth &&
+          typeof window.KakapPortalAuth.canAccessSuratKeluar === 'function' &&
+          window.KakapPortalAuth.canAccessSuratKeluar()
+        );
+        if (!canAccessSk) {
+          if (typeof showToast === 'function') {
+            showToast('Menu Surat Keluar hanya dapat diakses oleh Kepala Ruang dan Ketua Tim.', 'warning');
+          }
+          if (window.KakapPortalAuth && typeof window.KakapPortalAuth.applyMenuRoleVisibility === 'function') {
+            window.KakapPortalAuth.applyMenuRoleVisibility();
+          }
+          return;
+        }
+        if (window.SuratKeluarModule) {
+          window.SuratKeluarModule.init();
+        }
       }
       if (targetId === 'tabKetergantungan' && window.KetergantunganModule) {
         window.KetergantunganModule.init();
+      }
+      if (targetId === 'tabPembagianPasien' && window.PembagianPasienModule) {
+        window.PembagianPasienModule.init();
       }
     });
   });
@@ -1618,6 +1667,13 @@ function updateDashboard() {
   }
   if (typeof renderPpiMutuTab === 'function' && state.data) {
     renderPpiMutuTab();
+  }
+  if (window.KakapPortalAuth && typeof window.KakapPortalAuth.applyMenuRoleVisibility === 'function') {
+    window.KakapPortalAuth.applyMenuRoleVisibility();
+  }
+  const ppTab = document.getElementById('tabPembagianPasien');
+  if (ppTab && ppTab.classList.contains('active') && window.PembagianPasienModule && typeof window.PembagianPasienModule.render === 'function') {
+    window.PembagianPasienModule.render();
   }
 }
 

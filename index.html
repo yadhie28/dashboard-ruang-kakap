@@ -281,7 +281,7 @@
           </svg>
           <span>Layar Perawat (3S &amp; EWS)</span>
         </button>
-        <button class="tab-btn" data-tab="tabSuratKeluar" id="btnTabSuratKeluar">
+        <button class="tab-btn" data-tab="tabSuratKeluar" id="btnTabSuratKeluar" style="display:none;" hidden aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
             <polyline points="22,6 12,13 2,6" />
@@ -305,6 +305,16 @@
           </svg>
           <span>PPRA Antimikroba</span>
           <span class="lb-tab-badge" id="ppraCountBadge" style="display:none;">0</span>
+        </button>
+        <button class="tab-btn" data-tab="tabPembagianPasien" id="btnTabPembagianPasien">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+            <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" />
+          </svg>
+          <span>Pembagian Pasien Pagi</span>
         </button>
       </div>
 
@@ -2651,6 +2661,9 @@
     <!-- TAB 16: KONSULTASI ANTIMIKROBA (PPRA) RUANG KAKAP -->
     <section id="tabPpra" class="tab-content"></section>
 
+    <!-- TAB 17: PEMBAGIAN TUGAS PJ PASIEN SHIFT PAGI (HARI KERJA) -->
+    <section id="tabPembagianPasien" class="tab-content"></section>
+
     <!-- FOOTER SUMBER DATA RESMI (OTOMATIS DARI DATA NYATA) -->
     <footer id="globalDataSourceFooter"
       style="margin:24px 0 10px 0;padding:10px 14px;border-radius:8px;border:1px solid var(--border-color);background:var(--bg-surface);font-size:0.8rem;color:var(--text-muted);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
@@ -3467,18 +3480,19 @@
   <script defer src="sdki_siki_slki_data.js?v=20261204-bersih1"></script>
   <script defer src="elogbook_kakap.js?v=20261209-sec1"></script>
   <script defer src="cppt_generator.js?v=20261217-kematian1"></script>
-  <script defer src="portal_auth.js?v=20261209-sec1"></script>
+  <script defer src="portal_auth.js?v=20261218-role1"></script>
   <script defer src="tugas_pasien.js?v=20261209-sec1"></script>
   <script defer src="instruksi_simrs_module.js?v=20261210-1"></script>
   <script defer src="relasional_kakap.js?v=20261209-sec1"></script>
   <script defer src="live_last_col.js?v=20261209-sec1"></script>
   <script defer src="amprah_module.js?v=20261210-1"></script>
   <script defer src="sidekap_ikp_module.js?v=20261212-2"></script>
-  <script defer src="surat_keluar_module.js?v=20261215-1"></script>
+  <script defer src="surat_keluar_module.js?v=20261218-role1"></script>
   <script defer src="ketergantungan_module.js?v=20261215-1"></script>
   <script defer src="ppra_module.js?v=20261217-1"></script>
+  <script defer src="pembagian_pasien_module.js?v=20261218-1"></script>
   <script defer src="layar_perawat_3s.js?v=20261211-erd1"></script>
-  <script defer src="app.js?v=20261217-ermfix1"></script>
+  <script defer src="app.js?v=20261218-1"></script>
 </body>
 
 </html>

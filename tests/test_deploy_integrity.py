@@ -25,10 +25,14 @@ REQUIRED_JSON_FILES = [
     "ketergantungan_data.json",
     "ppra_data.json",
     "mutu_selimuthijau_data.json",
+    "portal_passwords.json",
+    "jadwal_dinas_data.json",
 ]
 
 REQUIRED_JS_FILES = [
     "app.js",
+    "portal_auth.js",
+    "pembagian_pasien_module.js",
     "amprah_module.js",
     "instruksi_simrs_module.js",
     "cppt_generator.js",

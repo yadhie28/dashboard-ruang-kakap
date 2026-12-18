@@ -592,9 +592,22 @@
     return DEFAULT_PENYERAH;
   }
 
+  function canAccessSuratKeluar() {
+    if (!window.KakapPortalAuth || typeof window.KakapPortalAuth.canAccessSuratKeluar !== 'function') {
+      return false;
+    }
+    return Boolean(window.KakapPortalAuth.canAccessSuratKeluar());
+  }
+
   function render() {
     const container = document.getElementById('tabSuratKeluar');
     if (!container) return;
+    if (!canAccessSuratKeluar()) {
+      container.innerHTML = '';
+      const badge = document.getElementById('suratKeluarCountBadge');
+      if (badge) badge.style.display = 'none';
+      return;
+    }
 
     const all = getMergedRecords();
     const filtered = getFilteredRecords();
@@ -961,6 +974,13 @@
   }
 
   function init() {
+    if (!canAccessSuratKeluar()) {
+      const badge = document.getElementById('suratKeluarCountBadge');
+      if (badge) badge.style.display = 'none';
+      const container = document.getElementById('tabSuratKeluar');
+      if (container) container.innerHTML = '';
+      return;
+    }
     state.localRecords = loadLocalRecords();
     if (!state.initialized) {
       syncFromGoogleSheets(false);
@@ -969,15 +989,16 @@
     }
   }
 
-  // Muat jumlah awal di badge tab setelah DOM siap (tanpa mengganggu tab aktif)
+  // Muat jumlah awal di badge tab setelah DOM siap (khusus Kepala Ruang & Ketua Tim)
   document.addEventListener('DOMContentLoaded', () => {
     state.localRecords = loadLocalRecords();
     const tabBtn = document.getElementById('btnTabSuratKeluar');
     if (tabBtn) {
       tabBtn.addEventListener('click', () => init());
     }
-    // Prefetch ringan agar badge jumlah surat langsung tampil
-    syncFromGoogleSheets(false);
+    if (canAccessSuratKeluar()) {
+      syncFromGoogleSheets(false);
+    }
   });
 
   window.SuratKeluarModule = {

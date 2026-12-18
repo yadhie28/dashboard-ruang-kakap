@@ -41,12 +41,14 @@
   const SESSION_KEY = 'kakap_portal_session_v1';
   const LAST_ACTIVITY_KEY = 'kakap_portal_last_activity_v1';
   const PASSWORDS_KEY = 'kakap_portal_passwords_v1';
+  const AUTH_GAS_URL_KEY = 'kakap_portal_auth_gas_url_v1';
+  const RELASIONAL_GAS_URL_KEY = 'kakap_relasional_gas_url_v1';
   const IDLE_TIMEOUT_MS = 15 * 60 * 1000; // Standar keamanan stasiun perawat: 15 menit tidak aktif
   const IDLE_WARN_MS = 14 * 60 * 1000;    // Peringatan 1 menit sebelum keluar otomatis
   const MAX_LOGIN_ATTEMPTS = 5;
   const LOCKOUT_MS = 60 * 1000;           // Kunci sementara 60 detik setelah 5x gagal login
   // SHA-256('2026') agar kata sandi awal tidak tertulis langsung sebagai teks biasa
-  const DEFAULT_PASS_HASH = 'a8021750a3c427645e78c529a133322457050c0e52328564c0056c24205b6036';
+  const DEFAULT_PASS_HASH = '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab';
   const DEFAULT_VAULT_CODES = [50, 48, 50, 54]; // kode pembuka brankas bawaan server
 
   let currentUser = null;
@@ -56,6 +58,57 @@
   let lastActivityWrite = 0;
   let idleWarned = false;
   let idleWatcherStarted = false;
+  let systemPasswordsMap = null;
+  let lastPasswordSyncAt = 0;
+  let activePasswordSource = 'local'; // 'server' | 'apps_script' | 'static_json' | 'local'
+  let syncInFlightPromise = null;
+
+  function sha256PureJs(bytes) {
+    const K = [
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    let H0 = 0x6a09e667, H1 = 0xbb67ae85, H2 = 0x3c6ef372, H3 = 0xa54ff53a;
+    let H4 = 0x510e527f, H5 = 0x9b05688c, H6 = 0x1f83d9ab, H7 = 0x5be0cd19;
+    const bitLen = bytes.length * 8;
+    const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
+    const buf = new Uint8Array(paddedLen);
+    buf.set(bytes);
+    buf[bytes.length] = 0x80;
+    const view = new DataView(buf.buffer);
+    view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+    view.setUint32(paddedLen - 4, bitLen >>> 0, false);
+    const W = new Uint32Array(64);
+    const rrot = (v, n) => (v >>> n) | (v << (32 - n));
+    for (let off = 0; off < paddedLen; off += 64) {
+      for (let i = 0; i < 16; i++) W[i] = view.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = rrot(W[i - 15], 7) ^ rrot(W[i - 15], 18) ^ (W[i - 15] >>> 3);
+        const s1 = rrot(W[i - 2], 17) ^ rrot(W[i - 2], 19) ^ (W[i - 2] >>> 10);
+        W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+      }
+      let a = H0, b = H1, c = H2, d = H3, e = H4, f = H5, g = H6, h = H7;
+      for (let i = 0; i < 64; i++) {
+        const S1 = rrot(e, 6) ^ rrot(e, 11) ^ rrot(e, 25);
+        const ch = (e & f) ^ ((~e) & g);
+        const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+        const S0 = rrot(a, 2) ^ rrot(a, 13) ^ rrot(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H0 = (H0 + a) >>> 0; H1 = (H1 + b) >>> 0; H2 = (H2 + c) >>> 0; H3 = (H3 + d) >>> 0;
+      H4 = (H4 + e) >>> 0; H5 = (H5 + f) >>> 0; H6 = (H6 + g) >>> 0; H7 = (H7 + h) >>> 0;
+    }
+    return [H0, H1, H2, H3, H4, H5, H6, H7].map(x => x.toString(16).padStart(8, '0')).join('');
+  }
 
   async function sha256Hex(str) {
     const data = new TextEncoder().encode(String(str || ''));
@@ -63,40 +116,174 @@
       const buf = await window.crypto.subtle.digest('SHA-256', data);
       return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
-    // Fallback sederhana jika bukan secure context
-    let h = 2166136261;
-    for (let i = 0; i < data.length; i++) {
-      h ^= data[i];
-      h = Math.imul(h, 16777619);
-    }
-    return 'fb:' + (h >>> 0).toString(16);
+    // Fallback SHA-256 murni agar hash konsisten antara HTTP LAN & HTTPS GitHub Pages
+    return sha256PureJs(data);
   }
 
-  function getSavedPasswordsMap() {
+  function normalizePasswordsMap(raw) {
+    const out = {};
+    if (!raw || typeof raw !== 'object') return out;
+    Object.keys(raw).forEach((uid) => {
+      const val = raw[uid];
+      if (typeof val === 'string' && val.trim()) {
+        out[uid] = { hash: val.trim().toLowerCase(), updatedAt: '', updatedBy: uid };
+      } else if (val && typeof val === 'object' && typeof val.hash === 'string' && val.hash.trim()) {
+        out[uid] = {
+          hash: val.hash.trim().toLowerCase(),
+          updatedAt: String(val.updatedAt || ''),
+          updatedBy: String(val.updatedBy || uid)
+        };
+      }
+    });
+    return out;
+  }
+
+  function mergePasswordsMaps(baseMap, incomingMap) {
+    const merged = Object.assign({}, baseMap);
+    Object.keys(incomingMap).forEach((uid) => {
+      const inc = incomingMap[uid];
+      const cur = merged[uid];
+      if (!cur || (inc.updatedAt && inc.updatedAt >= (cur.updatedAt || ''))) {
+        merged[uid] = inc;
+      }
+    });
+    return merged;
+  }
+
+  function getAuthGasUrl() {
+    try {
+      const dedicated = String(localStorage.getItem(AUTH_GAS_URL_KEY) || '').trim();
+      if (dedicated) return dedicated;
+      return String(localStorage.getItem(RELASIONAL_GAS_URL_KEY) || '').trim();
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function setAuthGasUrl(url) {
+    try {
+      const clean = String(url || '').trim();
+      if (clean) localStorage.setItem(AUTH_GAS_URL_KEY, clean);
+      else localStorage.removeItem(AUTH_GAS_URL_KEY);
+    } catch (e) {}
+  }
+
+  function getLocalPasswordsMap() {
     try {
       const raw = JSON.parse(localStorage.getItem(PASSWORDS_KEY) || '{}');
-      return (raw && typeof raw === 'object') ? raw : {};
+      return normalizePasswordsMap(raw);
     } catch (e) {
       return {};
     }
   }
 
+  function getSavedPasswordsMap() {
+    if (systemPasswordsMap !== null) return systemPasswordsMap;
+    return getLocalPasswordsMap();
+  }
+
   function savePasswordsMap(map) {
+    const normalized = normalizePasswordsMap(map);
+    systemPasswordsMap = normalized;
     try {
-      localStorage.setItem(PASSWORDS_KEY, JSON.stringify(map));
+      localStorage.setItem(PASSWORDS_KEY, JSON.stringify(normalized));
     } catch (e) {}
   }
 
-  async function verifyUserPassword(userId, plainPassword) {
+  async function fetchJsonWithTimeout(url, options, timeoutMs) {
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs || 6000) : null;
+    try {
+      const opts = Object.assign({ cache: 'no-store' }, options || {});
+      if (controller) opts.signal = controller.signal;
+      const res = await fetch(url, opts);
+      let data = null;
+      try { data = await res.json(); } catch (_) { data = null; }
+      return { ok: res.ok, status: res.status, data };
+    } catch (err) {
+      return { ok: false, status: 0, data: null, error: err };
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function syncPasswordsFromSystem(opts) {
+    const force = Boolean(opts && opts.force);
+    const now = Date.now();
+    if (!force && systemPasswordsMap !== null && (now - lastPasswordSyncAt < 10000)) {
+      return { source: activePasswordSource, passwords: systemPasswordsMap };
+    }
+    if (syncInFlightPromise) return syncInFlightPromise;
+
+    syncInFlightPromise = (async () => {
+      let resolvedMap = null;
+      let resolvedSource = 'local';
+
+      // 1. Coba server lokal/LAN (/api/portal/passwords)
+      const srv = await fetchJsonWithTimeout(`/api/portal/passwords?t=${Date.now()}`, {}, 3500);
+      if (srv.ok && srv.data && srv.data.ok && srv.data.passwords && typeof srv.data.passwords === 'object') {
+        resolvedMap = normalizePasswordsMap(srv.data.passwords);
+        resolvedSource = 'server';
+      }
+
+      // 2. Coba Cloud Apps Script jika URL terpasang (lintas perangkat via GitHub Pages)
+      const gasUrl = getAuthGasUrl();
+      if (gasUrl) {
+        const sep = gasUrl.includes('?') ? '&' : '?';
+        const cloud = await fetchJsonWithTimeout(`${gasUrl}${sep}action=get_portal_passwords&t=${Date.now()}`, {}, 7000);
+        if (cloud.ok && cloud.data && cloud.data.ok && cloud.data.passwords && typeof cloud.data.passwords === 'object') {
+          const cloudMap = normalizePasswordsMap(cloud.data.passwords);
+          if (resolvedMap) {
+            resolvedMap = mergePasswordsMaps(resolvedMap, cloudMap);
+          } else {
+            resolvedMap = cloudMap;
+            resolvedSource = 'apps_script';
+          }
+        }
+      }
+
+      // 3. Fallback ke snapshot statis sistem (portal_passwords.json di GitHub Pages / server)
+      if (resolvedMap === null) {
+        const snap = await fetchJsonWithTimeout(`portal_passwords.json?t=${Date.now()}`, {}, 3500);
+        if (snap.ok && snap.data && snap.data.passwords && typeof snap.data.passwords === 'object') {
+          resolvedMap = normalizePasswordsMap(snap.data.passwords);
+          resolvedSource = 'static_json';
+        }
+      }
+
+      if (resolvedMap !== null) {
+        activePasswordSource = resolvedSource;
+        lastPasswordSyncAt = Date.now();
+        savePasswordsMap(resolvedMap);
+      } else {
+        activePasswordSource = 'local';
+        systemPasswordsMap = getLocalPasswordsMap();
+      }
+
+      return { source: activePasswordSource, passwords: systemPasswordsMap };
+    })();
+
+    try {
+      return await syncInFlightPromise;
+    } finally {
+      syncInFlightPromise = null;
+    }
+  }
+
+  async function verifyUserPassword(userId, plainPassword, opts) {
     const entered = String(plainPassword || '').trim();
     if (!entered) return false;
-    const enteredHash = await sha256Hex(entered);
+    if (!opts || opts.sync !== false) {
+      await syncPasswordsFromSystem({ force: Boolean(opts && opts.forceSync) });
+    }
+    const enteredHash = (await sha256Hex(entered)).toLowerCase();
     const savedMap = getSavedPasswordsMap();
-    if (savedMap[userId]) {
-      return savedMap[userId] === enteredHash;
+    const entry = savedMap[userId];
+    if (entry && entry.hash) {
+      return entry.hash.toLowerCase() === enteredHash;
     }
     // Bandingkan dengan hash password awal
-    const defaultHash = await sha256Hex(String.fromCharCode.apply(null, DEFAULT_VAULT_CODES));
+    const defaultHash = (await sha256Hex(String.fromCharCode.apply(null, DEFAULT_VAULT_CODES))).toLowerCase();
     return enteredHash === defaultHash || enteredHash === DEFAULT_PASS_HASH;
   }
 
@@ -176,6 +363,7 @@
       }
       window.state.role = 'clinical';
       vaultUnlocked = true;
+      applyMenuRoleVisibility();
       if (typeof window.updateRoleUI === 'function') window.updateRoleUI();
       if (typeof window.initChronologyModule === 'function') {
         try { window.initChronologyModule(); } catch (_) {}
@@ -190,6 +378,56 @@
     } catch (err) {
       console.error('Gagal membuka data klinis setelah login:', err);
       return false;
+    }
+  }
+
+  function canAccessSuratKeluar(user) {
+    const u = user || currentUser;
+    if (!u || !u.role) return false;
+    const role = String(u.role).trim().toLowerCase();
+    return role === 'karu' || role === 'kepala ruang' || role.startsWith('katim') || role.includes('ketua tim');
+  }
+
+  function applyMenuRoleVisibility() {
+    const allowed = canAccessSuratKeluar(currentUser);
+    const btn = document.getElementById('btnTabSuratKeluar');
+    const panel = document.getElementById('tabSuratKeluar');
+    const badge = document.getElementById('suratKeluarCountBadge');
+
+    if (btn) {
+      if (allowed) {
+        btn.style.display = '';
+        btn.hidden = false;
+        btn.removeAttribute('aria-hidden');
+      } else {
+        btn.style.display = 'none';
+        btn.hidden = true;
+        btn.setAttribute('aria-hidden', 'true');
+        btn.classList.remove('active');
+      }
+    }
+
+    if (!allowed) {
+      if (badge) badge.style.display = 'none';
+      if (panel) {
+        const wasActive = panel.classList.contains('active');
+        panel.classList.remove('active');
+        panel.innerHTML = '';
+        if (wasActive) {
+          const fallbackBtn =
+            document.querySelector('.tab-btn[data-tab="tabOverview"]') ||
+            document.querySelector('.tab-btn:not([hidden])');
+          if (fallbackBtn && fallbackBtn.id !== 'btnTabSuratKeluar') {
+            fallbackBtn.click();
+          }
+        }
+      }
+    } else if (window.SuratKeluarModule && typeof window.SuratKeluarModule.refresh === 'function') {
+      // Muat badge surat keluar begitu KaRu / KaTim berhasil masuk
+      const badgeText = badge ? String(badge.textContent || '').trim() : '';
+      if (!badge || badge.style.display === 'none' || badgeText === '' || badgeText === '0') {
+        try { window.SuratKeluarModule.init(); } catch (_) {}
+      }
     }
   }
 
@@ -324,7 +562,7 @@
           if (errEl) { errEl.textContent = 'Silakan pilih nama petugas terlebih dahulu.'; errEl.style.display = 'block'; }
           return;
         }
-        const ok = await verifyUserPassword(user.id, pw);
+        const ok = await verifyUserPassword(user.id, pw, { forceSync: true });
         if (!ok) {
           failedAttempts++;
           if (failedAttempts >= MAX_LOGIN_ATTEMPTS) {
@@ -348,6 +586,7 @@
         saveSession(user);
         overlay.style.display = 'none';
         updateHeaderUserUI();
+        applyMenuRoleVisibility();
         await unlockDashboardDataForLoggedInUser();
         if (typeof window.showToast === 'function') {
           window.showToast(`Selamat bertugas, ${user.shortName} (${user.role})! Sesi keluar otomatis jika 15 menit tidak aktif.`, 'success');
@@ -379,11 +618,19 @@
     }
 
     const savedMap = getSavedPasswordsMap();
-    const isCustomPw = Boolean(savedMap[currentUser.id]);
+    const isCustomPw = Boolean(savedMap[currentUser.id] && savedMap[currentUser.id].hash);
+    const currentGasUrl = getAuthGasUrl();
+    const sourceBadgeMap = {
+      server: '🟢 Tersinkron ke Sistem (Server Lokal/LAN)',
+      apps_script: '☁️ Tersinkron ke Sistem (Cloud Google Sheets)',
+      static_json: '📄 Mode Snapshot Sistem (GitHub Pages)',
+      local: '⚠️ Mode Lokal Browser'
+    };
+    const sourceBadge = sourceBadgeMap[activePasswordSource] || sourceBadgeMap.local;
 
     modal.style.display = 'flex';
     modal.innerHTML = `
-      <div style="width:100%;max-width:440px;background:var(--bg-card,#ffffff);color:var(--text-primary,#0f172a);border-radius:16px;border:1px solid var(--border-color,#cbd5e1);box-shadow:0 20px 50px rgba(0,0,0,0.3);padding:22px;">
+      <div style="width:100%;max-width:460px;max-height:92vh;overflow-y:auto;background:var(--bg-card,#ffffff);color:var(--text-primary,#0f172a);border-radius:16px;border:1px solid var(--border-color,#cbd5e1);box-shadow:0 20px 50px rgba(0,0,0,0.3);padding:22px;">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;border-bottom:1px solid var(--border-color,#e2e8f0);padding-bottom:10px;">
           <h3 style="margin:0;font-size:1.1rem;">⚙️ Setting Akun &amp; Ganti Password</h3>
           <button type="button" onclick="window.KakapPortalAuth.closeSettingsModal()" style="border:none;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--text-muted);">&times;</button>
@@ -392,6 +639,7 @@
         <div style="padding:10px 12px;border-radius:10px;background:var(--bg-surface,#f8fafc);border:1px solid var(--border-color,#e2e8f0);margin-bottom:14px;font-size:0.86rem;">
           <div style="font-weight:800;">${escapeHtml(currentUser.name)}</div>
           <div style="color:var(--text-muted);margin-top:2px;">Jabatan: <strong>${escapeHtml(currentUser.role)}</strong> • Status Password: <strong>${isCustomPw ? 'Sudah diganti (pribadi)' : 'Password awal'}</strong></div>
+          <div style="color:var(--text-muted);margin-top:4px;font-size:0.78rem;">Status Sinkronisasi: <strong>${escapeHtml(sourceBadge)}</strong></div>
         </div>
 
         <form id="portalChangePwForm">
@@ -410,21 +658,72 @@
 
           <div id="settingPwFeedback" style="display:none;margin-bottom:10px;padding:8px 10px;border-radius:8px;font-size:0.82rem;font-weight:600;"></div>
 
-          <button type="submit" class="btn btn-primary" style="width:100%;padding:10px;font-weight:700;">💾 Simpan Password Baru</button>
+          <button type="submit" id="settingSavePwBtn" class="btn btn-primary" style="width:100%;padding:10px;font-weight:700;">💾 Simpan Password ke Sistem</button>
         </form>
+
+        <details style="margin-top:12px;padding:9px 11px;border-radius:10px;background:var(--bg-surface,#f8fafc);border:1px solid var(--border-color,#e2e8f0);font-size:0.8rem;">
+          <summary style="cursor:pointer;font-weight:700;color:var(--text-primary,#0f172a);">☁️ URL Cloud Sinkronisasi Akun (Opsional untuk GitHub Pages)</summary>
+          <div style="margin-top:8px;color:var(--text-muted);line-height:1.45;">
+            Jika dashboard dibuka lewat GitHub Pages tanpa server lokal, tempel URL Web App Google Apps Script (<code>/exec</code>) agar perubahan password langsung tersinkron lintas perangkat.
+          </div>
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <input type="url" id="settingAuthGasUrl" value="${escapeHtml(currentGasUrl)}" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;padding:7px 9px;border-radius:8px;border:1px solid var(--border-color,#cbd5e1);background:var(--bg-card,#fff);color:var(--text-primary,#0f172a);font-size:0.78rem;">
+            <button type="button" id="settingSaveGasUrlBtn" class="btn btn-secondary btn-sm">Simpan</button>
+          </div>
+        </details>
 
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border-color,#e2e8f0);">
           <button type="button" class="btn btn-secondary btn-sm" onclick="window.KakapPortalAuth.resetCurrentUserPassword()">↺ Reset ke Awal</button>
           <button type="button" class="btn btn-secondary btn-sm" onclick="window.KakapPortalAuth.logout()" style="color:#dc2626;border-color:#fca5a5;">🚪 Keluar (Logout)</button>
         </div>
         <div style="font-size:0.74rem;color:var(--text-muted);margin-top:8px;">
-          ℹ️ Password pribadi disimpan terenkripsi (SHA-256) pada peramban komputer ini dan tidak mengubah Google Spreadsheet.
+          ℹ️ Password disimpan dalam bentuk hash terenkripsi (SHA-256) di database sistem &amp; disinkronkan lintas perangkat (tidak pernah menyimpan kata sandi teks biasa).
         </div>
       </div>
     `;
 
     const pwForm = document.getElementById('portalChangePwForm');
     const fb = document.getElementById('settingPwFeedback');
+    const saveBtn = document.getElementById('settingSavePwBtn');
+    const gasUrlInput = document.getElementById('settingAuthGasUrl');
+    const saveGasBtn = document.getElementById('settingSaveGasUrlBtn');
+
+    const showFb = (msg, statusType) => {
+      if (!fb) return;
+      fb.style.display = 'block';
+      if (statusType === 'ok') {
+        fb.style.background = '#dcfce7';
+        fb.style.color = '#166534';
+        fb.style.border = '1px solid #86efac';
+      } else if (statusType === 'warn') {
+        fb.style.background = '#fefce8';
+        fb.style.color = '#854d0e';
+        fb.style.border = '1px solid #fde047';
+      } else {
+        fb.style.background = '#fef2f2';
+        fb.style.color = '#991b1b';
+        fb.style.border = '1px solid #fca5a5';
+      }
+      fb.textContent = msg;
+    };
+
+    if (saveGasBtn && gasUrlInput) {
+      saveGasBtn.addEventListener('click', async () => {
+        setAuthGasUrl(gasUrlInput.value);
+        saveGasBtn.disabled = true;
+        saveGasBtn.textContent = '...';
+        const res = await syncPasswordsFromSystem({ force: true });
+        saveGasBtn.disabled = false;
+        saveGasBtn.textContent = 'Simpan';
+        showFb(
+          res.source === 'apps_script'
+            ? '✅ Terhubung ke Cloud Google Sheets untuk sinkronisasi akun!'
+            : (gasUrlInput.value.trim() ? '⚠️ URL disimpan, tetapi belum bisa menjangkau endpoint get_portal_passwords.' : 'ℹ️ URL Cloud dikosongkan.'),
+          res.source === 'apps_script' ? 'ok' : 'warn'
+        );
+      });
+    }
+
     if (pwForm) {
       pwForm.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -432,33 +731,117 @@
         const newPw = document.getElementById('settingNewPw').value.trim();
         const confPw = document.getElementById('settingConfirmPw').value.trim();
 
-        const showFb = (msg, ok) => {
-          if (!fb) return;
-          fb.style.display = 'block';
-          fb.style.background = ok ? '#dcfce7' : '#fef2f2';
-          fb.style.color = ok ? '#166534' : '#991b1b';
-          fb.style.border = ok ? '1px solid #86efac' : '1px solid #fca5a5';
-          fb.textContent = msg;
-        };
-
-        if (!(await verifyUserPassword(currentUser.id, oldPw))) {
-          showFb('Password saat ini tidak sesuai.', false);
-          return;
-        }
         if (newPw.length < 4) {
-          showFb('Password baru minimal 4 karakter.', false);
+          showFb('Password baru minimal 4 karakter.', 'err');
           return;
         }
         if (newPw !== confPw) {
-          showFb('Konfirmasi password baru tidak sama.', false);
+          showFb('Konfirmasi password baru tidak sama.', 'err');
           return;
         }
 
-        const map = getSavedPasswordsMap();
-        map[currentUser.id] = await sha256Hex(newPw);
-        savePasswordsMap(map);
-        showFb('✅ Password baru berhasil disimpan untuk akun Anda di PC ini!', true);
-        pwForm.reset();
+        if (saveBtn) {
+          saveBtn.disabled = true;
+          saveBtn.textContent = '⏳ Menyimpan ke sistem...';
+        }
+
+        try {
+          if (!(await verifyUserPassword(currentUser.id, oldPw, { forceSync: true }))) {
+            showFb('Password saat ini tidak sesuai.', 'err');
+            return;
+          }
+
+          const oldHash = (await sha256Hex(oldPw)).toLowerCase();
+          const newHash = (await sha256Hex(newPw)).toLowerCase();
+
+          let savedServer = false;
+          let publishedGithub = false;
+          let serverPublishMsg = '';
+          let savedCloud = false;
+
+          // 1. Simpan ke server sistem (/api/portal/change-password)
+          const srvRes = await fetchJsonWithTimeout('/api/portal/change-password', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              userId: currentUser.id,
+              oldHash,
+              newHash,
+              updatedBy: currentUser.id,
+              publish: true
+            })
+          }, 15000);
+
+          if (srvRes.status === 401) {
+            showFb((srvRes.data && srvRes.data.error) || 'Password saat ini tidak sesuai di server.', 'err');
+            return;
+          }
+          if (srvRes.ok && srvRes.data && srvRes.data.ok) {
+            savedServer = true;
+            publishedGithub = Boolean(srvRes.data.published);
+            serverPublishMsg = String(srvRes.data.publishMessage || '');
+            activePasswordSource = 'server';
+            if (srvRes.data.passwords) {
+              savePasswordsMap(srvRes.data.passwords);
+            }
+          }
+
+          // 2. Simpan juga ke Cloud Apps Script jika URL terpasang
+          const gasUrl = getAuthGasUrl();
+          if (gasUrl) {
+            const cloudRes = await fetchJsonWithTimeout(gasUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'change_portal_password',
+                payload: {
+                  userId: currentUser.id,
+                  oldHash,
+                  newHash,
+                  updatedBy: currentUser.id
+                }
+              })
+            }, 12000);
+            if (cloudRes.ok && cloudRes.data && cloudRes.data.ok) {
+              savedCloud = true;
+              if (!savedServer) activePasswordSource = 'apps_script';
+              if (cloudRes.data.passwords) {
+                savePasswordsMap(cloudRes.data.passwords);
+              }
+            } else if (!savedServer && cloudRes.data && cloudRes.data.error) {
+              showFb('Gagal menyimpan ke Cloud: ' + cloudRes.data.error, 'err');
+              return;
+            }
+          }
+
+          // Selalu perbarui cache lokal agar konsisten di browser ini
+          const updatedMap = Object.assign({}, getSavedPasswordsMap());
+          updatedMap[currentUser.id] = {
+            hash: newHash,
+            updatedAt: new Date().toISOString(),
+            updatedBy: currentUser.id
+          };
+          savePasswordsMap(updatedMap);
+          lastPasswordSyncAt = Date.now();
+          pwForm.reset();
+
+          if (savedServer && publishedGithub) {
+            showFb('✅ Password baru berhasil disimpan di sistem (server & dipublikasikan lintas perangkat)!', 'ok');
+          } else if (savedServer && savedCloud) {
+            showFb('✅ Password baru berhasil disimpan di server & Cloud Google Sheets (berlaku di semua perangkat)!', 'ok');
+          } else if (savedCloud) {
+            showFb('✅ Password baru berhasil disimpan di sistem Cloud (Google Sheets) & berlaku di semua perangkat!', 'ok');
+          } else if (savedServer) {
+            showFb(`✅ Password baru tersimpan di sistem server (${serverPublishMsg || 'berlaku di semua perangkat yang terhubung ke server ini'}).`, 'ok');
+          } else {
+            showFb('⚠️ Password tersimpan di PC ini saja (mode statis). Atur URL Cloud Sheets di bawah atau ganti lewat server lokal agar tersimpan ke sistem.', 'warn');
+          }
+        } finally {
+          if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = '💾 Simpan Password ke Sistem';
+          }
+        }
       });
     }
   }
@@ -468,13 +851,53 @@
     if (modal) modal.style.display = 'none';
   }
 
-  function resetCurrentUserPassword() {
+  async function resetCurrentUserPassword() {
     if (!currentUser) return;
-    const map = getSavedPasswordsMap();
+    if (typeof window.confirm === 'function' && !window.confirm('Kembalikan password akun Anda ke password awal di seluruh sistem?')) {
+      return;
+    }
+    let savedSystem = false;
+
+    const srvRes = await fetchJsonWithTimeout('/api/portal/reset-password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        userId: currentUser.id,
+        updatedBy: currentUser.id,
+        publish: true
+      })
+    }, 15000);
+    if (srvRes.ok && srvRes.data && srvRes.data.ok) {
+      savedSystem = true;
+      if (srvRes.data.passwords) savePasswordsMap(srvRes.data.passwords);
+    }
+
+    const gasUrl = getAuthGasUrl();
+    if (gasUrl) {
+      const cloudRes = await fetchJsonWithTimeout(gasUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'reset_portal_password',
+          payload: { userId: currentUser.id, updatedBy: currentUser.id }
+        })
+      }, 12000);
+      if (cloudRes.ok && cloudRes.data && cloudRes.data.ok) {
+        savedSystem = true;
+        if (cloudRes.data.passwords) savePasswordsMap(cloudRes.data.passwords);
+      }
+    }
+
+    const map = Object.assign({}, getSavedPasswordsMap());
     delete map[currentUser.id];
     savePasswordsMap(map);
     if (typeof window.showToast === 'function') {
-      window.showToast('Password akun Anda dikembalikan ke password awal.', 'info');
+      window.showToast(
+        savedSystem
+          ? 'Password akun Anda dikembalikan ke password awal di seluruh sistem.'
+          : 'Password akun Anda dikembalikan ke password awal (lokal browser).',
+        'info'
+      );
     }
     openSettingsModal();
   }
@@ -534,6 +957,7 @@
       window.KakapRelasional.renderMainTab();
     }
     updateHeaderUserUI();
+    applyMenuRoleVisibility();
     renderLoginPortalOverlay();
     if (reason === 'idle' && typeof window.showToast === 'function') {
       window.showToast('🔒 Sesi berakhir otomatis karena tidak aktif selama 15 menit. Silakan masuk kembali.', 'warning');
@@ -548,8 +972,10 @@
 
   function init() {
     startIdleWatcher();
+    syncPasswordsFromSystem({ force: true });
     currentUser = getSession();
     updateHeaderUserUI();
+    applyMenuRoleVisibility();
     if (currentUser) {
       touchActivity(true);
       hideLoginPortal();
@@ -563,6 +989,11 @@
     STAFF_DIRECTORY,
     init,
     onDataLoaded,
+    syncPasswordsFromSystem,
+    getSyncSource: () => activePasswordSource,
+    isUnlocked: () => Boolean(currentUser && vaultUnlocked),
+    canAccessSuratKeluar,
+    applyMenuRoleVisibility,
     getCurrentUser: () => currentUser,
     showLoginPortal: renderLoginPortalOverlay,
     openSettingsModal,

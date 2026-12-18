@@ -21,8 +21,10 @@ import kakap_clinical_db as cdb
 DEFAULT_PORT = 3000
 DIRECTORY = os.path.dirname(os.path.abspath(__file__))
 CLINICAL_DB_PATH = os.path.join(DIRECTORY, "kakap_clinical.db")
+PORTAL_PASSWORDS_FILE = os.path.join(DIRECTORY, "portal_passwords.json")
 SDKI_JS_PATH = os.path.join(DIRECTORY, "sdki_siki_slki_data.js")
 SYNC_INFO_FILE = os.path.join(DIRECTORY, "sync_info.json")
+portal_auth_lock = threading.Lock()
 SPREADSHEET_URL = "https://docs.google.com/spreadsheets/d/1-5y9GuHIFbHE0OwS5_tfvdC9j9DMLO55i7uQyKpAKhY/export?format=xlsx"
 
 SCHEDULE_HOURS = [
@@ -250,6 +252,7 @@ AUTO_SYNC_PUBLISH_FILES = [
     "sidekap_ikp_data.json",
     "ppra_data.json",
     "mutu_selimuthijau_data.json",
+    "portal_passwords.json",
 ]
 
 auto_sync_all_lock = threading.Lock()
@@ -293,6 +296,56 @@ def _publish_data_to_github(trigger_type="on_open"):
         return True, f"Dipublikasikan ke GitHub Pages pada {now_wib}"
     except Exception as e:
         return False, f"Publish dilewati: {e}"
+
+
+def _publish_portal_passwords_to_github(action_label="update"):
+    """Commit & push khusus portal_passwords.json agar password baru tersinkron ke GitHub Pages & perangkat lain."""
+    try:
+        rel_file = "portal_passwords.json"
+        abs_file = os.path.join(DIRECTORY, rel_file)
+        if not os.path.exists(abs_file):
+            return False, "File portal_passwords.json tidak ditemukan."
+        st = subprocess.run(
+            ["git", "status", "--porcelain", "--", rel_file],
+            cwd=DIRECTORY,
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
+        if st.returncode != 0 or not st.stdout.strip():
+            return True, "Hash password sudah sinkron dengan repositori."
+
+        subprocess.run(
+            ["git", "add", "--", rel_file],
+            cwd=DIRECTORY,
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
+        now_wib = datetime.now(timezone.utc).astimezone(WIB_TZ).strftime("%Y-%m-%d %H:%M WIB")
+        msg = f"chore(auth): sinkron hash password portal ({action_label}, {now_wib})"
+        cm = subprocess.run(
+            ["git", "commit", "-m", msg, "--", rel_file],
+            cwd=DIRECTORY,
+            capture_output=True,
+            text=True,
+            timeout=25,
+        )
+        if cm.returncode != 0:
+            return False, (cm.stderr or cm.stdout or "Commit dilewati").strip()[:160]
+        ps = subprocess.run(
+            ["git", "push", "origin", "main"],
+            cwd=DIRECTORY,
+            capture_output=True,
+            text=True,
+            timeout=45,
+        )
+        if ps.returncode != 0:
+            return False, f"Tersimpan di server lokal, tetapi push GitHub gagal: {(ps.stderr or ps.stdout or '').strip()[:140]}"
+        return True, f"Tersimpan di server & dipublikasikan ke sistem ({now_wib})"
+    except Exception as e:
+        return False, f"Tersimpan di server lokal (publish dilewati: {e})"
 
 
 def _auto_sync_all_worker(trigger_type="on_open", auto_publish=True):
@@ -580,6 +633,22 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
             }
             self.wfile.write(json.dumps(payload, ensure_ascii=False).encode("utf-8"))
             return
+
+        if req_path == "/api/portal/passwords":
+            with portal_auth_lock:
+                conn = cdb.get_conn(CLINICAL_DB_PATH)
+                try:
+                    cdb.init_schema(conn)
+                    cdb.seed_portal_passwords_from_json(conn, PORTAL_PASSWORDS_FILE)
+                    passwords = cdb.get_portal_passwords(conn)
+                finally:
+                    conn.close()
+            return self._send_json(200, {
+                "ok": True,
+                "source": "server",
+                "updatedAt": cdb.now_wib_iso(),
+                "passwords": passwords,
+            })
 
         if req_path == "/api/auto-sync-status":
             now_ts = time.time()
@@ -888,6 +957,74 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(json.dumps({"success": True, "removed": removed}, ensure_ascii=False).encode("utf-8"))
             return
 
+        if req_path == "/api/portal/change-password":
+            body = self._read_json_body()
+            user_id = str(body.get("userId") or "").strip()
+            old_hash = str(body.get("oldHash") or "").strip().lower()
+            new_hash = str(body.get("newHash") or "").strip().lower()
+            updated_by = str(body.get("updatedBy") or user_id).strip()
+            should_publish = bool(body.get("publish", True))
+
+            if user_id not in cdb.PORTAL_STAFF_IDS:
+                return self._send_json(400, {"ok": False, "error": "Akun petugas tidak terdaftar di sistem."})
+            if not cdb.is_valid_password_hash(old_hash) or not cdb.is_valid_password_hash(new_hash):
+                return self._send_json(400, {"ok": False, "error": "Format hash password tidak valid."})
+
+            with portal_auth_lock:
+                conn = cdb.get_conn(CLINICAL_DB_PATH)
+                try:
+                    cdb.init_schema(conn)
+                    cdb.seed_portal_passwords_from_json(conn, PORTAL_PASSWORDS_FILE)
+                    if not cdb.verify_portal_password_hash(conn, user_id, old_hash):
+                        return self._send_json(401, {"ok": False, "error": "Password saat ini tidak sesuai."})
+                    rec = cdb.set_portal_password(conn, user_id, new_hash, updated_by=updated_by)
+                    exported = cdb.export_portal_passwords_json(conn, PORTAL_PASSWORDS_FILE)
+                finally:
+                    conn.close()
+
+                pub_ok, pub_msg = (False, "Publish GitHub tidak diminta.")
+                if should_publish:
+                    pub_ok, pub_msg = _publish_portal_passwords_to_github(action_label="change-password")
+
+            return self._send_json(200, {
+                "ok": True,
+                "savedToSystem": True,
+                "published": pub_ok,
+                "publishMessage": pub_msg,
+                "updatedAt": rec["updatedAt"],
+                "passwords": exported["passwords"],
+            })
+
+        if req_path == "/api/portal/reset-password":
+            body = self._read_json_body()
+            user_id = str(body.get("userId") or "").strip()
+            should_publish = bool(body.get("publish", True))
+
+            if user_id not in cdb.PORTAL_STAFF_IDS:
+                return self._send_json(400, {"ok": False, "error": "Akun petugas tidak terdaftar di sistem."})
+
+            with portal_auth_lock:
+                conn = cdb.get_conn(CLINICAL_DB_PATH)
+                try:
+                    cdb.init_schema(conn)
+                    cdb.seed_portal_passwords_from_json(conn, PORTAL_PASSWORDS_FILE)
+                    cdb.reset_portal_password(conn, user_id)
+                    exported = cdb.export_portal_passwords_json(conn, PORTAL_PASSWORDS_FILE)
+                finally:
+                    conn.close()
+
+                pub_ok, pub_msg = (False, "Publish GitHub tidak diminta.")
+                if should_publish:
+                    pub_ok, pub_msg = _publish_portal_passwords_to_github(action_label="reset-password")
+
+            return self._send_json(200, {
+                "ok": True,
+                "savedToSystem": True,
+                "published": pub_ok,
+                "publishMessage": pub_msg,
+                "passwords": exported["passwords"],
+            })
+
         if req_path == "/api/auto-sync-all":
             body = self._read_json_body()
             force = bool(body.get("force", False))
@@ -955,6 +1092,9 @@ def run_server():
     try:
         cdb.init_schema(conn)
         cdb.seed_master_from_js(conn, SDKI_JS_PATH)
+        cdb.seed_portal_passwords_from_json(conn, PORTAL_PASSWORDS_FILE)
+        if not os.path.exists(PORTAL_PASSWORDS_FILE):
+            cdb.export_portal_passwords_json(conn, PORTAL_PASSWORDS_FILE)
     finally:
         conn.close()
     # Penjadwalan lokal khusus tarik data SIMRS pagi (07:05 WIB) karena IP 192.168.234.100 hanya dapat diakses dari jaringan lokal.
