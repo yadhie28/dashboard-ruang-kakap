@@ -9,7 +9,7 @@
     master: null,
     patients: [],
     selectedNoRawat: '',
-    activeSubTab: 'asesmen',
+    activeSubTab: 'closedloop',
     activeStep: 1,
     activeSikiGroup: 'Observasi',
     selectedGejalaIds: new Set(),
@@ -323,19 +323,24 @@
       ? ` <span style="background:${clMetrics.citoNew > 0 || clMetrics.escalatedCount > 0 ? '#dc2626' : '#0f766e'};color:#fff;font-size:0.72rem;font-weight:800;padding:1px 6px;border-radius:999px;margin-left:4px;">${clMetrics.newCount}</span>`
       : '';
     const tabs = [
-      { id: 'asesmen', label: '1. Asesmen & EWS' },
-      { id: 'askep', label: '2. Asuhan Keperawatan (3S)' },
-      { id: 'cppt', label: '3. CPPT Terintegrasi' },
-      { id: 'handover', label: '4. Handover / Operan Shift' },
-      { id: 'closedloop', label: `5. Closed-Loop Instruksi DPJP${clBadge}` }
+      { id: 'closedloop', label: `1. Closed-Loop Instruksi DPJP${clBadge}` },
+      { id: 'asesmen', label: '2. Asesmen & EWS' },
+      { id: 'askep', label: '3. Asuhan Keperawatan (3S)' },
+      { id: 'cppt', label: '4. CPPT Terintegrasi' }
     ];
     return `
-      <div class="lp-subtabs" role="tablist" aria-label="Alur Kerja Perawat">
-        ${tabs
-          .map(
-            (t) => `<button type="button" class="lp-subtab-btn ${lpState.activeSubTab === t.id ? 'active' : ''}" data-lp-tab="${t.id}">${t.label}</button>`
-          )
-          .join('')}
+      <div class="lp-subtabs" role="tablist" aria-label="Alur Kerja Perawat" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          ${tabs
+            .map(
+              (t) => `<button type="button" class="lp-subtab-btn ${lpState.activeSubTab === t.id ? 'active' : ''}" data-lp-tab="${t.id}">${t.label}</button>`
+            )
+            .join('')}
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="window.KakapOperasional && window.KakapOperasional.goToTab('tabTugasPasien')" title="Lanjut ke Langkah 4: Tugas &amp; PR Pasien">✅ 4. Tugas &amp; PR →</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="window.KakapOperasional && window.KakapOperasional.goToTab('tabHandover')" title="Lanjut ke Langkah 5: Operan Jaga &amp; SBAR">📋 5. Operan &amp; SBAR →</button>
+        </div>
       </div>
     `;
   }
@@ -1179,7 +1184,12 @@
   async function init() {
     if (!clInitialized && window.KakapClosedLoopCpoe && typeof window.KakapClosedLoopCpoe.init === 'function') {
       clInitialized = true;
-      window.KakapClosedLoopCpoe.init(() => render());
+      window.KakapClosedLoopCpoe.init(() => {
+        render();
+        if (window.KakapOperasional && typeof window.KakapOperasional.syncWorkflowProgress === 'function') {
+          window.KakapOperasional.syncWorkflowProgress();
+        }
+      });
     }
     await ensureMasterLoaded();
     await loadPatientClinicalData();

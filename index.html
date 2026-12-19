@@ -193,10 +193,10 @@
       </div>
 
       <nav class="kakap-sidebar-nav" id="kakapSidebarNav" role="tablist">
-        <!-- 1. OPERASIONAL HARIAN (Alur Kerja 1 Shift — 4 Menu Berurutan, Tanpa Overlap) -->
+        <!-- 1. ALUR SHIFT HARIAN (5 Langkah Berurutan, Tanpa Pengulangan) -->
         <div class="kakap-nav-group" data-group="operasional">
-          <div class="kakap-nav-group-label">Operasional Harian</div>
-          <button class="tab-btn active" data-tab="tabRelasional" data-group-label="Operasional Harian"
+          <div class="kakap-nav-group-label">Alur Shift Harian (1→5)</div>
+          <button class="tab-btn active" data-tab="tabRelasional" data-group-label="Alur Shift Harian"
             id="btnTabRelasional" title="1. Denah Bed, Mutasi &amp; Filter Klinis">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="3" width="7" height="7" rx="1" />
@@ -204,9 +204,9 @@
               <rect x="3" y="14" width="7" height="7" rx="1" />
               <rect x="14" y="14" width="7" height="7" rx="1" />
             </svg>
-            <span class="tab-label">Denah Bed &amp; Mutasi</span>
+            <span class="tab-label">1. Denah Bed &amp; Mutasi</span>
           </button>
-          <button class="tab-btn" data-tab="tabPembagianPasien" data-group-label="Operasional Harian"
+          <button class="tab-btn" data-tab="tabPembagianPasien" data-group-label="Alur Shift Harian"
             id="btnTabPembagianPasien" title="2. Pembagian Pasien Shift Pagi">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
@@ -215,38 +215,39 @@
               <line x1="3" y1="10" x2="21" y2="10" />
               <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" />
             </svg>
-            <span class="tab-label">Pembagian Pasien Pagi</span>
+            <span class="tab-label">2. Bagi Pasien Pagi</span>
           </button>
-          <button class="tab-btn" data-tab="tabTugasPasien" data-group-label="Operasional Harian" id="btnTabTugasPasien"
-            title="3. Tugas &amp; PR Pasien">
+          <button class="tab-btn" data-tab="tabLayarPerawat" data-group-label="Alur Shift Harian"
+            id="btnTabLayarPerawat" title="3. Layar Perawat, Closed-Loop Instruksi DPJP, EWS &amp; 3S">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+            </svg>
+            <span class="tab-label">3. Layar Perawat &amp; DPJP</span>
+            <span class="lb-tab-badge" id="clTabCountBadge" style="display:none;">0</span>
+          </button>
+          <button class="tab-btn" data-tab="tabTugasPasien" data-group-label="Alur Shift Harian" id="btnTabTugasPasien"
+            title="4. Tugas &amp; PR Pasien">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M9 11l3 3L22 4" />
               <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
             </svg>
-            <span class="tab-label">Tugas &amp; PR Pasien</span>
+            <span class="tab-label">4. Tugas &amp; PR Pasien</span>
             <span class="lb-tab-badge" id="prTabCountBadge" style="display:none;">0</span>
           </button>
-          <button class="tab-btn" data-tab="tabHandover" data-group-label="Operasional Harian" id="btnTabHandover"
-            title="4. Operan Jaga Shift &amp; Log SBAR">
+          <button class="tab-btn" data-tab="tabHandover" data-group-label="Alur Shift Harian" id="btnTabHandover"
+            title="5. Operan Jaga Shift &amp; Log SBAR">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
               <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
               <path d="M9 14l2 2 4-4" />
             </svg>
-            <span class="tab-label">Operan Jaga Shift</span>
+            <span class="tab-label">5. Operan &amp; SBAR</span>
           </button>
         </div>
 
-        <!-- 2. ASUHAN & REKAM KLINIS -->
+        <!-- 2. DOKUMENTASI & REKAM KLINIS (Penunjang Asuhan) -->
         <div class="kakap-nav-group" data-group="klinis">
-          <div class="kakap-nav-group-label">Asuhan &amp; Klinis</div>
-          <button class="tab-btn" data-tab="tabLayarPerawat" data-group-label="Asuhan &amp; Klinis"
-            id="btnTabLayarPerawat" title="Layar Perawat (3S &amp; EWS)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-            </svg>
-            <span class="tab-label">Layar Perawat (3S &amp; EWS)</span>
-          </button>
+          <div class="kakap-nav-group-label">Dokumentasi &amp; Rekam</div>
           <button class="tab-btn" data-tab="tabCpptGenerator" data-group-label="Asuhan &amp; Klinis"
             id="btnTabCpptGenerator" title="CPPT Generator">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -409,7 +410,7 @@
         </div>
       </section>
 
-      <!-- ALUR KERJA OPERASIONAL HARIAN (1 SHIFT: 4 LANGKAH BERURUTAN TANPA OVERLAP) -->
+      <!-- ALUR KERJA OPERASIONAL HARIAN (1 SHIFT: 5 LANGKAH BERURUTAN TANPA OVERLAP) -->
       <nav id="operasionalWorkflowBar" class="op-workflow-bar" aria-label="Alur Kerja Shift Harian">
         <span class="op-wf-label">Alur Shift:</span>
         <button type="button" class="op-wf-step active" data-wf-tab="tabRelasional">
@@ -417,20 +418,25 @@
         </button>
         <span class="op-wf-arrow" aria-hidden="true">→</span>
         <button type="button" class="op-wf-step" data-wf-tab="tabPembagianPasien">
-          <span class="op-wf-num">2</span><span>Bagi Pasien Pagi</span>
+          <span class="op-wf-num">2</span><span>Bagi Pasien</span>
+        </button>
+        <span class="op-wf-arrow" aria-hidden="true">→</span>
+        <button type="button" class="op-wf-step" data-wf-tab="tabLayarPerawat">
+          <span class="op-wf-num">3</span><span>Closed-Loop DPJP &amp; Asuhan</span>
+          <span id="opWfClBadge" class="op-wf-pill" style="display:none;"></span>
         </button>
         <span class="op-wf-arrow" aria-hidden="true">→</span>
         <button type="button" class="op-wf-step" data-wf-tab="tabTugasPasien">
-          <span class="op-wf-num">3</span><span>Tugas &amp; PR</span>
+          <span class="op-wf-num">4</span><span>Tugas &amp; PR</span>
           <span id="opWfPrBadge" class="op-wf-pill" style="display:none;"></span>
         </button>
         <span class="op-wf-arrow" aria-hidden="true">→</span>
         <button type="button" class="op-wf-step" data-wf-tab="tabHandover">
-          <span class="op-wf-num">4</span><span>Operan &amp; SBAR</span>
+          <span class="op-wf-num">5</span><span>Operan &amp; SBAR</span>
         </button>
         <button type="button" id="opWfNextBtn" class="op-wf-next-btn"
           title="Lanjut ke langkah berikutnya dalam alur shift">
-          Lanjut: Bagi Pasien Pagi →
+          Lanjut: Bagi Pasien →
         </button>
       </nav>
 
@@ -3670,8 +3676,8 @@
   <script defer src="ketergantungan_module.js?v=20261215-1"></script>
   <script defer src="ppra_module.js?v=20261217-1"></script>
   <script defer src="pembagian_pasien_module.js?v=20261218-2"></script>
-  <script defer src="closed_loop_cpoe.js?v=20261219-cl1"></script>
-  <script defer src="layar_perawat_3s.js?v=20261219-cl1"></script>
+  <script defer src="closed_loop_cpoe.js?v=20261219-flow2"></script>
+  <script defer src="layar_perawat_3s.js?v=20261219-flow2"></script>
   <script defer src="app.js?v=20261218-opwf2"></script>
 </body>
 
