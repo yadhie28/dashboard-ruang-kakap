@@ -96,22 +96,18 @@
       }
     }
 
-    if (out.length === 0) {
-      out.push(
-        { no_rawat: 'RM-2026-001', nama: 'Pasien Kakap Bed 1.1', bed: '1.1', usia_jk: '54 th / L', dpjp: 'dr. Sp.PD' },
-        { no_rawat: 'RM-2026-002', nama: 'Pasien Kakap Bed 2.2', bed: '2.2', usia_jk: '46 th / P', dpjp: 'dr. Sp.S' }
-      );
-    }
     lpState.patients = out;
     if (!lpState.selectedNoRawat || !out.some((p) => p.no_rawat === lpState.selectedNoRawat)) {
-      lpState.selectedNoRawat = out[0].no_rawat;
+      lpState.selectedNoRawat = out.length ? out[0].no_rawat : '';
     }
     return out;
   }
 
   function getSelectedPatient() {
     collectActivePatients();
-    return lpState.patients.find((p) => p.no_rawat === lpState.selectedNoRawat) || lpState.patients[0];
+    return lpState.patients.find((p) => p.no_rawat === lpState.selectedNoRawat)
+      || lpState.patients[0]
+      || { no_rawat: '', nama: 'Belum ada data pasien aktif (klik Tarik SIMRS & Spreadsheet)', bed: '-', usia_jk: '-', dpjp: '-' };
   }
 
   function computeLocalEws(tdSis, nadi, rr, suhu, spo2) {
@@ -277,9 +273,11 @@
     const ewsRisk = as ? as.ews_risk_level : 'Rendah';
     const puasa = as ? as.status_puasa : 'Tidak Puasa';
 
-    const options = lpState.patients
-      .map((p) => `<option value="${esc(p.no_rawat)}" ${p.no_rawat === pt.no_rawat ? 'selected' : ''}>Bed ${esc(p.bed)} — ${esc(p.nama)} (${esc(p.no_rawat)})</option>`)
-      .join('');
+    const options = lpState.patients.length
+      ? lpState.patients
+          .map((p) => `<option value="${esc(p.no_rawat)}" ${p.no_rawat === pt.no_rawat ? 'selected' : ''}>Bed ${esc(p.bed)} — ${esc(p.nama)} (${esc(p.no_rawat)})</option>`)
+          .join('')
+      : '<option value="">Belum ada pasien aktif termuat</option>';
 
     return `
       <div class="lp-sticky-banner" id="lpStickyBanner">
