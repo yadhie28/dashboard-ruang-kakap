@@ -316,11 +316,18 @@
   }
 
   function renderSubTabs() {
+    const clMetrics = window.KakapClosedLoopCpoe && typeof window.KakapClosedLoopCpoe.getMetrics === 'function'
+      ? window.KakapClosedLoopCpoe.getMetrics()
+      : null;
+    const clBadge = clMetrics && clMetrics.newCount > 0
+      ? ` <span style="background:${clMetrics.citoNew > 0 || clMetrics.escalatedCount > 0 ? '#dc2626' : '#0f766e'};color:#fff;font-size:0.72rem;font-weight:800;padding:1px 6px;border-radius:999px;margin-left:4px;">${clMetrics.newCount}</span>`
+      : '';
     const tabs = [
       { id: 'asesmen', label: '1. Asesmen & EWS' },
       { id: 'askep', label: '2. Asuhan Keperawatan (3S)' },
       { id: 'cppt', label: '3. CPPT Terintegrasi' },
-      { id: 'handover', label: '4. Handover / Operan Shift' }
+      { id: 'handover', label: '4. Handover / Operan Shift' },
+      { id: 'closedloop', label: `5. Closed-Loop Instruksi DPJP${clBadge}` }
     ];
     return `
       <div class="lp-subtabs" role="tablist" aria-label="Alur Kerja Perawat">
@@ -1143,17 +1150,37 @@
     if (lpState.activeSubTab === 'asesmen') bodyHtml = renderTab1Asesmen();
     else if (lpState.activeSubTab === 'askep') bodyHtml = renderTab2Askep();
     else if (lpState.activeSubTab === 'cppt') bodyHtml = renderTab3Cppt();
+    else if (lpState.activeSubTab === 'closedloop' && window.KakapClosedLoopCpoe) bodyHtml = window.KakapClosedLoopCpoe.renderTabHtml(pt);
     else bodyHtml = renderTab4Handover();
+
+    const alertStripHtml = (lpState.activeSubTab !== 'closedloop' && window.KakapClosedLoopCpoe)
+      ? window.KakapClosedLoopCpoe.renderTopAlertStrip()
+      : '';
 
     root.innerHTML = `
       ${renderStickyBanner(pt)}
+      ${alertStripHtml}
       ${renderSubTabs()}
       <div class="lp-tab-body">${bodyHtml}</div>
     `;
     bindEvents(root);
+    root.querySelectorAll('[data-cl-open-tab]').forEach((b) => {
+      b.addEventListener('click', () => {
+        lpState.activeSubTab = 'closedloop';
+        render();
+      });
+    });
+    if (lpState.activeSubTab === 'closedloop' && window.KakapClosedLoopCpoe) {
+      window.KakapClosedLoopCpoe.bindEvents(root);
+    }
   }
 
+  let clInitialized = false;
   async function init() {
+    if (!clInitialized && window.KakapClosedLoopCpoe && typeof window.KakapClosedLoopCpoe.init === 'function') {
+      clInitialized = true;
+      window.KakapClosedLoopCpoe.init(() => render());
+    }
     await ensureMasterLoaded();
     await loadPatientClinicalData();
     render();
