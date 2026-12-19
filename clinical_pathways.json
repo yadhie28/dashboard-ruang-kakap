@@ -62,9 +62,9 @@
       "totalObservations": 1840,
       "observationsIncludedCount": 183,
       "observationsExcludedCount": 1657,
-      "totalUniquePatients": 341,
+      "totalUniquePatients": 342,
       "uniqueIncludedCount": 32,
-      "uniqueExcludedCount": 309,
+      "uniqueExcludedCount": 310,
       "uniqueCoveragePct": 9.4,
       "perCpSummary": {
         "CP-MAMMAE-001": {
@@ -644,7 +644,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 207,
+          "count": 208,
           "patients": [
             {
               "mrNo": "0026****",
@@ -3361,6 +3361,15 @@
             },
             {
               "mrNo": "0031****",
+              "name": "Tn. N***",
+              "bed": "1.3",
+              "datesSeen": [
+                "2026-12-19"
+              ],
+              "diagnosis": "-"
+            },
+            {
+              "mrNo": "0031****",
               "name": "Ny. Y***",
               "bed": "3.1",
               "datesSeen": [
@@ -3378,7 +3387,7 @@
               "diagnosis": "susp. ISK"
             }
           ],
-          "pct": 67.0
+          "pct": 67.1
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -4254,8 +4263,7 @@
                 "2026-12-15",
                 "2026-12-16",
                 "2026-12-17",
-                "2026-12-18",
-                "2026-12-19"
+                "2026-12-18"
               ],
               "diagnosis": "CKR CKD on HD hipoglikemi (gds 34) | CKD 5 HD CKR"
             },
@@ -4374,7 +4382,7 @@
               "diagnosis": "Obs. vomitus CKD stg V Hiponatremia (Na 123.9, osmolalitas 309) Hiperkalemia (K 8.47)"
             }
           ],
-          "pct": 24.3
+          "pct": 24.2
         },
         "DM_NON_CKD": {
           "category": "DM_NON_CKD",
@@ -21463,10 +21471,9 @@
             "2026-12-15",
             "2026-12-16",
             "2026-12-17",
-            "2026-12-18",
-            "2026-12-19"
+            "2026-12-18"
           ],
-          "daysInWard": 6,
+          "daysInWard": 5,
           "diagnoses": [
             "CKR CKD on HD hipoglikemi (gds 34)",
             "CKD 5 HD CKR"
@@ -21475,7 +21482,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 6,
+          "losLatest": 5,
           "gender": "L",
           "age": "",
           "mrHash": "55a98747cf97610f",
@@ -22392,6 +22399,34 @@
           "mrHash": "0dd3ceef346bafee",
           "nameHash": "28be084fcccb247c",
           "diagnosisSpreadsheet": "leukimi akut ca related anemia trombositopeni",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "3bf712be6c9123df",
+          "mrNo": "0031****",
+          "name": "Tn. N***",
+          "bedLatest": "1.3",
+          "doctor": "dr. Retno Mustikaningsih, M.Kes., Sp.K",
+          "admissionDate": "19/12/2026",
+          "datesSeen": [
+            "2026-12-19"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "-"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "3bf712be6c9123df",
+          "nameHash": "ba006f19276f2a0c",
+          "diagnosisSpreadsheet": "-",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -39241,10 +39276,9 @@
             "2026-12-15",
             "2026-12-16",
             "2026-12-17",
-            "2026-12-18",
-            "2026-12-19"
+            "2026-12-18"
           ],
-          "daysInWard": 6,
+          "daysInWard": 5,
           "diagnoses": [
             "CKR CKD on HD hipoglikemi (gds 34)",
             "CKD 5 HD CKR"
@@ -39253,7 +39287,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 6,
+          "losLatest": 5,
           "gender": "L",
           "age": "",
           "mrHash": "55a98747cf97610f",
@@ -40119,6 +40153,34 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "3bf712be6c9123df",
+          "mrNo": "0031****",
+          "name": "Tn. N***",
+          "bedLatest": "1.3",
+          "doctor": "dr. Retno Mustikaningsih, M.Kes., Sp.K",
+          "admissionDate": "19/12/2026",
+          "datesSeen": [
+            "2026-12-19"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "-"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "3bf712be6c9123df",
+          "nameHash": "ba006f19276f2a0c",
+          "diagnosisSpreadsheet": "-",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "520ec9bc295362b0",
           "mrNo": "0031****",
           "name": "Ny. Y***",
@@ -40313,17 +40375,17 @@
         },
         {
           "bed": "1.3",
-          "name": "Tn. D*** S*** L***",
-          "mrNo": "0029****",
-          "diagnosis": "CKD 5 HD CKR",
-          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "los": 6,
+          "name": "Tn. N***",
+          "mrNo": "0031****",
+          "diagnosis": "-",
+          "doctor": "dr. Retno Mustikaningsih, M.Kes., Sp.K",
+          "los": 1,
           "gender": "L",
           "age": "",
-          "admissionDate": "14/12/2026",
+          "admissionDate": "19/12/2026",
           "date": "2026-12-19",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "1.4",
@@ -57389,10 +57451,9 @@
             "2026-12-15",
             "2026-12-16",
             "2026-12-17",
-            "2026-12-18",
-            "2026-12-19"
+            "2026-12-18"
           ],
-          "daysInWard": 6,
+          "daysInWard": 5,
           "diagnoses": [
             "CKR CKD on HD hipoglikemi (gds 34)",
             "CKD 5 HD CKR"
@@ -57401,7 +57462,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 6,
+          "losLatest": 5,
           "gender": "L",
           "age": "",
           "mrHash": "55a98747cf97610f",
@@ -58262,6 +58323,34 @@
           "mrHash": "0dd3ceef346bafee",
           "nameHash": "28be084fcccb247c",
           "diagnosisSpreadsheet": "leukimi akut ca related anemia trombositopeni",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "3bf712be6c9123df",
+          "mrNo": "0031****",
+          "name": "Tn. N***",
+          "bedLatest": "1.3",
+          "doctor": "dr. Retno Mustikaningsih, M.Kes., Sp.K",
+          "admissionDate": "19/12/2026",
+          "datesSeen": [
+            "2026-12-19"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "-"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "3bf712be6c9123df",
+          "nameHash": "ba006f19276f2a0c",
+          "diagnosisSpreadsheet": "-",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -77871,7 +77960,7 @@
         "Sheet 2026-12-18",
         "Sheet 2026-12-19"
       ],
-      "totalUniqueInpatients": 341,
+      "totalUniqueInpatients": 342,
       "totalObservations": 1840,
       "auditedWithSimrs": 24
     },
@@ -83625,7 +83714,7 @@
         "date": "2026-12-19",
         "sheetTab": "Tab 2026-12-19",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 340,
+        "totalInpatients": 341,
         "denominator": 31,
         "nominator": 0,
         "complianceRatePct": 0.0,
