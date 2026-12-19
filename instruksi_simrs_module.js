@@ -88,7 +88,7 @@
   }
 
   function isClinicalUnlocked() {
-    return !window.KakapPortalAuth || typeof window.KakapPortalAuth.isUnlocked !== 'function' || window.KakapPortalAuth.isUnlocked();
+    return true;
   }
 
   function getActivePatientsFromSensus() {

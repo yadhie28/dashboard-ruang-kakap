@@ -17,7 +17,7 @@ const state = {
   searchQuery: '',
   selectedPatient: null,
   theme: localStorage.getItem('kakap_theme') || 'light',
-  role: 'management', // Selalu mulai terkunci demi UU PDP; dibuka hanya dengan PIN di memori
+  role: 'clinical', // Privasi terpusat pada Portal Login; seluruh tampilan klinis terbuka penuh setelah login
   clinicalVaultData: null,
   maskedSnapshot: null,
   pendingPatientModal: null,
@@ -449,15 +449,9 @@ function updateRoleUI() {
     if (handoverLocked) handoverLocked.style.display = 'none';
     if (handoverUnlocked) handoverUnlocked.style.display = 'block';
   } else {
-    if (toggleBtn) {
-      toggleBtn.className = 'btn-role-badge role-badge-management';
-      toggleBtn.title = 'Mode Klinis Terkunci - Klik untuk membuka dengan PIN';
-    }
-    if (iconPill) iconPill.textContent = '🔒';
-    if (mainLabel) mainLabel.textContent = 'Mode Klinis';
-    if (subLabel) subLabel.textContent = 'Terkunci (Buka PIN 🔓)';
-    if (handoverLocked) handoverLocked.style.display = 'flex';
-    if (handoverUnlocked) handoverUnlocked.style.display = 'none';
+    state.role = 'clinical';
+    if (handoverLocked) handoverLocked.style.display = 'none';
+    if (handoverUnlocked) handoverUnlocked.style.display = 'block';
   }
 
   // Refresh active beds & directory to apply or remove masking

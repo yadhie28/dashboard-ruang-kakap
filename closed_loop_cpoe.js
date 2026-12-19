@@ -42,7 +42,6 @@
     filterBedOnly: false,
     search: '',
     soundEnabled: true,
-    privacyMode: true,
     showCpoeModal: false,
     lastChimedIds: new Set(),
     pollTimer: null,
@@ -546,7 +545,7 @@
           const escNow = isEscalated(o);
           const elapsed = getElapsedSec(o);
           const slaMin = SLA_MINUTES[o.urgency] || 30;
-          const displayName = clState.privacyMode ? `${esc(o.patientInitials)} (Privasi Layar)` : esc(o.patientName);
+          const displayName = esc(o.patientName);
 
           const urgClass = o.urgency === 'CITO' ? 'cl-card--cito' : (o.urgency === 'URGENT' ? 'cl-card--urgent' : 'cl-card--rutin');
           const urgBadge = o.urgency === 'CITO'
@@ -718,7 +717,6 @@
             <button type="button" class="btn btn-primary btn-sm" data-cl-open-modal="1">➕ Input Order CPOE</button>
             <button type="button" class="btn btn-secondary btn-sm" data-cl-sync="1">🔄 Sinkron CPPT RME</button>
             <button type="button" class="btn btn-secondary btn-sm" data-cl-toggle-sound="1">${clState.soundEnabled ? '🔊 Audio CITO: Aktif' : '🔇 Audio CITO: Bisu'}</button>
-            <button type="button" class="btn btn-secondary btn-sm" data-cl-toggle-privacy="1">${clState.privacyMode ? '🔒 Privasi Layar: Inisial' : '👁️ Tampilkan Nama'}</button>
           </div>
           <div class="cl-toolbar-group">
             <label class="cl-check-inline">
@@ -769,9 +767,6 @@
 
     const soundBtn = root.querySelector('[data-cl-toggle-sound]');
     if (soundBtn) soundBtn.addEventListener('click', () => { clState.soundEnabled = !clState.soundEnabled; notifyChange(); });
-
-    const privBtn = root.querySelector('[data-cl-toggle-privacy]');
-    if (privBtn) privBtn.addEventListener('click', () => { clState.privacyMode = !clState.privacyMode; notifyChange(); });
 
     const openModalBtn = root.querySelector('[data-cl-open-modal]');
     if (openModalBtn) openModalBtn.addEventListener('click', () => { clState.showCpoeModal = true; notifyChange(); });
@@ -851,3 +846,4 @@
     getMetrics
   };
 })(window);
+
