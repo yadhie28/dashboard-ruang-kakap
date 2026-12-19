@@ -59,12 +59,12 @@
         "2026-12-18",
         "2026-12-19"
       ],
-      "totalObservations": 1840,
+      "totalObservations": 1841,
       "observationsIncludedCount": 183,
-      "observationsExcludedCount": 1657,
-      "totalUniquePatients": 343,
+      "observationsExcludedCount": 1658,
+      "totalUniquePatients": 344,
       "uniqueIncludedCount": 32,
-      "uniqueExcludedCount": 311,
+      "uniqueExcludedCount": 312,
       "uniqueCoveragePct": 9.3,
       "perCpSummary": {
         "CP-MAMMAE-001": {
@@ -82,7 +82,7 @@
           "kodeIcd10": "E11.22",
           "uniqueCount": 28,
           "pctOfIncluded": 87.5,
-          "pctOfTotal": 8.2,
+          "pctOfTotal": 8.1,
           "patients": [
             {
               "mrNo": "0030****",
@@ -427,7 +427,7 @@
             {
               "mrNo": "0019****",
               "name": "Ny. Y*** S***",
-              "bed": "10.4",
+              "bed": "5.3",
               "datesSeen": [
                 "2026-12-02",
                 "2026-12-03",
@@ -437,9 +437,10 @@
                 "2026-12-07",
                 "2026-12-08",
                 "2026-12-09",
-                "2026-12-10"
+                "2026-12-10",
+                "2026-12-19"
               ],
-              "diagnosis": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?) | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia",
+              "diagnosis": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?) | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia | CKD st 5",
               "reason": "Inklusi SIMRS: DM Tipe II + CKD/DKD (N18.5, Z49.1, N18.5, Z49.1)"
             },
             {
@@ -644,7 +645,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 209,
+          "count": 210,
           "patients": [
             {
               "mrNo": "0026****",
@@ -3360,6 +3361,15 @@
               "diagnosis": "leukimi akut ca related anemia trombositopeni"
             },
             {
+              "mrNo": "0018****",
+              "name": "Tn. L*** M*** O***",
+              "bed": "1.2",
+              "datesSeen": [
+                "2026-12-19"
+              ],
+              "diagnosis": "Febris dg dyspneu OMSK Hipokalemia"
+            },
+            {
               "mrNo": "0031****",
               "name": "Tn. N***",
               "bed": "1.3",
@@ -3393,10 +3403,10 @@
               "datesSeen": [
                 "2026-12-19"
               ],
-              "diagnosis": "-"
+              "diagnosis": "Febris PJB"
             }
           ],
-          "pct": 67.2
+          "pct": 67.3
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -4390,7 +4400,7 @@
               "diagnosis": "Obs. vomitus CKD stg V Hiponatremia (Na 123.9, osmolalitas 309) Hiperkalemia (K 8.47)"
             }
           ],
-          "pct": 24.1
+          "pct": 24.0
         },
         "DM_NON_CKD": {
           "category": "DM_NON_CKD",
@@ -4716,8 +4726,7 @@
                 "2026-12-15",
                 "2026-12-16",
                 "2026-12-17",
-                "2026-12-18",
-                "2026-12-19"
+                "2026-12-18"
               ],
               "diagnosis": "DM type 2 dg Hiperglikemia dd HHS dd KAD • Ulcus dorsalis pedis bilateral dg paraparese inf ec CLTI? | DM type 2 dg Hiperglikemia dd HHS dd KAD Ulcus dorsalis pedis bilateral dg paraparese inf ec CLTI?"
             },
@@ -5085,10 +5094,10 @@
         },
         {
           "date": "2026-12-19",
-          "total": 39,
+          "total": 40,
           "included": 3,
-          "excluded": 36,
-          "coveragePct": 7.7
+          "excluded": 37,
+          "coveragePct": 7.5
         }
       ],
       "uniquePatientsList": [
@@ -18603,7 +18612,7 @@
           "key": "85dbdaf9c3732caf",
           "mrNo": "0019****",
           "name": "Ny. Y*** S***",
-          "bedLatest": "10.4",
+          "bedLatest": "5.3",
           "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
           "admissionDate": "02/12/2026",
           "datesSeen": [
@@ -18615,13 +18624,15 @@
             "2026-12-07",
             "2026-12-08",
             "2026-12-09",
-            "2026-12-10"
+            "2026-12-10",
+            "2026-12-19"
           ],
-          "daysInWard": 9,
+          "daysInWard": 10,
           "diagnoses": [
             "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia",
             "CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?)",
-            "CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia"
+            "CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia",
+            "CKD st 5"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -18856,7 +18867,7 @@
             "auditSource": "SIMRS_TERVERIFIKASI"
           },
           "diagnosisOfficial": "N18.5 Chronic kidney disease, stage 5; Z49.1 Extracorporeal dialysis; N18.5 Chronic kidney disease, stage 5; Z49.1 Extracorporeal dialysis",
-          "diagnosisSpreadsheet": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?) | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia"
+          "diagnosisSpreadsheet": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?) | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia | CKD st 5"
         },
         {
           "key": "0790af579da90bd1",
@@ -20624,10 +20635,9 @@
             "2026-12-15",
             "2026-12-16",
             "2026-12-17",
-            "2026-12-18",
-            "2026-12-19"
+            "2026-12-18"
           ],
-          "daysInWard": 9,
+          "daysInWard": 8,
           "diagnoses": [
             "DM type 2 dg Hiperglikemia dd HHS dd KAD • Ulcus dorsalis pedis bilateral dg paraparese inf ec CLTI?",
             "DM type 2 dg Hiperglikemia dd HHS dd KAD Ulcus dorsalis pedis bilateral dg paraparese inf ec CLTI?"
@@ -20636,7 +20646,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 9,
+          "losLatest": 8,
           "gender": "L",
           "age": "",
           "mrHash": "3d4bfa1906799884",
@@ -22411,6 +22421,34 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "1ec1ea04c568c2e9",
+          "mrNo": "0018****",
+          "name": "Tn. L*** M*** O***",
+          "bedLatest": "1.2",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "19/12/2026",
+          "datesSeen": [
+            "2026-12-19"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Febris dg dyspneu OMSK Hipokalemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "1ec1ea04c568c2e9",
+          "nameHash": "ac4b9f187e2c02b1",
+          "diagnosisSpreadsheet": "Febris dg dyspneu OMSK Hipokalemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "3bf712be6c9123df",
           "mrNo": "0031****",
           "name": "Tn. N***",
@@ -22534,7 +22572,7 @@
           ],
           "daysInWard": 1,
           "diagnoses": [
-            "-"
+            "Febris PJB"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -22545,7 +22583,7 @@
           "age": "",
           "mrHash": "ca8364e8c7f3cced",
           "nameHash": "a223e889334163b9",
-          "diagnosisSpreadsheet": "-",
+          "diagnosisSpreadsheet": "Febris PJB",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -29443,7 +29481,7 @@
           "key": "85dbdaf9c3732caf",
           "mrNo": "0019****",
           "name": "Ny. Y*** S***",
-          "bedLatest": "10.4",
+          "bedLatest": "5.3",
           "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
           "admissionDate": "02/12/2026",
           "datesSeen": [
@@ -29455,13 +29493,15 @@
             "2026-12-07",
             "2026-12-08",
             "2026-12-09",
-            "2026-12-10"
+            "2026-12-10",
+            "2026-12-19"
           ],
-          "daysInWard": 9,
+          "daysInWard": 10,
           "diagnoses": [
             "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia",
             "CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?)",
-            "CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia"
+            "CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia",
+            "CKD st 5"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -29696,7 +29736,7 @@
             "auditSource": "SIMRS_TERVERIFIKASI"
           },
           "diagnosisOfficial": "N18.5 Chronic kidney disease, stage 5; Z49.1 Extracorporeal dialysis; N18.5 Chronic kidney disease, stage 5; Z49.1 Extracorporeal dialysis",
-          "diagnosisSpreadsheet": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?) | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia"
+          "diagnosisSpreadsheet": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?) | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia | CKD st 5"
         },
         {
           "key": "4a6443081e8af01e",
@@ -38488,10 +38528,9 @@
             "2026-12-15",
             "2026-12-16",
             "2026-12-17",
-            "2026-12-18",
-            "2026-12-19"
+            "2026-12-18"
           ],
-          "daysInWard": 9,
+          "daysInWard": 8,
           "diagnoses": [
             "DM type 2 dg Hiperglikemia dd HHS dd KAD • Ulcus dorsalis pedis bilateral dg paraparese inf ec CLTI?",
             "DM type 2 dg Hiperglikemia dd HHS dd KAD Ulcus dorsalis pedis bilateral dg paraparese inf ec CLTI?"
@@ -38500,7 +38539,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 9,
+          "losLatest": 8,
           "gender": "L",
           "age": "",
           "mrHash": "3d4bfa1906799884",
@@ -40187,6 +40226,34 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "1ec1ea04c568c2e9",
+          "mrNo": "0018****",
+          "name": "Tn. L*** M*** O***",
+          "bedLatest": "1.2",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "19/12/2026",
+          "datesSeen": [
+            "2026-12-19"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Febris dg dyspneu OMSK Hipokalemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "1ec1ea04c568c2e9",
+          "nameHash": "ac4b9f187e2c02b1",
+          "diagnosisSpreadsheet": "Febris dg dyspneu OMSK Hipokalemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "3bf712be6c9123df",
           "mrNo": "0031****",
           "name": "Tn. N***",
@@ -40310,7 +40377,7 @@
           ],
           "daysInWard": 1,
           "diagnoses": [
-            "-"
+            "Febris PJB"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -40321,7 +40388,7 @@
           "age": "",
           "mrHash": "ca8364e8c7f3cced",
           "nameHash": "a223e889334163b9",
-          "diagnosisSpreadsheet": "-",
+          "diagnosisSpreadsheet": "Febris PJB",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -40329,13 +40396,13 @@
       ]
     },
     "today": {
-      "totalInpatients": 39,
-      "denominatorIncluded": 4,
+      "totalInpatients": 40,
+      "denominatorIncluded": 5,
       "totalExcluded": 35,
-      "wardCoveragePct": 10.3,
+      "wardCoveragePct": 12.5,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
-        "CP-DMCKD-002": 4,
+        "CP-DMCKD-002": 5,
         "CP-HIV-003": 0,
         "CP-STROKE-NON-004": 0,
         "CP-STROKE-PERD-005": 0
@@ -40356,6 +40423,22 @@
           "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
           "status": "INCLUDED",
           "inclusionReason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)"
+        },
+        {
+          "bed": "5.3",
+          "name": "Ny. Y*** S***",
+          "mrNo": "0019****",
+          "diagnosis": "CKD st 5",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "los": 1,
+          "gender": "P",
+          "age": "",
+          "admissionDate": "19/12/2026",
+          "date": "2026-12-19",
+          "cpId": "CP-DMCKD-002",
+          "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
+          "status": "INCLUDED",
+          "inclusionReason": "Inklusi SIMRS: DM Tipe II + CKD/DKD (N18.5, Z49.1, N18.5, Z49.1)"
         },
         {
           "bed": "6.1",
@@ -40423,17 +40506,17 @@
         },
         {
           "bed": "1.2",
-          "name": "Tn. K***",
-          "mrNo": "0031****",
-          "diagnosis": "DM type 2 dg Hiperglikemia dd HHS dd KAD Ulcus dorsalis pedis bilateral dg paraparese inf ec CLTI?",
-          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
-          "los": 9,
+          "name": "Tn. L*** M*** O***",
+          "mrNo": "0018****",
+          "diagnosis": "Febris dg dyspneu OMSK Hipokalemia",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "los": 1,
           "gender": "L",
           "age": "",
-          "admissionDate": "11/12/2026",
+          "admissionDate": "19/12/2026",
           "date": "2026-12-19",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "1.3",
@@ -40873,7 +40956,7 @@
           "bed": "10.3",
           "name": "Ny. M*** M***",
           "mrNo": "0010****",
-          "diagnosis": "-",
+          "diagnosis": "Febris PJB",
           "doctor": "dr. Decky Andrea, Sp.PD",
           "los": 1,
           "gender": "P",
@@ -40900,9 +40983,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 1840,
+      "totalRecords": 1841,
       "uniqueIncludedCount": 32,
-      "totalExcludedRecords": 1657,
+      "totalExcludedRecords": 1658,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 28,
@@ -47645,7 +47728,7 @@
           "key": "85dbdaf9c3732caf",
           "mrNo": "0019****",
           "name": "Ny. Y*** S***",
-          "bedLatest": "10.4",
+          "bedLatest": "5.3",
           "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
           "admissionDate": "02/12/2026",
           "datesSeen": [
@@ -47657,13 +47740,15 @@
             "2026-12-07",
             "2026-12-08",
             "2026-12-09",
-            "2026-12-10"
+            "2026-12-10",
+            "2026-12-19"
           ],
-          "daysInWard": 9,
+          "daysInWard": 10,
           "diagnoses": [
             "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia",
             "CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?)",
-            "CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia"
+            "CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia",
+            "CKD st 5"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -47898,7 +47983,7 @@
             "auditSource": "SIMRS_TERVERIFIKASI"
           },
           "diagnosisOfficial": "N18.5 Chronic kidney disease, stage 5; Z49.1 Extracorporeal dialysis; N18.5 Chronic kidney disease, stage 5; Z49.1 Extracorporeal dialysis",
-          "diagnosisSpreadsheet": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?) | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia"
+          "diagnosisSpreadsheet": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?) | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia | CKD st 5"
         },
         {
           "key": "4a6443081e8af01e",
@@ -56690,10 +56775,9 @@
             "2026-12-15",
             "2026-12-16",
             "2026-12-17",
-            "2026-12-18",
-            "2026-12-19"
+            "2026-12-18"
           ],
-          "daysInWard": 9,
+          "daysInWard": 8,
           "diagnoses": [
             "DM type 2 dg Hiperglikemia dd HHS dd KAD • Ulcus dorsalis pedis bilateral dg paraparese inf ec CLTI?",
             "DM type 2 dg Hiperglikemia dd HHS dd KAD Ulcus dorsalis pedis bilateral dg paraparese inf ec CLTI?"
@@ -56702,7 +56786,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 9,
+          "losLatest": 8,
           "gender": "L",
           "age": "",
           "mrHash": "3d4bfa1906799884",
@@ -58389,6 +58473,34 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "1ec1ea04c568c2e9",
+          "mrNo": "0018****",
+          "name": "Tn. L*** M*** O***",
+          "bedLatest": "1.2",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "19/12/2026",
+          "datesSeen": [
+            "2026-12-19"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Febris dg dyspneu OMSK Hipokalemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "1ec1ea04c568c2e9",
+          "nameHash": "ac4b9f187e2c02b1",
+          "diagnosisSpreadsheet": "Febris dg dyspneu OMSK Hipokalemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "3bf712be6c9123df",
           "mrNo": "0031****",
           "name": "Tn. N***",
@@ -58512,7 +58624,7 @@
           ],
           "daysInWard": 1,
           "diagnoses": [
-            "-"
+            "Febris PJB"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -58523,7 +58635,7 @@
           "age": "",
           "mrHash": "ca8364e8c7f3cced",
           "nameHash": "a223e889334163b9",
-          "diagnosisSpreadsheet": "-",
+          "diagnosisSpreadsheet": "Febris PJB",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -63613,7 +63725,7 @@
       "avgRealLos": 10.0,
       "totalEpisodes": 28,
       "auditedEpisodes": 21,
-      "realInpatientActive": 4,
+      "realInpatientActive": 5,
       "realInpatientHistorical": 28,
       "rawAvg": 67.1,
       "adjAvg": 72.5,
@@ -72958,7 +73070,7 @@
           "isRealPatient": true,
           "denominatorStatus": "INCLUDED",
           "inclusionReason": "Inklusi SIMRS: DM Tipe II + CKD/DKD (N18.5, Z49.1, N18.5, Z49.1)",
-          "diagnosisSpreadsheet": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?) | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia",
+          "diagnosisSpreadsheet": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?) | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia | CKD st 5",
           "diagnosisOfficial": "N18.5 Chronic kidney disease, stage 5; Z49.1 Extracorporeal dialysis; N18.5 Chronic kidney disease, stage 5; Z49.1 Extracorporeal dialysis",
           "icd10Codes": [
             "N18.5",
@@ -78049,8 +78161,8 @@
         "Sheet 2026-12-18",
         "Sheet 2026-12-19"
       ],
-      "totalUniqueInpatients": 343,
-      "totalObservations": 1840,
+      "totalUniqueInpatients": 344,
+      "totalObservations": 1841,
       "auditedWithSimrs": 24
     },
     "realSummary": {
@@ -83803,7 +83915,7 @@
         "date": "2026-12-19",
         "sheetTab": "Tab 2026-12-19",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 342,
+        "totalInpatients": 343,
         "denominator": 31,
         "nominator": 0,
         "complianceRatePct": 0.0,
