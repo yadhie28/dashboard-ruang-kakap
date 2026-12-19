@@ -1158,13 +1158,8 @@
     else if (lpState.activeSubTab === 'closedloop' && window.KakapClosedLoopCpoe) bodyHtml = window.KakapClosedLoopCpoe.renderTabHtml(pt);
     else bodyHtml = renderTab4Handover();
 
-    const alertStripHtml = (lpState.activeSubTab !== 'closedloop' && window.KakapClosedLoopCpoe)
-      ? window.KakapClosedLoopCpoe.renderTopAlertStrip()
-      : '';
-
     root.innerHTML = `
       ${renderStickyBanner(pt)}
-      ${alertStripHtml}
       ${renderSubTabs()}
       <div class="lp-tab-body">${bodyHtml}</div>
     `;
