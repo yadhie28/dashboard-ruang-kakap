@@ -428,7 +428,8 @@
         <button type="button" class="op-wf-step" data-wf-tab="tabHandover">
           <span class="op-wf-num">4</span><span>Operan &amp; SBAR</span>
         </button>
-        <button type="button" id="opWfNextBtn" class="op-wf-next-btn" title="Lanjut ke langkah berikutnya dalam alur shift">
+        <button type="button" id="opWfNextBtn" class="op-wf-next-btn"
+          title="Lanjut ke langkah berikutnya dalam alur shift">
           Lanjut: Bagi Pasien Pagi →
         </button>
       </nav>
@@ -445,13 +446,16 @@
       <!-- SUB-MODE FILTER KLINIS BED (TERINTEGRASI DARI MENU DENAH BED & MUTASI) -->
       <section id="tabBedMap" class="tab-content">
         <div class="rel-subtabs" style="margin-bottom:12px;">
-          <button type="button" class="rel-subtab" onclick="window.KakapOperasional && window.KakapOperasional.openBedMode('bedmap')">
+          <button type="button" class="rel-subtab"
+            onclick="window.KakapOperasional && window.KakapOperasional.openBedMode('bedmap')">
             🛏️ Mutasi &amp; Peta Bed (41)
           </button>
-          <button type="button" class="rel-subtab active" onclick="window.KakapOperasional && window.KakapOperasional.openBedMode('clinical')">
+          <button type="button" class="rel-subtab active"
+            onclick="window.KakapOperasional && window.KakapOperasional.openBedMode('clinical')">
             🔍 Filter Klinis Bed
           </button>
-          <button type="button" class="rel-subtab" onclick="window.KakapOperasional && window.KakapOperasional.openBedMode('tables')">
+          <button type="button" class="rel-subtab"
+            onclick="window.KakapOperasional && window.KakapOperasional.openBedMode('tables')">
             🗂️ Tabel &amp; Ekspor DB
           </button>
         </div>
@@ -760,70 +764,73 @@
         <!-- Unlocked Content for Clinical Role -->
         <div id="handoverUnlockedContent">
           <div class="handover-mode-bar" id="handoverModeBar" role="tablist" aria-label="Mode Operan Jaga Shift">
-            <button type="button" class="handover-mode-btn active" data-handover-mode="board" onclick="window.KakapOperasional && window.KakapOperasional.setHandoverMode('board')">
+            <button type="button" class="handover-mode-btn active" data-handover-mode="board"
+              onclick="window.KakapOperasional && window.KakapOperasional.setHandoverMode('board')">
               📋 Papan Operan &amp; Salin WA
             </button>
-            <button type="button" class="handover-mode-btn" data-handover-mode="sbar" onclick="window.KakapOperasional && window.KakapOperasional.setHandoverMode('sbar')">
+            <button type="button" class="handover-mode-btn" data-handover-mode="sbar"
+              onclick="window.KakapOperasional && window.KakapOperasional.setHandoverMode('sbar')">
               📝 Log SBAR Terstruktur
             </button>
-            <button type="button" class="handover-mode-btn handover-mode-btn--ghost" onclick="window.KakapOperasional && window.KakapOperasional.goToTab('tabTugasPasien')">
+            <button type="button" class="handover-mode-btn handover-mode-btn--ghost"
+              onclick="window.KakapOperasional && window.KakapOperasional.goToTab('tabTugasPasien')">
               ✅ Kelola PR Pasien →
             </button>
           </div>
           <div id="handoverSbarView" style="display:none;"></div>
           <div id="handoverBoardView">
-          <div id="handoverTasksPanel"></div>
-          <div class="handover-controls-card">
-            <div class="shift-selector-row">
-              <div class="shift-buttons">
-                <button class="shift-btn active" data-shift="pagi">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="5" />
-                    <path
-                      d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-                  </svg>
-                  <span>Shift Pagi (07:00 - 14:00)</span>
-                </button>
-                <button class="shift-btn" data-shift="sore">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M17 18a5 5 0 0 0-10 0" />
-                    <line x1="12" y1="2" x2="12" y2="9" />
-                    <line x1="4.22" y1="10.22" x2="5.64" y2="11.64" />
-                    <line x1="1" y1="18" x2="3" y2="18" />
-                    <line x1="21" y1="18" x2="23" y2="18" />
-                    <line x1="18.36" y1="11.64" x2="19.78" y2="10.22" />
-                  </svg>
-                  <span>Shift Sore (14:00 - 20:00)</span>
-                </button>
-                <button class="shift-btn" data-shift="malam">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                  </svg>
-                  <span>Shift Malam (20:00 - 07:00)</span>
-                </button>
+            <div id="handoverTasksPanel"></div>
+            <div class="handover-controls-card">
+              <div class="shift-selector-row">
+                <div class="shift-buttons">
+                  <button class="shift-btn active" data-shift="pagi">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="5" />
+                      <path
+                        d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                    </svg>
+                    <span>Shift Pagi (07:00 - 14:00)</span>
+                  </button>
+                  <button class="shift-btn" data-shift="sore">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M17 18a5 5 0 0 0-10 0" />
+                      <line x1="12" y1="2" x2="12" y2="9" />
+                      <line x1="4.22" y1="10.22" x2="5.64" y2="11.64" />
+                      <line x1="1" y1="18" x2="3" y2="18" />
+                      <line x1="21" y1="18" x2="23" y2="18" />
+                      <line x1="18.36" y1="11.64" x2="19.78" y2="10.22" />
+                    </svg>
+                    <span>Shift Sore (14:00 - 20:00)</span>
+                  </button>
+                  <button class="shift-btn" data-shift="malam">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                    <span>Shift Malam (20:00 - 07:00)</span>
+                  </button>
+                </div>
+
+                <div class="handover-actions">
+                  <button class="btn btn-secondary btn-sm" id="copyHandoverSummaryBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                    <span>Salin Ringkasan Shift</span>
+                  </button>
+                </div>
               </div>
 
-              <div class="handover-actions">
-                <button class="btn btn-secondary btn-sm" id="copyHandoverSummaryBtn">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                  </svg>
-                  <span>Salin Ringkasan Shift</span>
-                </button>
+              <div class="handover-filter-info">
+                <span id="handoverActiveShiftTitle">Operan Jaga: Shift Pagi</span>
+                <span class="text-muted" id="handoverActiveDateText">Memuat tanggal...</span>
               </div>
             </div>
 
-            <div class="handover-filter-info">
-              <span id="handoverActiveShiftTitle">Operan Jaga: Shift Pagi</span>
-              <span class="text-muted" id="handoverActiveDateText">Memuat tanggal...</span>
+            <!-- Handover Cards List -->
+            <div class="handover-list-container" id="handoverListContainer">
+              <!-- Injected via app.js -->
             </div>
-          </div>
-
-          <!-- Handover Cards List -->
-          <div class="handover-list-container" id="handoverListContainer">
-            <!-- Injected via app.js -->
-          </div>
           </div>
         </div>
       </section>
@@ -3652,7 +3659,7 @@
   <script defer src="elogbook_kakap.js?v=20261209-sec1"></script>
   <script defer src="cppt_generator.js?v=20261217-kematian1"></script>
   <script defer src="portal_config.js?v=20261218-cloud2"></script>
-  <script defer src="portal_auth.js?v=20261218-cloud2"></script>
+  <script defer src="portal_auth.js?v=20261219-fix1"></script>
   <script defer src="tugas_pasien.js?v=20261218-opwf2"></script>
   <script defer src="instruksi_simrs_module.js?v=20261210-1"></script>
   <script defer src="relasional_kakap.js?v=20261218-opwf1"></script>

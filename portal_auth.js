@@ -258,6 +258,8 @@
       }
 
       // 2. Coba Cloud Apps Script jika URL terpasang (lintas perangkat via GitHub Pages)
+      // PENTING: Merge dengan localMap agar password lokal yang lebih baru atau belum sempat
+      // tersinkron ke Cloud tidak terhapus ketika Cloud belum memiliki entri akun tersebut.
       const gasUrl = getAuthGasUrl();
       if (gasUrl) {
         const sep = gasUrl.includes('?') ? '&' : '?';
@@ -267,7 +269,8 @@
           if (resolvedMap) {
             resolvedMap = mergePasswordsMaps(resolvedMap, cloudMap);
           } else {
-            resolvedMap = cloudMap;
+            const localMap = getLocalPasswordsMap();
+            resolvedMap = mergePasswordsMaps(localMap, cloudMap);
             resolvedSource = 'apps_script';
           }
         }
