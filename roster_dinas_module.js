@@ -176,6 +176,7 @@
     nensi_astarina:{ mode: 'cm', maxM: 0, avoidP: false, avoidFriNightSat: false, preferMorning: false, noSP: false },
     nur_rahmah:    { mode: 'shift', maxM: 4, avoidP: false, avoidFriNightSat: false, preferMorning: true,  noSP: true },
     yuni_hardiyanti:{ mode: 'shift', maxM: 4, avoidP: false, avoidFriNightSat: false, preferMorning: true,  noSP: true },
+    lita_sahara:   { mode: 'shift', maxM: 3, avoidP: false, avoidFriNightSat: false, preferMorning: false, noSP: true },
     stepanny_reno: { mode: 'shift', maxM: 6, avoidP: false, avoidFriNightSat: false, preferMorning: false, noSP: true }
   };
 
@@ -1122,14 +1123,18 @@
       needs.forEach(([sh, target]) => {
         let missing = target - getCountDaily(i, sh);
         while (missing > 0) {
-          const cands = shiftStaff.filter(s => {
+          const eligible = shiftStaff.filter(s => {
             if (grid[s.id][i] !== '') return false;
             const prev1 = getPrev(s.id, i, 1);
             if ((sh === 'P' || sh === 'S') && prev1 === 'M') return false;
             if (sh === 'M' && getConsec(s.id, i, ['M']) >= 2) return false;
             if (sh === 'M' && i + 1 < D && (grid[s.id][i + 1] === 'P' || grid[s.id][i + 1] === 'S')) return false;
             return true;
-          }).sort((a, b) => scoreCandidate(b, i, sh) - scoreCandidate(a, i, sh));
+          });
+          // Prioritaskan perawat yang belum melewati batas Maks M pribadi (mis. Lita Sahara = 3)
+          const withinCap = sh === 'M' ? eligible.filter(s => tracker[s.id].M < tracker[s.id].maxM) : eligible;
+          const pool = withinCap.length ? withinCap : eligible;
+          const cands = pool.sort((a, b) => scoreCandidate(b, i, sh) - scoreCandidate(a, i, sh));
           if (!cands.length) break;
           const pick = cands[0];
           grid[pick.id][i] = sh;
