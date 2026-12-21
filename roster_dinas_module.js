@@ -1302,14 +1302,24 @@
           if (currentStaff && body) parseDateSegments(body, currentStaff, ws, results);
           return;
         }
-        const maybeStaff = findStaffByText(line.split(/[:,-]/)[0]);
-        if (maybeStaff && !/\b\d{1,2}\b/.test(line.split(/[:,-]/)[0])) {
+        // Deteksi nama staf di awal baris meskipun tidak pakai koma/titik dua
+        // (mis. "Fitri Retno Widihastuti tgl 1-3 libur" atau "Fitri Retno Widihastuti, tgl 1-3 libur")
+        const leadText = line.split(/[:,-]|\b(?:tgl|tanggal|libur|off|malam|mlm|siang|sore|pagi|lepas|cb|ct|cs|dl|cuti|dinas)\b|\d/i)[0].trim();
+        const maybeStaff = leadText ? findStaffByText(leadText) : null;
+        if (maybeStaff) {
           currentStaff = maybeStaff;
         }
       }
 
       if (currentStaff) {
-        parseDateSegments(line, currentStaff, ws, results);
+        // Buang nama depan staf bila ada di awal baris agar huruf/kata pada nama tidak mengganggu deteksi shift
+        let body = line;
+        const idxBody = line.search(/(\b(?:tgl|tanggal|libur|off|malam|mlm|siang|sore|pagi|lepas|cb|ct|cs|dl|cuti|dinas)\b|\d)/i);
+        const leadBeforeBody = idxBody > 0 ? line.slice(0, idxBody) : '';
+        if (leadBeforeBody && findStaffByText(leadBeforeBody)) {
+          body = line.slice(idxBody).replace(/^[,;:\s-]+/, '').trim();
+        }
+        parseDateSegments(body, currentStaff, ws, results);
       }
     });
 
@@ -1326,33 +1336,35 @@
       .replace(/\[[^\]]+\]/g, ' ')
       .replace(/https?:\/\/\S+/g, ' ')
       .replace(/^\d+\.\s*/, '')
-      .replace(/^(tgl|tanggal)\.?\s*/i, '');
+      .replace(/\b(?:tgl|tanggal)\.?\s*/gi, '');
 
     // Jangan parse angka jam seperti 18.30 atau 08.00 atau tahun 2026/2027
     const stripped = clean
       .replace(/\b\d{1,2}[:.]\d{2}\b/g, ' ')
-      .replace(/\b20\d{2}\b/g, ' ');
+      .replace(/\b20\d{2}\b/g, ' ')
+      .trim();
 
-    // Cari pola: rentang/daftar tanggal diikuti kata shift, atau sebaliknya ("libur 24-31")
-    const rangeRegex = /(\d{1,2}(?:\s*(?:[-–—s\.\/d]+|,|&|dan)\s*\d{1,2})*)\s*(?:des(?:ember)?|jan(?:uari)?|nov(?:ember)?|okt(?:ober)?|sep(?:tember)?)?\s*([a-zA-Z\s]{1,22})?/gi;
-    let matchedAny = false;
-    let m;
-
-    // 1. Cek pola "libur 24-31" / "malam 23" / "pagi 6,9"
-    const prefixShiftMatch = stripped.match(/^\s*[-•*]?\s*(libur|off|malam|mlm|siang|sore|pagi|lepas(?:\s*malam|\s*jaga)?|cb|ct|cs|dl)\s+(?:tgl\.?\s*)?(\d{1,2}(?:\s*(?:[-–—]|,|&|dan)\s*\d{1,2})*)/i);
+    // 1. Cek pola shift di depan tanggal: "libur 24-31" / "libur tgl 1-3" / "malam 23" / "pagi 6,9"
+    const prefixShiftMatch = stripped.match(/(?:^|[,;]\s*|[-•*]\s*)(libur|off|malam|mlm|siang|sore|pagi|lepas(?:\s*malam|\s*jaga)?|cuti\s*tahunan|cuti\s*sakit|cuti\s*bersama|dinas\s*luar|cb|ct|cs|dl)\s+(\d{1,2}(?:(?:\s*[-–—]\s*|\s+s\.?\/?d\.?\s+|\s+sampai\s+|\s*,\s*|\s*&\s*|\s+dan\s+)\d{1,2})*)/i);
     if (prefixShiftMatch) {
       const sh = detectShiftCode(prefixShiftMatch[1]);
       if (sh) {
         const days = expandDayExpr(prefixShiftMatch[2], ws.daysInMonth);
-        days.forEach(d => out.push({ staffId: staff.id, staffName: staff.shortName, day: d, shift: sh, raw: line, approved: true }));
-        return;
+        if (days.length) {
+          days.forEach(d => out.push({ staffId: staff.id, staffName: staff.shortName, day: d, shift: sh, raw: line, approved: true }));
+          return;
+        }
       }
     }
+
+    // 2. Pola tanggal diikuti kata shift (aman tanpa swallowing huruf 's'/'d' dari kata shift)
+    const rangeRegex = /(\d{1,2}(?:(?:\s*[-–—]\s*|\s+s\.?\/?d\.?\s+|\s+sampai\s+|\s*,\s*|\s*&\s*|\s+dan\s+)\d{1,2})*)\s*(?:des(?:ember)?|jan(?:uari)?|feb(?:ruari)?|mar(?:et)?|apr(?:il)?|mei|jun(?:i)?|jul(?:i)?|agu(?:stus)?|ags|sep(?:tember)?|okt(?:ober)?|nov(?:ember)?)?\s*([a-zA-Z\s]{1,22})?/gi;
+    let matchedAny = false;
+    let m;
 
     while ((m = rangeRegex.exec(stripped)) !== null) {
       const dateExpr = m[1].trim();
       const tail = (m[2] || '').trim();
-      // Abaikan angka yang tidak masuk akal atau kata penghubung saja
       const sh = detectShiftCode(tail);
       if (!sh) continue;
       const days = expandDayExpr(dateExpr, ws.daysInMonth);
@@ -1363,9 +1375,9 @@
       });
     }
 
-    // 2. Fallback: baris "24, 25, 26, 27 L" sudah tertangkap regex di atas; jika masih tidak ada kata shift tapi ada rentang "29-30" asumsikan Libur (L)
+    // 3. Fallback: baris "24, 25, 26, 27 L" sudah tertangkap regex di atas; jika masih tidak ada kata shift tapi ada rentang "1-3" asumsikan Libur (L) bila konteks mendukung
     if (!matchedAny) {
-      const onlyDate = stripped.match(/(?:tgl\.?|tanggal)?\s*(\d{1,2}\s*[-–—]\s*\d{1,2})/i);
+      const onlyDate = stripped.match(/(\d{1,2}(?:\s*[-–—]\s*|\s+s\.?\/?d\.?\s+|\s+sampai\s+)\d{1,2})/i);
       if (onlyDate) {
         const inferred = detectShiftCode(stripped) || (/libur|acara|imunisasi|tunangan|lamaran|pulang|pulkam|natal|keluarga/i.test(stripped) ? 'L' : null);
         if (inferred) {
@@ -1381,7 +1393,7 @@
     const out = new Set();
     const parts = String(expr || '').split(/\s*(?:,|&|dan)\s*/i);
     parts.forEach(part => {
-      const rm = part.trim().match(/^(\d{1,2})\s*(?:[-–—]|s\.?\/?d\.?)\s*(\d{1,2})$/i);
+      const rm = part.trim().match(/^(\d{1,2})\s*(?:[-–—]|s\.?\/?d\.?|sampai)\s*(\d{1,2})$/i);
       if (rm) {
         const a = parseInt(rm[1], 10);
         const b = parseInt(rm[2], 10);
