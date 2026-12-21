@@ -1373,6 +1373,9 @@ function setupEventListeners() {
       if (targetId === 'tabPembagianPasien' && window.PembagianPasienModule) {
         window.PembagianPasienModule.init();
       }
+      if (targetId === 'tabRosterDinas' && window.RosterDinasModule) {
+        window.RosterDinasModule.init();
+      }
       if (window.KakapOperasional && typeof window.KakapOperasional.syncWorkflowBar === 'function') {
         window.KakapOperasional.syncWorkflowBar(targetId);
       }
