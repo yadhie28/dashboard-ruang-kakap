@@ -69,7 +69,7 @@
         .then((d) => {
           if (d && Array.isArray(d.patients)) state.simrsData = d;
         })
-        .catch(() => {})
+        .catch(() => { })
         .finally(() => {
           state.simrsLoading = false;
           render();
@@ -78,13 +78,13 @@
   }
 
   function saveTbak() {
-    try { localStorage.setItem(STORAGE_KEY_TBAK, JSON.stringify(state.tbakRecords)); } catch {}
+    try { localStorage.setItem(STORAGE_KEY_TBAK, JSON.stringify(state.tbakRecords)); } catch { }
   }
   function saveSlots() {
-    try { localStorage.setItem(STORAGE_KEY_SLOTS, JSON.stringify(state.slotStatusMap)); } catch {}
+    try { localStorage.setItem(STORAGE_KEY_SLOTS, JSON.stringify(state.slotStatusMap)); } catch { }
   }
   function saveAlerts() {
-    try { localStorage.setItem(STORAGE_KEY_ORDER_ALERTS, JSON.stringify(state.orderAlertMap)); } catch {}
+    try { localStorage.setItem(STORAGE_KEY_ORDER_ALERTS, JSON.stringify(state.orderAlertMap)); } catch { }
   }
 
   function isClinicalUnlocked() {
@@ -278,7 +278,7 @@
           };
         }
       }
-    } catch {}
+    } catch { }
     return { locked: !isClinicalUnlocked(), latestDate: '', tasks: [] };
   }
 
@@ -384,8 +384,8 @@
               </div>
             </div>
             ${g.items.map((t) => {
-              const alertSt = state.orderAlertMap[t.key] || '';
-              return `
+        const alertSt = state.orderAlertMap[t.key] || '';
+        return `
                 <div style="padding:10px 12px;margin-bottom:8px;border-radius:8px;background:var(--bg-surface);border-left:4px solid ${alertSt === 'cancelled' ? '#dc2626' : (alertSt === 'modified' ? '#d97706' : '#0284c7')};">
                   <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
                     <div>
@@ -404,13 +404,13 @@
                   </div>
                   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;">
                     ${t.slots.map((s) => {
-                      const st = getSlotState(t.key, s);
-                      let bg = 'var(--bg-card)';
-                      let bd = 'var(--border-color)';
-                      if (st.status === 'Diberikan') { bg = 'rgba(16,185,129,0.12)'; bd = '#10b981'; }
-                      else if (st.status.includes('Ditunda')) { bg = 'rgba(245,158,11,0.14)'; bd = '#f59e0b'; }
-                      else if (st.status.includes('Tidak')) { bg = 'rgba(239,68,68,0.12)'; bd = '#ef4444'; }
-                      return `
+          const st = getSlotState(t.key, s);
+          let bg = 'var(--bg-card)';
+          let bd = 'var(--border-color)';
+          if (st.status === 'Diberikan') { bg = 'rgba(16,185,129,0.12)'; bd = '#10b981'; }
+          else if (st.status.includes('Ditunda')) { bg = 'rgba(245,158,11,0.14)'; bd = '#f59e0b'; }
+          else if (st.status.includes('Tidak')) { bg = 'rgba(239,68,68,0.12)'; bd = '#ef4444'; }
+          return `
                         <div style="padding:8px 10px;border-radius:8px;border:1px solid ${bd};background:${bg};">
                           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
                             <strong style="font-size:0.82rem;">⏰ ${esc(s)}</strong>
@@ -424,10 +424,10 @@
                             <button type="button" class="btn btn-sm btn-secondary" style="padding:2px 7px;font-size:0.71rem;" data-slot-act="${esc(t.key)}|${esc(s)}|Tidak Diberikan">✕ Lewati</button>
                           </div>
                         </div>`;
-                    }).join('')}
+        }).join('')}
                   </div>
                 </div>`;
-            }).join('')}
+      }).join('')}
           </div>`).join('')
       : `<div class="panel-card" style="padding:1.5rem;text-align:center;color:var(--text-secondary);">Tidak ada instruksi yang cocok dengan filter.</div>`;
 
@@ -498,8 +498,8 @@
             <thead><tr><th>Bed &amp; Waktu</th><th>Pemberi Instruksi</th><th>Instruksi</th><th>Verifikasi DPJP (≤24 jam)</th><th>Aksi</th></tr></thead>
             <tbody>
               ${state.tbakRecords.map((r) => {
-                const hoursLeft = Math.max(0, Math.round(24 - (Date.now() - (r.createdMs || Date.now())) / 3600000));
-                return `
+      const hoursLeft = Math.max(0, Math.round(24 - (Date.now() - (r.createdMs || Date.now())) / 3600000));
+      return `
                   <tr>
                     <td><strong>Bed ${esc(r.bed)}</strong><br><span style="font-size:0.75rem;">${esc(r.patientName)}</span><br><span style="font-size:0.72rem;color:var(--text-secondary);">${esc(r.createdAt)}</span></td>
                     <td><span class="badge badge-primary">${esc(r.profesi)}</span></td>
@@ -511,7 +511,7 @@
                     </td>
                     <td><button type="button" class="btn btn-sm btn-secondary" data-tbak-del="${esc(r.id)}">✕</button></td>
                   </tr>`;
-              }).join('')}
+    }).join('')}
             </tbody>
           </table>
         </div>` : ''}
@@ -741,7 +741,7 @@
       .then((d) => {
         if (d && Array.isArray(d.patients)) state.simrsData = d;
       })
-      .catch(() => {})
+      .catch(() => { })
       .finally(() => {
         state.simrsLoading = false;
         render();
