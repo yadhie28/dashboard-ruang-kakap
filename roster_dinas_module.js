@@ -699,16 +699,41 @@
     return days;
   }
 
+  const WORKDAY_CODES = ['P', 'S', 'M', 'CB', 'DL', 'LF', 'CT', 'CS'];
+
+  function countRowWorkDays(row) {
+    if (!Array.isArray(row)) return 0;
+    let n = 0;
+    for (let i = 0; i < row.length; i++) {
+      if (WORKDAY_CODES.includes(row[i])) n++;
+    }
+    return n;
+  }
+
+  function getKaruMaxWorkDays(gridObj, fallbackHK) {
+    const karu = state.staff.find(s => (state.prefs[s.id]?.mode) === 'karu' || s.role === 'KaRu');
+    if (karu && gridObj && Array.isArray(gridObj[karu.id])) {
+      const hk = countRowWorkDays(gridObj[karu.id]);
+      if (hk > 0) return Math.min(hk, fallbackHK);
+    }
+    return fallbackHK;
+  }
+
   function runAudit() {
     const ws = getWorkdayStats();
     const coverage = calcDailyCoverage();
+    const maxWorkDays = getKaruMaxWorkDays(state.grid, ws.targetHK);
     const issues = [];
 
-    // 1. Cek pelanggaran transisi shift per staf
+    // 1. Cek pelanggaran transisi shift & batas maksimal hari kerja per staf (sesuai HK KaRu)
     state.staff.forEach(s => {
       const pref = state.prefs[s.id] || {};
       if (pref.mode === 'cm') return;
       const row = state.grid[s.id] || [];
+      const rowHK = countRowWorkDays(row);
+      if (rowHK > maxWorkDays) {
+        issues.push({ level: 'error', staff: s.shortName, day: 0, msg: `Total hari kerja melebihi batas KaRu (${rowHK} / ${maxWorkDays} HK).` });
+      }
       const carry = getCarryOverForStaff(s.id);
       let consecM = (carry[1] === 'M') ? ((carry[0] === 'M') ? 2 : 1) : 0;
       let consecS = (carry[1] === 'S') ? ((carry[0] === 'S') ? 2 : 1) : 0;
@@ -887,7 +912,8 @@
       }
     });
 
-    // 6. Kumpulkan perawat pelaksana shift aktif & matriks pasangan bulan sebelumnya
+    // 6. Kumpulkan perawat pelaksana shift aktif & batas maksimal hari kerja sesuai KaRu
+    const maxWorkDays = getKaruMaxWorkDays(grid, ws.targetHK);
     const shiftStaff = state.staff.filter(s => (state.prefs[s.id]?.mode || 'shift') === 'shift');
     const prevMonthInfo = getPrevMonthInfo();
     const prevPairCounts = buildPairCountsFromGrid(prevMonthInfo.grid, ['M', 'S', 'P']);
@@ -972,6 +998,9 @@
       const dow = new Date(ws.year, ws.month - 1, d).getDay();
       const t = tracker[sid];
 
+      // Hard cap: tidak boleh melebihi jumlah hari kerja Kepala Ruang (mis. 19 hari di Jan 2027)
+      if (['P', 'S', 'M'].includes(sh) && countRowWorkDays(grid[sid]) >= maxWorkDays) return false;
+
       // Cek larangan pasangan dinas yang sama (mis. Mega vs Pani/Stephanie)
       for (const [pa, pb] of AVOID_SAME_SHIFT_PAIRS) {
         const otherId = sid === pa ? pb : (sid === pb ? pa : '');
@@ -1021,6 +1050,9 @@
       // Seed acak berbeda tiap bulan + shuffleSalt agar rotasi pasangan selalu segar
       const noiseKey = shuffleSeedBase + (dayIdx + 1) * 97 + sid.split('').reduce((a, c) => a + c.charCodeAt(0) * 13, 0) + sh.charCodeAt(0) * 31;
       let score = 100 + hashShuffle(noiseKey) * 14;
+
+      // Pemerataan beban hari kerja agar semua staf seimbang di bawah/sama dengan batas HK KaRu
+      score -= countRowWorkDays(grid[sid]) * 8;
 
       // Penalti pasangan dinas berulang (dibanding bulan lalu & bulan berjalan)
       const prevW = sh === 'M' ? 14 : (sh === 'S' ? 9 : 3);
@@ -1140,6 +1172,7 @@
         while (missing > 0) {
           const eligible = shiftStaff.filter(s => {
             if (grid[s.id][i] !== '') return false;
+            if (countRowWorkDays(grid[s.id]) >= maxWorkDays) return false;
             const prev1 = getPrev(s.id, i, 1);
             if ((sh === 'P' || sh === 'S') && prev1 === 'M') return false;
             if (sh === 'S' && tracker[s.id].avoidS) return false;
@@ -1199,7 +1232,27 @@
         if (row[i] === '') row[i] = 'L';
       }
 
-      // Hitung selisih jam kerja & konversi ke LF (pola Kakap Des 2026: ROUNDUP(SELISIH / 8, 0))
+      // Pastikan total HK tidak melebihi batas hari kerja KaRu (jika berlebih akibat pin, ubah sel P/S/LF tak ter-pin menjadi L)
+      let curHK = countRowWorkDays(row);
+      if (curHK > maxWorkDays) {
+        const trimOrder = ['P', 'LF', 'S', 'M'];
+        for (const code of trimOrder) {
+          if (curHK <= maxWorkDays) break;
+          const idxList = [];
+          for (let i = 0; i < D; i++) {
+            if (row[i] === code && !state.pins[sid]?.[i + 1]) idxList.push(i);
+          }
+          // Prioritaskan potong pada hari dengan cakupan shift tertinggi
+          idxList.sort((a, b) => getCountDaily(b, code) - getCountDaily(a, code));
+          for (const idx of idxList) {
+            if (curHK <= maxWorkDays) break;
+            row[idx] = 'L';
+            curHK--;
+          }
+        }
+      }
+
+      // Hitung selisih jam kerja & konversi ke LF (hanya selama HK masih <= batas KaRu)
       const curM = row.filter(x => x === 'M').length;
       const curP = row.filter(x => x === 'P').length;
       const curS = row.filter(x => x === 'S').length;
@@ -1214,7 +1267,7 @@
       const targetLF = diffHours > 0 ? Math.ceil((diffHours / divisor) - 1e-9) : 0;
       let needLF = Math.max(0, targetLF - curLF);
 
-      if (needLF > 0) {
+      if (needLF > 0 && countRowWorkDays(row) < maxWorkDays) {
         // Utamakan ubah L yang TIDAK di-pin menjadi LF, dengan prioritas: hari kerja tepat setelah M atau L yang jauh dari weekend
         const lCandidates = [];
         for (let i = 0; i < D; i++) {
@@ -1226,7 +1279,7 @@
           }
         }
         lCandidates.sort((a, b) => b.prio - a.prio);
-        for (let k = 0; k < lCandidates.length && needLF > 0; k++) {
+        for (let k = 0; k < lCandidates.length && needLF > 0 && countRowWorkDays(row) < maxWorkDays; k++) {
           row[lCandidates[k].i] = 'LF';
           needLF--;
         }
