@@ -2697,6 +2697,7 @@
               <input type="month" id="krMonthPicker" value="${ws.key}" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:0.82rem;font-weight:700;" />
               <button type="button" class="btn btn-primary btn-sm" id="krBtnGenerate">Generate Otomatis</button>
               <button type="button" class="btn btn-secondary btn-sm" id="krBtnShuffle" title="Acak ulang pasangan dinas agar berbeda dari bulan lalu">Acak Pasangan</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="krBtnResetRoster" style="color:#be123c;border-color:#fda4af;" title="Kosongkan seluruh jadwal bulan ini (file MoD &amp; libur nasional tetap tersimpan)">Reset Roster</button>
               <button type="button" class="btn btn-secondary btn-sm" id="krBtnSyncHolidays" title="Cari hari libur nasional &amp; cuti bersama terbaru dari internet">${state.holidayLoading ? 'Mencari Libur...' : 'Cek Libur Online'}</button>
               <button type="button" class="btn btn-secondary btn-sm" id="krBtnSaveDraft">Simpan Draft</button>
               <button type="button" class="btn btn-secondary btn-sm" id="krBtnExportExcel">Unduh Excel (.xlsx)</button>
@@ -2759,6 +2760,23 @@
     root.querySelector('#krBtnShuffle')?.addEventListener('click', () => {
       state.params.shuffleSalt = (parseInt(state.params.shuffleSalt, 10) || 0) + 1;
       generateRoster();
+    });
+    root.querySelector('#krBtnResetRoster')?.addEventListener('click', () => {
+      const ws = parseMonthKey(state.monthKey);
+      const ok = typeof window.confirm === 'function'
+        ? window.confirm(`Reset roster ${ws.monthLabel}?\n\nSeluruh sel jadwal dan draft bulan ini akan dikosongkan. File MoD dan kalender libur nasional tetap tersimpan.`)
+        : true;
+      if (!ok) return;
+      try {
+        localStorage.removeItem(STORAGE_DRAFT_PREFIX + ws.key);
+      } catch (_) {}
+      state.staff.forEach(s => {
+        state.grid[s.id] = Array(ws.daysInMonth).fill('');
+        state.pins[s.id] = {};
+      });
+      state.params.shuffleSalt = 0;
+      render();
+      toast(`Roster ${ws.monthLabel} berhasil direset.`, 'info');
     });
     root.querySelector('#krBtnSyncHolidays')?.addEventListener('click', () => syncHolidaysFromInternet(state.monthKey, true));
     root.querySelector('#krBtnSaveDraft')?.addEventListener('click', () => saveDraft(false));
