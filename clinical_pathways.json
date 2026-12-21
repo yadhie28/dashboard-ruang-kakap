@@ -446,7 +446,7 @@
                 "2026-12-20",
                 "2026-12-21"
               ],
-              "diagnosis": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?) | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia | CKD st 5",
+              "diagnosis": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?) | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia | CKD st 5 | //CKD on HD // HT Renal // DM2 // MR //Hiponatremi //Hipokalmi //Dyspepsia",
               "reason": "Inklusi SIMRS: DM Tipe II + CKD/DKD (N18.5, Z49.1, N18.5, Z49.1)"
             },
             {
@@ -4493,7 +4493,7 @@
                 "2026-12-20",
                 "2026-12-21"
               ],
-              "diagnosis": "Susp infeksi cimino //CKD on HD"
+              "diagnosis": "Susp infeksi cimino //CKD on HD | //Susp infeksi cimino //CKD on HD // Artritis Gout Akut"
             },
             {
               "mrNo": "2541****",
@@ -4514,7 +4514,7 @@
                 "2026-12-20",
                 "2026-12-21"
               ],
-              "diagnosis": "Obs. vomitus CKD stg V Hiponatremia (Na 123.9, osmolalitas 309) Hiperkalemia (K 8.47)"
+              "diagnosis": "Obs. vomitus CKD stg V Hiponatremia (Na 123.9, osmolalitas 309) Hiperkalemia (K 8.47) | //Obs. vomitus //CKD stg V //Hiponatremia (Na 123.9, osmolalitas 309) //Hiperkalemia (K 8.47)"
             }
           ],
           "pct": 23.7
@@ -18782,7 +18782,8 @@
             "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia",
             "CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?)",
             "CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia",
-            "CKD st 5"
+            "CKD st 5",
+            "//CKD on HD // HT Renal // DM2 // MR //Hiponatremi //Hipokalmi //Dyspepsia"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -19017,7 +19018,7 @@
             "auditSource": "SIMRS_TERVERIFIKASI"
           },
           "diagnosisOfficial": "N18.5 Chronic kidney disease, stage 5; Z49.1 Extracorporeal dialysis; N18.5 Chronic kidney disease, stage 5; Z49.1 Extracorporeal dialysis",
-          "diagnosisSpreadsheet": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?) | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia | CKD st 5"
+          "diagnosisSpreadsheet": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?) | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia | CKD st 5 | //CKD on HD // HT Renal // DM2 // MR //Hiponatremi //Hipokalmi //Dyspepsia"
         },
         {
           "key": "0790af579da90bd1",
@@ -22394,7 +22395,8 @@
           ],
           "daysInWard": 5,
           "diagnoses": [
-            "Susp infeksi cimino //CKD on HD"
+            "Susp infeksi cimino //CKD on HD",
+            "//Susp infeksi cimino //CKD on HD // Artritis Gout Akut"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -22405,7 +22407,7 @@
           "age": "",
           "mrHash": "18771488d2a4e40e",
           "nameHash": "cedef0c66dab6982",
-          "diagnosisSpreadsheet": "Susp infeksi cimino //CKD on HD",
+          "diagnosisSpreadsheet": "Susp infeksi cimino //CKD on HD | //Susp infeksi cimino //CKD on HD // Artritis Gout Akut",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -22752,7 +22754,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "Obs. vomitus CKD stg V Hiponatremia (Na 123.9, osmolalitas 309) Hiperkalemia (K 8.47)"
+            "Obs. vomitus CKD stg V Hiponatremia (Na 123.9, osmolalitas 309) Hiperkalemia (K 8.47)",
+            "//Obs. vomitus //CKD stg V //Hiponatremia (Na 123.9, osmolalitas 309) //Hiperkalemia (K 8.47)"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -22763,7 +22766,7 @@
           "age": "",
           "mrHash": "d15b7366a8ae90e5",
           "nameHash": "a506f1aee5516ad3",
-          "diagnosisSpreadsheet": "Obs. vomitus CKD stg V Hiponatremia (Na 123.9, osmolalitas 309) Hiperkalemia (K 8.47)",
+          "diagnosisSpreadsheet": "Obs. vomitus CKD stg V Hiponatremia (Na 123.9, osmolalitas 309) Hiperkalemia (K 8.47) | //Obs. vomitus //CKD stg V //Hiponatremia (Na 123.9, osmolalitas 309) //Hiperkalemia (K 8.47)",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -29860,7 +29863,8 @@
             "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia",
             "CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?)",
             "CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia",
-            "CKD st 5"
+            "CKD st 5",
+            "//CKD on HD // HT Renal // DM2 // MR //Hiponatremi //Hipokalmi //Dyspepsia"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -30095,7 +30099,7 @@
             "auditSource": "SIMRS_TERVERIFIKASI"
           },
           "diagnosisOfficial": "N18.5 Chronic kidney disease, stage 5; Z49.1 Extracorporeal dialysis; N18.5 Chronic kidney disease, stage 5; Z49.1 Extracorporeal dialysis",
-          "diagnosisSpreadsheet": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?) | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia | CKD st 5"
+          "diagnosisSpreadsheet": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?) | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia | CKD st 5 | //CKD on HD // HT Renal // DM2 // MR //Hiponatremi //Hipokalmi //Dyspepsia"
         },
         {
           "key": "4a6443081e8af01e",
@@ -40447,7 +40451,8 @@
           ],
           "daysInWard": 5,
           "diagnoses": [
-            "Susp infeksi cimino //CKD on HD"
+            "Susp infeksi cimino //CKD on HD",
+            "//Susp infeksi cimino //CKD on HD // Artritis Gout Akut"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -40458,7 +40463,7 @@
           "age": "",
           "mrHash": "18771488d2a4e40e",
           "nameHash": "cedef0c66dab6982",
-          "diagnosisSpreadsheet": "Susp infeksi cimino //CKD on HD",
+          "diagnosisSpreadsheet": "Susp infeksi cimino //CKD on HD | //Susp infeksi cimino //CKD on HD // Artritis Gout Akut",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -40776,7 +40781,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "Obs. vomitus CKD stg V Hiponatremia (Na 123.9, osmolalitas 309) Hiperkalemia (K 8.47)"
+            "Obs. vomitus CKD stg V Hiponatremia (Na 123.9, osmolalitas 309) Hiperkalemia (K 8.47)",
+            "//Obs. vomitus //CKD stg V //Hiponatremia (Na 123.9, osmolalitas 309) //Hiperkalemia (K 8.47)"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -40787,7 +40793,7 @@
           "age": "",
           "mrHash": "d15b7366a8ae90e5",
           "nameHash": "a506f1aee5516ad3",
-          "diagnosisSpreadsheet": "Obs. vomitus CKD stg V Hiponatremia (Na 123.9, osmolalitas 309) Hiperkalemia (K 8.47)",
+          "diagnosisSpreadsheet": "Obs. vomitus CKD stg V Hiponatremia (Na 123.9, osmolalitas 309) Hiperkalemia (K 8.47) | //Obs. vomitus //CKD stg V //Hiponatremia (Na 123.9, osmolalitas 309) //Hiperkalemia (K 8.47)",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -40986,7 +40992,7 @@
           "bed": "5.3",
           "name": "Ny. Y*** S***",
           "mrNo": "0019****",
-          "diagnosis": "CKD st 5",
+          "diagnosis": "//CKD on HD // HT Renal // DM2 // MR //Hiponatremi //Hipokalmi //Dyspepsia",
           "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
           "los": 3,
           "gender": "P",
@@ -41402,7 +41408,7 @@
           "bed": "7.4",
           "name": "Tn. L*** A***",
           "mrNo": "0029****",
-          "diagnosis": "Susp infeksi cimino //CKD on HD",
+          "diagnosis": "//Susp infeksi cimino //CKD on HD // Artritis Gout Akut",
           "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
           "los": 5,
           "gender": "L",
@@ -41444,7 +41450,7 @@
           "bed": "8.3",
           "name": "Sdr. J*** M*** P***",
           "mrNo": "0030****",
-          "diagnosis": "Obs. vomitus CKD stg V Hiponatremia (Na 123.9, osmolalitas 309) Hiperkalemia (K 8.47)",
+          "diagnosis": "//Obs. vomitus //CKD stg V //Hiponatremia (Na 123.9, osmolalitas 309) //Hiperkalemia (K 8.47)",
           "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
           "los": 3,
           "gender": "L",
@@ -48324,7 +48330,8 @@
             "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia",
             "CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?)",
             "CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia",
-            "CKD st 5"
+            "CKD st 5",
+            "//CKD on HD // HT Renal // DM2 // MR //Hiponatremi //Hipokalmi //Dyspepsia"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -48559,7 +48566,7 @@
             "auditSource": "SIMRS_TERVERIFIKASI"
           },
           "diagnosisOfficial": "N18.5 Chronic kidney disease, stage 5; Z49.1 Extracorporeal dialysis; N18.5 Chronic kidney disease, stage 5; Z49.1 Extracorporeal dialysis",
-          "diagnosisSpreadsheet": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?) | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia | CKD st 5"
+          "diagnosisSpreadsheet": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?) | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia | CKD st 5 | //CKD on HD // HT Renal // DM2 // MR //Hiponatremi //Hipokalmi //Dyspepsia"
         },
         {
           "key": "4a6443081e8af01e",
@@ -58911,7 +58918,8 @@
           ],
           "daysInWard": 5,
           "diagnoses": [
-            "Susp infeksi cimino //CKD on HD"
+            "Susp infeksi cimino //CKD on HD",
+            "//Susp infeksi cimino //CKD on HD // Artritis Gout Akut"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -58922,7 +58930,7 @@
           "age": "",
           "mrHash": "18771488d2a4e40e",
           "nameHash": "cedef0c66dab6982",
-          "diagnosisSpreadsheet": "Susp infeksi cimino //CKD on HD",
+          "diagnosisSpreadsheet": "Susp infeksi cimino //CKD on HD | //Susp infeksi cimino //CKD on HD // Artritis Gout Akut",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -59240,7 +59248,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "Obs. vomitus CKD stg V Hiponatremia (Na 123.9, osmolalitas 309) Hiperkalemia (K 8.47)"
+            "Obs. vomitus CKD stg V Hiponatremia (Na 123.9, osmolalitas 309) Hiperkalemia (K 8.47)",
+            "//Obs. vomitus //CKD stg V //Hiponatremia (Na 123.9, osmolalitas 309) //Hiperkalemia (K 8.47)"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -59251,7 +59260,7 @@
           "age": "",
           "mrHash": "d15b7366a8ae90e5",
           "nameHash": "a506f1aee5516ad3",
-          "diagnosisSpreadsheet": "Obs. vomitus CKD stg V Hiponatremia (Na 123.9, osmolalitas 309) Hiperkalemia (K 8.47)",
+          "diagnosisSpreadsheet": "Obs. vomitus CKD stg V Hiponatremia (Na 123.9, osmolalitas 309) Hiperkalemia (K 8.47) | //Obs. vomitus //CKD stg V //Hiponatremia (Na 123.9, osmolalitas 309) //Hiperkalemia (K 8.47)",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -73861,7 +73870,7 @@
           "isRealPatient": true,
           "denominatorStatus": "INCLUDED",
           "inclusionReason": "Inklusi SIMRS: DM Tipe II + CKD/DKD (N18.5, Z49.1, N18.5, Z49.1)",
-          "diagnosisSpreadsheet": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?) | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia | CKD st 5",
+          "diagnosisSpreadsheet": "CKD on HD HT renal hiperglikemi ec kAD dd HHS hiponatremi hipokalemi Dyspepsia | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia // Efusi Pleura (?) | CKD on HD // HT Renal // DM2 //Hiponatremi //Hipokalmi //Dyspepsia | CKD st 5 | //CKD on HD // HT Renal // DM2 // MR //Hiponatremi //Hipokalmi //Dyspepsia",
           "diagnosisOfficial": "N18.5 Chronic kidney disease, stage 5; Z49.1 Extracorporeal dialysis; N18.5 Chronic kidney disease, stage 5; Z49.1 Extracorporeal dialysis",
           "icd10Codes": [
             "N18.5",
