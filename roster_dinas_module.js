@@ -21,6 +21,7 @@
 
   const STORAGE_DRAFT_PREFIX = 'kakap_roster_draft_v1_';
   const STORAGE_PREFS_KEY = 'kakap_roster_staff_prefs_v1';
+  const STORAGE_MOD_PREFIX = 'kakap_roster_mod_v1_';
 
   const DAY_SHORT_ID = ['MG', 'SN', 'SL', 'RB', 'KM', 'JM', 'SB'];
   const MONTH_NAMES_ID = [
@@ -140,8 +141,9 @@
     pins: {},   // staffId -> { [day1Based]: true }
     activePaint: 'CYCLE', // 'CYCLE' or specific shift code for quick painting
     parsedRequests: [],
+    modData: null, // { fileName, uploadedAt, detectedMonthLabel, detectedMonthKey, entries: [] }
     selectedStaffForPref: null,
-    subTab: 'matrix' // 'matrix' | 'requests' | 'prefs' | 'audit'
+    subTab: 'matrix' // 'matrix' | 'requests' | 'mod' | 'prefs' | 'audit'
   };
 
   function escapeHtml(s) {
@@ -261,10 +263,18 @@
 
     state.grid = {};
     state.pins = {};
+    state.modData = null;
     state.staff.forEach(s => {
       state.grid[s.id] = Array(info.daysInMonth).fill('');
       state.pins[s.id] = {};
     });
+
+    try {
+      const savedMod = JSON.parse(localStorage.getItem(STORAGE_MOD_PREFIX + info.key) || 'null');
+      if (savedMod && Array.isArray(savedMod.entries)) {
+        state.modData = savedMod;
+      }
+    } catch (_) {}
 
     if (tryLoadDraft) {
       try {
@@ -558,6 +568,12 @@
       for (let i = 0; i < D; i++) {
         const d = i + 1;
         if (state.pins[s.id]?.[d]) continue;
+        // Hormati istirahat pasca-M (termasuk dari pin MoD)
+        if (i > 0 && grid[s.id][i - 1] === 'M') {
+          if (isCBDay(d)) grid[s.id][i] = 'CB';
+          else grid[s.id][i] = 'L';
+          continue;
+        }
         if (isCBDay(d)) grid[s.id][i] = 'CB';
         else if (isOffDay(d)) grid[s.id][i] = 'L';
         else grid[s.id][i] = 'P';
@@ -1103,6 +1119,204 @@
     state.subTab = 'matrix';
     render();
     toast(`${applied} request dikunci (Pin 🔒) pada roster ${parseMonthKey(state.monthKey).monthLabel}. Klik "Generate Otomatis" untuk mengisi sisanya.`, 'success');
+  }
+
+  // ============================================================================
+  // IMPOR & PARSER FILE MoD (SUPERVISI KEPERAWATAN RSUD DR. SOEDARSO)
+  // ============================================================================
+  function saveModData() {
+    try {
+      if (state.modData) {
+        localStorage.setItem(STORAGE_MOD_PREFIX + state.monthKey, JSON.stringify(state.modData));
+      } else {
+        localStorage.removeItem(STORAGE_MOD_PREFIX + state.monthKey);
+      }
+    } catch (_) {}
+  }
+
+  function detectMonthFromText(text) {
+    const m = String(text || '').match(/BULAN\s*:?\s*(JANUARI|FEBRUARI|MARET|APRIL|MEI|JUNI|JULI|AGUSTUS|SEPTEMBER|OKTOBER|NOVEMBER|DESEMBER)\s+(\d{4})/i);
+    if (!m) return { label: '', key: '' };
+    const idx = MONTH_NAMES_ID.findIndex(x => x.toUpperCase() === m[1].toUpperCase());
+    if (idx < 0) return { label: `${m[1]} ${m[2]}`, key: '' };
+    return {
+      label: `${MONTH_NAMES_ID[idx]} ${m[2]}`,
+      key: `${m[2]}-${String(idx + 1).padStart(2, '0')}`
+    };
+  }
+
+  function matchKakapStaffByModName(rawName) {
+    const s = findStaffByText(rawName);
+    if (s) return s;
+    const norm = String(rawName || '').toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!norm) return null;
+    for (const st of state.staff) {
+      const sn = String(st.shortName || st.name || '').toLowerCase().replace(/\b(ns|s\.?kep|ners|a\.?md\.?kep|s\.?tr\.?kep|mars)\b/g, ' ').replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
+      const parts = sn.split(' ').filter(p => p.length >= 4);
+      if (parts.length && parts.every(p => norm.includes(p))) return st;
+    }
+    return null;
+  }
+
+  function parseModRowsMatrix(rows, fileName) {
+    let detectedMonthLabel = '';
+    let detectedMonthKey = '';
+    let headerRowIdx = -1;
+    let dayCols = {}; // dayNum -> colIdx (0-based)
+    let roomCol = 1;
+    let nameCol = 2;
+
+    // 1. Cari judul bulan & baris header tanggal (1..31)
+    for (let r = 0; r < Math.min(12, rows.length); r++) {
+      const row = rows[r] || [];
+      const joined = row.map(v => String(v ?? '')).join(' ');
+      if (!detectedMonthLabel) {
+        const dm = detectMonthFromText(joined);
+        if (dm.label) {
+          detectedMonthLabel = dm.label;
+          detectedMonthKey = dm.key;
+        }
+      }
+      const foundDays = {};
+      row.forEach((cellVal, ci) => {
+        const num = parseInt(String(cellVal ?? '').trim(), 10);
+        if (Number.isFinite(num) && num >= 1 && num <= 31 && String(cellVal ?? '').trim() === String(num)) {
+          foundDays[num] = ci;
+        }
+        const up = String(cellVal ?? '').toUpperCase().replace(/\s+/g, ' ');
+        if (up.includes('RUANGAN')) roomCol = ci;
+        if (up === 'NAMA') nameCol = ci;
+      });
+      if (Object.keys(foundDays).length >= 20 && headerRowIdx < 0) {
+        headerRowIdx = r;
+        dayCols = foundDays;
+      }
+    }
+
+    if (headerRowIdx < 0) {
+      throw new Error('Header tanggal (1–31) tidak ditemukan dalam file MoD. Pastikan format sesuai file Supervisi Keperawatan.');
+    }
+
+    // 2. Telusuri baris staf & ekstrak seluruh shift untuk Ruang Kakap / nama perawat Kakap
+    const entries = [];
+    let currentRoom = '';
+    for (let r = headerRowIdx + 1; r < rows.length; r++) {
+      const row = rows[r] || [];
+      const cellRoom = String(row[roomCol] ?? '').trim();
+      const cellName = String(row[nameCol] ?? '').trim();
+      if (cellRoom) currentRoom = cellRoom.toUpperCase();
+      if (!cellName) continue;
+      if (/^(NO|MENGETAHUI|KEPALA|KOORDINATOR|YUSPINA|NELY|NIP)/i.test(cellName)) continue;
+
+      const isKakapRoom = currentRoom.includes('KAKAP');
+      const matchedStaff = matchKakapStaffByModName(cellName);
+      if (!isKakapRoom && !matchedStaff) continue;
+
+      Object.keys(dayCols).forEach(dStr => {
+        const d = parseInt(dStr, 10);
+        const ci = dayCols[dStr];
+        const rawShift = String(row[ci] ?? '').trim().toUpperCase();
+        if (!rawShift) return;
+        if (['P', 'S', 'M', 'L', 'LF', 'DL', 'CB', 'CT', 'CS'].includes(rawShift)) {
+          entries.push({
+            staffId: matchedStaff ? matchedStaff.id : '',
+            staffName: matchedStaff ? matchedStaff.shortName : cellName,
+            rawName: cellName,
+            room: currentRoom || 'KAKAP',
+            day: d,
+            shift: rawShift,
+            approved: Boolean(matchedStaff)
+          });
+        }
+      });
+    }
+
+    entries.sort((a, b) => a.staffName.localeCompare(b.staffName, 'id') || a.day - b.day);
+    return {
+      fileName: fileName || 'MoD_Supervisi.xlsx',
+      uploadedAt: new Date().toISOString(),
+      detectedMonthLabel,
+      detectedMonthKey,
+      entries
+    };
+  }
+
+  async function handleModFileUpload(file) {
+    if (!file) return;
+    try {
+      let rows = [];
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+      if (ext === 'csv' || ext === 'tsv' || ext === 'txt') {
+        const text = await file.text();
+        const delim = ext === 'tsv' || text.includes('\t') ? '\t' : ',';
+        rows = text.split(/\r?\n/).map(line => line.split(delim).map(v => v.replace(/^"|"$/g, '').trim()));
+      } else {
+        const ExcelJS = await loadExcelJs();
+        const buf = await file.arrayBuffer();
+        const wb = new ExcelJS.Workbook();
+        await wb.xlsx.load(buf);
+        const sheet = wb.worksheets[0];
+        if (!sheet) throw new Error('Sheet Excel kosong.');
+        const maxRows = Math.min(sheet.rowCount || 100, 300);
+        const maxCols = Math.min(sheet.columnCount || 40, 60);
+        for (let r = 1; r <= maxRows; r++) {
+          const rowObj = sheet.getRow(r);
+          const arr = [];
+          for (let c = 1; c <= maxCols; c++) {
+            const cell = rowObj.getCell(c);
+            let val = cell.value;
+            if (val && typeof val === 'object') {
+              if (val.richText) val = val.richText.map(t => t.text).join('');
+              else if (val.result !== undefined) val = val.result;
+              else if (val.text !== undefined) val = val.text;
+              else val = '';
+            }
+            arr.push(val === null || val === undefined ? '' : val);
+          }
+          rows.push(arr);
+        }
+      }
+
+      const parsed = parseModRowsMatrix(rows, file.name);
+      state.modData = parsed;
+      saveModData();
+      state.subTab = 'mod';
+      render();
+      if (parsed.entries.length > 0) {
+        toast(`File MoD "${file.name}" terbaca: ${parsed.entries.length} jadwal supervisi Ruang Kakap ditemukan.`, 'success');
+      } else {
+        toast(`File MoD terbaca, namun tidak ditemukan baris Ruang Kakap.`, 'warning');
+      }
+    } catch (err) {
+      console.error('[RosterDinas:MoD]', err);
+      toast(`Gagal membaca file MoD: ${err.message || err}`, 'error');
+    }
+  }
+
+  function applyModEntries() {
+    if (!state.modData || !Array.isArray(state.modData.entries)) return;
+    const maxDay = parseMonthKey(state.monthKey).daysInMonth;
+    let applied = 0;
+    state.modData.entries.forEach(item => {
+      if (!item.approved || !item.staffId) return;
+      if (!state.grid[item.staffId] || item.day < 1 || item.day > maxDay) return;
+      state.grid[item.staffId][item.day - 1] = item.shift;
+      if (!state.pins[item.staffId]) state.pins[item.staffId] = {};
+      state.pins[item.staffId][item.day] = true;
+      applied++;
+    });
+    saveModData();
+    saveDraft(true);
+    state.subTab = 'matrix';
+    render();
+    toast(`${applied} jadwal MoD dikunci (Pin 🔒) di roster ${parseMonthKey(state.monthKey).monthLabel}.`, 'success');
+  }
+
+  function clearModData() {
+    state.modData = null;
+    saveModData();
+    render();
+    toast('Slot file MoD dibersihkan.', 'info');
   }
 
   // ============================================================================
@@ -1729,6 +1943,10 @@
       .kr-pref-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
       .kr-pref-table th, .kr-pref-table td { border: 1px solid #e2e8f0; padding: 6px 8px; text-align: left; }
       .kr-pref-table th { background: #f8fafc; font-weight: 700; }
+      .kr-dropzone { border: 2px dashed #94a3b8; border-radius: 12px; padding: 22px 16px; text-align: center; background: #f8fafc; cursor: pointer; transition: border-color .15s, background .15s; }
+      .kr-dropzone:hover, .kr-dropzone.is-dragover { border-color: #0f766e; background: #f0fdfa; }
+      .kr-mod-badge { display: inline-flex; align-items: center; gap: 4px; background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; border-radius: 999px; padding: 2px 9px; font-size: 0.72rem; font-weight: 700; }
+      .kr-mod-warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 8px; padding: 8px 10px; font-size: 0.78rem; margin-bottom: 10px; }
     `;
     document.head.appendChild(style);
   }
@@ -1885,6 +2103,65 @@
     `;
   }
 
+  function renderModView(ws) {
+    const mod = state.modData;
+    const mismatch = mod && mod.detectedMonthKey && mod.detectedMonthKey !== ws.key;
+    const entryRows = mod && Array.isArray(mod.entries) ? mod.entries.map((item, idx) => {
+      const meta = SHIFT_META[item.shift] || SHIFT_META[''];
+      const dayLabel = item.day >= 1 && item.day <= ws.daysInMonth ? `${item.day} (${ws.dayNames[item.day - 1]})` : `Tgl ${item.day}`;
+      return `
+        <tr>
+          <td style="text-align:center;"><input type="checkbox" data-mod-idx="${idx}" ${item.approved ? 'checked' : ''} ${item.staffId ? '' : 'disabled'} /></td>
+          <td><b>${escapeHtml(item.staffName)}</b>${item.staffId ? '' : ' <span style="font-size:0.68rem;color:#b91c1c;">(belum cocok)</span>'}<div style="font-size:0.68rem;color:#64748b;">${escapeHtml(item.rawName || '')}</div></td>
+          <td style="text-align:center;">${escapeHtml(item.room || 'KAKAP')}</td>
+          <td style="text-align:center;font-weight:700;">${escapeHtml(dayLabel)}</td>
+          <td style="text-align:center;"><span style="display:inline-block;padding:2px 8px;border-radius:6px;font-weight:800;background:${meta.bg};color:${meta.fg};border:1px solid ${meta.border};">${escapeHtml(item.shift)}</span></td>
+        </tr>
+      `;
+    }).join('') : '';
+
+    return `
+      <div style="display:grid;grid-template-columns:1fr;gap:12px;">
+        <div>
+          <h4 style="margin:0 0 4px;font-size:0.95rem;">Slot File MoD / Supervisi Keperawatan</h4>
+          <p style="margin:0 0 10px;font-size:0.78rem;color:#64748b;">
+            Unggah file Excel jadwal dinas Supervisi Keperawatan (<b>.xlsx</b> atau <b>.csv</b>). Sistem otomatis mengekstrak shift MoD untuk <b>Ruang Kakap</b> (mis. KaRu &amp; KaTim I) agar dapat dikunci sebelum klik <b>Generate Otomatis</b>.
+          </p>
+          <div class="kr-dropzone" id="krModDropzone">
+            <input type="file" id="krModFileInput" accept=".xlsx,.csv,.tsv" style="display:none;" />
+            <div style="font-weight:800;color:#0f172a;font-size:0.86rem;">Klik untuk pilih file MoD (.xlsx / .csv) atau seret ke sini</div>
+            <div style="font-size:0.74rem;color:#64748b;margin-top:4px;">Contoh: <i>JADWAL DINAS SUPERVISI KEPERAWATAN — BULAN : JANUARI 2027</i></div>
+          </div>
+        </div>
+
+        ${mod ? `
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="kr-mod-badge">${escapeHtml(mod.fileName)}</span>
+                ${mod.detectedMonthLabel ? `<span style="font-size:0.76rem;color:#475569;">Bulan di file: <b>${escapeHtml(mod.detectedMonthLabel)}</b></span>` : ''}
+                <span style="font-size:0.76rem;color:#475569;"><b>${mod.entries.length}</b> jadwal Kakap ditemukan</span>
+              </div>
+              <div class="kr-toolbar">
+                ${mod.entries.length > 0 ? `<button type="button" class="btn btn-primary btn-sm" id="krBtnApplyMod">Terapkan &amp; Kunci (Pin) ke Roster</button>` : ''}
+                <button type="button" class="btn btn-secondary btn-sm" id="krBtnClearMod">Hapus File MoD</button>
+              </div>
+            </div>
+            ${mismatch ? `<div class="kr-mod-warn">Perhatian: bulan pada file MoD (<b>${escapeHtml(mod.detectedMonthLabel)}</b>) berbeda dengan periode roster aktif (<b>${escapeHtml(ws.monthLabel)}</b>). Pastikan periode di atas sudah sesuai sebelum menerapkan.</div>` : ''}
+            ${mod.entries.length > 0 ? `
+              <div class="kr-table-wrap">
+                <table class="kr-pref-table">
+                  <thead><tr><th style="width:40px;text-align:center;">Acc</th><th>Perawat Kakap</th><th style="width:100px;text-align:center;">Ruangan</th><th style="width:100px;text-align:center;">Tanggal</th><th style="width:70px;text-align:center;">Shift</th></tr></thead>
+                  <tbody>${entryRows}</tbody>
+                </table>
+              </div>
+            ` : `<div style="font-size:0.78rem;color:#64748b;">Tidak ada baris Ruang Kakap yang ditemukan pada file ini.</div>`}
+          </div>
+        ` : `<div style="font-size:0.78rem;color:#64748b;">Belum ada file MoD yang diunggah untuk periode <b>${escapeHtml(ws.monthLabel)}</b>.</div>`}
+      </div>
+    `;
+  }
+
   function renderPrefsView() {
     const rows = state.staff.map(s => {
       const p = state.prefs[s.id] || {};
@@ -2022,6 +2299,7 @@
           <div class="kr-subtabs">
             <button type="button" class="kr-subtab ${state.subTab === 'matrix' ? 'is-active' : ''}" data-subtab="matrix">Matriks Roster (${ws.monthLabel})</button>
             <button type="button" class="kr-subtab ${state.subTab === 'requests' ? 'is-active' : ''}" data-subtab="requests">Request WhatsApp</button>
+            <button type="button" class="kr-subtab ${state.subTab === 'mod' ? 'is-active' : ''}" data-subtab="mod">File MoD ${state.modData && state.modData.entries?.length ? `(${state.modData.entries.length})` : ''}</button>
             <button type="button" class="kr-subtab ${state.subTab === 'prefs' ? 'is-active' : ''}" data-subtab="prefs">Preferensi Staf (${state.staff.length})</button>
             <button type="button" class="kr-subtab ${state.subTab === 'audit' ? 'is-active' : ''}" data-subtab="audit">Audit &amp; Keadilan ${errCount > 0 ? `(${errCount})` : ''}</button>
           </div>
@@ -2038,6 +2316,7 @@
         <div class="kr-card">
           ${state.subTab === 'matrix' ? renderMatrixView(ws, cov, issues)
             : state.subTab === 'requests' ? renderRequestsView()
+            : state.subTab === 'mod' ? renderModView(ws)
             : state.subTab === 'prefs' ? renderPrefsView()
             : renderAuditView(ws, issues)}
         </div>
@@ -2167,6 +2446,39 @@
     });
     root.querySelector('#krBtnApplyWa')?.addEventListener('click', applyParsedRequests);
 
+    // Tab File MoD
+    const dropzone = root.querySelector('#krModDropzone');
+    const fileInput = root.querySelector('#krModFileInput');
+    if (dropzone && fileInput) {
+      dropzone.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) handleModFileUpload(f);
+      });
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('is-dragover');
+      });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('is-dragover'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('is-dragover');
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) handleModFileUpload(f);
+      });
+    }
+    root.querySelectorAll('input[data-mod-idx]').forEach(cb => {
+      cb.addEventListener('change', (e) => {
+        const idx = parseInt(e.target.dataset.modIdx, 10);
+        if (state.modData && state.modData.entries && state.modData.entries[idx]) {
+          state.modData.entries[idx].approved = e.target.checked;
+          saveModData();
+        }
+      });
+    });
+    root.querySelector('#krBtnApplyMod')?.addEventListener('click', applyModEntries);
+    root.querySelector('#krBtnClearMod')?.addEventListener('click', clearModData);
+
     // Tab Preferensi
     root.querySelectorAll('[data-pref-sid]').forEach(el => {
       el.addEventListener('change', (e) => {
@@ -2215,6 +2527,8 @@
     generateRoster,
     exportExcel,
     parseWhatsAppRequests,
+    parseModRowsMatrix,
+    handleModFileUpload,
     getState: () => state
   };
 })(window);
