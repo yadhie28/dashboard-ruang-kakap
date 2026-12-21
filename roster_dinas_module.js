@@ -1259,18 +1259,47 @@
     return best;
   }
 
+  function findAllStaffInText(text) {
+    const lower = String(text || '').toLowerCase();
+    const found = new Map();
+    Object.keys(STAFF_ALIASES).forEach(staffId => {
+      const staffObj = state.staff.find(s => s.id === staffId);
+      if (!staffObj) return;
+      for (const alias of STAFF_ALIASES[staffId]) {
+        const re = new RegExp(`(^|[^a-z])${alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z]|$)`, 'i');
+        if (re.test(lower)) {
+          found.set(staffId, staffObj);
+          break;
+        }
+      }
+    });
+    return Array.from(found.values());
+  }
+
   function detectShiftCode(tokenText) {
     const t = String(tokenText || '').toLowerCase();
-    if (/\b(cuti\s*melahirkan|cm)\b/.test(t)) return 'CM';
-    if (/\b(cuti\s*sakit|cs)\b/.test(t)) return 'CS';
-    if (/\b(cuti\s*tahunan|ct)\b/.test(t)) return 'CT';
-    if (/\b(cuti\s*bersama|cb)\b/.test(t)) return 'CB';
-    if (/\b(dinas\s*luar|dl)\b/.test(t)) return 'DL';
-    if (/\b(lepas\s*malam|lepas\s*mlm|lepas\s*jaga|lepas|lf)\b/.test(t)) return 'LF';
-    if (/\b(malam|mlm|dns\s*mlm|dinas\s*mlm|m)\b/.test(t)) return 'M';
-    if (/\b(siang|sore|s)\b/.test(t)) return 'S';
-    if (/\b(pagi|pg|p)\b/.test(t)) return 'P';
-    if (/\b(libur|off|l)\b/.test(t)) return 'L';
+    // 1. Cek kata lengkap terlebih dahulu agar huruf tunggal terpotong (mis. "pak" -> "p") tidak salah terbaca
+    if (/\b(cuti\s*melahirkan)\b/.test(t)) return 'CM';
+    if (/\b(cuti\s*sakit)\b/.test(t)) return 'CS';
+    if (/\b(cuti\s*tahunan)\b/.test(t)) return 'CT';
+    if (/\b(cuti\s*bersama)\b/.test(t)) return 'CB';
+    if (/\b(dinas\s*luar)\b/.test(t)) return 'DL';
+    if (/\b(lepas\s*malam|lepas\s*mlm|lepas\s*jaga|lepas)\b/.test(t)) return 'LF';
+    if (/\b(libur|off)\b/.test(t)) return 'L';
+    if (/\b(malam|mlm|dns\s*mlm|dinas\s*mlm)\b/.test(t)) return 'M';
+    if (/\b(siang|sore)\b/.test(t)) return 'S';
+    if (/\b(pagi|pg)\b/.test(t)) return 'P';
+    // 2. Baru cek kode singkat 1–2 huruf
+    if (/\bcm\b/.test(t)) return 'CM';
+    if (/\bcs\b/.test(t)) return 'CS';
+    if (/\bct\b/.test(t)) return 'CT';
+    if (/\bcb\b/.test(t)) return 'CB';
+    if (/\bdl\b/.test(t)) return 'DL';
+    if (/\blf\b/.test(t)) return 'LF';
+    if (/\bl\b/.test(t)) return 'L';
+    if (/\bm\b/.test(t)) return 'M';
+    if (/\bs\b/.test(t)) return 'S';
+    if (/\bp\b/.test(t)) return 'P';
     return null;
   }
 
@@ -1278,7 +1307,7 @@
     const ws = getWorkdayStats();
     const lines = String(rawText || '').split(/\r?\n/);
     const results = [];
-    let currentStaff = null;
+    let currentStaffList = [];
 
     lines.forEach(rawLine => {
       const line = rawLine.trim();
@@ -1286,45 +1315,45 @@
 
       // Abaikan header bulan seperti "Request Desember 2026:"
       if (/^request\s+(jan|feb|mar|apr|mei|jun|jul|agu|ags|sep|okt|nov|des)/i.test(line)) {
-        currentStaff = null;
+        currentStaffList = [];
         return;
       }
 
       // Deteksi awal blok nama bernomor "1. Bernado" atau nama di awal baris
       const numMatch = line.match(/^\d+\.\s*(.+)$/);
+      let body = line;
       if (numMatch) {
-        const s = findStaffByText(numMatch[1]);
-        if (s) {
-          currentStaff = s;
-          // Lanjutkan cek jika sisa baris juga berisi tanggal & shift (mis. "2. Tia 29-30 libur")
+        const matchedMulti = findAllStaffInText(numMatch[1].split(/[:]|(?:\b(?:tgl|tanggal|libur|off|malam|mlm|siang|sore|pagi|lepas|cb|ct|cs|dl|cuti|dinas)\b|\d)/i)[0]);
+        if (matchedMulti.length > 0) {
+          currentStaffList = matchedMulti;
         }
       } else {
         const waPrefix = line.match(/^\[[^\]]+\]\s*([^:]+):(.*)$/);
         if (waPrefix) {
-          const s = findStaffByText(waPrefix[1]);
-          if (s) currentStaff = s;
-          const body = waPrefix[2] || '';
-          if (currentStaff && body) parseDateSegments(body, currentStaff, ws, results);
+          const matchedMulti = findAllStaffInText(waPrefix[1]);
+          if (matchedMulti.length > 0) currentStaffList = matchedMulti;
+          const waBody = waPrefix[2] || '';
+          if (currentStaffList.length && waBody) {
+            currentStaffList.forEach(st => parseDateSegments(waBody, st, ws, results));
+          }
           return;
         }
-        // Deteksi nama staf di awal baris meskipun tidak pakai koma/titik dua
-        // (mis. "Fitri Retno Widihastuti tgl 1-3 libur" atau "Fitri Retno Widihastuti, tgl 1-3 libur")
-        const leadText = line.split(/[:,-]|\b(?:tgl|tanggal|libur|off|malam|mlm|siang|sore|pagi|lepas|cb|ct|cs|dl|cuti|dinas)\b|\d/i)[0].trim();
-        const maybeStaff = leadText ? findStaffByText(leadText) : null;
-        if (maybeStaff) {
-          currentStaff = maybeStaff;
+        // Deteksi satu atau beberapa nama staf di awal baris (mis. "Bernardo, Bella, & Stephanie libur tgl 1-3")
+        const idxBoundary = line.search(/(\b(?:tgl|tanggal|libur|off|malam|mlm|siang|sore|pagi|lepas|cb|ct|cs|dl|cuti|dinas|minta|izin|ijin|req|request)\b|:|\d)/i);
+        const leadText = (idxBoundary > 0 ? line.slice(0, idxBoundary) : line).trim();
+        const matchedMulti = leadText ? findAllStaffInText(leadText) : [];
+        if (matchedMulti.length > 0) {
+          currentStaffList = matchedMulti;
+          if (idxBoundary > 0) {
+            body = line.slice(idxBoundary).replace(/^[,;:\s-]+/, '').trim();
+          } else {
+            return; // baris hanya berisi nama staf
+          }
         }
       }
 
-      if (currentStaff) {
-        // Buang nama depan staf bila ada di awal baris agar huruf/kata pada nama tidak mengganggu deteksi shift
-        let body = line;
-        const idxBody = line.search(/(\b(?:tgl|tanggal|libur|off|malam|mlm|siang|sore|pagi|lepas|cb|ct|cs|dl|cuti|dinas)\b|\d)/i);
-        const leadBeforeBody = idxBody > 0 ? line.slice(0, idxBody) : '';
-        if (leadBeforeBody && findStaffByText(leadBeforeBody)) {
-          body = line.slice(idxBody).replace(/^[,;:\s-]+/, '').trim();
-        }
-        parseDateSegments(body, currentStaff, ws, results);
+      if (currentStaffList.length) {
+        currentStaffList.forEach(st => parseDateSegments(body, st, ws, results));
       }
     });
 
@@ -1349,8 +1378,8 @@
       .replace(/\b20\d{2}\b/g, ' ')
       .trim();
 
-    // 1. Cek pola shift di depan tanggal: "libur 24-31" / "libur tgl 1-3" / "malam 23" / "pagi 6,9"
-    const prefixShiftMatch = stripped.match(/(?:^|[,;]\s*|[-•*]\s*)(libur|off|malam|mlm|siang|sore|pagi|lepas(?:\s*malam|\s*jaga)?|cuti\s*tahunan|cuti\s*sakit|cuti\s*bersama|dinas\s*luar|cb|ct|cs|dl)\s+(\d{1,2}(?:(?:\s*[-–—]\s*|\s+s\.?\/?d\.?\s+|\s+sampai\s+|\s*,\s*|\s*&\s*|\s+dan\s+)\d{1,2})*)/i);
+    // 1. Cek pola shift di depan tanggal: "libur 24-31" / "libur tgl 1-3" / "req L tanggal 11" / "malam 23" / "pagi 6,9"
+    const prefixShiftMatch = stripped.match(/(?:^|[,;]\s*|[-•*]\s*|\b(?:req|request|minta|izin|ijin)\s+)(libur|off|malam|mlm|siang|sore|pagi|lepas(?:\s*malam|\s*jaga)?|cuti\s*tahunan|cuti\s*sakit|cuti\s*bersama|dinas\s*luar|lf|cb|ct|cs|dl|cm|l|p|s|m)\s+(\d{1,2}(?:(?:\s*[-–—]\s*|\s+s\.?\/?d\.?\s+|\s+sampai\s+|\s*,\s*|\s*&\s*|\s+dan\s+)\d{1,2})*)/i);
     if (prefixShiftMatch) {
       const sh = detectShiftCode(prefixShiftMatch[1]);
       if (sh) {
@@ -1362,8 +1391,8 @@
       }
     }
 
-    // 2. Pola tanggal diikuti kata shift (aman tanpa swallowing huruf 's'/'d' dari kata shift)
-    const rangeRegex = /(\d{1,2}(?:(?:\s*[-–—]\s*|\s+s\.?\/?d\.?\s+|\s+sampai\s+|\s*,\s*|\s*&\s*|\s+dan\s+)\d{1,2})*)\s*(?:des(?:ember)?|jan(?:uari)?|feb(?:ruari)?|mar(?:et)?|apr(?:il)?|mei|jun(?:i)?|jul(?:i)?|agu(?:stus)?|ags|sep(?:tember)?|okt(?:ober)?|nov(?:ember)?)?\s*([a-zA-Z\s]{1,22})?/gi;
+    // 2. Pola tanggal diikuti kata shift (jendela 36 karakter agar kata seperti "bella minta libur ye pak" tidak terpotong)
+    const rangeRegex = /(\d{1,2}(?:(?:\s*[-–—]\s*|\s+s\.?\/?d\.?\s+|\s+sampai\s+|\s*,\s*|\s*&\s*|\s+dan\s+)\d{1,2})*)\s*(?:des(?:ember)?|jan(?:uari)?|feb(?:ruari)?|mar(?:et)?|apr(?:il)?|mei|jun(?:i)?|jul(?:i)?|agu(?:stus)?|ags|sep(?:tember)?|okt(?:ober)?|nov(?:ember)?)?\s*([a-zA-Z\s]{1,36})?/gi;
     let matchedAny = false;
     let m;
 
