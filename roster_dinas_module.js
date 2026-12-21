@@ -121,7 +121,7 @@
     khairunnisa: ['khairunnisa', 'nissa', 'nisa'],
     rillis_arumy: ['rillis', 'rilis', 'arumy'],
     a_harkel: ['harkel', 'albertus'],
-    bernado: ['bernado', 'bernardo', 'nado'],
+    bernado: ['bernado', 'bernardo', 'bernard', 'nado'],
     ruqayyah: ['ruqayyah', 'ugay', 'ugy', 'uqay'],
     bella_adhitya: ['bella', 'bela'],
     fatimah: ['fatimah', 'fatima', 'tima'],
@@ -132,9 +132,9 @@
     monika_oktaviani: ['monika', 'monik'],
     neni_kurnia: ['neni'],
     nur_rahmah: ['nur rahmah', 'tianawati', 'tia'],
-    stepanny_reno: ['stepanny', 'stephanie', 'stefani', 'fani', 'reno'],
+    stepanny_reno: ['stepanny', 'stephanie', 'stefani', 'fani', 'pani', 'reno'],
     yuni_hardiyanti: ['yuni'],
-    nensi_astarina: ['nensi', 'nensy'],
+    nensi_astarina: ['nensi', 'nensy', 'nancy'],
     // Staf historis (bila suatu saat muncul di teks request lama)
     m_asyifa_reza: ['reza', 'asyifa'],
     maria_olyvia: ['maria', 'olyvia'],
@@ -168,17 +168,24 @@
     { id: 'nensi_astarina', name: 'NENSI ASTARINA, S.Tr.Kep.,Ns', shortName: 'Nensi Astarina', nip: 'BLUD', gol: '', role: 'Pelaksana', group: 'PERAWAT', note: 'CUTI MELAHIRKAN' }
   ];
 
-  // Profil preferensi bawaan (diambil dari pola Desember 2026 Kakap & catatan request)
+  // Profil preferensi bawaan (diambil dari pola Desember 2026 Kakap & catatan request Januari 2027)
   const DEFAULT_PREFS = {
-    rusmulyadi:    { mode: 'karu', maxM: 0, avoidP: false, avoidFriNightSat: false, preferMorning: true,  noSP: true },
-    tri_herda:     { mode: 'katim1', maxM: 3, avoidP: false, avoidFriNightSat: false, preferMorning: true,  noSP: true },
-    warisya_mifta: { mode: 'katim2', maxM: 0, avoidP: false, avoidFriNightSat: false, preferMorning: true,  noSP: true },
-    nensi_astarina:{ mode: 'cm', maxM: 0, avoidP: false, avoidFriNightSat: false, preferMorning: false, noSP: false },
-    nur_rahmah:    { mode: 'shift', maxM: 4, avoidP: false, avoidFriNightSat: false, preferMorning: true,  noSP: true },
-    yuni_hardiyanti:{ mode: 'shift', maxM: 4, avoidP: false, avoidFriNightSat: false, preferMorning: true,  noSP: true },
-    lita_sahara:   { mode: 'shift', maxM: 3, avoidP: false, avoidFriNightSat: false, preferMorning: false, noSP: true },
-    stepanny_reno: { mode: 'shift', maxM: 6, avoidP: false, avoidFriNightSat: false, preferMorning: false, noSP: true }
+    rusmulyadi:      { mode: 'karu',   maxM: 0, avoidP: false, avoidS: false, avoidFriNightSat: false, preferMorning: true,  noSP: true },
+    tri_herda:       { mode: 'katim1', maxM: 3, avoidP: false, avoidS: false, avoidFriNightSat: false, preferMorning: true,  noSP: true },
+    warisya_mifta:   { mode: 'katim2', maxM: 0, avoidP: false, avoidS: false, avoidFriNightSat: false, preferMorning: true,  noSP: true },
+    nensi_astarina:  { mode: 'cm',     maxM: 0, avoidP: false, avoidS: false, avoidFriNightSat: false, preferMorning: false, noSP: false },
+    // Pasca cuti melahirkan: Tia (Nur Rahmah) & Yuni sudah boleh dinas normal
+    nur_rahmah:      { mode: 'shift',  maxM: 6, avoidP: false, avoidS: false, avoidFriNightSat: false, preferMorning: false, noSP: true },
+    yuni_hardiyanti: { mode: 'shift',  maxM: 6, avoidP: false, avoidS: false, avoidFriNightSat: false, preferMorning: false, noSP: true },
+    // Kondisi medis hipertiroid: Lita maks 3x malam, TANPA dinas sore, lebih banyak pagi
+    lita_sahara:     { mode: 'shift',  maxM: 3, avoidP: false, avoidS: true,  avoidFriNightSat: false, preferMorning: true,  noSP: true },
+    stepanny_reno:   { mode: 'shift',  maxM: 6, avoidP: false, avoidS: false, avoidFriNightSat: false, preferMorning: false, noSP: true }
   };
+
+  // Pasangan perawat yang dihindari dinas pada shift & hari yang sama (sesuai request: Mega jangan dinas bareng Pani/Stephanie)
+  const AVOID_SAME_SHIFT_PAIRS = [
+    ['mega_mardhatillah', 'stepanny_reno']
+  ];
 
   const state = {
     initialized: false,
@@ -916,6 +923,7 @@
         maxM: Number.isFinite(pref.maxM) ? pref.maxM : 6,
         preferMorning: Boolean(pref.preferMorning),
         avoidP: Boolean(pref.avoidP),
+        avoidS: Boolean(pref.avoidS),
         avoidFriNightSat: Boolean(pref.avoidFriNightSat),
         noSP: pref.noSP !== false,
         carry
@@ -964,6 +972,12 @@
       const dow = new Date(ws.year, ws.month - 1, d).getDay();
       const t = tracker[sid];
 
+      // Cek larangan pasangan dinas yang sama (mis. Mega vs Pani/Stephanie)
+      for (const [pa, pb] of AVOID_SAME_SHIFT_PAIRS) {
+        const otherId = sid === pa ? pb : (sid === pb ? pa : '');
+        if (otherId && grid[otherId] && grid[otherId][dayIdx] === sh) return false;
+      }
+
       // Hard rules
       if (sh === 'M') {
         if (t.M >= t.maxM) return false;
@@ -978,6 +992,7 @@
         if (t.avoidFriNightSat && (dow === 5 || dow === 6)) return false;
       }
       if (sh === 'S') {
+        if (t.avoidS) return false; // Tanpa dinas sore (mis. Lita Sahara)
         if (prev1 === 'M') return false; // wajib istirahat setelah M
         if (getConsec(sid, dayIdx, ['S']) >= 3) return false;
         if (t.avoidFriNightSat && dow === 6) return false;
@@ -1127,8 +1142,13 @@
             if (grid[s.id][i] !== '') return false;
             const prev1 = getPrev(s.id, i, 1);
             if ((sh === 'P' || sh === 'S') && prev1 === 'M') return false;
+            if (sh === 'S' && tracker[s.id].avoidS) return false;
             if (sh === 'M' && getConsec(s.id, i, ['M']) >= 2) return false;
             if (sh === 'M' && i + 1 < D && (grid[s.id][i + 1] === 'P' || grid[s.id][i + 1] === 'S')) return false;
+            for (const [pa, pb] of AVOID_SAME_SHIFT_PAIRS) {
+              const otherId = s.id === pa ? pb : (s.id === pb ? pa : '');
+              if (otherId && grid[otherId] && grid[otherId][i] === sh) return false;
+            }
             return true;
           });
           // Prioritaskan perawat yang belum melewati batas Maks M pribadi (mis. Lita Sahara = 3)
@@ -1372,11 +1392,36 @@
       .replace(/^\d+\.\s*/, '')
       .replace(/\b(?:tgl|tanggal)\.?\s*/gi, '');
 
-    // Jangan parse angka jam seperti 18.30 atau 08.00 atau tahun 2026/2027
-    const stripped = clean
+    // Normalisasi: pecah daftar tanggal bertitik seperti "1.2.3" menjadi "1,2,3"
+    const normalized = clean
       .replace(/\b\d{1,2}[:.]\d{2}\b/g, ' ')
       .replace(/\b20\d{2}\b/g, ' ')
+      .replace(/(\d{1,2})\.(\d{1,2})\.(\d{1,2})/g, '$1,$2,$3')
+      .replace(/(\d{1,2})\.(\d{1,2})\b/g, '$1,$2')
       .trim();
+
+    // Peta nama bulan untuk melewati tanggal yang jelas milik bulan LAIN (mis. "sama februari tgl 1 libur" saat menyusun Januari)
+    const MONTH_REGEX_MAP = [
+      { idx: 1, re: /\bjan(?:uari)?\b/i }, { idx: 2, re: /\bfeb(?:ruari)?\b/i },
+      { idx: 3, re: /\bmar(?:et)?\b/i }, { idx: 4, re: /\bapr(?:il)?\b/i },
+      { idx: 5, re: /\bmei\b/i }, { idx: 6, re: /\bjun(?:i)?\b/i },
+      { idx: 7, re: /\bjul(?:i)?\b/i }, { idx: 8, re: /\b(?:agu(?:stus)?|ags)\b/i },
+      { idx: 9, re: /\bsep(?:tember)?\b/i }, { idx: 10, re: /\bokt(?:ober)?\b/i },
+      { idx: 11, re: /\bnov(?:ember)?\b/i }, { idx: 12, re: /\bdes(?:ember)?\b/i }
+    ];
+    const activeMonth = ws.month;
+    const isOtherMonthClause = (seg) => {
+      // Hanya lewati jika klausa menyebut bulan lain secara eksplisit (tanpa menyebut bulan aktif)
+      const mentionsActive = MONTH_REGEX_MAP.some(mm => mm.idx === activeMonth && mm.re.test(seg));
+      if (mentionsActive) return false;
+      return MONTH_REGEX_MAP.some(mm => mm.idx !== activeMonth && mm.re.test(seg));
+    };
+
+    // Pecah klausa pada kata "sama <bulan lain>" / ", <bulan lain>" agar hanya tanggal milik bulan aktif yang diproses
+    const splitClauses = normalized.split(/(?:,\s*|\s+)(?=(?:sama\s+)?(?:jan(?:uari)?|feb(?:ruari)?|mar(?:et)?|apr(?:il)?|mei|jun(?:i)?|jul(?:i)?|agu(?:stus)?|ags|sep(?:tember)?|okt(?:ober)?|nov(?:ember)?|des(?:ember)?)\s+\d{1,2})/i);
+    const activeClauses = splitClauses.filter(c => !isOtherMonthClause(c));
+    if (!activeClauses.length) return;
+    const stripped = activeClauses.join(' ').trim();
 
     // 1. Cek pola shift di depan tanggal: "libur 24-31" / "libur tgl 1-3" / "req L tanggal 11" / "malam 23" / "pagi 6,9"
     const prefixShiftMatch = stripped.match(/(?:^|[,;]\s*|[-•*]\s*|\b(?:req|request|minta|izin|ijin)\s+)(libur|off|malam|mlm|siang|sore|pagi|lepas(?:\s*malam|\s*jaga)?|cuti\s*tahunan|cuti\s*sakit|cuti\s*bersama|dinas\s*luar|lf|cb|ct|cs|dl|cm|l|p|s|m)\s+(\d{1,2}(?:(?:\s*[-–—]\s*|\s+s\.?\/?d\.?\s+|\s+sampai\s+|\s*,\s*|\s*&\s*|\s+dan\s+)\d{1,2})*)/i);
@@ -2636,6 +2681,7 @@
           <td style="text-align:center;"><input type="number" min="0" max="12" value="${p.maxM ?? 6}" data-pref-sid="${s.id}" data-pref-key="maxM" style="width:52px;padding:4px;border:1px solid #cbd5e1;border-radius:6px;text-align:center;" /></td>
           <td style="text-align:center;"><input type="checkbox" ${p.preferMorning ? 'checked' : ''} data-pref-sid="${s.id}" data-pref-key="preferMorning" /></td>
           <td style="text-align:center;"><input type="checkbox" ${p.avoidP ? 'checked' : ''} data-pref-sid="${s.id}" data-pref-key="avoidP" /></td>
+          <td style="text-align:center;"><input type="checkbox" ${p.avoidS ? 'checked' : ''} data-pref-sid="${s.id}" data-pref-key="avoidS" /></td>
           <td style="text-align:center;"><input type="checkbox" ${p.noSP !== false ? 'checked' : ''} data-pref-sid="${s.id}" data-pref-key="noSP" /></td>
           <td style="text-align:center;"><input type="checkbox" ${p.avoidFriNightSat ? 'checked' : ''} data-pref-sid="${s.id}" data-pref-key="avoidFriNightSat" /></td>
         </tr>
@@ -2655,6 +2701,7 @@
               <th style="text-align:center;">Maks M</th>
               <th style="text-align:center;">Ramah Pagi</th>
               <th style="text-align:center;">Hindari Pagi</th>
+              <th style="text-align:center;">Hindari Sore</th>
               <th style="text-align:center;">Hindari S→P</th>
               <th style="text-align:center;">Hindari Jm M / Sb</th>
             </tr>
