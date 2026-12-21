@@ -33,6 +33,7 @@ REQUIRED_JS_FILES = [
     "app.js",
     "portal_auth.js",
     "pembagian_pasien_module.js",
+    "roster_dinas_module.js",
     "amprah_module.js",
     "instruksi_simrs_module.js",
     "cppt_generator.js",
