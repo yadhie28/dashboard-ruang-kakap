@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalEpisodes": 32,
+    "totalEpisodes": 33,
     "auditedEpisodes": 24,
     "overallRawScore": 64.7,
     "overallAdjScore": 70.0,
@@ -62,12 +62,12 @@
         "2026-12-21"
       ],
       "totalObservations": 1921,
-      "observationsIncludedCount": 187,
-      "observationsExcludedCount": 1734,
-      "totalUniquePatients": 349,
-      "uniqueIncludedCount": 32,
-      "uniqueExcludedCount": 317,
-      "uniqueCoveragePct": 9.2,
+      "observationsIncludedCount": 188,
+      "observationsExcludedCount": 1733,
+      "totalUniquePatients": 351,
+      "uniqueIncludedCount": 33,
+      "uniqueExcludedCount": 318,
+      "uniqueCoveragePct": 9.4,
       "perCpSummary": {
         "CP-MAMMAE-001": {
           "templateId": "CP-MAMMAE-001",
@@ -83,7 +83,7 @@
           "nama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
           "kodeIcd10": "E11.22",
           "uniqueCount": 28,
-          "pctOfIncluded": 87.5,
+          "pctOfIncluded": 84.8,
           "pctOfTotal": 8.0,
           "patients": [
             {
@@ -568,7 +568,7 @@
           "nama": "Human Immunodeficiency Virus (HIV / AIDS)",
           "kodeIcd10": "B20",
           "uniqueCount": 4,
-          "pctOfIncluded": 12.5,
+          "pctOfIncluded": 12.1,
           "pctOfTotal": 1.1,
           "patients": [
             {
@@ -635,10 +635,23 @@
           "templateId": "CP-STROKE-NON-004",
           "nama": "Stroke Non Perdarahan (Stroke Iskemik / Infark)",
           "kodeIcd10": "I63.9",
-          "uniqueCount": 0,
-          "pctOfIncluded": 0.0,
-          "pctOfTotal": 0.0,
-          "patients": []
+          "uniqueCount": 1,
+          "pctOfIncluded": 3.0,
+          "pctOfTotal": 0.3,
+          "patients": [
+            {
+              "mrNo": "0018****",
+              "name": "Tn. L*** M*** O***",
+              "bed": "1.2",
+              "datesSeen": [
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21"
+              ],
+              "diagnosis": "Febris dg dyspneu OMSK Hipokalemia | Pneumonia Atypical OMSK Elektrolite Imbalance Stroke Infark",
+              "reason": "Inklusi: Diagnosa sesuai Clinical Pathway Stroke Non Perdarahan (ICD-10 I63.9)"
+            }
+          ]
         },
         "CP-STROKE-PERD-005": {
           "templateId": "CP-STROKE-PERD-005",
@@ -2105,7 +2118,7 @@
                 "2026-12-20",
                 "2026-12-21"
               ],
-              "diagnosis": "Hipokalsemia Post Op Tiroidektomi HT | Hipokalemia Post Op Tiroidektomi HT | Hipokalsemia Post Op Tiroidektomi"
+              "diagnosis": "Hipokalsemia Post Op Tiroidektomi HT | Hipokalemia Post Op Tiroidektomi HT | Hipokalsemia Post Op Tiroidektomi | Hipokalsemia Post Op Tiroidektomi Varcella zooster"
             },
             {
               "mrNo": "0030****",
@@ -3281,7 +3294,7 @@
                 "2026-12-20",
                 "2026-12-21"
               ],
-              "diagnosis": "Susp. Hepatoma GEA HipoNa HipoK Hipoca | Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca"
+              "diagnosis": "Susp. Hepatoma GEA HipoNa HipoK Hipoca | Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca | -"
             },
             {
               "mrNo": "0008****",
@@ -3309,7 +3322,7 @@
                 "2026-12-20",
                 "2026-12-21"
               ],
-              "diagnosis": "hepatomegaly ringan dengan nodul solid multiple di kedua lobus, splenomegali ringan, ascites"
+              "diagnosis": "hepatomegaly ringan dengan nodul solid multiple di kedua lobus, splenomegali ringan, ascites | HCC ascites"
             },
             {
               "mrNo": "0030****",
@@ -3399,18 +3412,7 @@
                 "2026-12-20",
                 "2026-12-21"
               ],
-              "diagnosis": "leukimi akut ca related anemia trombositopeni"
-            },
-            {
-              "mrNo": "0018****",
-              "name": "Tn. L*** M*** O***",
-              "bed": "1.2",
-              "datesSeen": [
-                "2026-12-19",
-                "2026-12-20",
-                "2026-12-21"
-              ],
-              "diagnosis": "Febris dg dyspneu OMSK Hipokalemia"
+              "diagnosis": "leukimi akut ca related anemia trombositopeni | Leukimia Akut dd AML Ca related anemia Trombositopenia Leukositosis"
             },
             {
               "mrNo": "0031****",
@@ -3429,8 +3431,7 @@
               "bed": "3.1",
               "datesSeen": [
                 "2026-12-19",
-                "2026-12-20",
-                "2026-12-21"
+                "2026-12-20"
               ],
               "diagnosis": "Vomitus Profuse HT"
             },
@@ -3443,7 +3444,7 @@
                 "2026-12-20",
                 "2026-12-21"
               ],
-              "diagnosis": "susp. ISK"
+              "diagnosis": "susp. ISK | Batu Saluran kemih dengan Curiga ISK Leukositsis ec ?"
             },
             {
               "mrNo": "0010****",
@@ -3454,7 +3455,7 @@
                 "2026-12-20",
                 "2026-12-21"
               ],
-              "diagnosis": "Febris PJB"
+              "diagnosis": "Febris PJB | bacterial infection PJB PDA diameter 5-6 mm, dilatasi LA, LV, mild MR, mild tr, mild pr, mild AR, hipertensi paru"
             },
             {
               "mrNo": "0031****",
@@ -3505,15 +3506,24 @@
                 "2026-12-21"
               ],
               "diagnosis": "febris hr ke 3 susp b 20"
+            },
+            {
+              "mrNo": "0011****",
+              "name": "An. Q*** L*** N***",
+              "bed": "3.2",
+              "datesSeen": [
+                "2026-12-21"
+              ],
+              "diagnosis": "GEA"
             }
           ],
-          "pct": 67.8
+          "pct": 67.6
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
           "label": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "color": "#ef4444",
-          "count": 75,
+          "count": 76,
           "patients": [
             {
               "mrNo": "0030****",
@@ -4452,8 +4462,7 @@
                 "2026-12-17",
                 "2026-12-18",
                 "2026-12-19",
-                "2026-12-20",
-                "2026-12-21"
+                "2026-12-20"
               ],
               "diagnosis": "CKD Std V Pro HD + CDL Cholelitiasis | //CKD Std V - HD //Cholelitiasis pro op //HT"
             },
@@ -4515,9 +4524,18 @@
                 "2026-12-21"
               ],
               "diagnosis": "Obs. vomitus CKD stg V Hiponatremia (Na 123.9, osmolalitas 309) Hiperkalemia (K 8.47) | //Obs. vomitus //CKD stg V //Hiponatremia (Na 123.9, osmolalitas 309) //Hiperkalemia (K 8.47)"
+            },
+            {
+              "mrNo": "0022****",
+              "name": "Ny. M***",
+              "bed": "3.1",
+              "datesSeen": [
+                "2026-12-21"
+              ],
+              "diagnosis": "CKD st5 malfungsi cdl"
             }
           ],
-          "pct": 23.7
+          "pct": 23.9
         },
         "DM_NON_CKD": {
           "category": "DM_NON_CKD",
@@ -5231,9 +5249,9 @@
         {
           "date": "2026-12-21",
           "total": 40,
-          "included": 2,
-          "excluded": 38,
-          "coveragePct": 5.0
+          "included": 3,
+          "excluded": 37,
+          "coveragePct": 7.5
         }
       ],
       "uniquePatientsList": [
@@ -16502,7 +16520,8 @@
           "diagnoses": [
             "Hipokalsemia Post Op Tiroidektomi HT",
             "Hipokalemia Post Op Tiroidektomi HT",
-            "Hipokalsemia Post Op Tiroidektomi"
+            "Hipokalsemia Post Op Tiroidektomi",
+            "Hipokalsemia Post Op Tiroidektomi Varcella zooster"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -16513,7 +16532,7 @@
           "age": "",
           "mrHash": "6ffedde161991b27",
           "nameHash": "af809cff7e4007d3",
-          "diagnosisSpreadsheet": "Hipokalsemia Post Op Tiroidektomi HT | Hipokalemia Post Op Tiroidektomi HT | Hipokalsemia Post Op Tiroidektomi",
+          "diagnosisSpreadsheet": "Hipokalsemia Post Op Tiroidektomi HT | Hipokalemia Post Op Tiroidektomi HT | Hipokalsemia Post Op Tiroidektomi | Hipokalsemia Post Op Tiroidektomi Varcella zooster",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -22036,10 +22055,9 @@
             "2026-12-17",
             "2026-12-18",
             "2026-12-19",
-            "2026-12-20",
-            "2026-12-21"
+            "2026-12-20"
           ],
-          "daysInWard": 6,
+          "daysInWard": 5,
           "diagnoses": [
             "CKD Std V Pro HD + CDL Cholelitiasis",
             "//CKD Std V - HD //Cholelitiasis pro op //HT"
@@ -22048,7 +22066,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 6,
+          "losLatest": 5,
           "gender": "P",
           "age": "",
           "mrHash": "6a8414124df45554",
@@ -22107,7 +22125,8 @@
           "daysInWard": 6,
           "diagnoses": [
             "Susp. Hepatoma GEA HipoNa HipoK Hipoca",
-            "Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca"
+            "Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca",
+            "-"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -22118,7 +22137,7 @@
           "age": "",
           "mrHash": "3ac93615681b2fe2",
           "nameHash": "8451beb7fde40f3d",
-          "diagnosisSpreadsheet": "Susp. Hepatoma GEA HipoNa HipoK Hipoca | Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca",
+          "diagnosisSpreadsheet": "Susp. Hepatoma GEA HipoNa HipoK Hipoca | Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca | -",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -22175,7 +22194,8 @@
           ],
           "daysInWard": 6,
           "diagnoses": [
-            "hepatomegaly ringan dengan nodul solid multiple di kedua lobus, splenomegali ringan, ascites"
+            "hepatomegaly ringan dengan nodul solid multiple di kedua lobus, splenomegali ringan, ascites",
+            "HCC ascites"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -22186,7 +22206,7 @@
           "age": "",
           "mrHash": "5cc1df4260e0bd4c",
           "nameHash": "bd5fe21fbd0476fc",
-          "diagnosisSpreadsheet": "hepatomegaly ringan dengan nodul solid multiple di kedua lobus, splenomegali ringan, ascites",
+          "diagnosisSpreadsheet": "hepatomegaly ringan dengan nodul solid multiple di kedua lobus, splenomegali ringan, ascites | HCC ascites",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -22606,7 +22626,8 @@
           ],
           "daysInWard": 4,
           "diagnoses": [
-            "leukimi akut ca related anemia trombositopeni"
+            "leukimi akut ca related anemia trombositopeni",
+            "Leukimia Akut dd AML Ca related anemia Trombositopenia Leukositosis"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -22617,7 +22638,7 @@
           "age": "",
           "mrHash": "0dd3ceef346bafee",
           "nameHash": "28be084fcccb247c",
-          "diagnosisSpreadsheet": "leukimi akut ca related anemia trombositopeni",
+          "diagnosisSpreadsheet": "leukimi akut ca related anemia trombositopeni | Leukimia Akut dd AML Ca related anemia Trombositopenia Leukositosis",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -22636,21 +22657,19 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "Febris dg dyspneu OMSK Hipokalemia"
+            "Febris dg dyspneu OMSK Hipokalemia",
+            "Pneumonia Atypical OMSK Elektrolite Imbalance Stroke Infark"
           ],
-          "status": "EXCLUDED",
-          "cpId": null,
-          "cpNama": null,
-          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "status": "INCLUDED",
+          "cpId": "CP-STROKE-NON-004",
+          "cpNama": "Stroke Non Perdarahan (Iskemik / Infark)",
+          "reason": "Inklusi: Diagnosa sesuai Clinical Pathway Stroke Non Perdarahan (ICD-10 I63.9)",
           "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "1ec1ea04c568c2e9",
           "nameHash": "ac4b9f187e2c02b1",
-          "diagnosisSpreadsheet": "Febris dg dyspneu OMSK Hipokalemia",
-          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
-          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
-          "exclusionCategoryColor": "#dc2626"
+          "diagnosisSpreadsheet": "Febris dg dyspneu OMSK Hipokalemia | Pneumonia Atypical OMSK Elektrolite Imbalance Stroke Infark"
         },
         {
           "key": "3bf712be6c9123df",
@@ -22692,10 +22711,9 @@
           "admissionDate": "19/12/2026",
           "datesSeen": [
             "2026-12-19",
-            "2026-12-20",
-            "2026-12-21"
+            "2026-12-20"
           ],
-          "daysInWard": 3,
+          "daysInWard": 2,
           "diagnoses": [
             "Vomitus Profuse HT"
           ],
@@ -22703,7 +22721,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 3,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "520ec9bc295362b0",
@@ -22727,7 +22745,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "susp. ISK"
+            "susp. ISK",
+            "Batu Saluran kemih dengan Curiga ISK Leukositsis ec ?"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -22738,7 +22757,7 @@
           "age": "",
           "mrHash": "92ce3b4b6b4bbcc7",
           "nameHash": "68e4302ba52c3417",
-          "diagnosisSpreadsheet": "susp. ISK",
+          "diagnosisSpreadsheet": "susp. ISK | Batu Saluran kemih dengan Curiga ISK Leukositsis ec ?",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -22788,7 +22807,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "Febris PJB"
+            "Febris PJB",
+            "bacterial infection PJB PDA diameter 5-6 mm, dilatasi LA, LV, mild MR, mild tr, mild pr, mild AR, hipertensi paru"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -22799,7 +22819,7 @@
           "age": "",
           "mrHash": "ca8364e8c7f3cced",
           "nameHash": "a223e889334163b9",
-          "diagnosisSpreadsheet": "Febris PJB",
+          "diagnosisSpreadsheet": "Febris PJB | bacterial infection PJB PDA diameter 5-6 mm, dilatasi LA, LV, mild MR, mild tr, mild pr, mild AR, hipertensi paru",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -22945,6 +22965,62 @@
           "mrHash": "8e16466acd8a2232",
           "nameHash": "a54f51a8321d72d3",
           "diagnosisSpreadsheet": "febris hr ke 3 susp b 20",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "f66c69eb622bdbe9",
+          "mrNo": "0022****",
+          "name": "Ny. M***",
+          "bedLatest": "3.1",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "21/12/2026",
+          "datesSeen": [
+            "2026-12-21"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CKD st5 malfungsi cdl"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "f66c69eb622bdbe9",
+          "nameHash": "bca8091d90081f02",
+          "diagnosisSpreadsheet": "CKD st5 malfungsi cdl",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "6f5620d9c37773b2",
+          "mrNo": "0011****",
+          "name": "An. Q*** L*** N***",
+          "bedLatest": "3.2",
+          "doctor": "dr. Decky Andrea, Sp.PD",
+          "admissionDate": "21/12/2026",
+          "datesSeen": [
+            "2026-12-21"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "GEA"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "6f5620d9c37773b2",
+          "nameHash": "5180b04158264ce8",
+          "diagnosisSpreadsheet": "GEA",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -30315,6 +30391,34 @@
           "mrHash": "18bcd07e316bfc6d",
           "nameHash": "97df8624d5e671ad",
           "diagnosisSpreadsheet": "hiperkalemia AKI dd CKD DM HT"
+        },
+        {
+          "key": "1ec1ea04c568c2e9",
+          "mrNo": "0018****",
+          "name": "Tn. L*** M*** O***",
+          "bedLatest": "1.2",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "19/12/2026",
+          "datesSeen": [
+            "2026-12-19",
+            "2026-12-20",
+            "2026-12-21"
+          ],
+          "daysInWard": 3,
+          "diagnoses": [
+            "Febris dg dyspneu OMSK Hipokalemia",
+            "Pneumonia Atypical OMSK Elektrolite Imbalance Stroke Infark"
+          ],
+          "status": "INCLUDED",
+          "cpId": "CP-STROKE-NON-004",
+          "cpNama": "Stroke Non Perdarahan (Iskemik / Infark)",
+          "reason": "Inklusi: Diagnosa sesuai Clinical Pathway Stroke Non Perdarahan (ICD-10 I63.9)",
+          "losLatest": 3,
+          "gender": "L",
+          "age": "",
+          "mrHash": "1ec1ea04c568c2e9",
+          "nameHash": "ac4b9f187e2c02b1",
+          "diagnosisSpreadsheet": "Febris dg dyspneu OMSK Hipokalemia | Pneumonia Atypical OMSK Elektrolite Imbalance Stroke Infark"
         },
         {
           "key": "6d8afdc848fba0f8",
@@ -35790,7 +35894,8 @@
           "diagnoses": [
             "Hipokalsemia Post Op Tiroidektomi HT",
             "Hipokalemia Post Op Tiroidektomi HT",
-            "Hipokalsemia Post Op Tiroidektomi"
+            "Hipokalsemia Post Op Tiroidektomi",
+            "Hipokalsemia Post Op Tiroidektomi Varcella zooster"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -35801,7 +35906,7 @@
           "age": "",
           "mrHash": "6ffedde161991b27",
           "nameHash": "af809cff7e4007d3",
-          "diagnosisSpreadsheet": "Hipokalsemia Post Op Tiroidektomi HT | Hipokalemia Post Op Tiroidektomi HT | Hipokalsemia Post Op Tiroidektomi",
+          "diagnosisSpreadsheet": "Hipokalsemia Post Op Tiroidektomi HT | Hipokalemia Post Op Tiroidektomi HT | Hipokalsemia Post Op Tiroidektomi | Hipokalsemia Post Op Tiroidektomi Varcella zooster",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -40126,10 +40231,9 @@
             "2026-12-17",
             "2026-12-18",
             "2026-12-19",
-            "2026-12-20",
-            "2026-12-21"
+            "2026-12-20"
           ],
-          "daysInWard": 6,
+          "daysInWard": 5,
           "diagnoses": [
             "CKD Std V Pro HD + CDL Cholelitiasis",
             "//CKD Std V - HD //Cholelitiasis pro op //HT"
@@ -40138,7 +40242,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 6,
+          "losLatest": 5,
           "gender": "P",
           "age": "",
           "mrHash": "6a8414124df45554",
@@ -40166,7 +40270,8 @@
           "daysInWard": 6,
           "diagnoses": [
             "Susp. Hepatoma GEA HipoNa HipoK Hipoca",
-            "Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca"
+            "Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca",
+            "-"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -40177,7 +40282,7 @@
           "age": "",
           "mrHash": "3ac93615681b2fe2",
           "nameHash": "8451beb7fde40f3d",
-          "diagnosisSpreadsheet": "Susp. Hepatoma GEA HipoNa HipoK Hipoca | Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca",
+          "diagnosisSpreadsheet": "Susp. Hepatoma GEA HipoNa HipoK Hipoca | Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca | -",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -40234,7 +40339,8 @@
           ],
           "daysInWard": 6,
           "diagnoses": [
-            "hepatomegaly ringan dengan nodul solid multiple di kedua lobus, splenomegali ringan, ascites"
+            "hepatomegaly ringan dengan nodul solid multiple di kedua lobus, splenomegali ringan, ascites",
+            "HCC ascites"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -40245,7 +40351,7 @@
           "age": "",
           "mrHash": "5cc1df4260e0bd4c",
           "nameHash": "bd5fe21fbd0476fc",
-          "diagnosisSpreadsheet": "hepatomegaly ringan dengan nodul solid multiple di kedua lobus, splenomegali ringan, ascites",
+          "diagnosisSpreadsheet": "hepatomegaly ringan dengan nodul solid multiple di kedua lobus, splenomegali ringan, ascites | HCC ascites",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -40636,7 +40742,8 @@
           ],
           "daysInWard": 4,
           "diagnoses": [
-            "leukimi akut ca related anemia trombositopeni"
+            "leukimi akut ca related anemia trombositopeni",
+            "Leukimia Akut dd AML Ca related anemia Trombositopenia Leukositosis"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -40647,37 +40754,7 @@
           "age": "",
           "mrHash": "0dd3ceef346bafee",
           "nameHash": "28be084fcccb247c",
-          "diagnosisSpreadsheet": "leukimi akut ca related anemia trombositopeni",
-          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
-          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
-          "exclusionCategoryColor": "#dc2626"
-        },
-        {
-          "key": "1ec1ea04c568c2e9",
-          "mrNo": "0018****",
-          "name": "Tn. L*** M*** O***",
-          "bedLatest": "1.2",
-          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
-          "admissionDate": "19/12/2026",
-          "datesSeen": [
-            "2026-12-19",
-            "2026-12-20",
-            "2026-12-21"
-          ],
-          "daysInWard": 3,
-          "diagnoses": [
-            "Febris dg dyspneu OMSK Hipokalemia"
-          ],
-          "status": "EXCLUDED",
-          "cpId": null,
-          "cpNama": null,
-          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 3,
-          "gender": "L",
-          "age": "",
-          "mrHash": "1ec1ea04c568c2e9",
-          "nameHash": "ac4b9f187e2c02b1",
-          "diagnosisSpreadsheet": "Febris dg dyspneu OMSK Hipokalemia",
+          "diagnosisSpreadsheet": "leukimi akut ca related anemia trombositopeni | Leukimia Akut dd AML Ca related anemia Trombositopenia Leukositosis",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -40722,10 +40799,9 @@
           "admissionDate": "19/12/2026",
           "datesSeen": [
             "2026-12-19",
-            "2026-12-20",
-            "2026-12-21"
+            "2026-12-20"
           ],
-          "daysInWard": 3,
+          "daysInWard": 2,
           "diagnoses": [
             "Vomitus Profuse HT"
           ],
@@ -40733,7 +40809,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 3,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "520ec9bc295362b0",
@@ -40757,7 +40833,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "susp. ISK"
+            "susp. ISK",
+            "Batu Saluran kemih dengan Curiga ISK Leukositsis ec ?"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -40768,7 +40845,7 @@
           "age": "",
           "mrHash": "92ce3b4b6b4bbcc7",
           "nameHash": "68e4302ba52c3417",
-          "diagnosisSpreadsheet": "susp. ISK",
+          "diagnosisSpreadsheet": "susp. ISK | Batu Saluran kemih dengan Curiga ISK Leukositsis ec ?",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -40818,7 +40895,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "Febris PJB"
+            "Febris PJB",
+            "bacterial infection PJB PDA diameter 5-6 mm, dilatasi LA, LV, mild MR, mild tr, mild pr, mild AR, hipertensi paru"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -40829,7 +40907,7 @@
           "age": "",
           "mrHash": "ca8364e8c7f3cced",
           "nameHash": "a223e889334163b9",
-          "diagnosisSpreadsheet": "Febris PJB",
+          "diagnosisSpreadsheet": "Febris PJB | bacterial infection PJB PDA diameter 5-6 mm, dilatasi LA, LV, mild MR, mild tr, mild pr, mild AR, hipertensi paru",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -40978,22 +41056,94 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "f66c69eb622bdbe9",
+          "mrNo": "0022****",
+          "name": "Ny. M***",
+          "bedLatest": "3.1",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "21/12/2026",
+          "datesSeen": [
+            "2026-12-21"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CKD st5 malfungsi cdl"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "f66c69eb622bdbe9",
+          "nameHash": "bca8091d90081f02",
+          "diagnosisSpreadsheet": "CKD st5 malfungsi cdl",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "6f5620d9c37773b2",
+          "mrNo": "0011****",
+          "name": "An. Q*** L*** N***",
+          "bedLatest": "3.2",
+          "doctor": "dr. Decky Andrea, Sp.PD",
+          "admissionDate": "21/12/2026",
+          "datesSeen": [
+            "2026-12-21"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "GEA"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "6f5620d9c37773b2",
+          "nameHash": "5180b04158264ce8",
+          "diagnosisSpreadsheet": "GEA",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     },
     "today": {
       "totalInpatients": 40,
-      "denominatorIncluded": 4,
-      "totalExcluded": 36,
-      "wardCoveragePct": 10.0,
+      "denominatorIncluded": 5,
+      "totalExcluded": 35,
+      "wardCoveragePct": 12.5,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 4,
         "CP-HIV-003": 0,
-        "CP-STROKE-NON-004": 0,
+        "CP-STROKE-NON-004": 1,
         "CP-STROKE-PERD-005": 0
       },
       "includedPatients": [
+        {
+          "bed": "1.2",
+          "name": "Tn. L*** M*** O***",
+          "mrNo": "0018****",
+          "diagnosis": "Pneumonia Atypical OMSK Elektrolite Imbalance Stroke Infark",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "los": 3,
+          "gender": "L",
+          "age": "",
+          "admissionDate": "19/12/2026",
+          "date": "2026-12-21",
+          "cpId": "CP-STROKE-NON-004",
+          "cpNama": "Stroke Non Perdarahan (Iskemik / Infark)",
+          "status": "INCLUDED",
+          "inclusionReason": "Inklusi: Diagnosa sesuai Clinical Pathway Stroke Non Perdarahan (ICD-10 I63.9)"
+        },
         {
           "bed": "5.3",
           "name": "Ny. Y*** S***",
@@ -41070,20 +41220,6 @@
           "gender": "P",
           "age": "",
           "admissionDate": "16/12/2026",
-          "date": "2026-12-21",
-          "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
-        },
-        {
-          "bed": "1.2",
-          "name": "Tn. L*** M*** O***",
-          "mrNo": "0018****",
-          "diagnosis": "Febris dg dyspneu OMSK Hipokalemia",
-          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
-          "los": 3,
-          "gender": "L",
-          "age": "",
-          "admissionDate": "19/12/2026",
           "date": "2026-12-21",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -41174,31 +41310,31 @@
         },
         {
           "bed": "3.1",
-          "name": "Ny. Y***",
-          "mrNo": "0031****",
-          "diagnosis": "Vomitus Profuse HT",
-          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "los": 3,
-          "gender": "P",
-          "age": "",
-          "admissionDate": "19/12/2026",
-          "date": "2026-12-21",
-          "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
-        },
-        {
-          "bed": "3.2",
-          "name": "Ny. K***",
-          "mrNo": "0031****",
-          "diagnosis": "//CKD Std V - HD //Cholelitiasis pro op //HT",
+          "name": "Ny. M***",
+          "mrNo": "0022****",
+          "diagnosis": "CKD st5 malfungsi cdl",
           "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
-          "los": 6,
+          "los": 1,
           "gender": "P",
           "age": "",
-          "admissionDate": "16/12/2026",
+          "admissionDate": "21/12/2026",
           "date": "2026-12-21",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+        },
+        {
+          "bed": "3.2",
+          "name": "An. Q*** L*** N***",
+          "mrNo": "0011****",
+          "diagnosis": "GEA",
+          "doctor": "dr. Decky Andrea, Sp.PD",
+          "los": 1,
+          "gender": "P",
+          "age": "",
+          "admissionDate": "21/12/2026",
+          "date": "2026-12-21",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "3.3",
@@ -41258,9 +41394,9 @@
         },
         {
           "bed": "4.3",
-          "name": "Ny. J*** B*** L***",
+          "name": "Ny. J*** B*** L*** 0***",
           "mrNo": "0031****",
-          "diagnosis": "susp. ISK",
+          "diagnosis": "Batu Saluran kemih dengan Curiga ISK Leukositsis ec ?",
           "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
           "los": 3,
           "gender": "P",
@@ -41386,7 +41522,7 @@
           "bed": "7.2",
           "name": "Tn. S***",
           "mrNo": "0010****",
-          "diagnosis": "Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca",
+          "diagnosis": "-",
           "doctor": "dr. Decky Andrea, Sp.PD",
           "los": 6,
           "gender": "L",
@@ -41470,7 +41606,7 @@
           "bed": "8.4",
           "name": "Tn. K***",
           "mrNo": "0031****",
-          "diagnosis": "hepatomegaly ringan dengan nodul solid multiple di kedua lobus, splenomegali ringan, ascites",
+          "diagnosis": "HCC ascites",
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
           "los": 5,
           "gender": "L",
@@ -41484,7 +41620,7 @@
           "bed": "9.1",
           "name": "Ny. D***",
           "mrNo": "0031****",
-          "diagnosis": "leukimi akut ca related anemia trombositopeni",
+          "diagnosis": "Leukimia Akut dd AML Ca related anemia Trombositopenia Leukositosis",
           "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
           "los": 4,
           "gender": "P",
@@ -41540,7 +41676,7 @@
           "bed": "10.3",
           "name": "Ny. M*** M***",
           "mrNo": "0010****",
-          "diagnosis": "Febris PJB",
+          "diagnosis": "bacterial infection PJB PDA diameter 5-6 mm, dilatasi LA, LV, mild MR, mild tr, mild pr, mild AR, hipertensi paru",
           "doctor": "dr. Decky Andrea, Sp.PD",
           "los": 3,
           "gender": "P",
@@ -41554,7 +41690,7 @@
           "bed": "ISOLASI",
           "name": "Ny. Z***",
           "mrNo": "0020****",
-          "diagnosis": "Hipokalsemia Post Op Tiroidektomi",
+          "diagnosis": "Hipokalsemia Post Op Tiroidektomi Varcella zooster",
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
           "los": 6,
           "gender": "P",
@@ -41568,13 +41704,13 @@
     },
     "historical": {
       "totalRecords": 1921,
-      "uniqueIncludedCount": 32,
-      "totalExcludedRecords": 1734,
+      "uniqueIncludedCount": 33,
+      "totalExcludedRecords": 1733,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 28,
         "CP-HIV-003": 4,
-        "CP-STROKE-NON-004": 0,
+        "CP-STROKE-NON-004": 1,
         "CP-STROKE-PERD-005": 0
       },
       "includedPatients": [
@@ -48785,6 +48921,34 @@
           "mrHash": "18bcd07e316bfc6d",
           "nameHash": "97df8624d5e671ad",
           "diagnosisSpreadsheet": "hiperkalemia AKI dd CKD DM HT"
+        },
+        {
+          "key": "1ec1ea04c568c2e9",
+          "mrNo": "0018****",
+          "name": "Tn. L*** M*** O***",
+          "bedLatest": "1.2",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "19/12/2026",
+          "datesSeen": [
+            "2026-12-19",
+            "2026-12-20",
+            "2026-12-21"
+          ],
+          "daysInWard": 3,
+          "diagnoses": [
+            "Febris dg dyspneu OMSK Hipokalemia",
+            "Pneumonia Atypical OMSK Elektrolite Imbalance Stroke Infark"
+          ],
+          "status": "INCLUDED",
+          "cpId": "CP-STROKE-NON-004",
+          "cpNama": "Stroke Non Perdarahan (Iskemik / Infark)",
+          "reason": "Inklusi: Diagnosa sesuai Clinical Pathway Stroke Non Perdarahan (ICD-10 I63.9)",
+          "losLatest": 3,
+          "gender": "L",
+          "age": "",
+          "mrHash": "1ec1ea04c568c2e9",
+          "nameHash": "ac4b9f187e2c02b1",
+          "diagnosisSpreadsheet": "Febris dg dyspneu OMSK Hipokalemia | Pneumonia Atypical OMSK Elektrolite Imbalance Stroke Infark"
         },
         {
           "key": "6d8afdc848fba0f8",
@@ -54260,7 +54424,8 @@
           "diagnoses": [
             "Hipokalsemia Post Op Tiroidektomi HT",
             "Hipokalemia Post Op Tiroidektomi HT",
-            "Hipokalsemia Post Op Tiroidektomi"
+            "Hipokalsemia Post Op Tiroidektomi",
+            "Hipokalsemia Post Op Tiroidektomi Varcella zooster"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -54271,7 +54436,7 @@
           "age": "",
           "mrHash": "6ffedde161991b27",
           "nameHash": "af809cff7e4007d3",
-          "diagnosisSpreadsheet": "Hipokalsemia Post Op Tiroidektomi HT | Hipokalemia Post Op Tiroidektomi HT | Hipokalsemia Post Op Tiroidektomi",
+          "diagnosisSpreadsheet": "Hipokalsemia Post Op Tiroidektomi HT | Hipokalemia Post Op Tiroidektomi HT | Hipokalsemia Post Op Tiroidektomi | Hipokalsemia Post Op Tiroidektomi Varcella zooster",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -58596,10 +58761,9 @@
             "2026-12-17",
             "2026-12-18",
             "2026-12-19",
-            "2026-12-20",
-            "2026-12-21"
+            "2026-12-20"
           ],
-          "daysInWard": 6,
+          "daysInWard": 5,
           "diagnoses": [
             "CKD Std V Pro HD + CDL Cholelitiasis",
             "//CKD Std V - HD //Cholelitiasis pro op //HT"
@@ -58608,7 +58772,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 6,
+          "losLatest": 5,
           "gender": "P",
           "age": "",
           "mrHash": "6a8414124df45554",
@@ -58636,7 +58800,8 @@
           "daysInWard": 6,
           "diagnoses": [
             "Susp. Hepatoma GEA HipoNa HipoK Hipoca",
-            "Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca"
+            "Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca",
+            "-"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -58647,7 +58812,7 @@
           "age": "",
           "mrHash": "3ac93615681b2fe2",
           "nameHash": "8451beb7fde40f3d",
-          "diagnosisSpreadsheet": "Susp. Hepatoma GEA HipoNa HipoK Hipoca | Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca",
+          "diagnosisSpreadsheet": "Susp. Hepatoma GEA HipoNa HipoK Hipoca | Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca | -",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -58704,7 +58869,8 @@
           ],
           "daysInWard": 6,
           "diagnoses": [
-            "hepatomegaly ringan dengan nodul solid multiple di kedua lobus, splenomegali ringan, ascites"
+            "hepatomegaly ringan dengan nodul solid multiple di kedua lobus, splenomegali ringan, ascites",
+            "HCC ascites"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -58715,7 +58881,7 @@
           "age": "",
           "mrHash": "5cc1df4260e0bd4c",
           "nameHash": "bd5fe21fbd0476fc",
-          "diagnosisSpreadsheet": "hepatomegaly ringan dengan nodul solid multiple di kedua lobus, splenomegali ringan, ascites",
+          "diagnosisSpreadsheet": "hepatomegaly ringan dengan nodul solid multiple di kedua lobus, splenomegali ringan, ascites | HCC ascites",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -59106,7 +59272,8 @@
           ],
           "daysInWard": 4,
           "diagnoses": [
-            "leukimi akut ca related anemia trombositopeni"
+            "leukimi akut ca related anemia trombositopeni",
+            "Leukimia Akut dd AML Ca related anemia Trombositopenia Leukositosis"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -59117,37 +59284,7 @@
           "age": "",
           "mrHash": "0dd3ceef346bafee",
           "nameHash": "28be084fcccb247c",
-          "diagnosisSpreadsheet": "leukimi akut ca related anemia trombositopeni",
-          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
-          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
-          "exclusionCategoryColor": "#dc2626"
-        },
-        {
-          "key": "1ec1ea04c568c2e9",
-          "mrNo": "0018****",
-          "name": "Tn. L*** M*** O***",
-          "bedLatest": "1.2",
-          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
-          "admissionDate": "19/12/2026",
-          "datesSeen": [
-            "2026-12-19",
-            "2026-12-20",
-            "2026-12-21"
-          ],
-          "daysInWard": 3,
-          "diagnoses": [
-            "Febris dg dyspneu OMSK Hipokalemia"
-          ],
-          "status": "EXCLUDED",
-          "cpId": null,
-          "cpNama": null,
-          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 3,
-          "gender": "L",
-          "age": "",
-          "mrHash": "1ec1ea04c568c2e9",
-          "nameHash": "ac4b9f187e2c02b1",
-          "diagnosisSpreadsheet": "Febris dg dyspneu OMSK Hipokalemia",
+          "diagnosisSpreadsheet": "leukimi akut ca related anemia trombositopeni | Leukimia Akut dd AML Ca related anemia Trombositopenia Leukositosis",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -59192,10 +59329,9 @@
           "admissionDate": "19/12/2026",
           "datesSeen": [
             "2026-12-19",
-            "2026-12-20",
-            "2026-12-21"
+            "2026-12-20"
           ],
-          "daysInWard": 3,
+          "daysInWard": 2,
           "diagnoses": [
             "Vomitus Profuse HT"
           ],
@@ -59203,7 +59339,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 3,
+          "losLatest": 2,
           "gender": "P",
           "age": "",
           "mrHash": "520ec9bc295362b0",
@@ -59227,7 +59363,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "susp. ISK"
+            "susp. ISK",
+            "Batu Saluran kemih dengan Curiga ISK Leukositsis ec ?"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -59238,7 +59375,7 @@
           "age": "",
           "mrHash": "92ce3b4b6b4bbcc7",
           "nameHash": "68e4302ba52c3417",
-          "diagnosisSpreadsheet": "susp. ISK",
+          "diagnosisSpreadsheet": "susp. ISK | Batu Saluran kemih dengan Curiga ISK Leukositsis ec ?",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -59288,7 +59425,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "Febris PJB"
+            "Febris PJB",
+            "bacterial infection PJB PDA diameter 5-6 mm, dilatasi LA, LV, mild MR, mild tr, mild pr, mild AR, hipertensi paru"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -59299,7 +59437,7 @@
           "age": "",
           "mrHash": "ca8364e8c7f3cced",
           "nameHash": "a223e889334163b9",
-          "diagnosisSpreadsheet": "Febris PJB",
+          "diagnosisSpreadsheet": "Febris PJB | bacterial infection PJB PDA diameter 5-6 mm, dilatasi LA, LV, mild MR, mild tr, mild pr, mild AR, hipertensi paru",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -59445,6 +59583,62 @@
           "mrHash": "8e16466acd8a2232",
           "nameHash": "a54f51a8321d72d3",
           "diagnosisSpreadsheet": "febris hr ke 3 susp b 20",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "f66c69eb622bdbe9",
+          "mrNo": "0022****",
+          "name": "Ny. M***",
+          "bedLatest": "3.1",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "21/12/2026",
+          "datesSeen": [
+            "2026-12-21"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CKD st5 malfungsi cdl"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "f66c69eb622bdbe9",
+          "nameHash": "bca8091d90081f02",
+          "diagnosisSpreadsheet": "CKD st5 malfungsi cdl",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "6f5620d9c37773b2",
+          "mrNo": "0011****",
+          "name": "An. Q*** L*** N***",
+          "bedLatest": "3.2",
+          "doctor": "dr. Decky Andrea, Sp.PD",
+          "admissionDate": "21/12/2026",
+          "datesSeen": [
+            "2026-12-21"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "GEA"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "6f5620d9c37773b2",
+          "nameHash": "5180b04158264ce8",
+          "diagnosisSpreadsheet": "GEA",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -77309,6 +77503,178 @@
           }
         }
       ]
+    },
+    {
+      "templateId": "CP-STROKE-NON-004",
+      "nomorCp": "CP/SARAF/04/2026",
+      "nama": "Stroke Non Perdarahan (Stroke Iskemik / Infark)",
+      "ksm": "Neurologi",
+      "losTarget": 6,
+      "avgRealLos": 3.0,
+      "totalEpisodes": 1,
+      "auditedEpisodes": 0,
+      "realInpatientActive": 1,
+      "realInpatientHistorical": 1,
+      "rawAvg": null,
+      "adjAvg": null,
+      "bundlePassedPct": null,
+      "mutuCategory": "BELUM_DIAUDIT",
+      "episodes": [
+        {
+          "episodeId": "EP-REAL-1.2-20261221",
+          "mrNo": "0018****",
+          "mrHash": "1ec1ea04c568c2e9",
+          "namaPasien": "Tn. L*** M*** O***",
+          "gender": "L",
+          "usia": "",
+          "ruangRawat": "Ruang Kakap (1.2)",
+          "dpjp": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "templateId": "CP-STROKE-NON-004",
+          "cpNama": "Stroke Non Perdarahan (Iskemik / Infark)",
+          "caseProfile": "PASIEN_RIIL_BANGSAL",
+          "statusEnrollment": "AKTIF",
+          "alasanKeluar": null,
+          "hariTerakhirCp": 3,
+          "targetLos": 6,
+          "realLos": 3,
+          "losTotal": 3,
+          "tglMasuk": "19/12/2026",
+          "tglKeluar": null,
+          "executions": {},
+          "variances": [],
+          "isRealPatient": true,
+          "denominatorStatus": "INCLUDED",
+          "inclusionReason": "Inklusi: Diagnosa sesuai Clinical Pathway Stroke Non Perdarahan (ICD-10 I63.9)",
+          "diagnosisSpreadsheet": "Febris dg dyspneu OMSK Hipokalemia | Pneumonia Atypical OMSK Elektrolite Imbalance Stroke Infark",
+          "diagnosisOfficial": "Febris dg dyspneu OMSK Hipokalemia | Pneumonia Atypical OMSK Elektrolite Imbalance Stroke Infark",
+          "icd10Codes": [],
+          "auditSource": "MENUNGGU_AUDIT_SIMRS",
+          "simrsEvidence": null,
+          "compliance": {
+            "totalWajibScheduled": 32,
+            "totalTerlaksana": 0,
+            "totalNaJustified": 0,
+            "totalTidakTerlaksana": 0,
+            "totalBelumDiaudit": 32,
+            "rawScore": null,
+            "adjScore": null,
+            "criticalBundlePassed": false,
+            "criticalItemsFailed": [],
+            "mutuCategory": "BELUM_DIAUDIT",
+            "ppaSummary": {},
+            "domainSummary": {}
+          },
+          "aspectCompliance": {
+            "isNominator": false,
+            "nominatorStatus": "NON_NOMINATOR_PARSIAL",
+            "nominatorBadgeText": "NON-NOMINATOR (DEVIASI)",
+            "compliantAspectsCount": 1,
+            "totalAspects": 6,
+            "aspectsScorePct": 16.7,
+            "aspects": {
+              "los": {
+                "aspectCode": "LOS",
+                "aspectName": "Kontrol Lama Rawat (LOS)",
+                "isCompliant": true,
+                "score": 100.0,
+                "realLos": 3,
+                "targetLos": 6,
+                "details": "Lama rawat 3 hari (aktif berjalan) ≤ Target LOS 6 hari"
+              },
+              "diagnostik": {
+                "aspectCode": "PEN",
+                "aspectName": "Pemeriksaan Diagnostik & Penunjang",
+                "isCompliant": null,
+                "score": null,
+                "details": "Belum diaudit (3 item terjadwal)",
+                "scheduled": 3,
+                "terlaksana": 0,
+                "naJustified": 0,
+                "audited": 0,
+                "itemsSummary": [
+                  "○ CT Scan Kepala Non-Kontras Cito (Golde (H1) - Belum Diaudit",
+                  "○ Laboratorium Cito: PT, APTT, INR, GDS, (H1) - Belum Diaudit",
+                  "○ Profil Lipid (Kolesterol, LDL, HDL, Tr (H2) - Belum Diaudit"
+                ]
+              },
+              "terapi": {
+                "aspectCode": "OBT",
+                "aspectName": "Terapi Medikamentosa & Farmasi",
+                "isCompliant": null,
+                "score": null,
+                "details": "Belum diaudit (17 item terjadwal)",
+                "scheduled": 17,
+                "terlaksana": 0,
+                "naJustified": 0,
+                "audited": 0,
+                "itemsSummary": [
+                  "○ Rekonsiliasi obat saat admisi & verifi (H1) - Belum Diaudit",
+                  "○ Terapi Antiplatelet: Aspilet (Aspirin) (H1) - Belum Diaudit",
+                  "○ Terapi Antiplatelet: Aspilet (Aspirin) (H2) - Belum Diaudit",
+                  "○ Terapi Antiplatelet: Aspilet (Aspirin) (H3) - Belum Diaudit",
+                  "○ Terapi Antiplatelet: Clopidogrel 75 mg (H1) - Belum Diaudit"
+                ]
+              },
+              "keperawatan": {
+                "aspectCode": "KEP",
+                "aspectName": "Asuhan Medis & Keperawatan",
+                "isCompliant": null,
+                "score": null,
+                "details": "Belum diaudit (8 item terjadwal)",
+                "scheduled": 8,
+                "terlaksana": 0,
+                "naJustified": 0,
+                "audited": 0,
+                "itemsSummary": [
+                  "○ Asesmen neurologis awal: Skala NIHSS,  (H1) - Belum Diaudit",
+                  "○ Diagnosis Stroke Iskemik: Trombosis Se (H1) - Belum Diaudit",
+                  "○ Diagnosis Stroke Iskemik: Emboli Sereb (H1) - Belum Diaudit",
+                  "○ Diagnosis Stroke Iskemik: Infark Rekur (H1) - Belum Diaudit",
+                  "○ Asesmen skrining fungsi menelan awal ( (H1) - Belum Diaudit"
+                ]
+              },
+              "nutrisi": {
+                "aspectCode": "GIZ",
+                "aspectName": "Asesmen & Edukasi Nutrisi Gizi",
+                "isCompliant": null,
+                "score": null,
+                "details": "Belum diaudit (2 item terjadwal)",
+                "scheduled": 2,
+                "terlaksana": 0,
+                "naJustified": 0,
+                "audited": 0,
+                "itemsSummary": [
+                  "○ Asesmen gizi & pemilihan rute nutrisi  (H1) - Belum Diaudit",
+                  "○ Asesmen gizi & pemilihan rute nutrisi  (H2) - Belum Diaudit"
+                ]
+              },
+              "discharge": {
+                "aspectCode": "EDU",
+                "aspectName": "Edukasi & Discharge Planning",
+                "isCompliant": null,
+                "score": null,
+                "details": "Belum diaudit (2 item terjadwal)",
+                "scheduled": 2,
+                "terlaksana": 0,
+                "naJustified": 0,
+                "audited": 0,
+                "itemsSummary": [
+                  "○ Fisioterapi motorik, alih baring per 2 (H2) - Belum Diaudit",
+                  "○ Fisioterapi motorik, alih baring per 2 (H3) - Belum Diaudit"
+                ]
+              }
+            },
+            "deviations": [
+              "Diagnostik belum diaudit",
+              "Terapi belum diaudit",
+              "Asuhan keperawatan/medis belum diaudit",
+              "Asuhan gizi belum diaudit",
+              "Edukasi/discharge belum diaudit"
+            ],
+            "summaryText": "Belum memenuhi seluruh aspek (5 aspek deviasi: Diagnostik belum diaudit, Terapi belum diaudit, Asuhan keperawatan/medis belum diaudit, Asuhan gizi belum diaudit, Edukasi/discharge belum diaudit)"
+          }
+        }
+      ]
     }
   ],
   "ppaRadar": [
@@ -78978,16 +79344,16 @@
         "Sheet 2026-12-20",
         "Sheet 2026-12-21"
       ],
-      "totalUniqueInpatients": 349,
+      "totalUniqueInpatients": 351,
       "totalObservations": 1921,
       "auditedWithSimrs": 24
     },
     "realSummary": {
-      "denominator": 32,
+      "denominator": 33,
       "denominatorLabel": "Pasien Masuk Kriteria Inklusi CP (Denominator)",
       "nominator": 0,
       "nominatorLabel": "Pasien Sesuai CP Seluruh Aspek (Nominator)",
-      "nonNominator": 32,
+      "nonNominator": 33,
       "complianceRatePct": 0.0,
       "formula": "Kepatuhan CP (%) = (Pasien Patuh Seluruh Aspek [Nominator] ÷ Pasien Inklusi CP [Denominator]) × 100%",
       "mutuTarget": 80.0,
@@ -78997,9 +79363,9 @@
           "code": "LOS",
           "label": "Kontrol Lama Rawat (LOS Control)",
           "standard": "LOS Ruangan ≤ Target LOS Dokumen CP",
-          "compliantCount": 20,
-          "totalCount": 32,
-          "pct": 62.5,
+          "compliantCount": 21,
+          "totalCount": 33,
+          "pct": 63.6,
           "status": "SUBSTANDAR"
         },
         "diagnostik": {
@@ -79007,8 +79373,8 @@
           "label": "Pemeriksaan Diagnostik & Penunjang",
           "standard": "Pemeriksaan Lab (GDS/Renal/Elektrolit/HIV) & Radiologi Lengkap",
           "compliantCount": 19,
-          "totalCount": 32,
-          "pct": 59.4,
+          "totalCount": 33,
+          "pct": 57.6,
           "status": "SUBSTANDAR"
         },
         "terapi": {
@@ -79016,8 +79382,8 @@
           "label": "Terapi Medikamentosa & Farmasi",
           "standard": "Terapi Obat Utama + Rekonsiliasi Obat Apoteker",
           "compliantCount": 10,
-          "totalCount": 32,
-          "pct": 31.2,
+          "totalCount": 33,
+          "pct": 30.3,
           "status": "SUBSTANDAR"
         },
         "keperawatan": {
@@ -79025,8 +79391,8 @@
           "label": "Asuhan Medis & Keperawatan",
           "standard": "Visite DPJP Harian & Dokumentasi CPPT Keperawatan (Balans/EWS)",
           "compliantCount": 17,
-          "totalCount": 32,
-          "pct": 53.1,
+          "totalCount": 33,
+          "pct": 51.5,
           "status": "SUBSTANDAR"
         },
         "nutrisi": {
@@ -79034,8 +79400,8 @@
           "label": "Asesmen & Edukasi Diet Nutrisi",
           "standard": "Skrining Gizi Malnutrisi & Asuhan Gizi CPPT Terdokumentasi",
           "compliantCount": 5,
-          "totalCount": 32,
-          "pct": 15.6,
+          "totalCount": 33,
+          "pct": 15.2,
           "status": "SUBSTANDAR"
         },
         "discharge": {
@@ -79043,8 +79409,8 @@
           "label": "Edukasi & Discharge Planning",
           "standard": "Form Informasi & Edukasi Terintegrasi + E-Resume Pemulangan",
           "compliantCount": 1,
-          "totalCount": 32,
-          "pct": 3.1,
+          "totalCount": 33,
+          "pct": 3.0,
           "status": "SUBSTANDAR"
         }
       }
@@ -84064,6 +84430,135 @@
         "summaryText": "Belum memenuhi seluruh aspek (5 aspek deviasi: Diagnostik belum diaudit, Terapi belum diaudit, Asuhan keperawatan/medis belum diaudit, Asuhan gizi belum diaudit, Edukasi/discharge belum diaudit)"
       },
       {
+        "episodeId": "EP-REAL-1.2-20261221",
+        "mrNo": "0018****",
+        "mrHash": "1ec1ea04c568c2e9",
+        "name": "Tn. L*** M*** O***",
+        "bed": "Ruang Kakap (1.2)",
+        "dpjp": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+        "cpId": "CP-STROKE-NON-004",
+        "cpNama": "Stroke Non Perdarahan (Iskemik / Infark)",
+        "realLos": 3,
+        "losTotal": 3,
+        "targetLos": 6,
+        "tglMasuk": "19/12/2026",
+        "tglKeluar": null,
+        "caraKeluar": null,
+        "statusEnrollment": "AKTIF",
+        "auditSource": "MENUNGGU_AUDIT_SIMRS",
+        "icd10Codes": [],
+        "diagnosisOfficial": "Febris dg dyspneu OMSK Hipokalemia | Pneumonia Atypical OMSK Elektrolite Imbalance Stroke Infark",
+        "simrsEvidence": null,
+        "rawScore": null,
+        "adjScore": null,
+        "isNominator": false,
+        "nominatorBadgeText": "NON-NOMINATOR (DEVIASI)",
+        "aspectsScorePct": 16.7,
+        "compliantAspectsCount": 1,
+        "totalAspects": 6,
+        "aspects": {
+          "los": {
+            "aspectCode": "LOS",
+            "aspectName": "Kontrol Lama Rawat (LOS)",
+            "isCompliant": true,
+            "score": 100.0,
+            "realLos": 3,
+            "targetLos": 6,
+            "details": "Lama rawat 3 hari (aktif berjalan) ≤ Target LOS 6 hari"
+          },
+          "diagnostik": {
+            "aspectCode": "PEN",
+            "aspectName": "Pemeriksaan Diagnostik & Penunjang",
+            "isCompliant": null,
+            "score": null,
+            "details": "Belum diaudit (3 item terjadwal)",
+            "scheduled": 3,
+            "terlaksana": 0,
+            "naJustified": 0,
+            "audited": 0,
+            "itemsSummary": [
+              "○ CT Scan Kepala Non-Kontras Cito (Golde (H1) - Belum Diaudit",
+              "○ Laboratorium Cito: PT, APTT, INR, GDS, (H1) - Belum Diaudit",
+              "○ Profil Lipid (Kolesterol, LDL, HDL, Tr (H2) - Belum Diaudit"
+            ]
+          },
+          "terapi": {
+            "aspectCode": "OBT",
+            "aspectName": "Terapi Medikamentosa & Farmasi",
+            "isCompliant": null,
+            "score": null,
+            "details": "Belum diaudit (17 item terjadwal)",
+            "scheduled": 17,
+            "terlaksana": 0,
+            "naJustified": 0,
+            "audited": 0,
+            "itemsSummary": [
+              "○ Rekonsiliasi obat saat admisi & verifi (H1) - Belum Diaudit",
+              "○ Terapi Antiplatelet: Aspilet (Aspirin) (H1) - Belum Diaudit",
+              "○ Terapi Antiplatelet: Aspilet (Aspirin) (H2) - Belum Diaudit",
+              "○ Terapi Antiplatelet: Aspilet (Aspirin) (H3) - Belum Diaudit",
+              "○ Terapi Antiplatelet: Clopidogrel 75 mg (H1) - Belum Diaudit"
+            ]
+          },
+          "keperawatan": {
+            "aspectCode": "KEP",
+            "aspectName": "Asuhan Medis & Keperawatan",
+            "isCompliant": null,
+            "score": null,
+            "details": "Belum diaudit (8 item terjadwal)",
+            "scheduled": 8,
+            "terlaksana": 0,
+            "naJustified": 0,
+            "audited": 0,
+            "itemsSummary": [
+              "○ Asesmen neurologis awal: Skala NIHSS,  (H1) - Belum Diaudit",
+              "○ Diagnosis Stroke Iskemik: Trombosis Se (H1) - Belum Diaudit",
+              "○ Diagnosis Stroke Iskemik: Emboli Sereb (H1) - Belum Diaudit",
+              "○ Diagnosis Stroke Iskemik: Infark Rekur (H1) - Belum Diaudit",
+              "○ Asesmen skrining fungsi menelan awal ( (H1) - Belum Diaudit"
+            ]
+          },
+          "nutrisi": {
+            "aspectCode": "GIZ",
+            "aspectName": "Asesmen & Edukasi Nutrisi Gizi",
+            "isCompliant": null,
+            "score": null,
+            "details": "Belum diaudit (2 item terjadwal)",
+            "scheduled": 2,
+            "terlaksana": 0,
+            "naJustified": 0,
+            "audited": 0,
+            "itemsSummary": [
+              "○ Asesmen gizi & pemilihan rute nutrisi  (H1) - Belum Diaudit",
+              "○ Asesmen gizi & pemilihan rute nutrisi  (H2) - Belum Diaudit"
+            ]
+          },
+          "discharge": {
+            "aspectCode": "EDU",
+            "aspectName": "Edukasi & Discharge Planning",
+            "isCompliant": null,
+            "score": null,
+            "details": "Belum diaudit (2 item terjadwal)",
+            "scheduled": 2,
+            "terlaksana": 0,
+            "naJustified": 0,
+            "audited": 0,
+            "itemsSummary": [
+              "○ Fisioterapi motorik, alih baring per 2 (H2) - Belum Diaudit",
+              "○ Fisioterapi motorik, alih baring per 2 (H3) - Belum Diaudit"
+            ]
+          }
+        },
+        "deviations": [
+          "Diagnostik belum diaudit",
+          "Terapi belum diaudit",
+          "Asuhan keperawatan/medis belum diaudit",
+          "Asuhan gizi belum diaudit",
+          "Edukasi/discharge belum diaudit"
+        ],
+        "summaryText": "Belum memenuhi seluruh aspek (5 aspek deviasi: Diagnostik belum diaudit, Terapi belum diaudit, Asuhan keperawatan/medis belum diaudit, Asuhan gizi belum diaudit, Edukasi/discharge belum diaudit)"
+      },
+      {
         "episodeId": "EP-SIMRS-2610300022",
         "mrNo": "0019****",
         "mrHash": "6d8afdc848fba0f8",
@@ -84739,10 +85234,10 @@
         "sheetTab": "Tab 2026-12-19",
         "morningRunTime": "07:00 WIB",
         "totalInpatients": 343,
-        "denominator": 31,
+        "denominator": 32,
         "nominator": 0,
         "complianceRatePct": 0.0,
-        "aspectCompliancePct": 38.3,
+        "aspectCompliancePct": 37.6,
         "pts": []
       },
       {
@@ -84750,21 +85245,21 @@
         "sheetTab": "Tab 2026-12-20",
         "morningRunTime": "07:00 WIB",
         "totalInpatients": 348,
-        "denominator": 31,
+        "denominator": 32,
         "nominator": 0,
         "complianceRatePct": 0.0,
-        "aspectCompliancePct": 38.3,
+        "aspectCompliancePct": 37.6,
         "pts": []
       },
       {
         "date": "2026-12-21",
         "sheetTab": "Tab 2026-12-21",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 348,
-        "denominator": 31,
+        "totalInpatients": 350,
+        "denominator": 32,
         "nominator": 0,
         "complianceRatePct": 0.0,
-        "aspectCompliancePct": 38.3,
+        "aspectCompliancePct": 37.6,
         "pts": []
       }
     ]
