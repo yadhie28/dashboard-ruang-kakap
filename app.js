@@ -1356,7 +1356,7 @@ function setupEventListeners() {
         );
         if (!canAccessSk) {
           if (typeof showToast === 'function') {
-            showToast('Menu Surat Keluar hanya dapat diakses oleh Kepala Ruang dan Ketua Tim.', 'warning');
+            showToast('Menu Surat Keluar hanya dapat diakses oleh Kepala Ruang.', 'warning');
           }
           if (window.KakapPortalAuth && typeof window.KakapPortalAuth.applyMenuRoleVisibility === 'function') {
             window.KakapPortalAuth.applyMenuRoleVisibility();
@@ -1373,8 +1373,24 @@ function setupEventListeners() {
       if (targetId === 'tabPembagianPasien' && window.PembagianPasienModule) {
         window.PembagianPasienModule.init();
       }
-      if (targetId === 'tabRosterDinas' && window.RosterDinasModule) {
-        window.RosterDinasModule.init();
+      if (targetId === 'tabRosterDinas') {
+        const canAccessRd = Boolean(
+          window.KakapPortalAuth &&
+          typeof window.KakapPortalAuth.canAccessRosterDinas === 'function' &&
+          window.KakapPortalAuth.canAccessRosterDinas()
+        );
+        if (!canAccessRd) {
+          if (typeof showToast === 'function') {
+            showToast('Menu Pembuatan Roster Dinas hanya dapat diakses oleh Kepala Ruang.', 'warning');
+          }
+          if (window.KakapPortalAuth && typeof window.KakapPortalAuth.applyMenuRoleVisibility === 'function') {
+            window.KakapPortalAuth.applyMenuRoleVisibility();
+          }
+          return;
+        }
+        if (window.RosterDinasModule) {
+          window.RosterDinasModule.init();
+        }
       }
       if (window.KakapOperasional && typeof window.KakapOperasional.syncWorkflowBar === 'function') {
         window.KakapOperasional.syncWorkflowBar(targetId);

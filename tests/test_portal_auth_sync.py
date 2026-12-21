@@ -186,9 +186,9 @@ def test_frontend_and_apps_script_contracts():
     for tok in ("Akun_Portal_Kakap", "get_portal_passwords", "change_portal_password", "reset_portal_password"):
         assert tok in gs, f"Relasional_Bridge_Kakap.gs kehilangan token {tok}"
 
-    # Pastikan pembatasan menu Surat Keluar hanya untuk KaRu & KaTim tetap utuh
-    for tok in ("canAccessSuratKeluar", "applyMenuRoleVisibility", "btnTabSuratKeluar"):
-        assert tok in js, f"portal_auth.js kehilangan kontrol akses Surat Keluar ({tok})"
+    # Pastikan pembatasan menu Surat Keluar & Pembuatan Roster Dinas terlihat di semua staf namun hanya dapat diakses KaRu
+    for tok in ("isKepalaRuang", "canAccessSuratKeluar", "canAccessRosterDinas", "applyMenuRoleVisibility", "btnTabSuratKeluar", "btnTabRosterDinas"):
+        assert tok in js, f"portal_auth.js kehilangan kontrol akses KaRu ({tok})"
 
     # Pastikan mode snapshot statis tidak menimpa password baru di localStorage
     assert "mergePasswordsMaps(localMap, snapMap)" in js, "static_json harus di-merge dengan localStorage"
@@ -196,7 +196,8 @@ def test_frontend_and_apps_script_contracts():
 
     with open(os.path.join(ROOT, "index.html"), "r", encoding="utf-8") as f:
         html = f.read()
-    assert 'id="btnTabSuratKeluar" style="display:none;"' in html, "btnTabSuratKeluar harus tersembunyi default di index.html"
+    assert 'id="btnTabSuratKeluar"' in html, "btnTabSuratKeluar harus ada dan terlihat di index.html"
+    assert 'id="btnTabRosterDinas"' in html, "btnTabRosterDinas harus ada dan terlihat di index.html"
 
     with open(os.path.join(ROOT, "surat_keluar_module.js"), "r", encoding="utf-8") as f:
         sk_js = f.read()

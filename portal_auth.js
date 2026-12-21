@@ -419,34 +419,58 @@
     }
   }
 
-  function canAccessSuratKeluar(user) {
+  function isKepalaRuang(user) {
     const u = user || currentUser;
     if (!u || !u.role) return false;
     const role = String(u.role).trim().toLowerCase();
-    return role === 'karu' || role === 'kepala ruang' || role.startsWith('katim') || role.includes('ketua tim');
+    return role === 'karu' || role === 'kepala ruang';
+  }
+
+  function canAccessSuratKeluar(user) {
+    return isKepalaRuang(user);
+  }
+
+  function canAccessRosterDinas(user) {
+    return isKepalaRuang(user);
+  }
+
+  function setMenuLockVisual(btn, locked, label) {
+    if (!btn) return;
+    // Judul menu tetap terlihat oleh semua staf
+    btn.style.display = '';
+    btn.hidden = false;
+    btn.removeAttribute('aria-hidden');
+    btn.setAttribute('aria-disabled', locked ? 'true' : 'false');
+    btn.classList.toggle('is-karu-locked', Boolean(locked));
+    btn.title = locked ? `${label} (Terkunci — Khusus Kepala Ruang)` : `${label} (Khusus Kepala Ruang)`;
+    let lockEl = btn.querySelector('.kr-menu-lock-icon');
+    if (locked) {
+      if (!lockEl) {
+        lockEl = document.createElement('span');
+        lockEl.className = 'kr-menu-lock-icon';
+        lockEl.textContent = '🔒';
+        lockEl.style.cssText = 'margin-left:auto;font-size:0.72rem;opacity:0.8;';
+        btn.appendChild(lockEl);
+      }
+    } else if (lockEl) {
+      lockEl.remove();
+    }
   }
 
   function applyMenuRoleVisibility() {
-    const allowed = canAccessSuratKeluar(currentUser);
-    const btn = document.getElementById('btnTabSuratKeluar');
-    const panel = document.getElementById('tabSuratKeluar');
-    const badge = document.getElementById('suratKeluarCountBadge');
+    const allowedSurat = canAccessSuratKeluar(currentUser);
+    const allowedRoster = canAccessRosterDinas(currentUser);
+    const btnSurat = document.getElementById('btnTabSuratKeluar');
+    const panelSurat = document.getElementById('tabSuratKeluar');
+    const badgeSurat = document.getElementById('suratKeluarCountBadge');
+    const btnRoster = document.getElementById('btnTabRosterDinas');
+    const panelRoster = document.getElementById('tabRosterDinas');
 
-    if (btn) {
-      if (allowed) {
-        btn.style.display = '';
-        btn.hidden = false;
-        btn.removeAttribute('aria-hidden');
-      } else {
-        btn.style.display = 'none';
-        btn.hidden = true;
-        btn.setAttribute('aria-hidden', 'true');
-        btn.classList.remove('active');
-      }
-    }
+    setMenuLockVisual(btnSurat, !allowedSurat, 'Surat Keluar');
+    setMenuLockVisual(btnRoster, !allowedRoster, 'Pembuatan Roster Dinas');
 
-    if (!allowed) {
-      if (badge) badge.style.display = 'none';
+    const closeLockedPanel = (btn, panel) => {
+      if (btn) btn.classList.remove('active');
       if (panel) {
         const wasActive = panel.classList.contains('active');
         panel.classList.remove('active');
@@ -454,18 +478,27 @@
         if (wasActive) {
           const fallbackBtn =
             document.querySelector('.tab-btn[data-tab="tabOverview"]') ||
-            document.querySelector('.tab-btn:not([hidden])');
-          if (fallbackBtn && fallbackBtn.id !== 'btnTabSuratKeluar') {
+            document.querySelector('.tab-btn:not([hidden]):not(.is-karu-locked)');
+          if (fallbackBtn && fallbackBtn !== btn) {
             fallbackBtn.click();
           }
         }
       }
+    };
+
+    if (!allowedSurat) {
+      if (badgeSurat) badgeSurat.style.display = 'none';
+      closeLockedPanel(btnSurat, panelSurat);
     } else if (window.SuratKeluarModule && typeof window.SuratKeluarModule.refresh === 'function') {
-      // Muat badge surat keluar begitu KaRu / KaTim berhasil masuk
-      const badgeText = badge ? String(badge.textContent || '').trim() : '';
-      if (!badge || badge.style.display === 'none' || badgeText === '' || badgeText === '0') {
+      // Muat badge surat keluar begitu Kepala Ruang berhasil masuk
+      const badgeText = badgeSurat ? String(badgeSurat.textContent || '').trim() : '';
+      if (!badgeSurat || badgeSurat.style.display === 'none' || badgeText === '' || badgeText === '0') {
         try { window.SuratKeluarModule.init(); } catch (_) {}
       }
+    }
+
+    if (!allowedRoster) {
+      closeLockedPanel(btnRoster, panelRoster);
     }
   }
 
@@ -1095,7 +1128,9 @@
     syncPasswordsFromSystem,
     getSyncSource: () => activePasswordSource,
     isUnlocked: () => Boolean(currentUser && vaultUnlocked),
+    isKepalaRuang,
     canAccessSuratKeluar,
+    canAccessRosterDinas,
     applyMenuRoleVisibility,
     getCurrentUser: () => currentUser,
     showLoginPortal: renderLoginPortalOverlay,

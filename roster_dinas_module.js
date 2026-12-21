@@ -2825,9 +2825,20 @@
     `;
   }
 
+  function canAccessRoster() {
+    if (!window.KakapPortalAuth || typeof window.KakapPortalAuth.canAccessRosterDinas !== 'function') {
+      return true; // kompatibilitas uji Node tanpa portal_auth.js
+    }
+    return Boolean(window.KakapPortalAuth.canAccessRosterDinas());
+  }
+
   function render() {
     const root = document.getElementById('tabRosterDinas');
     if (!root) return;
+    if (!canAccessRoster()) {
+      root.innerHTML = '';
+      return;
+    }
     renderStylesOnce();
 
     const ws = getWorkdayStats();
@@ -3108,6 +3119,11 @@
   }
 
   async function init() {
+    if (!canAccessRoster()) {
+      const root = document.getElementById('tabRosterDinas');
+      if (root) root.innerHTML = '';
+      return;
+    }
     if (!state.initialized) {
       state.initialized = true;
       try {
