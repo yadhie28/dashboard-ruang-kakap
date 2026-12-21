@@ -22,6 +22,7 @@
   const STORAGE_DRAFT_PREFIX = 'kakap_roster_draft_v1_';
   const STORAGE_PREFS_KEY = 'kakap_roster_staff_prefs_v1';
   const STORAGE_MOD_PREFIX = 'kakap_roster_mod_v1_';
+  const STORAGE_HOLIDAYS_PREFIX = 'kakap_roster_holidays_v1_';
 
   // Data MoD bawaan dari file Supervisi Keperawatan yang sudah diunggah pengguna (tersedia otomatis di memori)
   const DEFAULT_MOD_BY_MONTH = {
@@ -63,10 +64,51 @@
   };
   const SHIFT_CYCLE = ['P', 'S', 'M', 'L', 'LF', 'CB', 'CT', 'CS', 'DL', 'CM', ''];
 
-  // Referensi hari libur nasional / CB awal (bisa di-toggle manual langsung di header tanggal)
+  // Referensi hari libur nasional & cuti bersama resmi (SKB 3 Menteri Nomor 1205, 3, dan 2 Tahun 2026 untuk tahun 2027)
+  // Juga diperbarui otomatis dari internet ketika memilih bulan di luar daftar ini.
   const PRESET_HOLIDAYS = {
-    '2026-12': { 24: { type: 'CB', note: 'Cuti Bersama Natal' }, 25: { type: 'L', note: 'Hari Raya Natal' } },
-    '2027-01': { 1: { type: 'L', note: 'Tahun Baru Masehi 2027' } }
+    '2026-12': {
+      24: { type: 'CB', note: 'Cuti Bersama Natal' },
+      25: { type: 'L', note: 'Hari Raya Natal' }
+    },
+    '2027-01': {
+      1: { type: 'L', note: 'Tahun Baru 2027 Masehi' },
+      5: { type: 'L', note: 'Isra Mikraj Nabi Muhammad SAW 1448 H' }
+    },
+    '2027-02': {
+      5: { type: 'CB', note: 'Cuti Bersama Tahun Baru Imlek 2578 Kongzili' },
+      6: { type: 'L', note: 'Tahun Baru Imlek 2578 Kongzili' }
+    },
+    '2027-03': {
+      8: { type: 'L', note: 'Hari Suci Nyepi (Tahun Baru Saka 1949)' },
+      9: { type: 'CB', note: 'Cuti Bersama Idulfitri 1448 H' },
+      10: { type: 'L', note: 'Idulfitri 1448 H (Hari 1)' },
+      11: { type: 'L', note: 'Idulfitri 1448 H (Hari 2)' },
+      12: { type: 'CB', note: 'Cuti Bersama Idulfitri 1448 H' },
+      15: { type: 'CB', note: 'Cuti Bersama Idulfitri 1448 H' },
+      25: { type: 'CB', note: 'Cuti Bersama Wafat Yesus Kristus' },
+      26: { type: 'L', note: 'Wafat Yesus Kristus' },
+      28: { type: 'L', note: 'Hari Kebangkitan Yesus Kristus (Paskah)' }
+    },
+    '2027-05': {
+      1: { type: 'L', note: 'Hari Buruh Internasional' },
+      6: { type: 'L', note: 'Kenaikan Yesus Kristus' },
+      17: { type: 'L', note: 'Iduladha 1448 H' },
+      20: { type: 'L', note: 'Hari Raya Waisak 2571 BE' }
+    },
+    '2027-06': {
+      1: { type: 'L', note: 'Hari Lahir Pancasila' },
+      6: { type: 'L', note: '1 Muharam Tahun Baru Islam 1449 H' }
+    },
+    '2027-08': {
+      15: { type: 'L', note: 'Maulid Nabi Muhammad SAW 1449 H' },
+      17: { type: 'L', note: 'Proklamasi Kemerdekaan RI' }
+    },
+    '2027-12': {
+      24: { type: 'CB', note: 'Cuti Bersama Kelahiran Yesus Kristus (Natal)' },
+      25: { type: 'L', note: 'Kelahiran Yesus Kristus (Natal)' },
+      26: { type: 'L', note: 'Isra Mikraj Nabi Muhammad SAW 1449 H' }
+    }
   };
 
   // Alias nama panggilan dari WhatsApp nyata (Sep–Des 2026)
@@ -154,6 +196,8 @@
     nonWorkdays: new Set(),
     cbDays: new Set(),
     holidayNotes: {},
+    holidaySource: '', // 'SKB 3 Menteri (Bawaan)' | 'Internet (API)' | ''
+    holidayLoading: false,
     staff: [],
     prefs: {},
     grid: {},   // staffId -> array[daysInMonth] of shift code
@@ -347,6 +391,7 @@
     state.nonWorkdays = new Set(info.weekendDays);
     state.cbDays = new Set();
     state.holidayNotes = {};
+    state.holidaySource = '';
 
     const preset = PRESET_HOLIDAYS[info.key] || {};
     Object.keys(preset).forEach(dStr => {
@@ -356,6 +401,12 @@
       if (item.type === 'CB') state.cbDays.add(d);
       state.holidayNotes[d] = item.note;
     });
+    if (Object.keys(preset).length > 0 || info.year === 2027) {
+      state.holidaySource = 'SKB 3 Menteri Nomor 1205, 3, dan 2 Tahun 2026';
+    }
+
+    // Terapkan cache libur online jika ada untuk bulan ini
+    applyCachedHolidaysForMonth(info.key);
 
     state.grid = {};
     state.pins = {};
@@ -383,6 +434,14 @@
             if (Array.isArray(draft.nonWorkdays)) state.nonWorkdays = new Set(draft.nonWorkdays);
             if (Array.isArray(draft.cbDays)) state.cbDays = new Set(draft.cbDays);
             if (draft.holidayNotes) state.holidayNotes = { ...draft.holidayNotes };
+            // Pastikan hari libur resmi preset (mis. 5 Jan 2027 Isra Mikraj) selalu masuk ke draft lama
+            Object.keys(preset).forEach(dStr => {
+              const d = parseInt(dStr, 10);
+              const item = preset[dStr];
+              state.nonWorkdays.add(d);
+              if (item.type === 'CB') state.cbDays.add(d);
+              if (!state.holidayNotes[d]) state.holidayNotes[d] = item.note;
+            });
             if (draft.params) state.params = { ...state.params, ...draft.params };
             return true;
           }
@@ -415,6 +474,115 @@
       if (!silent) toast(`Draft roster ${parseMonthKey(state.monthKey).monthLabel} tersimpan.`, 'success');
     } catch (_) {
       if (!silent) toast('Gagal menyimpan draft ke browser.', 'error');
+    }
+  }
+
+  // ============================================================================
+  // PENCARIAN OTOMATIS HARI LIBUR NASIONAL & CUTI BERSAMA DARI INTERNET
+  // ============================================================================
+  function applyCachedHolidaysForMonth(monthKey) {
+    try {
+      const raw = localStorage.getItem(STORAGE_HOLIDAYS_PREFIX + monthKey);
+      if (!raw) return false;
+      const cached = JSON.parse(raw);
+      if (!cached || !Array.isArray(cached.items)) return false;
+      cached.items.forEach(item => {
+        const d = parseInt(item.day, 10);
+        if (!Number.isFinite(d) || d < 1 || d > 31) return;
+        state.nonWorkdays.add(d);
+        if (item.type === 'CB') state.cbDays.add(d);
+        if (item.note) state.holidayNotes[d] = item.note;
+      });
+      if (cached.source && !state.holidaySource) state.holidaySource = cached.source;
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function syncHolidaysFromInternet(monthKey, force = false) {
+    const info = parseMonthKey(monthKey || state.monthKey);
+    const cacheKey = STORAGE_HOLIDAYS_PREFIX + info.key;
+    if (!force) {
+      // Sudah ter-cover penuh oleh data resmi SKB 3 Menteri 2027 atau cache online sebelumnya
+      if (localStorage.getItem(cacheKey)) return;
+      if (info.year === 2027 && PRESET_HOLIDAYS[info.key]) return;
+    }
+
+    state.holidayLoading = true;
+    render();
+    let foundItems = [];
+    let sourceLabel = '';
+
+    try {
+      // Sumber 1: api-harilibur Indonesia (membedakan libur nasional & cuti bersama)
+      const r1 = await fetch(`https://api-harilibur.vercel.app/api?month=${info.month}&year=${info.year}`, { cache: 'no-store' });
+      if (r1.ok) {
+        const data = await r1.json();
+        if (Array.isArray(data)) {
+          foundItems = data
+            .filter(h => h && h.holiday_date && (h.is_national_holiday !== false))
+            .map(h => {
+              const parts = String(h.holiday_date).split('-');
+              const d = parseInt(parts[2], 10);
+              const name = String(h.holiday_name || 'Libur Nasional').trim();
+              const isCB = /cuti\s*bersama/i.test(name);
+              return { day: d, type: isCB ? 'CB' : 'L', note: name };
+            })
+            .filter(h => Number.isFinite(h.day) && h.day >= 1 && h.day <= info.daysInMonth);
+          sourceLabel = 'Online (api-harilibur Indonesia)';
+        }
+      }
+    } catch (_) {}
+
+    if (!foundItems.length) {
+      try {
+        // Sumber 2: Nager.Date Public Holidays API (Indonesia)
+        const r2 = await fetch(`https://date.nager.at/api/v3/PublicHolidays/${info.year}/ID`, { cache: 'no-store' });
+        if (r2.ok) {
+          const data = await r2.json();
+          if (Array.isArray(data)) {
+            const prefix = `${info.year}-${String(info.month).padStart(2, '0')}-`;
+            foundItems = data
+              .filter(h => h && typeof h.date === 'string' && h.date.startsWith(prefix))
+              .map(h => {
+                const d = parseInt(h.date.slice(8, 10), 10);
+                const name = String(h.localName || h.name || 'Libur Nasional').trim();
+                const isCB = /cuti\s*bersama/i.test(name);
+                return { day: d, type: isCB ? 'CB' : 'L', note: name };
+              })
+              .filter(h => Number.isFinite(h.day) && h.day >= 1 && h.day <= info.daysInMonth);
+            sourceLabel = 'Online (Nager.Date ID)';
+          }
+        }
+      } catch (_) {}
+    }
+
+    state.holidayLoading = false;
+
+    if (foundItems.length > 0 && state.monthKey === info.key) {
+      try {
+        localStorage.setItem(cacheKey, JSON.stringify({ items: foundItems, source: sourceLabel, fetchedAt: new Date().toISOString() }));
+      } catch (_) {}
+      foundItems.forEach(item => {
+        state.nonWorkdays.add(item.day);
+        if (item.type === 'CB') state.cbDays.add(item.day);
+        state.holidayNotes[item.day] = item.note;
+      });
+      state.holidaySource = sourceLabel;
+      saveDraft(true);
+      render();
+      toast(`Kalender ${info.monthLabel} diperbarui dari internet (${foundItems.length} tanggal merah/CB).`, 'success');
+    } else if (force) {
+      render();
+      const presetCount = Object.keys(PRESET_HOLIDAYS[info.key] || {}).length;
+      if (presetCount > 0) {
+        toast(`Menggunakan data resmi ${state.holidaySource || 'SKB 3 Menteri'} (${presetCount} hari libur/CB).`, 'info');
+      } else {
+        toast(`Tidak ditemukan hari libur nasional tambahan untuk ${info.monthLabel} (atau sedang offline).`, 'info');
+      }
+    } else {
+      render();
     }
   }
 
@@ -2160,8 +2328,11 @@
     for (let d = 1; d <= ws.daysInMonth; d++) {
       const isOff = state.nonWorkdays.has(d);
       const isCB = state.cbDays.has(d);
+      const hNote = state.holidayNotes[d] || '';
       const cls = isCB ? 'is-cb' : (isOff ? 'is-off' : '');
-      const tip = isCB ? `Tgl ${d}: Cuti Bersama (klik untuk ganti)` : (isOff ? `Tgl ${d}: Hari Libur/Weekend (klik untuk ganti)` : `Tgl ${d}: Hari Kerja (klik untuk ganti)`);
+      const tip = hNote
+        ? `Tgl ${d}: ${hNote} (${isCB ? 'Cuti Bersama' : 'Libur Nasional'}) — klik untuk ubah`
+        : (isCB ? `Tgl ${d}: Cuti Bersama (klik untuk ganti)` : (isOff ? `Tgl ${d}: Hari Libur/Weekend (klik untuk ganti)` : `Tgl ${d}: Hari Kerja (klik untuk ganti)`));
       dayRow1.push(`<th class="kr-day-hdr ${cls}" data-toggle-day="${d}" title="${tip}">${d}</th>`);
       dayRow2.push(`<th class="kr-day-hdr ${cls}" data-toggle-day="${d}" style="font-size:0.65rem;" title="${tip}">${ws.dayNames[d - 1]}</th>`);
     }
@@ -2213,6 +2384,18 @@
       </tr>
     `;
 
+    const holidayListEntries = Object.keys(state.holidayNotes || {})
+      .map(d => parseInt(d, 10))
+      .filter(d => Number.isFinite(d) && d >= 1 && d <= ws.daysInMonth && state.holidayNotes[d])
+      .sort((a, b) => a - b)
+      .map(d => {
+        const isCB = state.cbDays.has(d);
+        const badgeStyle = isCB
+          ? 'background:#dbeafe;color:#1e40af;border:1px solid #93c5fd;'
+          : 'background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;';
+        return `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:0.72rem;${badgeStyle}"><b>${d} ${ws.dayNames[d - 1]}</b>: ${escapeHtml(state.holidayNotes[d])} (${isCB ? 'CB' : 'Libur Nasional'})</span>`;
+      });
+
     return `
       <div class="kr-paint-bar">
         <strong style="margin-right:4px;">Mode Klik Sel:</strong> ${paintButtons}
@@ -2248,6 +2431,15 @@
             ${covRow('∑ Malam (M)', 'M', 'reqM')}
           </tbody>
         </table>
+      </div>
+      <div style="margin-top:8px;padding:8px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;display:flex;flex-direction:column;gap:6px;">
+        <div style="font-size:0.73rem;color:#334155;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+          <span><b>Tanggal Merah &amp; Cuti Bersama (${ws.monthLabel})</b>${state.holidaySource ? ` · Sumber: <i>${escapeHtml(state.holidaySource)}</i>` : ''}</span>
+          <span style="font-size:0.7rem;color:#64748b;">Cuti Bersama: <b>${ws.cbCount} hari</b></span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          ${holidayListEntries.length > 0 ? holidayListEntries.join('') : '<span style="font-size:0.72rem;color:#64748b;">Tidak ada hari libur nasional atau cuti bersama pada bulan ini.</span>'}
+        </div>
       </div>
       <div style="margin-top:8px;font-size:0.74rem;color:#64748b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
         <span>Rumus terbaru Ruang Kakap: <b>Jam Konsensus = ${ws.targetHK} × 8,5 = ${ws.konsHours} jam</b> · <b>EXT LF = ROUNDUP(Selisih / ${state.params.lfDivisor}, 0)</b></span>
@@ -2505,6 +2697,7 @@
               <input type="month" id="krMonthPicker" value="${ws.key}" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:0.82rem;font-weight:700;" />
               <button type="button" class="btn btn-primary btn-sm" id="krBtnGenerate">Generate Otomatis</button>
               <button type="button" class="btn btn-secondary btn-sm" id="krBtnShuffle" title="Acak ulang pasangan dinas agar berbeda dari bulan lalu">Acak Pasangan</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="krBtnSyncHolidays" title="Cari hari libur nasional &amp; cuti bersama terbaru dari internet">${state.holidayLoading ? 'Mencari Libur...' : 'Cek Libur Online'}</button>
               <button type="button" class="btn btn-secondary btn-sm" id="krBtnSaveDraft">Simpan Draft</button>
               <button type="button" class="btn btn-secondary btn-sm" id="krBtnExportExcel">Unduh Excel (.xlsx)</button>
               <button type="button" class="btn btn-secondary btn-sm" id="krBtnCopyWa">Salin WA</button>
@@ -2560,12 +2753,14 @@
     root.querySelector('#krMonthPicker')?.addEventListener('change', (e) => {
       initEmptyMonth(e.target.value, true);
       render();
+      syncHolidaysFromInternet(e.target.value, false);
     });
     root.querySelector('#krBtnGenerate')?.addEventListener('click', generateRoster);
     root.querySelector('#krBtnShuffle')?.addEventListener('click', () => {
       state.params.shuffleSalt = (parseInt(state.params.shuffleSalt, 10) || 0) + 1;
       generateRoster();
     });
+    root.querySelector('#krBtnSyncHolidays')?.addEventListener('click', () => syncHolidaysFromInternet(state.monthKey, true));
     root.querySelector('#krBtnSaveDraft')?.addEventListener('click', () => saveDraft(false));
     root.querySelector('#krBtnExportExcel')?.addEventListener('click', exportExcel);
     root.querySelector('#krBtnCopyWa')?.addEventListener('click', copyWaSummary);
@@ -2765,6 +2960,7 @@
       }
       loadPrefs();
       initEmptyMonth('2027-01', true);
+      syncHolidaysFromInternet('2027-01', false);
     }
     render();
   }
