@@ -50,17 +50,17 @@
 
   // Shift valid dan warna resmi template Excel Ruang Kakap
   const SHIFT_META = {
-    'P':  { label: 'Pagi',  hours: 8.5,  bg: '#ffffff', fg: '#0f172a', border: '#cbd5e1', desc: '07.00–15.30 WIB (8,5 jam)' },
-    'S':  { label: 'Siang', hours: 8.5,  bg: '#ed7d31', fg: '#ffffff', border: '#c2410c', desc: '13.00–21.30 WIB (8,5 jam)' },
-    'M':  { label: 'Malam', hours: 10.5, bg: '#70ad47', fg: '#ffffff', border: '#3f6212', desc: '21.00–07.30 WIB (10,5 jam)' },
-    'L':  { label: 'Libur', hours: 0,    bg: '#f1f5f9', fg: '#64748b', border: '#cbd5e1', desc: 'Libur (0 jam)' },
-    'LF': { label: 'LF',    hours: 8.5,  bg: '#ffc000', fg: '#78350f', border: '#d97706', desc: 'Libur tapi presensi Finger (8,5 jam)' },
-    'CB': { label: 'CB',    hours: 8.5,  bg: '#dbeafe', fg: '#1e3a8a', border: '#60a5fa', desc: 'Cuti Bersama (8,5 jam)' },
-    'CT': { label: 'CT',    hours: 8.5,  bg: '#e0e7ff', fg: '#3730a3', border: '#818cf8', desc: 'Cuti Tahunan (8,5 jam)' },
-    'CS': { label: 'CS',    hours: 8.5,  bg: '#fef3c7', fg: '#92400e', border: '#fbbf24', desc: 'Cuti Sakit (8,5 jam)' },
-    'DL': { label: 'DL',    hours: 8.5,  bg: '#dcfce7', fg: '#166534', border: '#4ade80', desc: 'Dinas Luar (8,5 jam)' },
-    'CM': { label: 'CM',    hours: 0,    bg: '#fce7f3', fg: '#9d174d', border: '#f472b6', desc: 'Cuti Melahirkan' },
-    '':   { label: '-',     hours: 0,    bg: '#ffffff', fg: '#94a3b8', border: '#e2e8f0', desc: 'Kosong' }
+    'P': { label: 'Pagi', hours: 8.5, bg: '#ffffff', fg: '#0f172a', border: '#cbd5e1', desc: '07.00–15.30 WIB (8,5 jam)' },
+    'S': { label: 'Siang', hours: 8.5, bg: '#ed7d31', fg: '#ffffff', border: '#c2410c', desc: '13.00–21.30 WIB (8,5 jam)' },
+    'M': { label: 'Malam', hours: 10.5, bg: '#70ad47', fg: '#ffffff', border: '#3f6212', desc: '21.00–07.30 WIB (10,5 jam)' },
+    'L': { label: 'Libur', hours: 0, bg: '#f1f5f9', fg: '#64748b', border: '#cbd5e1', desc: 'Libur (0 jam)' },
+    'LF': { label: 'LF', hours: 8.5, bg: '#ffc000', fg: '#78350f', border: '#d97706', desc: 'Libur tapi presensi Finger (8,5 jam)' },
+    'CB': { label: 'CB', hours: 8.5, bg: '#dbeafe', fg: '#1e3a8a', border: '#60a5fa', desc: 'Cuti Bersama (8,5 jam)' },
+    'CT': { label: 'CT', hours: 8.5, bg: '#e0e7ff', fg: '#3730a3', border: '#818cf8', desc: 'Cuti Tahunan (8,5 jam)' },
+    'CS': { label: 'CS', hours: 8.5, bg: '#fef3c7', fg: '#92400e', border: '#fbbf24', desc: 'Cuti Sakit (8,5 jam)' },
+    'DL': { label: 'DL', hours: 8.5, bg: '#dcfce7', fg: '#166534', border: '#4ade80', desc: 'Dinas Luar (8,5 jam)' },
+    'CM': { label: 'CM', hours: 0, bg: '#fce7f3', fg: '#9d174d', border: '#f472b6', desc: 'Cuti Melahirkan' },
+    '': { label: '-', hours: 0, bg: '#ffffff', fg: '#94a3b8', border: '#e2e8f0', desc: 'Kosong' }
   };
   const SHIFT_CYCLE = ['P', 'S', 'M', 'L', 'LF', 'CB', 'CT', 'CS', 'DL', 'CM', ''];
 
@@ -292,7 +292,7 @@
   function savePrefs() {
     try {
       localStorage.setItem(STORAGE_PREFS_KEY, JSON.stringify(state.prefs));
-    } catch (_) {}
+    } catch (_) { }
   }
 
   function getPrevMonthInfo() {
@@ -304,7 +304,7 @@
       if (draft && draft.grid && Object.keys(draft.grid).length > 0) {
         return { monthKey: pk, label, source: 'Draft', grid: draft.grid };
       }
-    } catch (_) {}
+    } catch (_) { }
     // 2. Jika bulan sebelumnya adalah Desember 2026 (referensi jadwal_dinas_data.json)
     if (pk === '2026-12' && state.refData && Array.isArray(state.refData.staff)) {
       const refGrid = {};
@@ -454,7 +454,7 @@
             return true;
           }
         }
-      } catch (_) {}
+      } catch (_) { }
     }
 
     // Khusus bila user memilih 2026-12 tanpa draft, muat langsung referensi Des 2026
@@ -541,7 +541,7 @@
           sourceLabel = 'Online (api-harilibur Indonesia)';
         }
       }
-    } catch (_) {}
+    } catch (_) { }
 
     if (!foundItems.length) {
       try {
@@ -563,7 +563,7 @@
             sourceLabel = 'Online (Nager.Date ID)';
           }
         }
-      } catch (_) {}
+      } catch (_) { }
     }
 
     state.holidayLoading = false;
@@ -571,7 +571,7 @@
     if (foundItems.length > 0 && state.monthKey === info.key) {
       try {
         localStorage.setItem(cacheKey, JSON.stringify({ items: foundItems, source: sourceLabel, fetchedAt: new Date().toISOString() }));
-      } catch (_) {}
+      } catch (_) { }
       foundItems.forEach(item => {
         state.nonWorkdays.add(item.day);
         if (item.type === 'CB') state.cbDays.add(item.day);
@@ -600,7 +600,7 @@
       return;
     }
     state.monthKey = '2026-12';
-    state.nonWorkdays = new Set(state.refData.nonWorkdays || [5,6,12,13,19,20,24,25,26,27]);
+    state.nonWorkdays = new Set(state.refData.nonWorkdays || [5, 6, 12, 13, 19, 20, 24, 25, 26, 27]);
     state.cbDays = new Set([24]);
     state.holidayNotes = { ...(state.refData.holidayNotes || { 24: 'Cuti Bersama Natal', 25: 'Hari Raya Natal' }) };
     state.grid = {};
@@ -713,8 +713,8 @@
       let consecM = (carry[1] === 'M') ? ((carry[0] === 'M') ? 2 : 1) : 0;
       let consecS = (carry[1] === 'S') ? ((carry[0] === 'S') ? 2 : 1) : 0;
       let consecWork = 0;
-      if (['P','S','M'].includes(carry[1])) {
-        consecWork = ['P','S','M'].includes(carry[0]) ? 2 : 1;
+      if (['P', 'S', 'M'].includes(carry[1])) {
+        consecWork = ['P', 'S', 'M'].includes(carry[0]) ? 2 : 1;
       }
 
       for (let i = 0; i < ws.daysInMonth; i++) {
@@ -741,7 +741,7 @@
         } else {
           consecS = 0;
         }
-        if (['P','S','M'].includes(cur)) {
+        if (['P', 'S', 'M'].includes(cur)) {
           consecWork++;
           if (consecWork >= 7) {
             issues.push({ level: 'warn', staff: s.shortName, day: d, msg: `${consecWork} hari kerja berturut-turut tanpa libur s.d. tgl ${d}.` });
@@ -1002,7 +1002,7 @@
         if (t.avoidFriNightSat && dow === 6) return false;
       }
       // Jangan kerja 7 hari berturut-turut kecuali terpaksa di pass relaksasi
-      if (['P','S','M'].includes(sh) && getConsec(sid, dayIdx, ['P','S','M']) >= 6) return false;
+      if (['P', 'S', 'M'].includes(sh) && getConsec(sid, dayIdx, ['P', 'S', 'M']) >= 6) return false;
       // Hindari melampaui target M terlalu jauh
       if (sh === 'M' && prev2 === 'M' && prev1 === 'L') return false; // hindari M-L-M terlalu rapat
       return true;
@@ -1016,7 +1016,7 @@
       const prev2 = getPrev(sid, dayIdx, 2);
       const dow = new Date(ws.year, ws.month - 1, d).getDay();
       const isWeekend = (dow === 0 || dow === 6);
-      const consecWork = getConsec(sid, dayIdx, ['P','S','M']);
+      const consecWork = getConsec(sid, dayIdx, ['P', 'S', 'M']);
 
       // Seed acak berbeda tiap bulan + shuffleSalt agar rotasi pasangan selalu segar
       const noiseKey = shuffleSeedBase + (dayIdx + 1) * 97 + sid.split('').reduce((a, c) => a + c.charCodeAt(0) * 13, 0) + sh.charCodeAt(0) * 31;
@@ -1339,6 +1339,13 @@
         return;
       }
 
+      // Abaikan baris batasan kuota bulanan (mis. "Lita maksimal 3 dinas malam, tanpa dinas sore karena sakit")
+      // agar angka kuota tidak terbaca sebagai tanggal
+      if (/\b(?:maks(?:imal)?|max|minimal|min|paling\s+banyak|sebanyak|kurangi)\s+\d{1,2}\s*(?:x|kali|dinas|shift|malam|mlm|siang|sore|pagi)\b/i.test(line) ||
+          /\b\d{1,2}\s*(?:x|kali)\s*(?:dinas|shift|malam|mlm|siang|sore|pagi)\b/i.test(line)) {
+        return;
+      }
+
       // Deteksi awal blok nama bernomor "1. Bernado" atau nama di awal baris
       const numMatch = line.match(/^\d+\.\s*(.+)$/);
       let body = line;
@@ -1515,7 +1522,7 @@
         if (parsed && parsed.__cleared) return null;
         if (parsed && Array.isArray(parsed.entries)) return parsed;
       }
-    } catch (_) {}
+    } catch (_) { }
     if (DEFAULT_MOD_BY_MONTH[monthKey]) {
       return JSON.parse(JSON.stringify(DEFAULT_MOD_BY_MONTH[monthKey]));
     }
@@ -1537,7 +1544,7 @@
         if (m) map[mk] = m;
         else delete map[mk];
       }
-    } catch (_) {}
+    } catch (_) { }
     return Object.keys(map).sort().map(k => ({ monthKey: k, label: parseMonthKey(k).monthLabel, data: map[k] }));
   }
 
@@ -1549,7 +1556,7 @@
       } else {
         localStorage.setItem(STORAGE_MOD_PREFIX + mk, JSON.stringify({ __cleared: true }));
       }
-    } catch (_) {}
+    } catch (_) { }
   }
 
   function detectMonthFromText(text) {
@@ -2466,11 +2473,11 @@
       <tr>
         <td colspan="3" class="kr-sticky-no" style="left:0;text-align:right;padding-right:8px;font-weight:800;background:#f8fafc;">${label}</td>
         ${cov.map(c => {
-          const val = c[key];
-          const req = c[reqKey];
-          const cls = val >= req ? 'kr-cov-ok' : (req - val === 1 ? 'kr-cov-warn' : 'kr-cov-bad');
-          return `<td class="${cls}" title="Tgl ${c.day}: ${val} / target ${req}">${val}</td>`;
-        }).join('')}
+      const val = c[key];
+      const req = c[reqKey];
+      const cls = val >= req ? 'kr-cov-ok' : (req - val === 1 ? 'kr-cov-warn' : 'kr-cov-bad');
+      return `<td class="${cls}" title="Tgl ${c.day}: ${val} / target ${req}">${val}</td>`;
+    }).join('')}
         <td colspan="12" style="background:#f8fafc;font-size:0.66rem;color:#64748b;"></td>
       </tr>
     `;
@@ -2741,8 +2748,8 @@
         <div>
           <h4 style="margin:0 0 8px;font-size:0.9rem;">Temuan Konflik &amp; Kuota (${errors.length} kritis, ${warns.length} peringatan)</h4>
           ${issues.length === 0
-            ? '<div class="kr-audit-item" style="background:#f0fdf4;border-color:#bbf7d0;color:#166534;">✅ Seluruh transisi shift dan kuota harian aman tanpa pelanggaran.</div>'
-            : issues.slice(0, 60).map(it => `<div class="kr-audit-item is-${it.level}"><b>${escapeHtml(it.staff)}</b>: ${escapeHtml(it.msg)}</div>`).join('')}
+        ? '<div class="kr-audit-item" style="background:#f0fdf4;border-color:#bbf7d0;color:#166534;">✅ Seluruh transisi shift dan kuota harian aman tanpa pelanggaran.</div>'
+        : issues.slice(0, 60).map(it => `<div class="kr-audit-item is-${it.level}"><b>${escapeHtml(it.staff)}</b>: ${escapeHtml(it.msg)}</div>`).join('')}
         </div>
         ${prevInfo.grid ? `
           <div>
@@ -2832,10 +2839,10 @@
 
         <div class="kr-card">
           ${state.subTab === 'matrix' ? renderMatrixView(ws, cov, issues)
-            : state.subTab === 'requests' ? renderRequestsView()
-            : state.subTab === 'mod' ? renderModView(ws)
+        : state.subTab === 'requests' ? renderRequestsView()
+          : state.subTab === 'mod' ? renderModView(ws)
             : state.subTab === 'prefs' ? renderPrefsView()
-            : renderAuditView(ws, issues)}
+              : renderAuditView(ws, issues)}
         </div>
       </div>
     `;
@@ -2862,7 +2869,7 @@
       if (!ok) return;
       try {
         localStorage.removeItem(STORAGE_DRAFT_PREFIX + ws.key);
-      } catch (_) {}
+      } catch (_) { }
       state.staff.forEach(s => {
         state.grid[s.id] = Array(ws.daysInMonth).fill('');
         state.pins[s.id] = {};
@@ -3065,7 +3072,7 @@
             note: s.note || ''
           }));
         }
-      } catch (_) {}
+      } catch (_) { }
       if (!state.staff.length) {
         state.staff = DEFAULT_KAKAP_STAFF.slice();
       }
