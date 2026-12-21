@@ -1352,6 +1352,18 @@
     };
   }
 
+  function loadSheetJs() {
+    if (window.XLSX) return Promise.resolve(window.XLSX);
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+      script.async = true;
+      script.onload = () => window.XLSX ? resolve(window.XLSX) : reject(new Error('SheetJS gagal dimuat'));
+      script.onerror = () => reject(new Error('Tidak dapat memuat pembaca file .xls (cek koneksi internet).'));
+      document.head.appendChild(script);
+    });
+  }
+
   async function handleModFileUpload(file) {
     if (!file) return;
     try {
@@ -1361,30 +1373,48 @@
         const text = await file.text();
         const delim = ext === 'tsv' || text.includes('\t') ? '\t' : ',';
         rows = text.split(/\r?\n/).map(line => line.split(delim).map(v => v.replace(/^"|"$/g, '').trim()));
-      } else {
-        const ExcelJS = await loadExcelJs();
+      } else if (ext === 'xls') {
+        // File .xls (Excel 97–2003 biner maupun HTML-table .xls) dibaca via SheetJS
+        const XLSX = await loadSheetJs();
         const buf = await file.arrayBuffer();
-        const wb = new ExcelJS.Workbook();
-        await wb.xlsx.load(buf);
-        const sheet = wb.worksheets[0];
-        if (!sheet) throw new Error('Sheet Excel kosong.');
-        const maxRows = Math.min(sheet.rowCount || 100, 300);
-        const maxCols = Math.min(sheet.columnCount || 40, 60);
-        for (let r = 1; r <= maxRows; r++) {
-          const rowObj = sheet.getRow(r);
-          const arr = [];
-          for (let c = 1; c <= maxCols; c++) {
-            const cell = rowObj.getCell(c);
-            let val = cell.value;
-            if (val && typeof val === 'object') {
-              if (val.richText) val = val.richText.map(t => t.text).join('');
-              else if (val.result !== undefined) val = val.result;
-              else if (val.text !== undefined) val = val.text;
-              else val = '';
+        const wb = XLSX.read(buf, { type: 'array' });
+        const firstSheetName = wb.SheetNames[0];
+        if (!firstSheetName) throw new Error('Sheet Excel kosong.');
+        const sheet = wb.Sheets[firstSheetName];
+        rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+      } else {
+        const buf = await file.arrayBuffer();
+        try {
+          const ExcelJS = await loadExcelJs();
+          const wb = new ExcelJS.Workbook();
+          await wb.xlsx.load(buf);
+          const sheet = wb.worksheets[0];
+          if (!sheet) throw new Error('Sheet Excel kosong.');
+          const maxRows = Math.min(sheet.rowCount || 100, 300);
+          const maxCols = Math.min(sheet.columnCount || 40, 60);
+          for (let r = 1; r <= maxRows; r++) {
+            const rowObj = sheet.getRow(r);
+            const arr = [];
+            for (let c = 1; c <= maxCols; c++) {
+              const cell = rowObj.getCell(c);
+              let val = cell.value;
+              if (val && typeof val === 'object') {
+                if (val.richText) val = val.richText.map(t => t.text).join('');
+                else if (val.result !== undefined) val = val.result;
+                else if (val.text !== undefined) val = val.text;
+                else val = '';
+              }
+              arr.push(val === null || val === undefined ? '' : val);
             }
-            arr.push(val === null || val === undefined ? '' : val);
+            rows.push(arr);
           }
-          rows.push(arr);
+        } catch (_) {
+          // Fallback SheetJS jika file ber-ekstensi .xlsx ternyata format lama/HTML
+          const XLSX = await loadSheetJs();
+          const wb = XLSX.read(buf, { type: 'array' });
+          const firstSheetName = wb.SheetNames[0];
+          if (!firstSheetName) throw new Error('Sheet Excel kosong.');
+          rows = XLSX.utils.sheet_to_json(wb.Sheets[firstSheetName], { header: 1, defval: '' });
         }
       }
 
@@ -2236,11 +2266,11 @@
         <div>
           <h4 style="margin:0 0 4px;font-size:0.95rem;">Slot File MoD / Supervisi Keperawatan</h4>
           <p style="margin:0 0 10px;font-size:0.78rem;color:#64748b;">
-            Unggah file Excel jadwal dinas Supervisi Keperawatan (<b>.xlsx</b> atau <b>.csv</b>). Sistem otomatis mengekstrak shift MoD untuk <b>Ruang Kakap</b> (mis. KaRu &amp; KaTim I) agar dapat dikunci sebelum klik <b>Generate Otomatis</b>.
+            Unggah file Excel jadwal dinas Supervisi Keperawatan (<b>.xlsx</b>, <b>.xls</b>, atau <b>.csv</b>). Sistem otomatis mengekstrak shift MoD untuk <b>Ruang Kakap</b> (mis. KaRu &amp; KaTim I) agar dapat dikunci sebelum klik <b>Generate Otomatis</b>.
           </p>
           <div class="kr-dropzone" id="krModDropzone">
-            <input type="file" id="krModFileInput" accept=".xlsx,.csv,.tsv" style="display:none;" />
-            <div style="font-weight:800;color:#0f172a;font-size:0.86rem;">Klik untuk pilih file MoD (.xlsx / .csv) atau seret ke sini</div>
+            <input type="file" id="krModFileInput" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
+            <div style="font-weight:800;color:#0f172a;font-size:0.86rem;">Klik untuk pilih file MoD (.xlsx / .xls / .csv) atau seret ke sini</div>
             <div style="font-size:0.74rem;color:#64748b;margin-top:4px;">Contoh: <i>JADWAL DINAS SUPERVISI KEPERAWATAN — BULAN : JANUARI 2027</i></div>
           </div>
         </div>
