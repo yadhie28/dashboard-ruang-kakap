@@ -130,7 +130,8 @@
       targetM: 3,
       lfDivisor: 8,
       useCarryOver: true,
-      allowDoubleM: true
+      allowDoubleM: true,
+      shuffleSalt: 0
     },
     nonWorkdays: new Set(),
     cbDays: new Set(),
@@ -223,26 +224,102 @@
     } catch (_) {}
   }
 
-  function getCarryOverForStaff(staffId) {
-    if (!state.params.useCarryOver) return ['', ''];
+  function getPrevMonthInfo() {
     const pk = prevMonthKey(state.monthKey);
+    const label = parseMonthKey(pk).monthLabel;
     // 1. Cek apakah ada draft tersimpan bulan sebelumnya
     try {
       const draft = JSON.parse(localStorage.getItem(STORAGE_DRAFT_PREFIX + pk) || 'null');
-      if (draft && draft.grid && Array.isArray(draft.grid[staffId]) && draft.grid[staffId].length >= 2) {
-        const arr = draft.grid[staffId];
-        return [arr[arr.length - 2] || '', arr[arr.length - 1] || ''];
+      if (draft && draft.grid && Object.keys(draft.grid).length > 0) {
+        return { monthKey: pk, label, source: 'Draft', grid: draft.grid };
       }
     } catch (_) {}
     // 2. Jika bulan sebelumnya adalah Desember 2026 (referensi jadwal_dinas_data.json)
     if (pk === '2026-12' && state.refData && Array.isArray(state.refData.staff)) {
-      const ref = state.refData.staff.find(x => x.id === staffId);
-      if (ref && Array.isArray(ref.shifts) && ref.shifts.length >= 2) {
-        const arr = ref.shifts;
-        return [arr[arr.length - 2] || '', arr[arr.length - 1] || ''];
-      }
+      const refGrid = {};
+      state.refData.staff.forEach(x => {
+        if (Array.isArray(x.shifts)) refGrid[x.id] = x.shifts.slice();
+      });
+      return { monthKey: pk, label, source: 'Resmi', grid: refGrid };
     }
-    return ['', ''];
+    return { monthKey: pk, label, source: '', grid: null };
+  }
+
+  function getPrevMonthTail(staffId, count = 6) {
+    if (!state.params.useCarryOver) return Array(count).fill('');
+    const prev = getPrevMonthInfo();
+    const arr = prev.grid && Array.isArray(prev.grid[staffId]) ? prev.grid[staffId] : null;
+    if (!arr || !arr.length) return Array(count).fill('');
+    const tail = arr.slice(Math.max(0, arr.length - count)).map(v => v || '');
+    while (tail.length < count) tail.unshift('');
+    return tail;
+  }
+
+  function getCarryOverForStaff(staffId) {
+    return getPrevMonthTail(staffId, 2);
+  }
+
+  function pairKey(a, b) {
+    return a < b ? `${a}|${b}` : `${b}|${a}`;
+  }
+
+  function buildPairCountsFromGrid(gridObj, shiftsSet = ['M', 'S']) {
+    const counts = {};
+    if (!gridObj) return counts;
+    const ids = Object.keys(gridObj);
+    let maxLen = 0;
+    ids.forEach(id => {
+      if (Array.isArray(gridObj[id]) && gridObj[id].length > maxLen) maxLen = gridObj[id].length;
+    });
+    for (let d = 0; d < maxLen; d++) {
+      shiftsSet.forEach(sh => {
+        const group = [];
+        ids.forEach(id => {
+          if (gridObj[id] && gridObj[id][d] === sh) group.push(id);
+        });
+        for (let i = 0; i < group.length; i++) {
+          for (let j = i + 1; j < group.length; j++) {
+            const pk = pairKey(group[i], group[j]);
+            const k = `${sh}:${pk}`;
+            counts[k] = (counts[k] || 0) + 1;
+          }
+        }
+      });
+    }
+    return counts;
+  }
+
+  function monthKeyToSeed(key) {
+    const [y, m] = String(key || '2027-01').split('-').map(n => parseInt(n, 10));
+    return ((y || 2027) * 100 + (m || 1)) * 7919;
+  }
+
+  function hashShuffle(n) {
+    const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
+    return x - Math.floor(x);
+  }
+
+  function calcTopRepeatedPairs(curGrid, prevGrid, shift = 'M') {
+    const prevCounts = buildPairCountsFromGrid(prevGrid, [shift]);
+    const curCounts = buildPairCountsFromGrid(curGrid, [shift]);
+    const repeated = [];
+    Object.keys(curCounts).forEach(k => {
+      const p = prevCounts[k] || 0;
+      const c = curCounts[k] || 0;
+      if (p > 0 && c > 0) {
+        const [, pk] = k.split(':');
+        const [a, b] = pk.split('|');
+        const sa = state.staff.find(x => x.id === a);
+        const sb = state.staff.find(x => x.id === b);
+        repeated.push({
+          a: sa ? sa.shortName : a,
+          b: sb ? sb.shortName : b,
+          prev: p,
+          cur: c
+        });
+      }
+    });
+    return repeated.sort((x, y) => (y.cur * y.prev) - (x.cur * x.prev));
   }
 
   function initEmptyMonth(monthKey, tryLoadDraft = true) {
@@ -565,11 +642,13 @@
     // 4. Isi KaTim I (P hari kerja, 3x M disebar awal/tengah/akhir, besoknya L/LF)
     const katim1List = state.staff.filter(s => (state.prefs[s.id]?.mode) === 'katim1');
     katim1List.forEach(s => {
+      const katimCarry = getPrevMonthTail(s.id, 2);
       for (let i = 0; i < D; i++) {
         const d = i + 1;
         if (state.pins[s.id]?.[d]) continue;
-        // Hormati istirahat pasca-M (termasuk dari pin MoD)
-        if (i > 0 && grid[s.id][i - 1] === 'M') {
+        // Hormati istirahat pasca-M (termasuk dari carry-over bulan lalu atau pin MoD)
+        const prevSh = i === 0 ? katimCarry[1] : grid[s.id][i - 1];
+        if (prevSh === 'M') {
           if (isCBDay(d)) grid[s.id][i] = 'CB';
           else grid[s.id][i] = 'L';
           continue;
@@ -619,8 +698,22 @@
       }
     });
 
-    // 6. Kumpulkan perawat pelaksana shift aktif
+    // 6. Kumpulkan perawat pelaksana shift aktif & matriks pasangan bulan sebelumnya
     const shiftStaff = state.staff.filter(s => (state.prefs[s.id]?.mode || 'shift') === 'shift');
+    const prevMonthInfo = getPrevMonthInfo();
+    const prevPairCounts = buildPairCountsFromGrid(prevMonthInfo.grid, ['M', 'S', 'P']);
+    const curPairCounts = {};
+    const shuffleSeedBase = monthKeyToSeed(state.monthKey) + (parseInt(state.params.shuffleSalt, 10) || 0) * 104729;
+
+    const recordPairsForDayShift = (dayIdx, sh, pickedId) => {
+      state.staff.forEach(other => {
+        if (other.id === pickedId) return;
+        if (grid[other.id][dayIdx] === sh) {
+          const k = `${sh}:${pairKey(pickedId, other.id)}`;
+          curPairCounts[k] = (curPairCounts[k] || 0) + 1;
+        }
+      });
+    };
 
     // Hitung kuota per orang (L + CB + LF + kerja)
     const targetCB = ws.cbCount;
@@ -629,7 +722,7 @@
     shiftStaff.forEach(s => {
       const pref = state.prefs[s.id] || {};
       const row = grid[s.id];
-      const carry = getCarryOverForStaff(s.id);
+      const carry = getPrevMonthTail(s.id, 6);
       tracker[s.id] = {
         P: row.filter(x => x === 'P').length,
         S: row.filter(x => x === 'S').length,
@@ -647,13 +740,13 @@
       };
     });
 
-    // Helper baca shift sebelumnya termasuk carry-over
+    // Helper baca shift sebelumnya termasuk carry-over hingga 6 hari terakhir bulan lalu
     const getPrev = (sid, dayIdx, back = 1) => {
       const target = dayIdx - back;
       if (target >= 0) return grid[sid][target] || '';
-      const carry = tracker[sid].carry;
-      if (target === -1) return carry[1] || '';
-      if (target === -2) return carry[0] || '';
+      const carry = tracker[sid].carry; // panjang 6: index 5 = hari terakhir bulan lalu
+      const ci = carry.length + target;
+      if (ci >= 0 && ci < carry.length) return carry[ci] || '';
       return '';
     };
 
@@ -728,7 +821,21 @@
       const isWeekend = (dow === 0 || dow === 6);
       const consecWork = getConsec(sid, dayIdx, ['P','S','M']);
 
-      let score = 100 + seededRand((dayIdx + 1) * 31 + sid.charCodeAt(0) * 17 + sh.charCodeAt(0)) * 4;
+      // Seed acak berbeda tiap bulan + shuffleSalt agar rotasi pasangan selalu segar
+      const noiseKey = shuffleSeedBase + (dayIdx + 1) * 97 + sid.split('').reduce((a, c) => a + c.charCodeAt(0) * 13, 0) + sh.charCodeAt(0) * 31;
+      let score = 100 + hashShuffle(noiseKey) * 14;
+
+      // Penalti pasangan dinas berulang (dibanding bulan lalu & bulan berjalan)
+      const prevW = sh === 'M' ? 14 : (sh === 'S' ? 9 : 3);
+      const curW = sh === 'M' ? 16 : (sh === 'S' ? 10 : 3);
+      state.staff.forEach(other => {
+        if (other.id === sid) return;
+        if (grid[other.id][dayIdx] === sh) {
+          const k = `${sh}:${pairKey(sid, other.id)}`;
+          score -= (prevPairCounts[k] || 0) * prevW;
+          score -= (curPairCounts[k] || 0) * curW;
+        }
+      });
 
       if (sh === 'M') {
         // Keadilan beban malam (yang M paling sedikit diprioritaskan)
@@ -780,6 +887,7 @@
         const pick = cands[0];
         grid[pick.id][i] = 'M';
         tracker[pick.id].M++;
+        recordPairsForDayShift(i, 'M', pick.id);
         const dow = new Date(ws.year, ws.month - 1, d).getDay();
         if (dow === 0 || dow === 6) tracker[pick.id].weekendWork++;
         needM--;
@@ -795,6 +903,7 @@
         const pick = cands[0];
         grid[pick.id][i] = 'S';
         tracker[pick.id].S++;
+        recordPairsForDayShift(i, 'S', pick.id);
         const dow = new Date(ws.year, ws.month - 1, d).getDay();
         if (dow === 0 || dow === 6) tracker[pick.id].weekendWork++;
         needS--;
@@ -810,6 +919,7 @@
         const pick = cands[0];
         grid[pick.id][i] = 'P';
         tracker[pick.id].P++;
+        recordPairsForDayShift(i, 'P', pick.id);
         const dow = new Date(ws.year, ws.month - 1, d).getDay();
         if (dow === 0 || dow === 6) tracker[pick.id].weekendWork++;
         needP--;
@@ -843,6 +953,7 @@
           const pick = cands[0];
           grid[pick.id][i] = sh;
           tracker[pick.id][sh]++;
+          recordPairsForDayShift(i, sh, pick.id);
           missing--;
         }
       });
@@ -2229,6 +2340,10 @@
       `;
     }).join('');
 
+    const prevInfo = getPrevMonthInfo();
+    const repeatedM = prevInfo.grid ? calcTopRepeatedPairs(state.grid, prevInfo.grid, 'M') : [];
+    const repeatedS = prevInfo.grid ? calcTopRepeatedPairs(state.grid, prevInfo.grid, 'S') : [];
+
     return `
       <div style="display:grid;grid-template-columns:1fr;gap:14px;">
         <div>
@@ -2237,6 +2352,12 @@
             ? '<div class="kr-audit-item" style="background:#f0fdf4;border-color:#bbf7d0;color:#166534;">✅ Seluruh transisi shift dan kuota harian aman tanpa pelanggaran.</div>'
             : issues.slice(0, 60).map(it => `<div class="kr-audit-item is-${it.level}"><b>${escapeHtml(it.staff)}</b>: ${escapeHtml(it.msg)}</div>`).join('')}
         </div>
+        ${prevInfo.grid ? `
+          <div>
+            <h4 style="margin:0 0 6px;font-size:0.9rem;">Evaluasi Acak Pasangan vs ${escapeHtml(prevInfo.label)} (${escapeHtml(prevInfo.source)})</h4>
+            <p style="margin:0 0 6px;font-size:0.78rem;color:#64748b;">Pasangan yang sama-sama berjaga <b>Malam (M)</b> terulang: <b>${repeatedM.length}</b> pasangan · <b>Siang (S)</b> terulang: <b>${repeatedS.length}</b> pasangan. Klik <b>Acak Pasangan</b> untuk mencari kombinasi rotasi yang lebih segar.</p>
+          </div>
+        ` : ''}
         <div>
           <h4 style="margin:0 0 8px;font-size:0.9rem;">Evaluasi Keadilan Beban Kerja</h4>
           <div class="kr-table-wrap">
@@ -2262,7 +2383,8 @@
     const issues = runAudit();
     const errCount = issues.filter(x => x.level === 'error').length;
     const activeCount = state.staff.filter(s => (state.prefs[s.id]?.mode) !== 'cm').length;
-    const carrySample = getCarryOverForStaff('dipo_wibisono');
+    const prevInfo = getPrevMonthInfo();
+    const carryLabel = prevInfo.grid ? `${prevInfo.label} (${prevInfo.source})` : 'belum ada data bulan lalu';
 
     root.innerHTML = `
       <div class="kr-wrap">
@@ -2270,11 +2392,12 @@
           <div class="kr-head">
             <div>
               <h2 class="kr-title">Pembuatan Roster Dinas — Ruang Kakap</h2>
-              <p class="kr-sub">Pola diselaraskan dengan riwayat 12 bulan (EG2 → Kakap Des 2026) · Pembagi LF terbaru: <b>ROUNDUP(Selisih / ${state.params.lfDivisor}, 0)</b> · Carry-over akhir bln lalu: <b>${state.params.useCarryOver ? 'Aktif' : 'Nonaktif'}</b></p>
+              <p class="kr-sub">Pola diselaraskan dengan riwayat 12 bulan (EG2 → Kakap Des 2026) · Pembagi LF terbaru: <b>ROUNDUP(Selisih / ${state.params.lfDivisor}, 0)</b> · Lanjutan otomatis: <b>${state.params.useCarryOver ? escapeHtml(carryLabel) : 'Nonaktif'}</b></p>
             </div>
             <div class="kr-toolbar">
               <input type="month" id="krMonthPicker" value="${ws.key}" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:0.82rem;font-weight:700;" />
               <button type="button" class="btn btn-primary btn-sm" id="krBtnGenerate">Generate Otomatis</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="krBtnShuffle" title="Acak ulang pasangan dinas agar berbeda dari bulan lalu">Acak Pasangan</button>
               <button type="button" class="btn btn-secondary btn-sm" id="krBtnSaveDraft">Simpan Draft</button>
               <button type="button" class="btn btn-secondary btn-sm" id="krBtnExportExcel">Unduh Excel (.xlsx)</button>
               <button type="button" class="btn btn-secondary btn-sm" id="krBtnCopyWa">Salin WA</button>
@@ -2290,7 +2413,7 @@
             <label class="kr-field">Pembagi LF (Jam) <input type="number" id="krParamDiv" min="4" max="12" value="${state.params.lfDivisor}" /></label>
             <label class="kr-field">Carry-Over Bln Lalu
               <select id="krParamCarry">
-                <option value="1" ${state.params.useCarryOver ? 'selected' : ''}>Aktif (${escapeHtml(carrySample.filter(Boolean).join('→') || 'otomatis')})</option>
+                <option value="1" ${state.params.useCarryOver ? 'selected' : ''}>Aktif (${escapeHtml(prevInfo.grid ? prevInfo.label : 'otomatis')})</option>
                 <option value="0" ${!state.params.useCarryOver ? 'selected' : ''}>Nonaktif</option>
               </select>
             </label>
@@ -2332,6 +2455,10 @@
       render();
     });
     root.querySelector('#krBtnGenerate')?.addEventListener('click', generateRoster);
+    root.querySelector('#krBtnShuffle')?.addEventListener('click', () => {
+      state.params.shuffleSalt = (parseInt(state.params.shuffleSalt, 10) || 0) + 1;
+      generateRoster();
+    });
     root.querySelector('#krBtnSaveDraft')?.addEventListener('click', () => saveDraft(false));
     root.querySelector('#krBtnExportExcel')?.addEventListener('click', exportExcel);
     root.querySelector('#krBtnCopyWa')?.addEventListener('click', copyWaSummary);
