@@ -62,12 +62,12 @@
         "2026-12-21",
         "2026-12-22"
       ],
-      "totalObservations": 1958,
+      "totalObservations": 1959,
       "observationsIncludedCount": 192,
-      "observationsExcludedCount": 1766,
-      "totalUniquePatients": 353,
+      "observationsExcludedCount": 1767,
+      "totalUniquePatients": 355,
       "uniqueIncludedCount": 34,
-      "uniqueExcludedCount": 319,
+      "uniqueExcludedCount": 321,
       "uniqueCoveragePct": 9.6,
       "perCpSummary": {
         "CP-MAMMAE-001": {
@@ -687,7 +687,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 216,
+          "count": 218,
           "patients": [
             {
               "mrNo": "0026****",
@@ -3333,8 +3333,7 @@
                 "2026-12-18",
                 "2026-12-19",
                 "2026-12-20",
-                "2026-12-21",
-                "2026-12-22"
+                "2026-12-21"
               ],
               "diagnosis": "hematemesis ec pscba | Hematemesis ec PSCBA HBSAG REAKTIF | Hematemesis hepatitis B Anemia Recent UAP; RBB"
             },
@@ -3560,9 +3559,27 @@
                 "2026-12-22"
               ],
               "diagnosis": "psoriasis"
+            },
+            {
+              "mrNo": "0024****",
+              "name": "Ny. M***",
+              "bed": "2.4",
+              "datesSeen": [
+                "2026-12-22"
+              ],
+              "diagnosis": "Anemia, susp. IBS"
+            },
+            {
+              "mrNo": "0083****",
+              "name": "Tn. A*** S***",
+              "bed": "8.2",
+              "datesSeen": [
+                "2026-12-22"
+              ],
+              "diagnosis": "susp HCC Hep B"
             }
           ],
-          "pct": 67.7
+          "pct": 67.9
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -4588,7 +4605,7 @@
               "diagnosis": "CKD st5 malfungsi cdl"
             }
           ],
-          "pct": 23.8
+          "pct": 23.7
         },
         "DM_NON_CKD": {
           "category": "DM_NON_CKD",
@@ -4961,7 +4978,7 @@
               "diagnosis": "Artritis ankle dx Hipokalemia IHD CHF EF 19%, DM type 2 | poliarthritis Hipokalemia IHD CHF EF 19%, DM type 2 sup cushing sydrome"
             }
           ],
-          "pct": 8.5
+          "pct": 8.4
         }
       },
       "dailyBreakdown": [
@@ -5310,10 +5327,10 @@
         },
         {
           "date": "2026-12-22",
-          "total": 37,
+          "total": 38,
           "included": 4,
-          "excluded": 33,
-          "coveragePct": 10.8
+          "excluded": 34,
+          "coveragePct": 10.5
         }
       ],
       "uniquePatientsList": [
@@ -22235,10 +22252,9 @@
             "2026-12-18",
             "2026-12-19",
             "2026-12-20",
-            "2026-12-21",
-            "2026-12-22"
+            "2026-12-21"
           ],
-          "daysInWard": 7,
+          "daysInWard": 6,
           "diagnoses": [
             "hematemesis ec pscba",
             "Hematemesis ec PSCBA HBSAG REAKTIF",
@@ -22248,7 +22264,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 6,
+          "losLatest": 5,
           "gender": "L",
           "age": "",
           "mrHash": "879c3ba7c5ef4f01",
@@ -23175,6 +23191,62 @@
           "mrHash": "323f3aa20e8762d6",
           "nameHash": "6d9984a4360fe835",
           "diagnosisSpreadsheet": "psoriasis",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "239c1c6108ba546e",
+          "mrNo": "0024****",
+          "name": "Ny. M***",
+          "bedLatest": "2.4",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "22/12/2026",
+          "datesSeen": [
+            "2026-12-22"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Anemia, susp. IBS"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "239c1c6108ba546e",
+          "nameHash": "c1cc9053cc23485e",
+          "diagnosisSpreadsheet": "Anemia, susp. IBS",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "879c3ba7c5ef4f01",
+          "mrNo": "0083****",
+          "name": "Tn. A*** S***",
+          "bedLatest": "8.2",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "22/12/2026",
+          "datesSeen": [
+            "2026-12-22"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "susp HCC Hep B"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "879c3ba7c5ef4f01",
+          "nameHash": "c6cfa70943b50f7c",
+          "diagnosisSpreadsheet": "susp HCC Hep B",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -40502,10 +40574,9 @@
             "2026-12-18",
             "2026-12-19",
             "2026-12-20",
-            "2026-12-21",
-            "2026-12-22"
+            "2026-12-21"
           ],
-          "daysInWard": 7,
+          "daysInWard": 6,
           "diagnoses": [
             "hematemesis ec pscba",
             "Hematemesis ec PSCBA HBSAG REAKTIF",
@@ -40515,7 +40586,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 6,
+          "losLatest": 5,
           "gender": "L",
           "age": "",
           "mrHash": "879c3ba7c5ef4f01",
@@ -41358,14 +41429,70 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "239c1c6108ba546e",
+          "mrNo": "0024****",
+          "name": "Ny. M***",
+          "bedLatest": "2.4",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "22/12/2026",
+          "datesSeen": [
+            "2026-12-22"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Anemia, susp. IBS"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "239c1c6108ba546e",
+          "nameHash": "c1cc9053cc23485e",
+          "diagnosisSpreadsheet": "Anemia, susp. IBS",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "879c3ba7c5ef4f01",
+          "mrNo": "0083****",
+          "name": "Tn. A*** S***",
+          "bedLatest": "8.2",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "22/12/2026",
+          "datesSeen": [
+            "2026-12-22"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "susp HCC Hep B"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "879c3ba7c5ef4f01",
+          "nameHash": "c6cfa70943b50f7c",
+          "diagnosisSpreadsheet": "susp HCC Hep B",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     },
     "today": {
-      "totalInpatients": 37,
+      "totalInpatients": 38,
       "denominatorIncluded": 5,
-      "totalExcluded": 32,
-      "wardCoveragePct": 13.5,
+      "totalExcluded": 33,
+      "wardCoveragePct": 13.2,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 3,
@@ -41536,6 +41663,20 @@
           "gender": "P",
           "age": "",
           "admissionDate": "20/12/2026",
+          "date": "2026-12-22",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
+          "bed": "2.4",
+          "name": "Ny. M***",
+          "mrNo": "0024****",
+          "diagnosis": "Anemia, susp. IBS",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "los": 1,
+          "gender": "P",
+          "age": "",
+          "admissionDate": "22/12/2026",
           "date": "2026-12-22",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -41794,14 +41935,14 @@
         },
         {
           "bed": "8.2",
-          "name": "Tn. A***",
-          "mrNo": "0008****",
-          "diagnosis": "Hematemesis hepatitis B Anemia Recent UAP; RBB",
-          "doctor": "dr. Decky Andrea, Sp.PD",
-          "los": 6,
+          "name": "Tn. A*** S***",
+          "mrNo": "0083****",
+          "diagnosis": "susp HCC Hep B",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "los": 1,
           "gender": "L",
           "age": "",
-          "admissionDate": "17/12/2026",
+          "admissionDate": "22/12/2026",
           "date": "2026-12-22",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -41907,9 +42048,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 1958,
+      "totalRecords": 1959,
       "uniqueIncludedCount": 34,
-      "totalExcludedRecords": 1766,
+      "totalExcludedRecords": 1767,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 28,
@@ -59082,10 +59223,9 @@
             "2026-12-18",
             "2026-12-19",
             "2026-12-20",
-            "2026-12-21",
-            "2026-12-22"
+            "2026-12-21"
           ],
-          "daysInWard": 7,
+          "daysInWard": 6,
           "diagnoses": [
             "hematemesis ec pscba",
             "Hematemesis ec PSCBA HBSAG REAKTIF",
@@ -59095,7 +59235,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 6,
+          "losLatest": 5,
           "gender": "L",
           "age": "",
           "mrHash": "879c3ba7c5ef4f01",
@@ -59935,6 +60075,62 @@
           "mrHash": "323f3aa20e8762d6",
           "nameHash": "6d9984a4360fe835",
           "diagnosisSpreadsheet": "psoriasis",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "239c1c6108ba546e",
+          "mrNo": "0024****",
+          "name": "Ny. M***",
+          "bedLatest": "2.4",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "22/12/2026",
+          "datesSeen": [
+            "2026-12-22"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Anemia, susp. IBS"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "239c1c6108ba546e",
+          "nameHash": "c1cc9053cc23485e",
+          "diagnosisSpreadsheet": "Anemia, susp. IBS",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "879c3ba7c5ef4f01",
+          "mrNo": "0083****",
+          "name": "Tn. A*** S***",
+          "bedLatest": "8.2",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "admissionDate": "22/12/2026",
+          "datesSeen": [
+            "2026-12-22"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "susp HCC Hep B"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "879c3ba7c5ef4f01",
+          "nameHash": "c6cfa70943b50f7c",
+          "diagnosisSpreadsheet": "susp HCC Hep B",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -79799,8 +79995,8 @@
         "Sheet 2026-12-21",
         "Sheet 2026-12-22"
       ],
-      "totalUniqueInpatients": 353,
-      "totalObservations": 1958,
+      "totalUniqueInpatients": 355,
+      "totalObservations": 1959,
       "auditedWithSimrs": 24
     },
     "realSummary": {
@@ -85854,7 +86050,7 @@
         "date": "2026-12-22",
         "sheetTab": "Tab 2026-12-22",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 352,
+        "totalInpatients": 354,
         "denominator": 33,
         "nominator": 0,
         "complianceRatePct": 0.0,
