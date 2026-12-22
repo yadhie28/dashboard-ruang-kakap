@@ -1398,44 +1398,19 @@ function setupEventListeners() {
     });
   });
 
-  // Controller Alur Kerja Operasional Harian (Zero-Overlap: Bed+Mutasi -> Bagi Pasien -> Closed-Loop DPJP & Asuhan -> PR -> Operan+SBAR)
+  // Controller Alur Kerja Operasional Harian (Zero-Overlap: Bed+Mutasi -> Bagi Pasien -> Layar Perawat 3S & EWS -> PR -> Operan+SBAR)
   (function initOperasionalWorkflow() {
     const OP_TABS = new Set(['tabRelasional', 'tabBedMap', 'tabPembagianPasien', 'tabLayarPerawat', 'tabTugasPasien', 'tabHandover']);
     const WF_SEQUENCE = [
       { tab: 'tabRelasional', label: 'Bed & Mutasi' },
       { tab: 'tabPembagianPasien', label: 'Bagi Pasien' },
-      { tab: 'tabLayarPerawat', label: 'Closed-Loop DPJP & Asuhan' },
+      { tab: 'tabLayarPerawat', label: 'Layar Perawat (3S & EWS)' },
       { tab: 'tabTugasPasien', label: 'Tugas & PR' },
       { tab: 'tabHandover', label: 'Operan & SBAR' }
     ];
     let currentWfTab = 'tabRelasional';
 
     function syncWorkflowProgress() {
-      const clBadge = document.getElementById('opWfClBadge');
-      const clSideBadge = document.getElementById('clTabCountBadge');
-      if (window.KakapClosedLoopCpoe && typeof window.KakapClosedLoopCpoe.getMetrics === 'function') {
-        const cm = window.KakapClosedLoopCpoe.getMetrics();
-        if (clBadge) {
-          if (cm.newCount > 0) {
-            clBadge.style.display = 'inline-flex';
-            clBadge.textContent = `${cm.newCount} order`;
-            clBadge.classList.toggle('is-danger', cm.citoNew > 0 || cm.escalatedCount > 0);
-            clBadge.classList.remove('is-done');
-          } else if (cm.total > 0) {
-            clBadge.style.display = 'inline-flex';
-            clBadge.textContent = `✓ ${cm.doneCount}/${cm.total}`;
-            clBadge.classList.add('is-done');
-            clBadge.classList.remove('is-danger');
-          } else {
-            clBadge.style.display = 'none';
-          }
-        }
-        if (clSideBadge) {
-          clSideBadge.style.display = cm.newCount > 0 ? 'inline-flex' : 'none';
-          clSideBadge.textContent = String(cm.newCount);
-        }
-      }
-
       const badge = document.getElementById('opWfPrBadge');
       if (!badge || !window.KakapTasks || typeof window.KakapTasks.getWorkflowProgress !== 'function') return;
       const p = window.KakapTasks.getWorkflowProgress();
