@@ -65,9 +65,9 @@
       "totalObservations": 1959,
       "observationsIncludedCount": 192,
       "observationsExcludedCount": 1767,
-      "totalUniquePatients": 355,
+      "totalUniquePatients": 356,
       "uniqueIncludedCount": 34,
-      "uniqueExcludedCount": 321,
+      "uniqueExcludedCount": 322,
       "uniqueCoveragePct": 9.6,
       "perCpSummary": {
         "CP-MAMMAE-001": {
@@ -687,7 +687,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 218,
+          "count": 219,
           "patients": [
             {
               "mrNo": "0026****",
@@ -3318,10 +3318,9 @@
                 "2026-12-18",
                 "2026-12-19",
                 "2026-12-20",
-                "2026-12-21",
-                "2026-12-22"
+                "2026-12-21"
               ],
-              "diagnosis": "Susp. Hepatoma GEA HipoNa HipoK Hipoca | Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca | hepatoma ec sup abses? sup pneumonia GEA HipoNa HipoK Hipoca"
+              "diagnosis": "Susp. Hepatoma GEA HipoNa HipoK Hipoca | Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca"
             },
             {
               "mrNo": "0008****",
@@ -3570,7 +3569,16 @@
               "diagnosis": "Anemia, susp. IBS"
             },
             {
-              "mrNo": "0083****",
+              "mrNo": "0031****",
+              "name": "Tn. M***",
+              "bed": "7.2",
+              "datesSeen": [
+                "2026-12-22"
+              ],
+              "diagnosis": "Anemia gravis riwayat melena"
+            },
+            {
+              "mrNo": "0031****",
               "name": "Tn. A*** S***",
               "bed": "8.2",
               "datesSeen": [
@@ -3579,7 +3587,7 @@
               "diagnosis": "susp HCC Hep B"
             }
           ],
-          "pct": 67.9
+          "pct": 68.0
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -4605,7 +4613,7 @@
               "diagnosis": "CKD st5 malfungsi cdl"
             }
           ],
-          "pct": 23.7
+          "pct": 23.6
         },
         "DM_NON_CKD": {
           "category": "DM_NON_CKD",
@@ -22216,25 +22224,23 @@
             "2026-12-18",
             "2026-12-19",
             "2026-12-20",
-            "2026-12-21",
-            "2026-12-22"
+            "2026-12-21"
           ],
-          "daysInWard": 7,
+          "daysInWard": 6,
           "diagnoses": [
             "Susp. Hepatoma GEA HipoNa HipoK Hipoca",
-            "Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca",
-            "hepatoma ec sup abses? sup pneumonia GEA HipoNa HipoK Hipoca"
+            "Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "L",
           "age": "",
           "mrHash": "3ac93615681b2fe2",
           "nameHash": "8451beb7fde40f3d",
-          "diagnosisSpreadsheet": "Susp. Hepatoma GEA HipoNa HipoK Hipoca | Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca | hepatoma ec sup abses? sup pneumonia GEA HipoNa HipoK Hipoca",
+          "diagnosisSpreadsheet": "Susp. Hepatoma GEA HipoNa HipoK Hipoca | Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -23224,8 +23230,36 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
-          "key": "879c3ba7c5ef4f01",
-          "mrNo": "0083****",
+          "key": "bdc46db3a12e1ee4",
+          "mrNo": "0031****",
+          "name": "Tn. M***",
+          "bedLatest": "7.2",
+          "doctor": "dr. Decky Andrea, Sp.PD",
+          "admissionDate": "22/12/2026",
+          "datesSeen": [
+            "2026-12-22"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Anemia gravis riwayat melena"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "bdc46db3a12e1ee4",
+          "nameHash": "f09d3e7ac81a22d1",
+          "diagnosisSpreadsheet": "Anemia gravis riwayat melena",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "d2b31bf603ee9721",
+          "mrNo": "0031****",
           "name": "Tn. A*** S***",
           "bedLatest": "8.2",
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
@@ -23244,7 +23278,7 @@
           "losLatest": 1,
           "gender": "L",
           "age": "",
-          "mrHash": "879c3ba7c5ef4f01",
+          "mrHash": "d2b31bf603ee9721",
           "nameHash": "c6cfa70943b50f7c",
           "diagnosisSpreadsheet": "susp HCC Hep B",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
@@ -40538,25 +40572,23 @@
             "2026-12-18",
             "2026-12-19",
             "2026-12-20",
-            "2026-12-21",
-            "2026-12-22"
+            "2026-12-21"
           ],
-          "daysInWard": 7,
+          "daysInWard": 6,
           "diagnoses": [
             "Susp. Hepatoma GEA HipoNa HipoK Hipoca",
-            "Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca",
-            "hepatoma ec sup abses? sup pneumonia GEA HipoNa HipoK Hipoca"
+            "Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "L",
           "age": "",
           "mrHash": "3ac93615681b2fe2",
           "nameHash": "8451beb7fde40f3d",
-          "diagnosisSpreadsheet": "Susp. Hepatoma GEA HipoNa HipoK Hipoca | Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca | hepatoma ec sup abses? sup pneumonia GEA HipoNa HipoK Hipoca",
+          "diagnosisSpreadsheet": "Susp. Hepatoma GEA HipoNa HipoK Hipoca | Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -41459,8 +41491,36 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
-          "key": "879c3ba7c5ef4f01",
-          "mrNo": "0083****",
+          "key": "bdc46db3a12e1ee4",
+          "mrNo": "0031****",
+          "name": "Tn. M***",
+          "bedLatest": "7.2",
+          "doctor": "dr. Decky Andrea, Sp.PD",
+          "admissionDate": "22/12/2026",
+          "datesSeen": [
+            "2026-12-22"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Anemia gravis riwayat melena"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "bdc46db3a12e1ee4",
+          "nameHash": "f09d3e7ac81a22d1",
+          "diagnosisSpreadsheet": "Anemia gravis riwayat melena",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "d2b31bf603ee9721",
+          "mrNo": "0031****",
           "name": "Tn. A*** S***",
           "bedLatest": "8.2",
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
@@ -41479,7 +41539,7 @@
           "losLatest": 1,
           "gender": "L",
           "age": "",
-          "mrHash": "879c3ba7c5ef4f01",
+          "mrHash": "d2b31bf603ee9721",
           "nameHash": "c6cfa70943b50f7c",
           "diagnosisSpreadsheet": "susp HCC Hep B",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
@@ -41879,14 +41939,14 @@
         },
         {
           "bed": "7.2",
-          "name": "Tn. S***",
-          "mrNo": "0010****",
-          "diagnosis": "hepatoma ec sup abses? sup pneumonia GEA HipoNa HipoK Hipoca",
+          "name": "Tn. M***",
+          "mrNo": "0031****",
+          "diagnosis": "Anemia gravis riwayat melena",
           "doctor": "dr. Decky Andrea, Sp.PD",
-          "los": 7,
+          "los": 1,
           "gender": "L",
           "age": "",
-          "admissionDate": "16/12/2026",
+          "admissionDate": "22/12/2026",
           "date": "2026-12-22",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -41936,7 +41996,7 @@
         {
           "bed": "8.2",
           "name": "Tn. A*** S***",
-          "mrNo": "0083****",
+          "mrNo": "0031****",
           "diagnosis": "susp HCC Hep B",
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
           "los": 1,
@@ -59187,25 +59247,23 @@
             "2026-12-18",
             "2026-12-19",
             "2026-12-20",
-            "2026-12-21",
-            "2026-12-22"
+            "2026-12-21"
           ],
-          "daysInWard": 7,
+          "daysInWard": 6,
           "diagnoses": [
             "Susp. Hepatoma GEA HipoNa HipoK Hipoca",
-            "Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca",
-            "hepatoma ec sup abses? sup pneumonia GEA HipoNa HipoK Hipoca"
+            "Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "L",
           "age": "",
           "mrHash": "3ac93615681b2fe2",
           "nameHash": "8451beb7fde40f3d",
-          "diagnosisSpreadsheet": "Susp. Hepatoma GEA HipoNa HipoK Hipoca | Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca | hepatoma ec sup abses? sup pneumonia GEA HipoNa HipoK Hipoca",
+          "diagnosisSpreadsheet": "Susp. Hepatoma GEA HipoNa HipoK Hipoca | Susp. Hepatoma sup pneumonia GEA HipoNa HipoK Hipoca",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -60108,8 +60166,36 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
-          "key": "879c3ba7c5ef4f01",
-          "mrNo": "0083****",
+          "key": "bdc46db3a12e1ee4",
+          "mrNo": "0031****",
+          "name": "Tn. M***",
+          "bedLatest": "7.2",
+          "doctor": "dr. Decky Andrea, Sp.PD",
+          "admissionDate": "22/12/2026",
+          "datesSeen": [
+            "2026-12-22"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Anemia gravis riwayat melena"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "bdc46db3a12e1ee4",
+          "nameHash": "f09d3e7ac81a22d1",
+          "diagnosisSpreadsheet": "Anemia gravis riwayat melena",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "d2b31bf603ee9721",
+          "mrNo": "0031****",
           "name": "Tn. A*** S***",
           "bedLatest": "8.2",
           "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
@@ -60128,7 +60214,7 @@
           "losLatest": 1,
           "gender": "L",
           "age": "",
-          "mrHash": "879c3ba7c5ef4f01",
+          "mrHash": "d2b31bf603ee9721",
           "nameHash": "c6cfa70943b50f7c",
           "diagnosisSpreadsheet": "susp HCC Hep B",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
@@ -79995,7 +80081,7 @@
         "Sheet 2026-12-21",
         "Sheet 2026-12-22"
       ],
-      "totalUniqueInpatients": 355,
+      "totalUniqueInpatients": 356,
       "totalObservations": 1959,
       "auditedWithSimrs": 24
     },
@@ -86050,7 +86136,7 @@
         "date": "2026-12-22",
         "sheetTab": "Tab 2026-12-22",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 354,
+        "totalInpatients": 355,
         "denominator": 33,
         "nominator": 0,
         "complianceRatePct": 0.0,
