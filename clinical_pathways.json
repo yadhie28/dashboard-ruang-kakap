@@ -65,10 +65,10 @@
       "totalObservations": 1958,
       "observationsIncludedCount": 192,
       "observationsExcludedCount": 1766,
-      "totalUniquePatients": 352,
+      "totalUniquePatients": 353,
       "uniqueIncludedCount": 34,
-      "uniqueExcludedCount": 318,
-      "uniqueCoveragePct": 9.7,
+      "uniqueExcludedCount": 319,
+      "uniqueCoveragePct": 9.6,
       "perCpSummary": {
         "CP-MAMMAE-001": {
           "templateId": "CP-MAMMAE-001",
@@ -85,7 +85,7 @@
           "kodeIcd10": "E11.22",
           "uniqueCount": 28,
           "pctOfIncluded": 82.4,
-          "pctOfTotal": 8.0,
+          "pctOfTotal": 7.9,
           "patients": [
             {
               "mrNo": "0030****",
@@ -687,7 +687,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 215,
+          "count": 216,
           "patients": [
             {
               "mrNo": "0026****",
@@ -3453,8 +3453,7 @@
               "datesSeen": [
                 "2026-12-19",
                 "2026-12-20",
-                "2026-12-21",
-                "2026-12-22"
+                "2026-12-21"
               ],
               "diagnosis": "dermatitis eksfoliatif gangguan elektrolit dan fungsi ginjal ulkus dekubitus | dermatitis eksfoliatif ulkus dekubitus TEN"
             },
@@ -3552,9 +3551,18 @@
                 "2026-12-22"
               ],
               "diagnosis": "Susp kolelitiasis"
+            },
+            {
+              "mrNo": "0025****",
+              "name": "Tn. L***",
+              "bed": "1.3",
+              "datesSeen": [
+                "2026-12-22"
+              ],
+              "diagnosis": "psoriasis"
             }
           ],
-          "pct": 67.6
+          "pct": 67.7
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -4580,7 +4588,7 @@
               "diagnosis": "CKD st5 malfungsi cdl"
             }
           ],
-          "pct": 23.9
+          "pct": 23.8
         },
         "DM_NON_CKD": {
           "category": "DM_NON_CKD",
@@ -22764,10 +22772,9 @@
           "datesSeen": [
             "2026-12-19",
             "2026-12-20",
-            "2026-12-21",
-            "2026-12-22"
+            "2026-12-21"
           ],
-          "daysInWard": 4,
+          "daysInWard": 3,
           "diagnoses": [
             "dermatitis eksfoliatif gangguan elektrolit dan fungsi ginjal ulkus dekubitus",
             "dermatitis eksfoliatif ulkus dekubitus TEN"
@@ -22776,7 +22783,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "3bf712be6c9123df",
@@ -23140,6 +23147,34 @@
           "mrHash": "c828f8dad4daaf0b",
           "nameHash": "86595164fed3b176",
           "diagnosisSpreadsheet": "Susp kolelitiasis",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "323f3aa20e8762d6",
+          "mrNo": "0025****",
+          "name": "Tn. L***",
+          "bedLatest": "1.3",
+          "doctor": "dr. Retno Mustikaningsih, M.Kes., Sp.K",
+          "admissionDate": "22/12/2026",
+          "datesSeen": [
+            "2026-12-22"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "psoriasis"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "323f3aa20e8762d6",
+          "nameHash": "6d9984a4360fe835",
+          "diagnosisSpreadsheet": "psoriasis",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -40945,10 +40980,9 @@
           "datesSeen": [
             "2026-12-19",
             "2026-12-20",
-            "2026-12-21",
-            "2026-12-22"
+            "2026-12-21"
           ],
-          "daysInWard": 4,
+          "daysInWard": 3,
           "diagnoses": [
             "dermatitis eksfoliatif gangguan elektrolit dan fungsi ginjal ulkus dekubitus",
             "dermatitis eksfoliatif ulkus dekubitus TEN"
@@ -40957,7 +40991,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "3bf712be6c9123df",
@@ -41296,6 +41330,34 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "323f3aa20e8762d6",
+          "mrNo": "0025****",
+          "name": "Tn. L***",
+          "bedLatest": "1.3",
+          "doctor": "dr. Retno Mustikaningsih, M.Kes., Sp.K",
+          "admissionDate": "22/12/2026",
+          "datesSeen": [
+            "2026-12-22"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "psoriasis"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "323f3aa20e8762d6",
+          "nameHash": "6d9984a4360fe835",
+          "diagnosisSpreadsheet": "psoriasis",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     },
@@ -41410,14 +41472,14 @@
         },
         {
           "bed": "1.3",
-          "name": "Tn. N***",
-          "mrNo": "0031****",
-          "diagnosis": "dermatitis eksfoliatif ulkus dekubitus TEN",
-          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
-          "los": 4,
+          "name": "Tn. L***",
+          "mrNo": "0025****",
+          "diagnosis": "psoriasis",
+          "doctor": "dr. Retno Mustikaningsih, M.Kes., Sp.K",
+          "los": 1,
           "gender": "L",
           "age": "",
-          "admissionDate": "19/12/2026",
+          "admissionDate": "22/12/2026",
           "date": "2026-12-22",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -59498,10 +59560,9 @@
           "datesSeen": [
             "2026-12-19",
             "2026-12-20",
-            "2026-12-21",
-            "2026-12-22"
+            "2026-12-21"
           ],
-          "daysInWard": 4,
+          "daysInWard": 3,
           "diagnoses": [
             "dermatitis eksfoliatif gangguan elektrolit dan fungsi ginjal ulkus dekubitus",
             "dermatitis eksfoliatif ulkus dekubitus TEN"
@@ -59510,7 +59571,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 4,
+          "losLatest": 3,
           "gender": "L",
           "age": "",
           "mrHash": "3bf712be6c9123df",
@@ -59846,6 +59907,34 @@
           "mrHash": "c828f8dad4daaf0b",
           "nameHash": "86595164fed3b176",
           "diagnosisSpreadsheet": "Susp kolelitiasis",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "323f3aa20e8762d6",
+          "mrNo": "0025****",
+          "name": "Tn. L***",
+          "bedLatest": "1.3",
+          "doctor": "dr. Retno Mustikaningsih, M.Kes., Sp.K",
+          "admissionDate": "22/12/2026",
+          "datesSeen": [
+            "2026-12-22"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "psoriasis"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "323f3aa20e8762d6",
+          "nameHash": "6d9984a4360fe835",
+          "diagnosisSpreadsheet": "psoriasis",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -79710,7 +79799,7 @@
         "Sheet 2026-12-21",
         "Sheet 2026-12-22"
       ],
-      "totalUniqueInpatients": 352,
+      "totalUniqueInpatients": 353,
       "totalObservations": 1958,
       "auditedWithSimrs": 24
     },
@@ -85765,7 +85854,7 @@
         "date": "2026-12-22",
         "sheetTab": "Tab 2026-12-22",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 351,
+        "totalInpatients": 352,
         "denominator": 33,
         "nominator": 0,
         "complianceRatePct": 0.0,
