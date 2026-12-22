@@ -62,9 +62,9 @@
         "2026-12-21",
         "2026-12-22"
       ],
-      "totalObservations": 1959,
+      "totalObservations": 1958,
       "observationsIncludedCount": 192,
-      "observationsExcludedCount": 1767,
+      "observationsExcludedCount": 1766,
       "totalUniquePatients": 356,
       "uniqueIncludedCount": 34,
       "uniqueExcludedCount": 322,
@@ -3021,8 +3021,7 @@
                 "2026-12-18",
                 "2026-12-19",
                 "2026-12-20",
-                "2026-12-21",
-                "2026-12-22"
+                "2026-12-21"
               ],
               "diagnosis": "Susp ISK dd BPH | Susp ISK dd BPH DM type 2 | susp ISK dd BPH DM type 2 SH CLD massa colli?"
             },
@@ -3542,15 +3541,6 @@
               "diagnosis": "GEA | GEA anemia"
             },
             {
-              "mrNo": "0031****",
-              "name": "Sdr. R*** P***",
-              "bed": "1.1",
-              "datesSeen": [
-                "2026-12-22"
-              ],
-              "diagnosis": "Susp kolelitiasis"
-            },
-            {
               "mrNo": "0025****",
               "name": "Tn. L***",
               "bed": "1.3",
@@ -3576,6 +3566,15 @@
                 "2026-12-22"
               ],
               "diagnosis": "Anemia gravis riwayat melena"
+            },
+            {
+              "mrNo": "0031****",
+              "name": "Sdr. R*** P***",
+              "bed": "8.1",
+              "datesSeen": [
+                "2026-12-22"
+              ],
+              "diagnosis": "Susp kolelitiasis"
             },
             {
               "mrNo": "0031****",
@@ -5335,10 +5334,10 @@
         },
         {
           "date": "2026-12-22",
-          "total": 38,
+          "total": 37,
           "included": 4,
-          "excluded": 34,
-          "coveragePct": 10.5
+          "excluded": 33,
+          "coveragePct": 10.8
         }
       ],
       "uniquePatientsList": [
@@ -21109,10 +21108,9 @@
             "2026-12-18",
             "2026-12-19",
             "2026-12-20",
-            "2026-12-21",
-            "2026-12-22"
+            "2026-12-21"
           ],
-          "daysInWard": 12,
+          "daysInWard": 11,
           "diagnoses": [
             "Susp ISK dd BPH",
             "Susp ISK dd BPH DM type 2",
@@ -21122,7 +21120,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 12,
+          "losLatest": 11,
           "gender": "L",
           "age": "",
           "mrHash": "7d1435b88386cad6",
@@ -23146,34 +23144,6 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
-          "key": "c828f8dad4daaf0b",
-          "mrNo": "0031****",
-          "name": "Sdr. R*** P***",
-          "bedLatest": "1.1",
-          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "admissionDate": "22/12/2026",
-          "datesSeen": [
-            "2026-12-22"
-          ],
-          "daysInWard": 1,
-          "diagnoses": [
-            "Susp kolelitiasis"
-          ],
-          "status": "EXCLUDED",
-          "cpId": null,
-          "cpNama": null,
-          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 1,
-          "gender": "L",
-          "age": "",
-          "mrHash": "c828f8dad4daaf0b",
-          "nameHash": "86595164fed3b176",
-          "diagnosisSpreadsheet": "Susp kolelitiasis",
-          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
-          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
-          "exclusionCategoryColor": "#dc2626"
-        },
-        {
           "key": "323f3aa20e8762d6",
           "mrNo": "0025****",
           "name": "Tn. L***",
@@ -23253,6 +23223,34 @@
           "mrHash": "bdc46db3a12e1ee4",
           "nameHash": "f09d3e7ac81a22d1",
           "diagnosisSpreadsheet": "Anemia gravis riwayat melena",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "c828f8dad4daaf0b",
+          "mrNo": "0031****",
+          "name": "Sdr. R*** P***",
+          "bedLatest": "8.1",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "22/12/2026",
+          "datesSeen": [
+            "2026-12-22"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Susp kolelitiasis"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "c828f8dad4daaf0b",
+          "nameHash": "86595164fed3b176",
+          "diagnosisSpreadsheet": "Susp kolelitiasis",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -39524,10 +39522,9 @@
             "2026-12-18",
             "2026-12-19",
             "2026-12-20",
-            "2026-12-21",
-            "2026-12-22"
+            "2026-12-21"
           ],
-          "daysInWard": 12,
+          "daysInWard": 11,
           "diagnoses": [
             "Susp ISK dd BPH",
             "Susp ISK dd BPH DM type 2",
@@ -39537,7 +39534,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 12,
+          "losLatest": 11,
           "gender": "L",
           "age": "",
           "mrHash": "7d1435b88386cad6",
@@ -41407,34 +41404,6 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
-          "key": "c828f8dad4daaf0b",
-          "mrNo": "0031****",
-          "name": "Sdr. R*** P***",
-          "bedLatest": "1.1",
-          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "admissionDate": "22/12/2026",
-          "datesSeen": [
-            "2026-12-22"
-          ],
-          "daysInWard": 1,
-          "diagnoses": [
-            "Susp kolelitiasis"
-          ],
-          "status": "EXCLUDED",
-          "cpId": null,
-          "cpNama": null,
-          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 1,
-          "gender": "L",
-          "age": "",
-          "mrHash": "c828f8dad4daaf0b",
-          "nameHash": "86595164fed3b176",
-          "diagnosisSpreadsheet": "Susp kolelitiasis",
-          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
-          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
-          "exclusionCategoryColor": "#dc2626"
-        },
-        {
           "key": "323f3aa20e8762d6",
           "mrNo": "0025****",
           "name": "Tn. L***",
@@ -41519,6 +41488,34 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "c828f8dad4daaf0b",
+          "mrNo": "0031****",
+          "name": "Sdr. R*** P***",
+          "bedLatest": "8.1",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "22/12/2026",
+          "datesSeen": [
+            "2026-12-22"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Susp kolelitiasis"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "c828f8dad4daaf0b",
+          "nameHash": "86595164fed3b176",
+          "diagnosisSpreadsheet": "Susp kolelitiasis",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "d2b31bf603ee9721",
           "mrNo": "0031****",
           "name": "Tn. A*** S***",
@@ -41549,10 +41546,10 @@
       ]
     },
     "today": {
-      "totalInpatients": 38,
+      "totalInpatients": 37,
       "denominatorIncluded": 5,
-      "totalExcluded": 33,
-      "wardCoveragePct": 13.2,
+      "totalExcluded": 32,
+      "wardCoveragePct": 13.5,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 3,
@@ -41643,20 +41640,6 @@
         }
       ],
       "excludedPatients": [
-        {
-          "bed": "1.1",
-          "name": "Sdr. R*** P***",
-          "mrNo": "0031****",
-          "diagnosis": "Susp kolelitiasis",
-          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "los": 1,
-          "gender": "L",
-          "age": "",
-          "admissionDate": "22/12/2026",
-          "date": "2026-12-22",
-          "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
-        },
         {
           "bed": "1.3",
           "name": "Tn. L***",
@@ -41981,17 +41964,17 @@
         },
         {
           "bed": "8.1",
-          "name": "Tn. S*** H***",
-          "mrNo": "0024****",
-          "diagnosis": "susp ISK dd BPH DM type 2 SH CLD massa colli?",
-          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
-          "los": 12,
+          "name": "Sdr. R*** P***",
+          "mrNo": "0031****",
+          "diagnosis": "Susp kolelitiasis",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "los": 1,
           "gender": "L",
           "age": "",
-          "admissionDate": "11/12/2026",
+          "admissionDate": "22/12/2026",
           "date": "2026-12-22",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: DM Tipe II tanpa komplikasi CKD/DKD (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "8.2",
@@ -42108,9 +42091,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 1959,
+      "totalRecords": 1958,
       "uniqueIncludedCount": 34,
-      "totalExcludedRecords": 1767,
+      "totalExcludedRecords": 1766,
       "perCpDenominator": {
         "CP-MAMMAE-001": 0,
         "CP-DMCKD-002": 28,
@@ -58199,10 +58182,9 @@
             "2026-12-18",
             "2026-12-19",
             "2026-12-20",
-            "2026-12-21",
-            "2026-12-22"
+            "2026-12-21"
           ],
-          "daysInWard": 12,
+          "daysInWard": 11,
           "diagnoses": [
             "Susp ISK dd BPH",
             "Susp ISK dd BPH DM type 2",
@@ -58212,7 +58194,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 12,
+          "losLatest": 11,
           "gender": "L",
           "age": "",
           "mrHash": "7d1435b88386cad6",
@@ -60082,34 +60064,6 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
-          "key": "c828f8dad4daaf0b",
-          "mrNo": "0031****",
-          "name": "Sdr. R*** P***",
-          "bedLatest": "1.1",
-          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "admissionDate": "22/12/2026",
-          "datesSeen": [
-            "2026-12-22"
-          ],
-          "daysInWard": 1,
-          "diagnoses": [
-            "Susp kolelitiasis"
-          ],
-          "status": "EXCLUDED",
-          "cpId": null,
-          "cpNama": null,
-          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 1,
-          "gender": "L",
-          "age": "",
-          "mrHash": "c828f8dad4daaf0b",
-          "nameHash": "86595164fed3b176",
-          "diagnosisSpreadsheet": "Susp kolelitiasis",
-          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
-          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
-          "exclusionCategoryColor": "#dc2626"
-        },
-        {
           "key": "323f3aa20e8762d6",
           "mrNo": "0025****",
           "name": "Tn. L***",
@@ -60189,6 +60143,34 @@
           "mrHash": "bdc46db3a12e1ee4",
           "nameHash": "f09d3e7ac81a22d1",
           "diagnosisSpreadsheet": "Anemia gravis riwayat melena",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "c828f8dad4daaf0b",
+          "mrNo": "0031****",
+          "name": "Sdr. R*** P***",
+          "bedLatest": "8.1",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "22/12/2026",
+          "datesSeen": [
+            "2026-12-22"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Susp kolelitiasis"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "c828f8dad4daaf0b",
+          "nameHash": "86595164fed3b176",
+          "diagnosisSpreadsheet": "Susp kolelitiasis",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -80082,7 +80064,7 @@
         "Sheet 2026-12-22"
       ],
       "totalUniqueInpatients": 356,
-      "totalObservations": 1959,
+      "totalObservations": 1958,
       "auditedWithSimrs": 24
     },
     "realSummary": {
