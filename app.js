@@ -1348,6 +1348,12 @@ function setupEventListeners() {
       if (targetId === 'tabAmprah' && window.AmprahModule) {
         window.AmprahModule.init();
       }
+      if (targetId === 'tabArsipSpkRkk' && window.ArsipSpkRkkModule) {
+        window.ArsipSpkRkkModule.init();
+      }
+      if (targetId === 'tabArsipSpoAlur' && window.ArsipSpoAlurModule) {
+        window.ArsipSpoAlurModule.init();
+      }
       if (targetId === 'tabSuratKeluar') {
         const canAccessSk = Boolean(
           window.KakapPortalAuth &&
