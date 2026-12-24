@@ -1,5 +1,5 @@
 /**
- * Modul Arsip SIP, SPK & RKK Dokter (DPJP Ruang Kakap)
+ * Modul Arsip STR, SIP, SPK & RKK Dokter (DPJP & Dokter Umum Ruang Kakap)
  * RSUD dr. Soedarso Provinsi Kalimantan Barat
  *
  * Sumber berkas: Google Drive Folder "SIP, SPK, RKK Dokter Enggang Gading 2"
@@ -10,6 +10,7 @@
 
   const DEFAULT_FOLDER_ID = '1YkxpG-Kk2kstjGC66XQ_Qk1_C_nCnOcI';
   const DEFAULT_FOLDER_URL = `https://drive.google.com/drive/folders/${DEFAULT_FOLDER_ID}`;
+  const DEFAULT_UMUM_FOLDER_URL = 'https://drive.google.com/drive/folders/1RD8_JePmF_DVgzv58dn0nlcyZPufpe6C';
   const DEFAULT_SPK_FOLDER_URL = 'https://drive.google.com/drive/folders/1Hcb3h6xt-mhpniN-J-L_WBKUwNNlNkB-';
   const DATA_URL = 'arsip_dokter_data.json';
 
@@ -18,12 +19,14 @@
     loading: false,
     error: '',
     folderUrl: DEFAULT_FOLDER_URL,
+    dokterUmumFolderUrl: DEFAULT_UMUM_FOLDER_URL,
     spkRkkFolderUrl: DEFAULT_SPK_FOLDER_URL,
     updatedAt: '2026-12-24',
     doctors: [],
     search: '',
+    filterKategori: 'ALL', // 'ALL' | 'DPJP' | 'Dokter Umum'
     filterSpesialisasi: 'ALL',
-    filterStatus: 'ALL', // 'ALL' | 'HAS_ANY' | 'MISSING_ANY'
+    filterStatus: 'ALL', // 'ALL' | 'COMPLETE' | 'PARTIAL' | 'MISSING'
     viewMode: 'grid', // 'grid' | 'table'
     previewFile: null, // { doctorName, docType, id, name, size }
   };
@@ -63,13 +66,17 @@
     return fileId ? `https://drive.google.com/uc?export=download&id=${encodeURIComponent(fileId)}` : '';
   }
 
+  function docCompletenessCount(doc) {
+    return (doc.strFile ? 1 : 0) + (doc.sipFile ? 1 : 0) + (doc.spkRkkFile ? 1 : 0);
+  }
+
   function updateSidebarBadge() {
     const badge = document.getElementById('arsipDokterCountBadge');
     if (!badge) return;
-    const total = state.doctors.length || 8;
+    const total = state.doctors.length || 36;
     const ready = state.doctors.length
-      ? state.doctors.filter(d => Boolean(d.sipFile || d.spkRkkFile)).length
-      : 7;
+      ? state.doctors.filter(d => docCompletenessCount(d) > 0).length
+      : 33;
     badge.textContent = `${ready}/${total}`;
     badge.style.display = 'inline-flex';
   }
@@ -83,6 +90,7 @@
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const json = await resp.json();
       state.folderUrl = json.folderUrl || DEFAULT_FOLDER_URL;
+      state.dokterUmumFolderUrl = json.dokterUmumFolderUrl || DEFAULT_UMUM_FOLDER_URL;
       state.spkRkkFolderUrl = json.spkRkkFolderUrl || DEFAULT_SPK_FOLDER_URL;
       state.updatedAt = json.updatedAt || '2026-12-24';
       state.doctors = Array.isArray(json.doctors) ? json.doctors : [];
@@ -98,13 +106,14 @@
   function getFilteredDoctors() {
     const q = state.search.trim().toLowerCase();
     return state.doctors.filter(doc => {
-      const hasAny = Boolean(doc.sipFile || doc.spkRkkFile);
-      const isComplete = Boolean(doc.sipFile && doc.spkRkkFile);
-      if (state.filterStatus === 'HAS_ANY' && !hasAny) return false;
-      if (state.filterStatus === 'MISSING_ANY' && isComplete) return false;
+      const count = docCompletenessCount(doc);
+      if (state.filterKategori !== 'ALL' && (doc.kategori || 'DPJP') !== state.filterKategori) return false;
+      if (state.filterStatus === 'COMPLETE' && count < 3) return false;
+      if (state.filterStatus === 'PARTIAL' && (count === 0 || count === 3)) return false;
+      if (state.filterStatus === 'MISSING' && count === 3) return false;
       if (state.filterSpesialisasi !== 'ALL' && doc.subFolder !== state.filterSpesialisasi) return false;
       if (!q) return true;
-      const hay = `${doc.name} ${doc.spesialisasi} ${doc.sipFile?.name || ''} ${doc.spkRkkFile?.name || ''}`.toLowerCase();
+      const hay = `${doc.name} ${doc.kategori || ''} ${doc.spesialisasi} ${doc.strFile?.name || ''} ${doc.sipFile?.name || ''} ${doc.spkRkkFile?.name || ''}`.toLowerCase();
       return hay.includes(q);
     });
   }
@@ -136,47 +145,50 @@
   }
 
   function copyWhatsappSummary() {
+    const dpjp = state.doctors.filter(d => (d.kategori || 'DPJP') === 'DPJP');
+    const umum = state.doctors.filter(d => d.kategori === 'Dokter Umum');
     const lines = [
-      `*REKAP ARSIP SIP, SPK & RKK DPJP RUANG KAKAP*`,
+      `*REKAP ARSIP STR, SIP, SPK & RKK DOKTER PRAKTIK RUANG KAKAP*`,
       `RSUD dr. Soedarso Pontianak`,
-      `Total DPJP Kakap: *${state.doctors.length} Dokter*`,
+      `Total PPA Dokter: *${state.doctors.length} Dokter* (${dpjp.length} DPJP, ${umum.length} Dokter Umum)`,
       ``,
     ];
     state.doctors.forEach((doc, idx) => {
-      const sipStatus = doc.sipFile ? 'Ada' : 'Belum ada';
-      const spkStatus = doc.spkRkkFile ? 'Ada' : 'Belum ada';
-      lines.push(`${idx + 1}. ${doc.name}`);
-      lines.push(`   SIP/Berkas: ${sipStatus} | SPK & RKK: ${spkStatus}`);
+      const strStatus = doc.strFile ? 'Ada' : 'Belum';
+      const sipStatus = doc.sipFile ? 'Ada' : 'Belum';
+      const spkStatus = doc.spkRkkFile ? 'Ada' : 'Belum';
+      lines.push(`${idx + 1}. ${doc.name} [${doc.kategori || 'DPJP'}]`);
+      lines.push(`   STR: ${strStatus} | SIP: ${sipStatus} | SPK & RKK: ${spkStatus}`);
     });
     lines.push('');
     lines.push(`Folder Google Drive Dokter:`);
     lines.push(state.folderUrl);
-    copyText(lines.join('\n'), 'Rekap berkas DPJP Ruang Kakap berhasil disalin untuk WhatsApp.');
+    copyText(lines.join('\n'), 'Rekap berkas STR, SIP, SPK & RKK dokter berhasil disalin untuk WhatsApp.');
   }
 
   function renderDocSlot(doc, label, fileObj, docType, emptyFolderUrl) {
     if (!fileObj) {
       return `
-        <div style="border:1px dashed var(--border-color);border-radius:9px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(248,250,252,0.7);">
+        <div style="border:1px dashed var(--border-color);border-radius:9px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(248,250,252,0.7);">
           <div>
-            <div style="font-size:0.74rem;font-weight:700;color:var(--text-secondary);">${esc(label)}</div>
-            <div style="font-size:0.75rem;color:#92400e;">Belum ada berkas di folder Drive</div>
+            <div style="font-size:0.73rem;font-weight:700;color:var(--text-secondary);">${esc(label)}</div>
+            <div style="font-size:0.73rem;color:#92400e;">Belum ada berkas terpisah di Drive</div>
           </div>
-          <a href="${esc(emptyFolderUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;white-space:nowrap;">Cek Drive</a>
+          <a href="${esc(emptyFolderUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;white-space:nowrap;">Unggah</a>
         </div>
       `;
     }
 
     return `
-      <div style="border:1px solid var(--border-color);border-radius:9px;padding:9px 11px;background:rgba(20,184,166,0.05);">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
-          <span style="font-size:0.74rem;font-weight:700;color:#0f766e;">${esc(label)}</span>
-          <span style="font-size:0.71rem;color:var(--text-muted);">${esc(fileObj.size)}</span>
+      <div style="border:1px solid var(--border-color);border-radius:9px;padding:8px 10px;background:rgba(20,184,166,0.05);">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+          <span style="font-size:0.73rem;font-weight:700;color:#0f766e;">${esc(label)}</span>
+          <span style="font-size:0.7rem;color:var(--text-muted);">${esc(fileObj.size)}</span>
         </div>
-        <div style="font-size:0.77rem;color:var(--text-primary);font-weight:600;margin-bottom:8px;word-break:break-word;">📄 ${esc(fileObj.name)}</div>
+        <div style="font-size:0.76rem;color:var(--text-primary);font-weight:600;margin-bottom:7px;word-break:break-word;">📄 ${esc(fileObj.name)}</div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
           <button type="button" class="btn btn-primary btn-sm" data-dok-action="preview" data-dok-id="${esc(doc.id)}" data-doc-type="${esc(docType)}">Pratinjau</button>
-          <a href="${esc(driveViewUrl(fileObj.id))}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;">Buka Drive</a>
+          <a href="${esc(driveViewUrl(fileObj.id))}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;">Drive</a>
           <a href="${esc(driveDownloadUrl(fileObj.id))}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;">Unduh</a>
           <button type="button" class="btn btn-secondary btn-sm" data-dok-action="copy" data-dok-id="${esc(doc.id)}" data-doc-type="${esc(docType)}">Salin Link</button>
         </div>
@@ -188,7 +200,7 @@
     if (state.loading) {
       return `
         <div style="padding:36px 20px;text-align:center;border:1px dashed var(--border-color);border-radius:12px;background:var(--bg-surface);color:var(--text-muted);">
-          Memuat arsip DPJP Ruang Kakap...
+          Memuat arsip DPJP &amp; Dokter Umum Ruang Kakap...
         </div>
       `;
     }
@@ -201,31 +213,50 @@
     }
 
     const cards = filtered.map(doc => {
-      const hasSip = Boolean(doc.sipFile);
-      const hasSpk = Boolean(doc.spkRkkFile);
-      const badge = (hasSip && hasSpk)
-        ? `<span style="display:inline-flex;padding:3px 9px;border-radius:999px;font-size:0.71rem;font-weight:700;background:#dcfce7;color:#166534;">Lengkap (2/2)</span>`
-        : (hasSip || hasSpk)
-          ? `<span style="display:inline-flex;padding:3px 9px;border-radius:999px;font-size:0.71rem;font-weight:700;background:#e0f2fe;color:#0369a1;">Parsial (1/2)</span>`
+      const count = docCompletenessCount(doc);
+      const isUmum = doc.kategori === 'Dokter Umum';
+      const katStyle = isUmum
+        ? 'background:rgba(16,185,129,0.14);color:#047857;'
+        : 'background:rgba(14,165,233,0.13);color:#0369a1;';
+      const badge = count === 3
+        ? `<span style="display:inline-flex;padding:3px 9px;border-radius:999px;font-size:0.71rem;font-weight:700;background:#dcfce7;color:#166534;">Lengkap (3/3)</span>`
+        : count > 0
+          ? `<span style="display:inline-flex;padding:3px 9px;border-radius:999px;font-size:0.71rem;font-weight:700;background:#e0f2fe;color:#0369a1;">Parsial (${count}/3)</span>`
           : `<span style="display:inline-flex;padding:3px 9px;border-radius:999px;font-size:0.71rem;font-weight:700;background:#fef3c7;color:#92400e;">Belum Ada Berkas</span>`;
+      const sipFolder = isUmum ? state.dokterUmumFolderUrl : state.folderUrl;
 
       return `
-        <article style="background:var(--bg-surface);border:1px solid var(--border-color);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(15,23,42,0.04);">
+        <article style="background:var(--bg-surface);border:1px solid var(--border-color);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:9px;box-shadow:0 1px 2px rgba(15,23,42,0.04);">
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
             <div>
-              <span style="display:inline-flex;padding:2px 8px;border-radius:999px;font-size:0.71rem;font-weight:700;background:rgba(14,165,233,0.13);color:#0369a1;margin-bottom:6px;">${esc(doc.subFolder)}</span>
-              <h3 style="margin:0;font-size:0.95rem;font-weight:700;color:var(--text-primary);line-height:1.35;">${esc(doc.name)}</h3>
-              <div style="font-size:0.77rem;color:var(--text-muted);margin-top:2px;">${esc(doc.spesialisasi)}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+                <span style="display:inline-flex;padding:2px 8px;border-radius:999px;font-size:0.71rem;font-weight:700;${katStyle}">${esc(doc.kategori || 'DPJP')}</span>
+                <span style="display:inline-flex;padding:2px 8px;border-radius:999px;font-size:0.71rem;font-weight:600;background:var(--bg-muted,#f1f5f9);color:var(--text-secondary);">${esc(doc.subFolder)}</span>
+              </div>
+              <h3 style="margin:0;font-size:0.94rem;font-weight:700;color:var(--text-primary);line-height:1.35;">${esc(doc.name)}</h3>
+              <div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">${esc(doc.spesialisasi)}</div>
             </div>
             ${badge}
           </div>
-          ${renderDocSlot(doc, 'SIP / Berkas Dokter', doc.sipFile, 'sip', state.folderUrl)}
+          ${renderDocSlot(doc, 'STR (Surat Tanda Registrasi)', doc.strFile, 'str', sipFolder)}
+          ${renderDocSlot(doc, 'SIP (Surat Izin Praktik)', doc.sipFile, 'sip', sipFolder)}
           ${renderDocSlot(doc, 'SPK & RKK Dokter 2026', doc.spkRkkFile, 'spkRkk', state.spkRkkFolderUrl)}
         </article>
       `;
     }).join('');
 
     return `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;">${cards}</div>`;
+  }
+
+  function renderFileCell(doc, fileObj, docType, emptyUrl) {
+    if (!fileObj) {
+      return `<a href="${esc(emptyUrl)}" target="_blank" rel="noopener noreferrer" style="color:#92400e;font-size:0.78rem;font-weight:600;text-decoration:underline;">Belum ada</a>`;
+    }
+    return `<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+      <button type="button" class="btn btn-primary btn-sm" data-dok-action="preview" data-dok-id="${esc(doc.id)}" data-doc-type="${esc(docType)}">Pratinjau</button>
+      <a href="${esc(driveViewUrl(fileObj.id))}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;">Drive</a>
+      <a href="${esc(driveDownloadUrl(fileObj.id))}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;">Unduh</a>
+    </div>`;
   }
 
   function renderTable(filtered) {
@@ -238,31 +269,17 @@
     }
 
     const rows = filtered.map((doc, idx) => {
-      const sipCell = doc.sipFile
-        ? `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary btn-sm" data-dok-action="preview" data-dok-id="${esc(doc.id)}" data-doc-type="sip">Pratinjau</button>
-            <a href="${esc(driveViewUrl(doc.sipFile.id))}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;">Drive</a>
-            <a href="${esc(driveDownloadUrl(doc.sipFile.id))}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;">Unduh</a>
-          </div>`
-        : `<span style="color:#92400e;font-size:0.8rem;font-weight:600;">Belum ada</span>`;
-
-      const spkCell = doc.spkRkkFile
-        ? `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary btn-sm" data-dok-action="preview" data-dok-id="${esc(doc.id)}" data-doc-type="spkRkk">Pratinjau</button>
-            <a href="${esc(driveViewUrl(doc.spkRkkFile.id))}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;">Drive</a>
-            <a href="${esc(driveDownloadUrl(doc.spkRkkFile.id))}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;">Unduh</a>
-          </div>`
-        : `<span style="color:#92400e;font-size:0.8rem;font-weight:600;">Belum ada</span>`;
-
+      const sipFolder = doc.kategori === 'Dokter Umum' ? state.dokterUmumFolderUrl : state.folderUrl;
       return `
         <tr>
           <td style="text-align:center;">${idx + 1}</td>
           <td>
             <div style="font-weight:700;color:var(--text-primary);">${esc(doc.name)}</div>
-            <div style="font-size:0.76rem;color:var(--text-muted);">${esc(doc.spesialisasi)}</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);">${esc(doc.kategori || 'DPJP')} &bull; ${esc(doc.spesialisasi)}</div>
           </td>
-          <td>${sipCell}</td>
-          <td>${spkCell}</td>
+          <td>${renderFileCell(doc, doc.strFile, 'str', sipFolder)}</td>
+          <td>${renderFileCell(doc, doc.sipFile, 'sip', sipFolder)}</td>
+          <td>${renderFileCell(doc, doc.spkRkkFile, 'spkRkk', state.spkRkkFolderUrl)}</td>
         </tr>
       `;
     }).join('');
@@ -273,8 +290,9 @@
           <thead>
             <tr>
               <th style="width:48px;text-align:center;">No</th>
-              <th>Nama DPJP Ruang Kakap</th>
-              <th>SIP / Berkas Dokter</th>
+              <th>Nama Dokter Praktik Kakap</th>
+              <th>STR</th>
+              <th>SIP</th>
               <th>SPK &amp; RKK 2026</th>
             </tr>
           </thead>
@@ -314,9 +332,13 @@
     if (!container) return;
 
     const total = state.doctors.length;
+    const dpjpCount = state.doctors.filter(d => (d.kategori || 'DPJP') === 'DPJP').length;
+    const umumCount = state.doctors.filter(d => d.kategori === 'Dokter Umum').length;
+    const strReady = state.doctors.filter(d => Boolean(d.strFile)).length;
     const sipReady = state.doctors.filter(d => Boolean(d.sipFile)).length;
     const spkReady = state.doctors.filter(d => Boolean(d.spkRkkFile)).length;
-    const anyReady = state.doctors.filter(d => Boolean(d.sipFile || d.spkRkkFile)).length;
+    const anyReady = state.doctors.filter(d => docCompletenessCount(d) > 0).length;
+    const completeReady = state.doctors.filter(d => docCompletenessCount(d) === 3).length;
     const filtered = getFilteredDoctors();
     const specs = Array.from(new Set(state.doctors.map(d => d.subFolder).filter(Boolean))).sort();
 
@@ -325,13 +347,13 @@
         <div class="sk-header-card">
           <div>
             <div class="sk-title-row">
-              <h2>Arsip SIP, SPK &amp; RKK Dokter (DPJP Kakap)</h2>
+              <h2>Arsip STR, SIP, SPK &amp; RKK Dokter (DPJP &amp; Dokter Umum Kakap)</h2>
               <span class="sk-pill sk-pill-live">${anyReady}/${total} Dokter Terarsip</span>
             </div>
             <p class="sk-subtitle">
-              Berkas kredensial (SIP, SPK &amp; RKK) khusus untuk dokter spesialis Penyakit Dalam (DPJP) yang praktik di Ruang Kakap.
+              Kelengkapan berkas kredensial wajib (STR, SIP, SPK &amp; RKK) bagi seluruh PPA Dokter (${dpjpCount} DPJP &amp; ${umumCount} Dokter Umum) yang praktik di Ruang Kakap.
             </p>
-            <div class="sk-sync-time">Pemutakhiran indeks: ${esc(state.updatedAt)} &bull; Sumber: Folder Google Drive SIP, SPK, RKK Dokter</div>
+            <div class="sk-sync-time">Pemutakhiran indeks: ${esc(state.updatedAt)} &bull; Sumber: Google Drive DPJP, Dokter Umum &amp; SPK/RKK 2026</div>
           </div>
           <div class="sk-header-actions">
             <a href="${esc(state.folderUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="text-decoration:none;">
@@ -347,38 +369,44 @@
 
         <div class="sk-kpi-grid">
           <div class="sk-kpi-card">
-            <div class="sk-kpi-label">DPJP Ruang Kakap</div>
+            <div class="sk-kpi-label">Total PPA Dokter Kakap</div>
             <div class="sk-kpi-val">${total}</div>
-            <div class="sk-kpi-sub">Dokter yang praktik di Kakap</div>
+            <div class="sk-kpi-sub">${dpjpCount} DPJP &bull; ${umumCount} Dokter Umum</div>
           </div>
           <div class="sk-kpi-card">
-            <div class="sk-kpi-label">Berkas SIP / Profil Ada</div>
+            <div class="sk-kpi-label">Berkas STR Tersedia</div>
+            <div class="sk-kpi-val" style="color:${strReady === total ? '#059669' : '#d97706'};">${strReady}/${total}</div>
+            <div class="sk-kpi-sub">Arsip STR terpisah di Drive</div>
+          </div>
+          <div class="sk-kpi-card">
+            <div class="sk-kpi-label">Berkas SIP Tersedia</div>
             <div class="sk-kpi-val" style="color:#059669;">${sipReady}/${total}</div>
-            <div class="sk-kpi-sub">Dari folder spesialisasi</div>
+            <div class="sk-kpi-sub">Folder Spesialis &amp; Dokter Umum</div>
           </div>
           <div class="sk-kpi-card">
-            <div class="sk-kpi-label">SPK &amp; RKK 2026 Ada</div>
+            <div class="sk-kpi-label">SPK &amp; RKK 2026</div>
             <div class="sk-kpi-val" style="color:#0284c7;">${spkReady}/${total}</div>
-            <div class="sk-kpi-sub">Dari folder SPK &amp; RKK 2026</div>
-          </div>
-          <div class="sk-kpi-card">
-            <div class="sk-kpi-label">Perlu Dilengkapi</div>
-            <div class="sk-kpi-val" style="color:${total - spkReady > 0 ? '#d97706' : '#059669'};">${total - spkReady}</div>
-            <div class="sk-kpi-sub">Dokter belum ada SPK &amp; RKK 2026</div>
+            <div class="sk-kpi-sub">${completeReady}/${total} lengkap seluruhnya</div>
           </div>
         </div>
 
         <div style="background:var(--bg-surface);border:1px solid var(--border-color);border-radius:12px;padding:12px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1;min-width:260px;">
-            <input type="search" id="dokSearchInput" class="sk-input" placeholder="Cari nama dokter atau spesialisasi..." value="${esc(state.search)}" style="min-width:220px;flex:1;max-width:340px;" />
+            <input type="search" id="dokSearchInput" class="sk-input" placeholder="Cari nama dokter, spesialisasi, atau berkas..." value="${esc(state.search)}" style="min-width:220px;flex:1;max-width:320px;" />
+            <select id="dokFilterKat" class="sk-select" aria-label="Filter kategori dokter">
+              <option value="ALL" ${state.filterKategori === 'ALL' ? 'selected' : ''}>Semua PPA (${total})</option>
+              <option value="DPJP" ${state.filterKategori === 'DPJP' ? 'selected' : ''}>DPJP (${dpjpCount})</option>
+              <option value="Dokter Umum" ${state.filterKategori === 'Dokter Umum' ? 'selected' : ''}>Dokter Umum (${umumCount})</option>
+            </select>
             <select id="dokFilterSpec" class="sk-select" aria-label="Filter spesialisasi">
-              <option value="ALL" ${state.filterSpesialisasi === 'ALL' ? 'selected' : ''}>Semua Subspesialisasi</option>
+              <option value="ALL" ${state.filterSpesialisasi === 'ALL' ? 'selected' : ''}>Semua Bidang/Subspesialisasi</option>
               ${specs.map(s => `<option value="${esc(s)}" ${state.filterSpesialisasi === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
             </select>
             <select id="dokFilterStatus" class="sk-select" aria-label="Filter kelengkapan">
               <option value="ALL" ${state.filterStatus === 'ALL' ? 'selected' : ''}>Semua Status</option>
-              <option value="HAS_ANY" ${state.filterStatus === 'HAS_ANY' ? 'selected' : ''}>Ada Berkas (${anyReady})</option>
-              <option value="MISSING_ANY" ${state.filterStatus === 'MISSING_ANY' ? 'selected' : ''}>Belum Lengkap</option>
+              <option value="COMPLETE" ${state.filterStatus === 'COMPLETE' ? 'selected' : ''}>Lengkap 3/3 (${completeReady})</option>
+              <option value="PARTIAL" ${state.filterStatus === 'PARTIAL' ? 'selected' : ''}>Parsial (${anyReady - completeReady})</option>
+              <option value="MISSING" ${state.filterStatus === 'MISSING' ? 'selected' : ''}>Perlu Dilengkapi (${total - completeReady})</option>
             </select>
           </div>
           <div style="display:flex;gap:6px;align-items:center;">
@@ -407,6 +435,14 @@
           nextInput.focus();
           if (typeof pos === 'number') nextInput.setSelectionRange(pos, pos);
         }
+      });
+    }
+
+    const katEl = container.querySelector('#dokFilterKat');
+    if (katEl) {
+      katEl.addEventListener('change', e => {
+        state.filterKategori = e.target.value;
+        render();
       });
     }
 
@@ -450,13 +486,17 @@
         const docType = btn.getAttribute('data-doc-type');
         const doc = state.doctors.find(d => d.id === dokId);
         if (!doc) return;
-        const fileObj = docType === 'spkRkk' ? doc.spkRkkFile : doc.sipFile;
+        const fileObj = docType === 'spkRkk' ? doc.spkRkkFile : (docType === 'str' ? doc.strFile : doc.sipFile);
         if (!fileObj) return;
+
+        const docTypeLabel = docType === 'spkRkk'
+          ? 'SPK & RKK Dokter 2026'
+          : (docType === 'str' ? 'STR Dokter' : 'SIP Dokter');
 
         if (action === 'preview') {
           state.previewFile = {
             doctorName: doc.name,
-            docType: docType === 'spkRkk' ? 'SPK & RKK Dokter 2026' : 'SIP / Berkas Dokter',
+            docType: docTypeLabel,
             id: fileObj.id,
             name: fileObj.name,
             size: fileObj.size,
@@ -515,4 +555,3 @@
     bootstrap();
   }
 })(window, document);
-
