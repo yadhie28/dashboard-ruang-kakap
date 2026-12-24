@@ -27,6 +27,9 @@ REQUIRED_JSON_FILES = [
     "mutu_selimuthijau_data.json",
     "portal_passwords.json",
     "jadwal_dinas_data.json",
+    "spk_rkk_data.json",
+    "spo_alur_data.json",
+    "arsip_dokter_data.json",
 ]
 
 REQUIRED_JS_FILES = [
@@ -43,6 +46,9 @@ REQUIRED_JS_FILES = [
     "surat_keluar_module.js",
     "ketergantungan_module.js",
     "ppra_module.js",
+    "arsip_spk_rkk_module.js",
+    "arsip_spo_alur_module.js",
+    "arsip_dokter_module.js",
 ]
 
 
