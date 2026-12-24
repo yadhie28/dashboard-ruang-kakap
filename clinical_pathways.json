@@ -64,12 +64,12 @@
         "2026-12-23",
         "2026-12-24"
       ],
-      "totalObservations": 2036,
+      "totalObservations": 2038,
       "observationsIncludedCount": 205,
-      "observationsExcludedCount": 1831,
-      "totalUniquePatients": 369,
+      "observationsExcludedCount": 1833,
+      "totalUniquePatients": 371,
       "uniqueIncludedCount": 37,
-      "uniqueExcludedCount": 332,
+      "uniqueExcludedCount": 334,
       "uniqueCoveragePct": 10.0,
       "perCpSummary": {
         "CP-MAMMAE-001": {
@@ -622,7 +622,7 @@
           "kodeIcd10": "B20",
           "uniqueCount": 5,
           "pctOfIncluded": 13.5,
-          "pctOfTotal": 1.4,
+          "pctOfTotal": 1.3,
           "patients": [
             {
               "mrNo": "0014****",
@@ -738,7 +738,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 225,
+          "count": 227,
           "patients": [
             {
               "mrNo": "0026****",
@@ -3710,6 +3710,24 @@
               "diagnosis": "hipotensi vommitus"
             },
             {
+              "mrNo": "0030****",
+              "name": "Ny. A***",
+              "bed": "2.4",
+              "datesSeen": [
+                "2026-12-24"
+              ],
+              "diagnosis": "GEA Disfagia Riw Stroke Hipokalemia"
+            },
+            {
+              "mrNo": "0026****",
+              "name": "Tn. Y*** G***",
+              "bed": "5.1",
+              "datesSeen": [
+                "2026-12-24"
+              ],
+              "diagnosis": "Obs jaundice HCC"
+            },
+            {
               "mrNo": "0023****",
               "name": "Tn. M*** H***",
               "bed": "5.3",
@@ -3719,7 +3737,7 @@
               "diagnosis": "Os vomitus dehidrasi ringan-sedang Abdominal pain"
             }
           ],
-          "pct": 67.8
+          "pct": 68.0
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -4787,7 +4805,7 @@
               "diagnosis": "febris h-2 ec ISK anoreksia low intake riw. SNH AKI dd CKD"
             }
           ],
-          "pct": 23.8
+          "pct": 23.7
         },
         "DM_NON_CKD": {
           "category": "DM_NON_CKD",
@@ -5534,10 +5552,10 @@
         },
         {
           "date": "2026-12-24",
-          "total": 37,
+          "total": 39,
           "included": 6,
-          "excluded": 31,
-          "coveragePct": 16.2
+          "excluded": 33,
+          "coveragePct": 15.4
         }
       ],
       "uniquePatientsList": [
@@ -23831,6 +23849,62 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "4798e7f90d4d9950",
+          "mrNo": "0030****",
+          "name": "Ny. A***",
+          "bedLatest": "2.4",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "24/12/2026",
+          "datesSeen": [
+            "2026-12-24"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "GEA Disfagia Riw Stroke Hipokalemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "4798e7f90d4d9950",
+          "nameHash": "dff9dec255db37cb",
+          "diagnosisSpreadsheet": "GEA Disfagia Riw Stroke Hipokalemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "5121949494a8cd88",
+          "mrNo": "0026****",
+          "name": "Tn. Y*** G***",
+          "bedLatest": "5.1",
+          "doctor": "dr. Yustar Mulyadi, Sp.PD",
+          "admissionDate": "24/12/2026",
+          "datesSeen": [
+            "2026-12-24"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Obs jaundice HCC"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "5121949494a8cd88",
+          "nameHash": "0aa5082ac4bcab28",
+          "diagnosisSpreadsheet": "Obs jaundice HCC",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "961ca3de73782f26",
           "mrNo": "0031****",
           "name": "Sdr. M*** R***",
@@ -42522,6 +42596,62 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "4798e7f90d4d9950",
+          "mrNo": "0030****",
+          "name": "Ny. A***",
+          "bedLatest": "2.4",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "24/12/2026",
+          "datesSeen": [
+            "2026-12-24"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "GEA Disfagia Riw Stroke Hipokalemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "4798e7f90d4d9950",
+          "nameHash": "dff9dec255db37cb",
+          "diagnosisSpreadsheet": "GEA Disfagia Riw Stroke Hipokalemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "5121949494a8cd88",
+          "mrNo": "0026****",
+          "name": "Tn. Y*** G***",
+          "bedLatest": "5.1",
+          "doctor": "dr. Yustar Mulyadi, Sp.PD",
+          "admissionDate": "24/12/2026",
+          "datesSeen": [
+            "2026-12-24"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Obs jaundice HCC"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "5121949494a8cd88",
+          "nameHash": "0aa5082ac4bcab28",
+          "diagnosisSpreadsheet": "Obs jaundice HCC",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "961ca3de73782f26",
           "mrNo": "0031****",
           "name": "Sdr. M*** R***",
@@ -42608,10 +42738,10 @@
       ]
     },
     "today": {
-      "totalInpatients": 37,
+      "totalInpatients": 39,
       "denominatorIncluded": 7,
-      "totalExcluded": 30,
-      "wardCoveragePct": 18.9,
+      "totalExcluded": 32,
+      "wardCoveragePct": 17.9,
       "perCpDenominator": {
         "CP-MAMMAE-001": 1,
         "CP-DMCKD-002": 4,
@@ -42819,6 +42949,20 @@
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
+          "bed": "2.4",
+          "name": "Ny. A***",
+          "mrNo": "0030****",
+          "diagnosis": "GEA Disfagia Riw Stroke Hipokalemia",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "los": 1,
+          "gender": "P",
+          "age": "",
+          "admissionDate": "24/12/2026",
+          "date": "2026-12-24",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
           "bed": "3.2",
           "name": "An. Q*** L*** N***",
           "mrNo": "0011****",
@@ -42898,6 +43042,20 @@
           "gender": "P",
           "age": "",
           "admissionDate": "01/12/2026",
+          "date": "2026-12-24",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
+          "bed": "5.1",
+          "name": "Tn. Y*** G***",
+          "mrNo": "0026****",
+          "diagnosis": "Obs jaundice HCC",
+          "doctor": "dr. Yustar Mulyadi, Sp.PD",
+          "los": 1,
+          "gender": "L",
+          "age": "",
+          "admissionDate": "24/12/2026",
           "date": "2026-12-24",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -43157,9 +43315,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 2036,
+      "totalRecords": 2038,
       "uniqueIncludedCount": 37,
-      "totalExcludedRecords": 1831,
+      "totalExcludedRecords": 1833,
       "perCpDenominator": {
         "CP-MAMMAE-001": 1,
         "CP-DMCKD-002": 30,
@@ -61612,6 +61770,62 @@
           "mrHash": "9641696d61c98fc0",
           "nameHash": "30e8e60522fad891",
           "diagnosisSpreadsheet": "hipotensi vommitus",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "4798e7f90d4d9950",
+          "mrNo": "0030****",
+          "name": "Ny. A***",
+          "bedLatest": "2.4",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "24/12/2026",
+          "datesSeen": [
+            "2026-12-24"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "GEA Disfagia Riw Stroke Hipokalemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "4798e7f90d4d9950",
+          "nameHash": "dff9dec255db37cb",
+          "diagnosisSpreadsheet": "GEA Disfagia Riw Stroke Hipokalemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "5121949494a8cd88",
+          "mrNo": "0026****",
+          "name": "Tn. Y*** G***",
+          "bedLatest": "5.1",
+          "doctor": "dr. Yustar Mulyadi, Sp.PD",
+          "admissionDate": "24/12/2026",
+          "datesSeen": [
+            "2026-12-24"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Obs jaundice HCC"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "5121949494a8cd88",
+          "nameHash": "0aa5082ac4bcab28",
+          "diagnosisSpreadsheet": "Obs jaundice HCC",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -82049,8 +82263,8 @@
         "Sheet 2026-12-23",
         "Sheet 2026-12-24"
       ],
-      "totalUniqueInpatients": 369,
-      "totalObservations": 2036,
+      "totalUniqueInpatients": 371,
+      "totalObservations": 2038,
       "auditedWithSimrs": 24
     },
     "realSummary": {
@@ -88520,7 +88734,7 @@
         "date": "2026-12-24",
         "sheetTab": "Tab 2026-12-24",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 368,
+        "totalInpatients": 370,
         "denominator": 36,
         "nominator": 0,
         "complianceRatePct": 0.0,
