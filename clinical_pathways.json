@@ -67,10 +67,10 @@
       "totalObservations": 2038,
       "observationsIncludedCount": 205,
       "observationsExcludedCount": 1833,
-      "totalUniquePatients": 371,
+      "totalUniquePatients": 372,
       "uniqueIncludedCount": 37,
-      "uniqueExcludedCount": 334,
-      "uniqueCoveragePct": 10.0,
+      "uniqueExcludedCount": 335,
+      "uniqueCoveragePct": 9.9,
       "perCpSummary": {
         "CP-MAMMAE-001": {
           "templateId": "CP-MAMMAE-001",
@@ -3674,8 +3674,7 @@
               "name": "Ny. S***",
               "bed": "2.1",
               "datesSeen": [
-                "2026-12-23",
-                "2026-12-24"
+                "2026-12-23"
               ],
               "diagnosis": "Hematemesis melena Pscba"
             },
@@ -3737,13 +3736,13 @@
               "diagnosis": "Os vomitus dehidrasi ringan-sedang Abdominal pain"
             }
           ],
-          "pct": 68.0
+          "pct": 67.8
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
           "label": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "color": "#ef4444",
-          "count": 79,
+          "count": 80,
           "patients": [
             {
               "mrNo": "0030****",
@@ -4787,6 +4786,15 @@
               "diagnosis": "CKD st5 HT anemia | CKD stage 5 -Non HD Hipertensi Anemia gravis"
             },
             {
+              "mrNo": "0030****",
+              "name": "Ny. K***",
+              "bed": "2.1",
+              "datesSeen": [
+                "2026-12-24"
+              ],
+              "diagnosis": "anemia ec penyakit kronis CKD on hd melena hiperkalemia"
+            },
+            {
               "mrNo": "0031****",
               "name": "Sdr. M*** R***",
               "bed": "5.2",
@@ -4805,7 +4813,7 @@
               "diagnosis": "febris h-2 ec ISK anoreksia low intake riw. SNH AKI dd CKD"
             }
           ],
-          "pct": 23.7
+          "pct": 23.9
         },
         "DM_NON_CKD": {
           "category": "DM_NON_CKD",
@@ -23687,10 +23695,9 @@
           "doctor": "dr. Yustar Mulyadi, Sp.PD",
           "admissionDate": "23/12/2026",
           "datesSeen": [
-            "2026-12-23",
-            "2026-12-24"
+            "2026-12-23"
           ],
-          "daysInWard": 2,
+          "daysInWard": 1,
           "diagnoses": [
             "Hematemesis melena Pscba"
           ],
@@ -23698,7 +23705,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 1,
           "gender": "P",
           "age": "",
           "mrHash": "ad97e7a394323de1",
@@ -23847,6 +23854,34 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "5c587e089adceadb",
+          "mrNo": "0030****",
+          "name": "Ny. K***",
+          "bedLatest": "2.1",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "24/12/2026",
+          "datesSeen": [
+            "2026-12-24"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "anemia ec penyakit kronis CKD on hd melena hiperkalemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "5c587e089adceadb",
+          "nameHash": "6453cbb70987ced8",
+          "diagnosisSpreadsheet": "anemia ec penyakit kronis CKD on hd melena hiperkalemia",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
         },
         {
           "key": "4798e7f90d4d9950",
@@ -42487,10 +42522,9 @@
           "doctor": "dr. Yustar Mulyadi, Sp.PD",
           "admissionDate": "23/12/2026",
           "datesSeen": [
-            "2026-12-23",
-            "2026-12-24"
+            "2026-12-23"
           ],
-          "daysInWard": 2,
+          "daysInWard": 1,
           "diagnoses": [
             "Hematemesis melena Pscba"
           ],
@@ -42498,7 +42532,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 1,
           "gender": "P",
           "age": "",
           "mrHash": "ad97e7a394323de1",
@@ -42594,6 +42628,34 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "5c587e089adceadb",
+          "mrNo": "0030****",
+          "name": "Ny. K***",
+          "bedLatest": "2.1",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "24/12/2026",
+          "datesSeen": [
+            "2026-12-24"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "anemia ec penyakit kronis CKD on hd melena hiperkalemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "5c587e089adceadb",
+          "nameHash": "6453cbb70987ced8",
+          "diagnosisSpreadsheet": "anemia ec penyakit kronis CKD on hd melena hiperkalemia",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
         },
         {
           "key": "4798e7f90d4d9950",
@@ -42908,17 +42970,17 @@
         },
         {
           "bed": "2.1",
-          "name": "Ny. S***",
-          "mrNo": "0031****",
-          "diagnosis": "Hematemesis melena Pscba",
-          "doctor": "dr. Yustar Mulyadi, Sp.PD",
-          "los": 2,
+          "name": "Ny. K***",
+          "mrNo": "0030****",
+          "diagnosis": "anemia ec penyakit kronis CKD on hd melena hiperkalemia",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "los": 1,
           "gender": "P",
           "age": "",
-          "admissionDate": "23/12/2026",
+          "admissionDate": "24/12/2026",
           "date": "2026-12-24",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
         {
           "bed": "2.2",
@@ -61666,10 +61728,9 @@
           "doctor": "dr. Yustar Mulyadi, Sp.PD",
           "admissionDate": "23/12/2026",
           "datesSeen": [
-            "2026-12-23",
-            "2026-12-24"
+            "2026-12-23"
           ],
-          "daysInWard": 2,
+          "daysInWard": 1,
           "diagnoses": [
             "Hematemesis melena Pscba"
           ],
@@ -61677,7 +61738,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 1,
           "gender": "P",
           "age": "",
           "mrHash": "ad97e7a394323de1",
@@ -61773,6 +61834,34 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "5c587e089adceadb",
+          "mrNo": "0030****",
+          "name": "Ny. K***",
+          "bedLatest": "2.1",
+          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "admissionDate": "24/12/2026",
+          "datesSeen": [
+            "2026-12-24"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "anemia ec penyakit kronis CKD on hd melena hiperkalemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "5c587e089adceadb",
+          "nameHash": "6453cbb70987ced8",
+          "diagnosisSpreadsheet": "anemia ec penyakit kronis CKD on hd melena hiperkalemia",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
         },
         {
           "key": "4798e7f90d4d9950",
@@ -82263,7 +82352,7 @@
         "Sheet 2026-12-23",
         "Sheet 2026-12-24"
       ],
-      "totalUniqueInpatients": 371,
+      "totalUniqueInpatients": 372,
       "totalObservations": 2038,
       "auditedWithSimrs": 24
     },
@@ -88734,7 +88823,7 @@
         "date": "2026-12-24",
         "sheetTab": "Tab 2026-12-24",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 370,
+        "totalInpatients": 371,
         "denominator": 36,
         "nominator": 0,
         "complianceRatePct": 0.0,
