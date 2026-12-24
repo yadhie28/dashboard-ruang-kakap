@@ -494,10 +494,25 @@
     render,
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', updateSidebarBadge);
-  } else {
+  function bootstrap() {
     updateSidebarBadge();
+    const btn = document.getElementById('btnTabArsipDokter');
+    if (btn && !btn.dataset.arsipDokterBound) {
+      btn.dataset.arsipDokterBound = '1';
+      btn.addEventListener('click', () => {
+        init();
+      });
+    }
+    const panel = document.getElementById('tabArsipDokter');
+    if (panel && panel.classList.contains('active')) {
+      init();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootstrap);
+  } else {
+    bootstrap();
   }
 })(window, document);
 

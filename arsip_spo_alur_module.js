@@ -492,10 +492,25 @@
     render,
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', updateSidebarBadge);
-  } else {
+  function bootstrap() {
     updateSidebarBadge();
+    const btn = document.getElementById('btnTabArsipSpoAlur');
+    if (btn && !btn.dataset.arsipSpoBound) {
+      btn.dataset.arsipSpoBound = '1';
+      btn.addEventListener('click', () => {
+        init();
+      });
+    }
+    const panel = document.getElementById('tabArsipSpoAlur');
+    if (panel && panel.classList.contains('active')) {
+      init();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootstrap);
+  } else {
+    bootstrap();
   }
 })(window, document);
 
