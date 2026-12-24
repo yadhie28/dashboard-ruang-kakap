@@ -400,6 +400,17 @@
             <span class="tab-label">Arsip SPO &amp; Alur</span>
             <span class="lb-tab-badge" id="arsipSpoAlurCountBadge" style="display:none;">147</span>
           </button>
+          <button class="tab-btn" data-tab="tabArsipDokter" data-group-label="Penunjang &amp; Admin"
+            id="btnTabArsipDokter" title="Arsip SIP, SPK &amp; RKK Dokter (DPJP Ruang Kakap)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span class="tab-label">Arsip Dokter Kakap</span>
+            <span class="lb-tab-badge" id="arsipDokterCountBadge" style="display:none;">7/8</span>
+          </button>
         </div>
       </nav>
 
@@ -2873,6 +2884,9 @@
       <!-- TAB 20: ARSIP SPO & ALUR PELAYANAN RUANG KAKAP -->
       <section id="tabArsipSpoAlur" class="tab-content"></section>
 
+      <!-- TAB 21: ARSIP SIP, SPK & RKK DOKTER (DPJP RUANG KAKAP) -->
+      <section id="tabArsipDokter" class="tab-content"></section>
+
       <!-- FOOTER SUMBER DATA RESMI (OTOMATIS DARI DATA NYATA) -->
       <footer id="globalDataSourceFooter"
         style="margin:24px 0 10px 0;padding:10px 14px;border-radius:8px;border:1px solid var(--border-color);background:var(--bg-surface);font-size:0.8rem;color:var(--text-muted);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
@@ -3715,6 +3729,7 @@
   <script defer src="roster_dinas_module.js?v=20261221-karu1"></script>
   <script defer src="arsip_spk_rkk_module.js?v=20261224-1"></script>
   <script defer src="arsip_spo_alur_module.js?v=20261224-1"></script>
+  <script defer src="arsip_dokter_module.js?v=20261224-1"></script>
   <script defer src="layar_perawat_3s.js?v=20261222-nocl1"></script>
   <script defer src="app.js?v=20261222-nocl1"></script>
 </body>

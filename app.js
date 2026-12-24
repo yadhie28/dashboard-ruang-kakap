@@ -1354,6 +1354,9 @@ function setupEventListeners() {
       if (targetId === 'tabArsipSpoAlur' && window.ArsipSpoAlurModule) {
         window.ArsipSpoAlurModule.init();
       }
+      if (targetId === 'tabArsipDokter' && window.ArsipDokterModule) {
+        window.ArsipDokterModule.init();
+      }
       if (targetId === 'tabSuratKeluar') {
         const canAccessSk = Boolean(
           window.KakapPortalAuth &&
