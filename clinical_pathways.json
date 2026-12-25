@@ -68,9 +68,9 @@
       "totalObservations": 2078,
       "observationsIncludedCount": 214,
       "observationsExcludedCount": 1864,
-      "totalUniquePatients": 375,
+      "totalUniquePatients": 376,
       "uniqueIncludedCount": 39,
-      "uniqueExcludedCount": 336,
+      "uniqueExcludedCount": 337,
       "uniqueCoveragePct": 10.4,
       "perCpSummary": {
         "CP-MAMMAE-001": {
@@ -391,7 +391,7 @@
             {
               "mrNo": "0026****",
               "name": "Ny. S***",
-              "bed": "4.1",
+              "bed": "4.2",
               "datesSeen": [
                 "2026-11-22",
                 "2026-11-23",
@@ -767,7 +767,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 228,
+          "count": 229,
           "patients": [
             {
               "mrNo": "0026****",
@@ -1107,7 +1107,7 @@
                 "2026-12-24",
                 "2026-12-25"
               ],
-              "diagnosis": "hemateesis melena ec pscba SUSP TUMOR GANAS OVARIUM + TUMOR LIEN | hemaemesis - melena - syok hiovolumik - ca cervix - acites"
+              "diagnosis": "hemateesis melena ec pscba SUSP TUMOR GANAS OVARIUM + TUMOR LIEN | hemaemesis - melena - syok hiovolumik - ca cervix - acites | hemaemesis melena - syok hiovolumik - ca cervix - acites"
             },
             {
               "mrNo": "0030****",
@@ -2209,7 +2209,7 @@
             {
               "mrNo": "0020****",
               "name": "Ny. Z***",
-              "bed": "ISOLASI",
+              "bed": "10.1",
               "datesSeen": [
                 "2026-11-25",
                 "2026-11-26",
@@ -3528,8 +3528,7 @@
                 "2026-12-21",
                 "2026-12-22",
                 "2026-12-23",
-                "2026-12-24",
-                "2026-12-25"
+                "2026-12-24"
               ],
               "diagnosis": "leukimi akut ca related anemia trombositopeni | Leukimia Akut dd AML Ca related anemia Trombositopenia Leukositosis"
             },
@@ -3768,7 +3767,7 @@
             {
               "mrNo": "0031****",
               "name": "Ny. M***",
-              "bed": "4.2",
+              "bed": "4.1",
               "datesSeen": [
                 "2026-12-24",
                 "2026-12-25"
@@ -3794,9 +3793,18 @@
                 "2026-12-25"
               ],
               "diagnosis": "Os vomitus dehidrasi ringan-sedang Abdominal pain"
+            },
+            {
+              "mrNo": "0028****",
+              "name": "Ny. K*** L*** M***",
+              "bed": "4.3",
+              "datesSeen": [
+                "2026-12-25"
+              ],
+              "diagnosis": "post splenektomi cml hiperkalemia"
             }
           ],
-          "pct": 67.9
+          "pct": 68.0
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -4878,7 +4886,7 @@
               "diagnosis": "febris h-2 ec ISK anoreksia low intake riw. SNH AKI dd CKD"
             }
           ],
-          "pct": 23.8
+          "pct": 23.7
         },
         "DM_NON_CKD": {
           "category": "DM_NON_CKD",
@@ -9379,7 +9387,8 @@
           "daysInWard": 9,
           "diagnoses": [
             "hemateesis melena ec pscba SUSP TUMOR GANAS OVARIUM + TUMOR LIEN",
-            "hemaemesis - melena - syok hiovolumik - ca cervix - acites"
+            "hemaemesis - melena - syok hiovolumik - ca cervix - acites",
+            "hemaemesis melena - syok hiovolumik - ca cervix - acites"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -9390,7 +9399,7 @@
           "age": "41 th",
           "mrHash": "bf7c2cc11f6567c8",
           "nameHash": "d003b6ff5763b0ec",
-          "diagnosisSpreadsheet": "hemateesis melena ec pscba SUSP TUMOR GANAS OVARIUM + TUMOR LIEN | hemaemesis - melena - syok hiovolumik - ca cervix - acites",
+          "diagnosisSpreadsheet": "hemateesis melena ec pscba SUSP TUMOR GANAS OVARIUM + TUMOR LIEN | hemaemesis - melena - syok hiovolumik - ca cervix - acites | hemaemesis melena - syok hiovolumik - ca cervix - acites",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -15785,7 +15794,7 @@
           "key": "b3d2111f3a294de5",
           "mrNo": "0026****",
           "name": "Ny. S***",
-          "bedLatest": "4.1",
+          "bedLatest": "4.2",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "admissionDate": "22/11/2026",
           "datesSeen": [
@@ -16901,7 +16910,7 @@
           "key": "6ffedde161991b27",
           "mrNo": "0020****",
           "name": "Ny. Z***",
-          "bedLatest": "ISOLASI",
+          "bedLatest": "10.1",
           "doctor": "dr. Harry Andhika, Sp.PD",
           "admissionDate": "25/11/2026",
           "datesSeen": [
@@ -23083,10 +23092,9 @@
             "2026-12-21",
             "2026-12-22",
             "2026-12-23",
-            "2026-12-24",
-            "2026-12-25"
+            "2026-12-24"
           ],
-          "daysInWard": 8,
+          "daysInWard": 7,
           "diagnoses": [
             "leukimi akut ca related anemia trombositopeni",
             "Leukimia Akut dd AML Ca related anemia Trombositopenia Leukositosis"
@@ -23095,7 +23103,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 8,
+          "losLatest": 7,
           "gender": "P",
           "age": "",
           "mrHash": "0dd3ceef346bafee",
@@ -24019,7 +24027,7 @@
           "key": "50f5276a6e244162",
           "mrNo": "0031****",
           "name": "Ny. M***",
-          "bedLatest": "4.2",
+          "bedLatest": "4.1",
           "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
           "admissionDate": "24/12/2026",
           "datesSeen": [
@@ -24185,6 +24193,34 @@
           "mrHash": "461cbe36b56bda60",
           "nameHash": "2597080ff72c7392",
           "diagnosisSpreadsheet": "Seizure Oral candidiasis ACD B20"
+        },
+        {
+          "key": "704214f4d2919850",
+          "mrNo": "0028****",
+          "name": "Ny. K*** L*** M***",
+          "bedLatest": "4.3",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "25/12/2026",
+          "datesSeen": [
+            "2026-12-25"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "post splenektomi cml hiperkalemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "704214f4d2919850",
+          "nameHash": "10c112ba58c6453a",
+          "diagnosisSpreadsheet": "post splenektomi cml hiperkalemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         },
         {
           "key": "6d4ad9cad4345138",
@@ -29693,7 +29729,7 @@
           "key": "b3d2111f3a294de5",
           "mrNo": "0026****",
           "name": "Ny. S***",
-          "bedLatest": "4.1",
+          "bedLatest": "4.2",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "admissionDate": "22/11/2026",
           "datesSeen": [
@@ -33405,7 +33441,8 @@
           "daysInWard": 9,
           "diagnoses": [
             "hemateesis melena ec pscba SUSP TUMOR GANAS OVARIUM + TUMOR LIEN",
-            "hemaemesis - melena - syok hiovolumik - ca cervix - acites"
+            "hemaemesis - melena - syok hiovolumik - ca cervix - acites",
+            "hemaemesis melena - syok hiovolumik - ca cervix - acites"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -33416,7 +33453,7 @@
           "age": "41 th",
           "mrHash": "bf7c2cc11f6567c8",
           "nameHash": "d003b6ff5763b0ec",
-          "diagnosisSpreadsheet": "hemateesis melena ec pscba SUSP TUMOR GANAS OVARIUM + TUMOR LIEN | hemaemesis - melena - syok hiovolumik - ca cervix - acites",
+          "diagnosisSpreadsheet": "hemateesis melena ec pscba SUSP TUMOR GANAS OVARIUM + TUMOR LIEN | hemaemesis - melena - syok hiovolumik - ca cervix - acites | hemaemesis melena - syok hiovolumik - ca cervix - acites",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -37261,7 +37298,7 @@
           "key": "6ffedde161991b27",
           "mrNo": "0020****",
           "name": "Ny. Z***",
-          "bedLatest": "ISOLASI",
+          "bedLatest": "10.1",
           "doctor": "dr. Harry Andhika, Sp.PD",
           "admissionDate": "25/11/2026",
           "datesSeen": [
@@ -42141,10 +42178,9 @@
             "2026-12-21",
             "2026-12-22",
             "2026-12-23",
-            "2026-12-24",
-            "2026-12-25"
+            "2026-12-24"
           ],
-          "daysInWard": 8,
+          "daysInWard": 7,
           "diagnoses": [
             "leukimi akut ca related anemia trombositopeni",
             "Leukimia Akut dd AML Ca related anemia Trombositopenia Leukositosis"
@@ -42153,7 +42189,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 8,
+          "losLatest": 7,
           "gender": "P",
           "age": "",
           "mrHash": "0dd3ceef346bafee",
@@ -42959,7 +42995,7 @@
           "key": "50f5276a6e244162",
           "mrNo": "0031****",
           "name": "Ny. M***",
-          "bedLatest": "4.2",
+          "bedLatest": "4.1",
           "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
           "admissionDate": "24/12/2026",
           "datesSeen": [
@@ -43099,6 +43135,34 @@
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "704214f4d2919850",
+          "mrNo": "0028****",
+          "name": "Ny. K*** L*** M***",
+          "bedLatest": "4.3",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "25/12/2026",
+          "datesSeen": [
+            "2026-12-25"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "post splenektomi cml hiperkalemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "704214f4d2919850",
+          "nameHash": "10c112ba58c6453a",
+          "diagnosisSpreadsheet": "post splenektomi cml hiperkalemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     },
@@ -43132,7 +43196,7 @@
           "inclusionReason": "Inklusi: Diagnosa sesuai Clinical Pathway Stroke Non Perdarahan (ICD-10 I63.9)"
         },
         {
-          "bed": "4.1",
+          "bed": "4.2",
           "name": "Ny. S***",
           "mrNo": "0026****",
           "diagnosis": "CKD on HD HT emergency",
@@ -43402,7 +43466,7 @@
           "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
         {
-          "bed": "4.2",
+          "bed": "4.1",
           "name": "Ny. M***",
           "mrNo": "0031****",
           "diagnosis": "Dyspepsia syndrome",
@@ -43411,6 +43475,20 @@
           "gender": "P",
           "age": "",
           "admissionDate": "24/12/2026",
+          "date": "2026-12-25",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
+          "bed": "4.3",
+          "name": "Ny. K*** L*** M***",
+          "mrNo": "0028****",
+          "diagnosis": "post splenektomi cml hiperkalemia",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "los": 1,
+          "gender": "P",
+          "age": "",
+          "admissionDate": "25/12/2026",
           "date": "2026-12-25",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -43503,7 +43581,7 @@
           "bed": "6.4",
           "name": "Ny. H***",
           "mrNo": "0030****",
-          "diagnosis": "hemaemesis - melena - syok hiovolumik - ca cervix - acites",
+          "diagnosis": "hemaemesis melena - syok hiovolumik - ca cervix - acites",
           "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
           "los": 3,
           "gender": "P",
@@ -43627,14 +43705,14 @@
         },
         {
           "bed": "10.1",
-          "name": "Ny. D***",
-          "mrNo": "0031****",
-          "diagnosis": "Leukimia Akut dd AML Ca related anemia Trombositopenia Leukositosis",
-          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
-          "los": 8,
+          "name": "Ny. Z***",
+          "mrNo": "0020****",
+          "diagnosis": "Hipokalsemia Post Op Tiroidektomi Varcella zooster",
+          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
+          "los": 10,
           "gender": "P",
           "age": "",
-          "admissionDate": "18/12/2026",
+          "admissionDate": "16/12/2026",
           "date": "2026-12-25",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -43663,20 +43741,6 @@
           "gender": "P",
           "age": "63 th",
           "admissionDate": "23/12/2026",
-          "date": "2026-12-25",
-          "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
-        },
-        {
-          "bed": "ISOLASI",
-          "name": "Ny. Z***",
-          "mrNo": "0020****",
-          "diagnosis": "Hipokalsemia Post Op Tiroidektomi Varcella zooster",
-          "doctor": "dr. Apriani, M.Ked(PD), Sp.PD",
-          "los": 10,
-          "gender": "P",
-          "age": "",
-          "admissionDate": "16/12/2026",
           "date": "2026-12-25",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -49018,7 +49082,7 @@
           "key": "b3d2111f3a294de5",
           "mrNo": "0026****",
           "name": "Ny. S***",
-          "bedLatest": "4.1",
+          "bedLatest": "4.2",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
           "admissionDate": "22/11/2026",
           "datesSeen": [
@@ -52730,7 +52794,8 @@
           "daysInWard": 9,
           "diagnoses": [
             "hemateesis melena ec pscba SUSP TUMOR GANAS OVARIUM + TUMOR LIEN",
-            "hemaemesis - melena - syok hiovolumik - ca cervix - acites"
+            "hemaemesis - melena - syok hiovolumik - ca cervix - acites",
+            "hemaemesis melena - syok hiovolumik - ca cervix - acites"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -52741,7 +52806,7 @@
           "age": "41 th",
           "mrHash": "bf7c2cc11f6567c8",
           "nameHash": "d003b6ff5763b0ec",
-          "diagnosisSpreadsheet": "hemateesis melena ec pscba SUSP TUMOR GANAS OVARIUM + TUMOR LIEN | hemaemesis - melena - syok hiovolumik - ca cervix - acites",
+          "diagnosisSpreadsheet": "hemateesis melena ec pscba SUSP TUMOR GANAS OVARIUM + TUMOR LIEN | hemaemesis - melena - syok hiovolumik - ca cervix - acites | hemaemesis melena - syok hiovolumik - ca cervix - acites",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -56586,7 +56651,7 @@
           "key": "6ffedde161991b27",
           "mrNo": "0020****",
           "name": "Ny. Z***",
-          "bedLatest": "ISOLASI",
+          "bedLatest": "10.1",
           "doctor": "dr. Harry Andhika, Sp.PD",
           "admissionDate": "25/11/2026",
           "datesSeen": [
@@ -61466,10 +61531,9 @@
             "2026-12-21",
             "2026-12-22",
             "2026-12-23",
-            "2026-12-24",
-            "2026-12-25"
+            "2026-12-24"
           ],
-          "daysInWard": 8,
+          "daysInWard": 7,
           "diagnoses": [
             "leukimi akut ca related anemia trombositopeni",
             "Leukimia Akut dd AML Ca related anemia Trombositopenia Leukositosis"
@@ -61478,7 +61542,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 8,
+          "losLatest": 7,
           "gender": "P",
           "age": "",
           "mrHash": "0dd3ceef346bafee",
@@ -62284,7 +62348,7 @@
           "key": "50f5276a6e244162",
           "mrNo": "0031****",
           "name": "Ny. M***",
-          "bedLatest": "4.2",
+          "bedLatest": "4.1",
           "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
           "admissionDate": "24/12/2026",
           "datesSeen": [
@@ -62424,6 +62488,34 @@
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "704214f4d2919850",
+          "mrNo": "0028****",
+          "name": "Ny. K*** L*** M***",
+          "bedLatest": "4.3",
+          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
+          "admissionDate": "25/12/2026",
+          "datesSeen": [
+            "2026-12-25"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "post splenektomi cml hiperkalemia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "704214f4d2919850",
+          "nameHash": "10c112ba58c6453a",
+          "diagnosisSpreadsheet": "post splenektomi cml hiperkalemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     }
@@ -83082,7 +83174,7 @@
         "Sheet 2026-12-24",
         "Sheet 2026-12-25"
       ],
-      "totalUniqueInpatients": 375,
+      "totalUniqueInpatients": 376,
       "totalObservations": 2078,
       "auditedWithSimrs": 24
     },
@@ -89821,7 +89913,7 @@
         "date": "2026-12-25",
         "sheetTab": "Tab 2026-12-25",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 374,
+        "totalInpatients": 375,
         "denominator": 38,
         "nominator": 0,
         "complianceRatePct": 0.0,
