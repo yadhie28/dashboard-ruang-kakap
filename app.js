@@ -263,6 +263,11 @@ function refreshAllExternalModules(force = true) {
       window.ArsipIndeksPegawaiModule.refresh();
     }
   } catch (_) {}
+  try {
+    if (window.ArsipProgramKerjaModule && typeof window.ArsipProgramKerjaModule.refresh === 'function') {
+      window.ArsipProgramKerjaModule.refresh();
+    }
+  } catch (_) {}
 }
 
 let _autoSyncPollTimer = null;
