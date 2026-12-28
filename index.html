@@ -431,6 +431,17 @@
             <span class="tab-label">Arsip Uraian Tugas</span>
             <span class="lb-tab-badge" id="arsipUraianTugasCountBadge" style="display:none;">21/22</span>
           </button>
+          <button class="tab-btn" data-tab="tabArsipIndeksPegawai" data-group-label="Penunjang &amp; Admin"
+            id="btnTabArsipIndeksPegawai" title="Arsip Indeks Pegawai Perawat Ruang Kakap (Masa Kerja, Pangkat, Ijazah, Sertifikat)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <circle cx="10" cy="13" r="2" />
+              <path d="M14 17H8" />
+            </svg>
+            <span class="tab-label">Arsip Indeks Pegawai</span>
+            <span class="lb-tab-badge" id="arsipIndeksPegawaiCountBadge" style="display:none;">8/22</span>
+          </button>
         </div>
       </nav>
 
@@ -2913,6 +2924,9 @@
       <!-- TAB 23: ARSIP URAIAN TUGAS 2026 PERAWAT RUANG KAKAP -->
       <section id="tabArsipUraianTugas" class="tab-content"></section>
 
+      <!-- TAB 24: ARSIP INDEKS PEGAWAI PERAWAT RUANG KAKAP -->
+      <section id="tabArsipIndeksPegawai" class="tab-content"></section>
+
       <!-- FOOTER SUMBER DATA RESMI (OTOMATIS DARI DATA NYATA) -->
       <footer id="globalDataSourceFooter"
         style="margin:24px 0 10px 0;padding:10px 14px;border-radius:8px;border:1px solid var(--border-color);background:var(--bg-surface);font-size:0.8rem;color:var(--text-muted);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
@@ -3758,6 +3772,7 @@
   <script defer src="arsip_dokter_module.js?v=20261224-3"></script>
   <script defer src="arsip_jadwal_dinas_module.js?v=20261228-1"></script>
   <script defer src="arsip_uraian_tugas_module.js?v=20261228-1"></script>
+  <script defer src="arsip_indeks_pegawai_module.js?v=20261228-1"></script>
   <script defer src="layar_perawat_3s.js?v=20261222-nocl1"></script>
   <script defer src="app.js?v=20261228-autosync1"></script>
 </body>

@@ -258,6 +258,11 @@ function refreshAllExternalModules(force = true) {
       window.ArsipUraianTugasModule.refresh();
     }
   } catch (_) {}
+  try {
+    if (window.ArsipIndeksPegawaiModule && typeof window.ArsipIndeksPegawaiModule.refresh === 'function') {
+      window.ArsipIndeksPegawaiModule.refresh();
+    }
+  } catch (_) {}
 }
 
 let _autoSyncPollTimer = null;
