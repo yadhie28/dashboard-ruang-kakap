@@ -68,12 +68,12 @@
         "2026-12-27",
         "2026-12-28"
       ],
-      "totalObservations": 2196,
+      "totalObservations": 2197,
       "observationsIncludedCount": 238,
-      "observationsExcludedCount": 1958,
-      "totalUniquePatients": 388,
+      "observationsExcludedCount": 1959,
+      "totalUniquePatients": 389,
       "uniqueIncludedCount": 40,
-      "uniqueExcludedCount": 348,
+      "uniqueExcludedCount": 349,
       "uniqueCoveragePct": 10.3,
       "perCpSummary": {
         "CP-MAMMAE-001": {
@@ -806,7 +806,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 237,
+          "count": 238,
           "patients": [
             {
               "mrNo": "0026****",
@@ -3970,9 +3970,18 @@
                 "2026-12-28"
               ],
               "diagnosis": "DHF -G2 Kolesistitis akut | DHF -G2 // Kolesistitis akut // Obs Abdominal Pain"
+            },
+            {
+              "mrNo": "0031****",
+              "name": "Tn. M*** I***",
+              "bed": "7.1",
+              "datesSeen": [
+                "2026-12-28"
+              ],
+              "diagnosis": "Obs. vomitus low intake hiponatremia"
             }
           ],
-          "pct": 68.1
+          "pct": 68.2
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -5089,7 +5098,7 @@
               "diagnosis": "CKD on HD febris h1 susp Infected CDL Hipertensi"
             }
           ],
-          "pct": 23.6
+          "pct": 23.5
         },
         "DM_NON_CKD": {
           "category": "DM_NON_CKD",
@@ -5877,10 +5886,10 @@
         },
         {
           "date": "2026-12-28",
-          "total": 39,
+          "total": 40,
           "included": 8,
-          "excluded": 31,
-          "coveragePct": 20.5
+          "excluded": 32,
+          "coveragePct": 20.0
         }
       ],
       "uniquePatientsList": [
@@ -24898,6 +24907,34 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "9b6aaf7e95b099b0",
+          "mrNo": "0031****",
+          "name": "Tn. M*** I***",
+          "bedLatest": "7.1",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "28/12/2026",
+          "datesSeen": [
+            "2026-12-28"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Obs. vomitus low intake hiponatremia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "25 th",
+          "mrHash": "9b6aaf7e95b099b0",
+          "nameHash": "b362c73bcc525cd6",
+          "diagnosisSpreadsheet": "Obs. vomitus low intake hiponatremia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "fdd6e769133f71f0",
           "mrNo": "0029****",
           "name": "Tn. M*** B***",
@@ -44257,6 +44294,34 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "9b6aaf7e95b099b0",
+          "mrNo": "0031****",
+          "name": "Tn. M*** I***",
+          "bedLatest": "7.1",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "28/12/2026",
+          "datesSeen": [
+            "2026-12-28"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Obs. vomitus low intake hiponatremia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "25 th",
+          "mrHash": "9b6aaf7e95b099b0",
+          "nameHash": "b362c73bcc525cd6",
+          "diagnosisSpreadsheet": "Obs. vomitus low intake hiponatremia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "fdd6e769133f71f0",
           "mrNo": "0029****",
           "name": "Tn. M*** B***",
@@ -44287,10 +44352,10 @@
       ]
     },
     "today": {
-      "totalInpatients": 39,
+      "totalInpatients": 40,
       "denominatorIncluded": 9,
-      "totalExcluded": 30,
-      "wardCoveragePct": 23.1,
+      "totalExcluded": 31,
+      "wardCoveragePct": 22.5,
       "perCpDenominator": {
         "CP-MAMMAE-001": 1,
         "CP-DMCKD-002": 5,
@@ -44726,6 +44791,20 @@
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
+          "bed": "7.1",
+          "name": "Tn. M*** I***",
+          "mrNo": "0031****",
+          "diagnosis": "Obs. vomitus low intake hiponatremia",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "los": 1,
+          "gender": "L",
+          "age": "25 th",
+          "admissionDate": "28/12/2026",
+          "date": "2026-12-28",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
           "bed": "7.2",
           "name": "Tn. M***",
           "mrNo": "0031****",
@@ -44868,9 +44947,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 2196,
+      "totalRecords": 2197,
       "uniqueIncludedCount": 40,
-      "totalExcludedRecords": 1958,
+      "totalExcludedRecords": 1959,
       "perCpDenominator": {
         "CP-MAMMAE-001": 1,
         "CP-DMCKD-002": 31,
@@ -64047,6 +64126,34 @@
           "mrHash": "cb9268054d82b911",
           "nameHash": "2735129a5f1ac888",
           "diagnosisSpreadsheet": "DHF -G2 Kolesistitis akut | DHF -G2 // Kolesistitis akut // Obs Abdominal Pain",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "9b6aaf7e95b099b0",
+          "mrNo": "0031****",
+          "name": "Tn. M*** I***",
+          "bedLatest": "7.1",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "28/12/2026",
+          "datesSeen": [
+            "2026-12-28"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Obs. vomitus low intake hiponatremia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "25 th",
+          "mrHash": "9b6aaf7e95b099b0",
+          "nameHash": "b362c73bcc525cd6",
+          "diagnosisSpreadsheet": "Obs. vomitus low intake hiponatremia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -84921,8 +85028,8 @@
         "Sheet 2026-12-27",
         "Sheet 2026-12-28"
       ],
-      "totalUniqueInpatients": 388,
-      "totalObservations": 2196,
+      "totalUniqueInpatients": 389,
+      "totalObservations": 2197,
       "auditedWithSimrs": 24
     },
     "realSummary": {
@@ -91850,7 +91957,7 @@
         "date": "2026-12-28",
         "sheetTab": "Tab 2026-12-28",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 387,
+        "totalInpatients": 388,
         "denominator": 39,
         "nominator": 0,
         "complianceRatePct": 0.0,
