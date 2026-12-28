@@ -1,9 +1,74 @@
 {
-  "fetchedAt": "2026-12-28T04:36:23.350745Z",
-  "fetchedAtWib": "2026-12-28 11:35:29 WIB",
+  "fetchedAt": "2026-12-28T05:01:04.015944Z",
+  "fetchedAtWib": "2026-12-28 12:00:28 WIB",
   "sensusDate": "2026-12-28",
-  "totalPatients": 39,
+  "totalPatients": 40,
   "patients": [
+    {
+      "bed": "",
+      "simrsBed": "",
+      "matchedBy": "unmatched",
+      "bedMismatch": false,
+      "mrHash": "217342246514f7a7",
+      "nameHash": "125a3df3466328f9",
+      "dpjp": "",
+      "cppt": [
+        {
+          "idCPPT": "2612281368",
+          "tglCPPT": "Senin, 28 Desember 2026 Jam : 11:42",
+          "pemeriksa": "ASTRI DWI UTAMI. A.Md.Kep",
+          "jenisPegawai": "Paramedis Rawat Inap",
+          "namaRuangan": "Ruang Enggang Gading",
+          "statusVerifikasi": 0,
+          "sudahInstruksi": false,
+          "subjekRingkas": "Kaki dan tangan sulit di gerakkan",
+          "detail": {
+            "subjek": "Kaki dan tangan sulit di gerakkan",
+            "objek": "Tampak lemah",
+            "asesmen": "Gangguan mobilitas fisik",
+            "planning": "",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
+        },
+        {
+          "idCPPT": "2612280225",
+          "tglCPPT": "Senin, 28 Desember 2026 Jam : 06:12",
+          "pemeriksa": "MUHARDANI IQBAL, DR., M.KED (PD), SP.PD",
+          "jenisPegawai": "Dokter Spesialis Penyakit Dalam",
+          "namaRuangan": "Ruang Enggang Gading",
+          "statusVerifikasi": 0,
+          "sudahInstruksi": false,
+          "subjekRingkas": "Kedua tangan dan kaki masih terasa kaku dan nyeri\r\nMual dan pusing\r\nBadan terasa lemah\r\n",
+          "detail": {
+            "subjek": "Kedua tangan dan kaki masih terasa kaku dan nyeri\r\nMual dan pusing\r\nBadan terasa lemah",
+            "objek": "KU: Tampak sakit sedang\r\nTD: 134/98 mmHg\r\nN: 87x/menit\r\nSpO2: 97%\r\nRR: 20x/menit\r\nT: 36.5C\r\nStatus Generalisata\r\nKepala: Normocephal \r\nMata: CA (-/-), SI (-/-)\r\nMulut: Sianosis (-)\r\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-) \r\nPulmo : SNDV (+/+), ronkhi (-/-), wheezing (-/-).\r\nCor : S1S2 regular, gallop (-), murmur (-)\r\nAbdomen: Soepl, BU (+), NT (-)\r\nEkstremitas: Akral hangat, CRT dibawah 2 detik, edema (-)",
+            "asesmen": "Hipokalemia\r\nAKI dd CKD",
+            "planning": "Inj. Mecobalamin 500mg/8 jam\r\nInf nacl 15 tpm makro\r\nInf kidmin 1 fls/24 jam\r\nInj. Ceftriaxone 2gr/24 jam\r\nAspilet 1x80mg\r\nKetorenal 3x2\r\nTx lain lanjut\r\nCek urinalisa, ekg, albumin dan ro thorax pa",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
+        },
+        {
+          "idCPPT": "2612281375",
+          "tglCPPT": "Minggu, 27 Desember 2026 Jam : 23:45",
+          "pemeriksa": "RATNA YUNIAWATI, S.Kep Ners",
+          "jenisPegawai": "Paramedis Rawat Inap",
+          "namaRuangan": "Ruang Enggang Gading",
+          "statusVerifikasi": 0,
+          "sudahInstruksi": false,
+          "subjekRingkas": ""
+        },
+        {
+          "idCPPT": "2612270804",
+          "tglCPPT": "Minggu, 27 Desember 2026 Jam : 16:26",
+          "pemeriksa": "YULI SUPTRIANA, A.MD,KEP",
+          "jenisPegawai": "Paramedis Rawat Inap",
+          "namaRuangan": "Ruang Enggang Gading",
+          "statusVerifikasi": 0,
+          "sudahInstruksi": false,
+          "subjekRingkas": "pasien mengatakan keluannya saat ini lemah "
+        }
+      ]
+    },
     {
       "bed": "7.1",
       "simrsBed": "",
@@ -1763,6 +1828,23 @@
       "dpjp": "",
       "cppt": [
         {
+          "idCPPT": "2612281400",
+          "tglCPPT": "Senin, 28 Desember 2026 Jam : 11:30",
+          "pemeriksa": "ALVIN A. SANI, DR. B.MED SCI. SP.BTKV.",
+          "jenisPegawai": "Dokter Spesialis Kardiologi",
+          "namaRuangan": "Ruang Kakap",
+          "statusVerifikasi": 0,
+          "sudahInstruksi": false,
+          "subjekRingkas": "BTK TS atas konsulnya,\r\n\r\nPasien dengan masalah tsb. telah kami lakukan fistulasi AV (BC kiri) (LA)\r\n\r\nIntraop tak ada penyulit",
+          "detail": {
+            "subjek": "BTK TS atas konsulnya,\r\nPasien dengan masalah tsb. telah kami lakukan fistulasi AV (BC kiri) (LA)\r\nIntraop tak ada penyulit",
+            "objek": "TTV intraop tak ada insult",
+            "asesmen": "CKD on HD\r\nAnemia\r\nPost fistulasi AV (BC kiri) (POD 0)",
+            "planning": "Cefixime 2x200 mg (PO)\r\nCoditam 3x1 (PO)\r\nCilostazol 2x100 mg (PO)\r\nDischarge plan sesuai DPJP\r\nKontrol poli BTKV 2 minggu lagi Selasa/Kamis\r\nBila masih dirawat, GV luka op tiap 2 hari/bila kotor/bila rembes dengan salep Mupirocin 2%\r\nLain2 sesuai DPJP",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
+        },
+        {
           "idCPPT": "2612280655",
           "tglCPPT": "Senin, 28 Desember 2026 Jam : 09:15",
           "pemeriksa": "RILIS A.S. S.KEP.NERS",
@@ -1808,23 +1890,6 @@
           "detail": {
             "subjek": "Napas masih terasa poso\r\nMual (-), muntah (-)\r\nBelum BAB 7 hari",
             "objek": "TEKANAN DARAH : 135/74 MmHg SUHU : 36.8 0C\r\nPERNAFASAN : 20 / Menit BERAT / TINGGI BADAN : 55000/170 gram/cm\r\nNADI : 98 / Menit\r\n23/12————24/12———25/12\r\nHb 8.9——————————6.8\r\nLeu 7.52————————-10.85\r\nTro 313—————————228\r\nUr 189.7————————104.4\r\nCr 9.60—————————6.07\r\neGFR 6—————————11\r\nGDP—————172",
-            "asesmen": "CKD Std 5 \r\nHD \r\nDM\r\nEndopthalmitis",
-            "planning": "",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
-        },
-        {
-          "idCPPT": "2612250252",
-          "tglCPPT": "Jumat, 25 Desember 2026 Jam : 06:25",
-          "pemeriksa": "DANAR ANGGRAHINI. K.D., DR. SP.PD. KGH. FINASIM.",
-          "jenisPegawai": "Dokter Spesialis Penyakit Dalam",
-          "namaRuangan": "Ruang Kakap",
-          "statusVerifikasi": 1,
-          "sudahInstruksi": false,
-          "subjekRingkas": "Napas masih terasa poso\r\nMual (-), muntah (-)\r\nBelum BAB 6 hari",
-          "detail": {
-            "subjek": "Napas masih terasa poso\r\nMual (-), muntah (-)\r\nBelum BAB 6 hari",
-            "objek": "TEKANAN DARAH : 132/87 MmHg SUHU : 36.8 0C\r\nPERNAFASAN : 20 / Menit BERAT / TINGGI BADAN : 55000/170 gram/cm\r\nNADI : 85 / Menit\r\n23/12————24/12\r\nHb 8.9\r\nLeu 7.52\r\nTro 313\r\nUr 189.7\r\nCr 9.60\r\neGFR 6 \r\nGDP—————172",
             "asesmen": "CKD Std 5 \r\nHD \r\nDM\r\nEndopthalmitis",
             "planning": "",
             "verifikasi": "BELUM DI VERIFIKASI"
@@ -2827,7 +2892,14 @@
           "namaRuangan": "Poliklinik Kandungan & Kebidanan",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "kontrol dr .ruangan kakap dng kel.perdarahan sdh 1 bln,nyeri atas sympisis"
+          "subjekRingkas": "kontrol dr .ruangan kakap dng kel.perdarahan sdh 1 bln,nyeri atas sympisis",
+          "detail": {
+            "subjek": "kontrol dr .ruangan kakap dng kel.perdarahan sdh 1 bln,nyeri atas sympisis",
+            "objek": "ku baik",
+            "asesmen": "",
+            "planning": "",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
         },
         {
           "idCPPT": "2612280950",

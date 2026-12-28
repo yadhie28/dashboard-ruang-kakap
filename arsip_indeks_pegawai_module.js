@@ -69,9 +69,21 @@
     return fileId ? `https://drive.google.com/uc?export=download&id=${encodeURIComponent(fileId)}` : '';
   }
 
+  function hasAccess() {
+    return Boolean(
+      window.KakapPortalAuth &&
+      typeof window.KakapPortalAuth.canAccessIndeksPegawai === 'function' &&
+      window.KakapPortalAuth.canAccessIndeksPegawai()
+    );
+  }
+
   function updateSidebarBadge() {
     const badge = document.getElementById('arsipIndeksPegawaiCountBadge');
     if (!badge) return;
+    if (!hasAccess()) {
+      badge.style.display = 'none';
+      return;
+    }
     const total = state.items.length || 22;
     const ready = state.items.length
       ? state.items.filter(item => Number(item.totalFiles) > 0).length
@@ -81,6 +93,7 @@
   }
 
   async function loadData(force = false) {
+    if (!hasAccess()) return;
     if (state.loading) return;
     if (state.items.length && !force) {
       render();
@@ -336,6 +349,10 @@
   function render() {
     const container = document.getElementById('tabArsipIndeksPegawai');
     if (!container) return;
+    if (!hasAccess()) {
+      container.innerHTML = '';
+      return;
+    }
 
     const total = state.items.length;
     const readyItems = state.items.filter(i => Number(i.totalFiles) > 0);
@@ -518,6 +535,7 @@
 
   function init(force = false) {
     updateSidebarBadge();
+    if (!hasAccess()) return;
     if (!state.initialized || force) {
       state.initialized = true;
       loadData(force);

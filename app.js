@@ -259,7 +259,13 @@ function refreshAllExternalModules(force = true) {
     }
   } catch (_) {}
   try {
-    if (window.ArsipIndeksPegawaiModule && typeof window.ArsipIndeksPegawaiModule.refresh === 'function') {
+    if (
+      window.ArsipIndeksPegawaiModule &&
+      typeof window.ArsipIndeksPegawaiModule.refresh === 'function' &&
+      window.KakapPortalAuth &&
+      typeof window.KakapPortalAuth.canAccessIndeksPegawai === 'function' &&
+      window.KakapPortalAuth.canAccessIndeksPegawai()
+    ) {
       window.ArsipIndeksPegawaiModule.refresh();
     }
   } catch (_) {}
@@ -1452,8 +1458,24 @@ function setupEventListeners() {
       if (targetId === 'tabArsipUraianTugas' && window.ArsipUraianTugasModule) {
         window.ArsipUraianTugasModule.init();
       }
-      if (targetId === 'tabArsipIndeksPegawai' && window.ArsipIndeksPegawaiModule) {
-        window.ArsipIndeksPegawaiModule.init();
+      if (targetId === 'tabArsipIndeksPegawai') {
+        const canAccessAip = Boolean(
+          window.KakapPortalAuth &&
+          typeof window.KakapPortalAuth.canAccessIndeksPegawai === 'function' &&
+          window.KakapPortalAuth.canAccessIndeksPegawai()
+        );
+        if (!canAccessAip) {
+          if (typeof showToast === 'function') {
+            showToast('Menu Indeks Pegawai hanya dapat diakses oleh akun Rusmulyadi.', 'warning');
+          }
+          if (window.KakapPortalAuth && typeof window.KakapPortalAuth.applyMenuRoleVisibility === 'function') {
+            window.KakapPortalAuth.applyMenuRoleVisibility();
+          }
+          return;
+        }
+        if (window.ArsipIndeksPegawaiModule) {
+          window.ArsipIndeksPegawaiModule.init();
+        }
       }
       if (targetId === 'tabArsipProgramKerja' && window.ArsipProgramKerjaModule) {
         window.ArsipProgramKerjaModule.init();

@@ -444,6 +444,10 @@
     return isRusmulyadi(user);
   }
 
+  function canAccessIndeksPegawai(user) {
+    return isRusmulyadi(user);
+  }
+
   function setMenuLockVisual(btn, locked, label, ownerLabel = 'Kepala Ruang') {
     if (!btn) return;
     // Judul menu tetap terlihat oleh semua staf
@@ -471,6 +475,7 @@
     const allowedSurat = canAccessSuratKeluar(currentUser);
     const allowedRoster = canAccessRosterDinas(currentUser);
     const allowedKronologi = canAccessArsipKronologi(currentUser);
+    const allowedIndeks = canAccessIndeksPegawai(currentUser);
     const btnSurat = document.getElementById('btnTabSuratKeluar');
     const panelSurat = document.getElementById('tabSuratKeluar');
     const badgeSurat = document.getElementById('suratKeluarCountBadge');
@@ -479,10 +484,14 @@
     const btnKronologi = document.getElementById('btnTabArsipKronologi');
     const panelKronologi = document.getElementById('tabArsipKronologi');
     const badgeKronologi = document.getElementById('arsipKronologiCountBadge');
+    const btnIndeks = document.getElementById('btnTabArsipIndeksPegawai');
+    const panelIndeks = document.getElementById('tabArsipIndeksPegawai');
+    const badgeIndeks = document.getElementById('arsipIndeksPegawaiCountBadge');
 
     setMenuLockVisual(btnSurat, !allowedSurat, 'Surat Keluar', 'Kepala Ruang');
     setMenuLockVisual(btnRoster, !allowedRoster, 'Pembuatan Roster Dinas', 'Rusmulyadi');
     setMenuLockVisual(btnKronologi, !allowedKronologi, 'Kronologi', 'Rusmulyadi');
+    setMenuLockVisual(btnIndeks, !allowedIndeks, 'Indeks Pegawai', 'Rusmulyadi');
 
     const closeLockedPanel = (btn, panel) => {
       if (btn) btn.classList.remove('active');
@@ -521,6 +530,13 @@
       closeLockedPanel(btnKronologi, panelKronologi);
     } else if (window.ArsipKronologiModule && typeof window.ArsipKronologiModule.init === 'function') {
       try { window.ArsipKronologiModule.init(false); } catch (_) {}
+    }
+
+    if (!allowedIndeks) {
+      if (badgeIndeks) badgeIndeks.style.display = 'none';
+      closeLockedPanel(btnIndeks, panelIndeks);
+    } else if (window.ArsipIndeksPegawaiModule && typeof window.ArsipIndeksPegawaiModule.init === 'function') {
+      try { window.ArsipIndeksPegawaiModule.init(false); } catch (_) {}
     }
   }
 
@@ -1160,6 +1176,7 @@
     canAccessSuratKeluar,
     canAccessRosterDinas,
     canAccessArsipKronologi,
+    canAccessIndeksPegawai,
     applyMenuRoleVisibility,
     getCurrentUser: () => currentUser,
     showLoginPortal: renderLoginPortalOverlay,
