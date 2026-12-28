@@ -7,31 +7,31 @@
    ========================================================================== */
 
 :root {
-  /* Airtable Design System Theme (Editorial Light Canvas) */
-  --bg-base: #ffffff;
+  /* Algolia Design System Theme (Midnight-Navy + Pale Grey Canvas) */
+  --bg-base: #f6f6f6;
   --bg-surface: #ffffff;
   --bg-card: #ffffff;
-  --bg-surface-elevated: #f8fafc;
+  --bg-surface-elevated: #f5f5fa;
   --bg-surface-card: rgba(255, 255, 255, 0.98);
   --bg-glass: rgba(255, 255, 255, 0.94);
   --input-bg: #ffffff;
-  --table-header-bg: #f8fafc;
+  --table-header-bg: #f9f9f9;
 
-  --border-subtle: #ebebeb;
-  --border-color: #dddddd;
-  --border-medium: #9297a0;
-  --border-glow: rgba(27, 97, 201, 0.25);
+  --border-subtle: #ebebef;
+  --border-color: #d6d6e7;
+  --border-medium: #9698c3;
+  --border-glow: rgba(30, 89, 255, 0.28);
 
-  --text-primary: #181d26;
-  --text-secondary: #333840;
-  --text-muted: #41454d;
+  --text-primary: #23263b;
+  --text-secondary: #374151;
+  --text-muted: #484c7a;
   --text-inverse: #ffffff;
 
-  /* Airtable Near-Black Primary & Cobalt Link Accent */
-  --accent-primary: #181d26;
-  --accent-primary-hover: #0d1218;
-  --accent-primary-light: #eef4ff;
-  --accent-primary-glow: rgba(27, 97, 201, 0.2);
+  /* Algolia Electric Blue Primary & Midnight Navy Accent */
+  --accent-primary: #1e59ff;
+  --accent-primary-hover: #003dff;
+  --accent-primary-light: #eef2ff;
+  --accent-primary-glow: rgba(30, 89, 255, 0.22);
   --accent-cyan: #0891b2;
   --accent-cyan-light: #ecfeff;
   --accent-emerald: #059669;
@@ -130,23 +130,23 @@
 
 /* Optional Dark Theme Switcher */
 [data-theme="dark"] {
-  --bg-base: #181d26;
-  --bg-surface: #1d1f25;
-  --bg-card: #1d1f25;
-  --bg-surface-elevated: #262a33;
-  --bg-surface-card: rgba(29, 31, 37, 0.96);
-  --bg-glass: rgba(24, 29, 38, 0.94);
-  --input-bg: #181d26;
-  --table-header-bg: #262a33;
+  --bg-base: #000033;
+  --bg-surface: #111247;
+  --bg-card: #111247;
+  --bg-surface-elevated: #1a1d5e;
+  --bg-surface-card: rgba(17, 18, 71, 0.96);
+  --bg-glass: rgba(0, 0, 51, 0.94);
+  --input-bg: #0b0c3b;
+  --table-header-bg: #1a1d5e;
 
-  --border-subtle: #2d323d;
-  --border-color: #2d323d;
-  --border-medium: #41454d;
-  --border-glow: rgba(69, 143, 255, 0.35);
+  --border-subtle: #242757;
+  --border-color: #242757;
+  --border-medium: #3a70ff;
+  --border-glow: rgba(69, 122, 255, 0.4);
 
   --text-primary: #ffffff;
-  --text-secondary: #e0e2e6;
-  --text-muted: #9297a0;
+  --text-secondary: #e2e8f0;
+  --text-muted: #9698c3;
   --text-inverse: #0f172a;
 
   --accent-primary: #38bdf8;
@@ -10012,7 +10012,7 @@ body {
 }
 
 /* ==========================================================================
-   AIRTABLE DESIGN SYSTEM LAYER (from DESIGN.md)
+   ALGOLIA DESIGN SYSTEM LAYER (from DESIGN.md)
    ========================================================================== */
 body {
   background: var(--bg-base);
@@ -10020,49 +10020,61 @@ body {
 }
 
 .kakap-header {
-  background: #ffffff;
-  border-bottom: 1px solid #dddddd;
+  background: #000033;
+  border-bottom: 1px solid #242757;
+  color: #ffffff;
 }
 
-[data-theme="dark"] .kakap-header {
-  background: var(--bg-surface);
-  border-bottom-color: var(--border-color);
+.kakap-header .brand-title,
+.kakap-header h1,
+.kakap-header .brand-sub,
+.kakap-header .btn-secondary,
+.kakap-header .kakap-sidebar-toggle-btn {
+  color: #ffffff;
+}
+
+.kakap-header .kakap-sidebar-toggle-btn,
+.kakap-header .btn-secondary {
+  background: #111247;
+  border-color: #242757;
 }
 
 .kakap-sidebar {
-  background: #f8fafc;
-  border-right: 1px solid #dddddd;
+  background: #000033;
+  border-right: 1px solid #242757;
 }
 
-[data-theme="dark"] .kakap-sidebar {
-  background: var(--bg-surface);
-  border-right-color: var(--border-color);
+.kakap-nav-group-label {
+  color: #9698c3;
 }
 
 .kakap-sidebar-search {
   border-radius: 10px;
-  border: 1px solid #dddddd;
-  background: #ffffff;
+  border: 1px solid #242757;
+  background: #111247;
 }
 
-[data-theme="dark"] .kakap-sidebar-search {
-  background: var(--bg-surface-elevated);
-  border-color: var(--border-color);
+.kakap-sidebar-search input {
+  color: #ffffff;
+}
+
+.kakap-sidebar-search input::placeholder {
+  color: #9698c3;
 }
 
 .kakap-sidebar-nav .tab-btn {
   border-radius: 10px;
-  color: var(--text-secondary);
+  color: #d6d6e7;
   font-weight: 500;
 }
 
 .kakap-sidebar-nav .tab-btn:hover {
-  background: #e0e2e6;
-  color: #181d26;
+  background: #111247;
+  color: #ffffff;
 }
 
 .kakap-sidebar-nav .tab-btn.active {
-  background: #181d26;
+  background: linear-gradient(135deg, #457aff, #003dff);
   color: #ffffff;
   font-weight: 600;
 }
@@ -10072,12 +10084,14 @@ body {
 }
 
 .kakap-sidebar-nav .tab-btn.active::before {
-  background: #1b61c9;
+  background: #e2ff66;
 }
 
-[data-theme="dark"] .kakap-sidebar-nav .tab-btn.active {
-  background: #1b61c9;
-  color: #ffffff;
+.kakap-sidebar-footer,
+.kakap-collapse-btn {
+  background: #000033;
+  border-top-color: #242757;
+  color: #d6d6e7;
 }
 
 .card,
@@ -10087,7 +10101,7 @@ body {
 .bed-card {
   background: var(--bg-card);
   border-radius: 12px;
-  border-color: #dddddd;
+  border-color: #d6d6e7;
   color: var(--text-primary);
 }
 
@@ -10096,46 +10110,47 @@ body {
 [data-theme="dark"] .sk-kpi-card,
 [data-theme="dark"] .kpi-card,
 [data-theme="dark"] .bed-card {
-  border-color: var(--border-color);
+  border-color: #242757;
 }
 
 .btn {
-  border-radius: 9999px;
-  font-weight: 500;
+  border-radius: 8px;
+  font-weight: 600;
 }
 
 .btn-primary {
-  background: #181d26;
-  border-color: #181d26;
+  background: linear-gradient(135deg, #457aff, #003dff);
+  border-color: #1e59ff;
   color: #ffffff;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #0d1218;
-  border-color: #0d1218;
+  background: #003dff;
+  border-color: #003dff;
 }
 
 .btn-secondary {
   background: #ffffff;
-  border-color: #dddddd;
-  color: #181d26;
+  border-color: #d6d6e7;
+  color: #23263b;
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: #f8fafc;
-  border-color: #9297a0;
+  background: #f5f5fa;
+  border-color: #3a70ff;
+  color: #1e59ff;
 }
 
 [data-theme="dark"] .btn-secondary {
-  background: var(--bg-surface-elevated);
-  border-color: var(--border-color);
-  color: var(--text-primary);
+  background: #111247;
+  border-color: #242757;
+  color: #ffffff;
 }
 
 .sk-input,
 .sk-select {
-  border-radius: 10px;
-  border-color: #dddddd;
+  border-radius: 8px;
+  border-color: #d6d6e7;
 }
 
 .sk-pill,
@@ -10144,17 +10159,17 @@ body {
 }
 
 .lb-tab-badge {
-  background: #eef4ff;
-  color: #1b61c9;
+  background: #1e59ff;
+  color: #ffffff;
 }
 
 .tab-btn.active .lb-tab-badge {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.22);
   color: #ffffff;
 }
 
 ::selection {
-  background: rgba(27, 97, 201, 0.18);
+  background: rgba(30, 89, 255, 0.2);
   color: inherit;
 }
 
