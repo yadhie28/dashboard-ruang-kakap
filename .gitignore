@@ -16,6 +16,8 @@ scratch/
 # Keamanan Data Pasien & Kunci Rahasia (jangan pernah di-commit ke repositori publik)
 kakap_data.xlsx
 *.xlsx
+!arsip_jadwal_dinas/*.xlsx
+!arsip_usulan_kakap/**/*.xlsx
 simrs_raw_snapshot.json
 wa_gateway_config.json
 .env
