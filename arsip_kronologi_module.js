@@ -28,15 +28,28 @@
       .replace(/'/g, '&#39;');
   }
 
+  function hasAccess() {
+    return Boolean(
+      window.KakapPortalAuth &&
+      typeof window.KakapPortalAuth.canAccessArsipKronologi === 'function' &&
+      window.KakapPortalAuth.canAccessArsipKronologi()
+    );
+  }
+
   function updateSidebarBadge() {
     const badge = document.getElementById('arsipKronologiCountBadge');
     if (!badge) return;
+    if (!hasAccess()) {
+      badge.style.display = 'none';
+      return;
+    }
     const count = state.items.length || 3;
     badge.textContent = String(count);
     badge.style.display = 'inline-flex';
   }
 
   async function loadData(force = false) {
+    if (!hasAccess()) return;
     if (state.loading) return;
     if (state.items.length && !force) {
       render();
@@ -179,6 +192,10 @@
   function render() {
     const container = document.getElementById('tabArsipKronologi');
     if (!container) return;
+    if (!hasAccess()) {
+      container.innerHTML = '';
+      return;
+    }
 
     const filtered = getFilteredItems();
     const totalKb = state.items.reduce((sum, i) => sum + ((Number(i.sizeBytes) || 0) / 1024), 0);
@@ -302,6 +319,7 @@
 
   function init(force = false) {
     updateSidebarBadge();
+    if (!hasAccess()) return;
     if (!state.initialized || force) {
       state.initialized = true;
       loadData(force);

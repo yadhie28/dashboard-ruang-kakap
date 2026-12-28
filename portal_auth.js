@@ -426,15 +426,25 @@
     return role === 'karu' || role === 'kepala ruang';
   }
 
+  function isRusmulyadi(user) {
+    const u = user || currentUser;
+    if (!u || !u.id) return false;
+    return String(u.id).trim().toLowerCase() === 'rusmulyadi';
+  }
+
   function canAccessSuratKeluar(user) {
     return isKepalaRuang(user);
   }
 
   function canAccessRosterDinas(user) {
-    return isKepalaRuang(user);
+    return isRusmulyadi(user);
   }
 
-  function setMenuLockVisual(btn, locked, label) {
+  function canAccessArsipKronologi(user) {
+    return isRusmulyadi(user);
+  }
+
+  function setMenuLockVisual(btn, locked, label, ownerLabel = 'Kepala Ruang') {
     if (!btn) return;
     // Judul menu tetap terlihat oleh semua staf
     btn.style.display = '';
@@ -442,7 +452,7 @@
     btn.removeAttribute('aria-hidden');
     btn.setAttribute('aria-disabled', locked ? 'true' : 'false');
     btn.classList.toggle('is-karu-locked', Boolean(locked));
-    btn.title = locked ? `${label} (Terkunci — Khusus Kepala Ruang)` : `${label} (Khusus Kepala Ruang)`;
+    btn.title = locked ? `${label} (Terkunci — Khusus ${ownerLabel})` : `${label} (Khusus ${ownerLabel})`;
     let lockEl = btn.querySelector('.kr-menu-lock-icon');
     if (locked) {
       if (!lockEl) {
@@ -460,14 +470,19 @@
   function applyMenuRoleVisibility() {
     const allowedSurat = canAccessSuratKeluar(currentUser);
     const allowedRoster = canAccessRosterDinas(currentUser);
+    const allowedKronologi = canAccessArsipKronologi(currentUser);
     const btnSurat = document.getElementById('btnTabSuratKeluar');
     const panelSurat = document.getElementById('tabSuratKeluar');
     const badgeSurat = document.getElementById('suratKeluarCountBadge');
     const btnRoster = document.getElementById('btnTabRosterDinas');
     const panelRoster = document.getElementById('tabRosterDinas');
+    const btnKronologi = document.getElementById('btnTabArsipKronologi');
+    const panelKronologi = document.getElementById('tabArsipKronologi');
+    const badgeKronologi = document.getElementById('arsipKronologiCountBadge');
 
-    setMenuLockVisual(btnSurat, !allowedSurat, 'Surat Keluar');
-    setMenuLockVisual(btnRoster, !allowedRoster, 'Pembuatan Roster Dinas');
+    setMenuLockVisual(btnSurat, !allowedSurat, 'Surat Keluar', 'Kepala Ruang');
+    setMenuLockVisual(btnRoster, !allowedRoster, 'Pembuatan Roster Dinas', 'Rusmulyadi');
+    setMenuLockVisual(btnKronologi, !allowedKronologi, 'Arsip Kronologi', 'Rusmulyadi');
 
     const closeLockedPanel = (btn, panel) => {
       if (btn) btn.classList.remove('active');
@@ -499,6 +514,13 @@
 
     if (!allowedRoster) {
       closeLockedPanel(btnRoster, panelRoster);
+    }
+
+    if (!allowedKronologi) {
+      if (badgeKronologi) badgeKronologi.style.display = 'none';
+      closeLockedPanel(btnKronologi, panelKronologi);
+    } else if (window.ArsipKronologiModule && typeof window.ArsipKronologiModule.init === 'function') {
+      try { window.ArsipKronologiModule.init(false); } catch (_) {}
     }
   }
 
@@ -1134,8 +1156,10 @@
     getSyncSource: () => activePasswordSource,
     isUnlocked: () => Boolean(currentUser && vaultUnlocked),
     isKepalaRuang,
+    isRusmulyadi,
     canAccessSuratKeluar,
     canAccessRosterDinas,
+    canAccessArsipKronologi,
     applyMenuRoleVisibility,
     getCurrentUser: () => currentUser,
     showLoginPortal: renderLoginPortalOverlay,

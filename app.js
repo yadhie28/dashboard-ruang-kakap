@@ -279,7 +279,13 @@ function refreshAllExternalModules(force = true) {
     }
   } catch (_) {}
   try {
-    if (window.ArsipKronologiModule && typeof window.ArsipKronologiModule.refresh === 'function') {
+    if (
+      window.ArsipKronologiModule &&
+      typeof window.ArsipKronologiModule.refresh === 'function' &&
+      window.KakapPortalAuth &&
+      typeof window.KakapPortalAuth.canAccessArsipKronologi === 'function' &&
+      window.KakapPortalAuth.canAccessArsipKronologi()
+    ) {
       window.ArsipKronologiModule.refresh();
     }
   } catch (_) {}
@@ -1458,8 +1464,24 @@ function setupEventListeners() {
       if (targetId === 'tabArsipUsulan' && window.ArsipUsulanModule) {
         window.ArsipUsulanModule.init();
       }
-      if (targetId === 'tabArsipKronologi' && window.ArsipKronologiModule) {
-        window.ArsipKronologiModule.init();
+      if (targetId === 'tabArsipKronologi') {
+        const canAccessAk = Boolean(
+          window.KakapPortalAuth &&
+          typeof window.KakapPortalAuth.canAccessArsipKronologi === 'function' &&
+          window.KakapPortalAuth.canAccessArsipKronologi()
+        );
+        if (!canAccessAk) {
+          if (typeof showToast === 'function') {
+            showToast('Menu Arsip Kronologi hanya dapat diakses oleh akun Rusmulyadi.', 'warning');
+          }
+          if (window.KakapPortalAuth && typeof window.KakapPortalAuth.applyMenuRoleVisibility === 'function') {
+            window.KakapPortalAuth.applyMenuRoleVisibility();
+          }
+          return;
+        }
+        if (window.ArsipKronologiModule) {
+          window.ArsipKronologiModule.init();
+        }
       }
       if (targetId === 'tabSuratKeluar') {
         const canAccessSk = Boolean(
@@ -1494,7 +1516,7 @@ function setupEventListeners() {
         );
         if (!canAccessRd) {
           if (typeof showToast === 'function') {
-            showToast('Menu Pembuatan Roster Dinas hanya dapat diakses oleh Kepala Ruang.', 'warning');
+            showToast('Menu Pembuatan Roster Dinas hanya dapat diakses oleh akun Rusmulyadi.', 'warning');
           }
           if (window.KakapPortalAuth && typeof window.KakapPortalAuth.applyMenuRoleVisibility === 'function') {
             window.KakapPortalAuth.applyMenuRoleVisibility();
