@@ -266,13 +266,16 @@ async function triggerAutoSyncOnOpen(trigger = 'on_open', options = {}) {
   const isStaticCloud = host.endsWith('github.io') || host === '';
   if (isStaticCloud) {
     if (reloadStatic) {
+      if (isLoginTrigger && user && user.shortName) {
+        showToast(`🔄 Menarik data terbaru dari Google Sheets & cloud untuk ${user.shortName}...`, 'info');
+      }
       try {
         await loadData({
           silent: true,
-          onlyIfUpdated: true,
+          onlyIfUpdated: false,
           reason: user && user.shortName
-            ? `✅ Data terbaru dimuat untuk akun ${user.shortName}`
-            : '✅ Data terbaru dimuat'
+            ? `✅ Data terbaru selesai dimuat untuk akun ${user.shortName}`
+            : '✅ Data terbaru selesai dimuat'
         });
         refreshAllExternalModules(true);
       } catch (_) {}
