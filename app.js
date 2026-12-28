@@ -273,6 +273,11 @@ function refreshAllExternalModules(force = true) {
       window.ArsipPenyuluhanModule.refresh();
     }
   } catch (_) {}
+  try {
+    if (window.ArsipUsulanModule && typeof window.ArsipUsulanModule.refresh === 'function') {
+      window.ArsipUsulanModule.refresh();
+    }
+  } catch (_) {}
 }
 
 let _autoSyncPollTimer = null;
