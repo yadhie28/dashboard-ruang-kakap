@@ -7,31 +7,31 @@
    ========================================================================== */
 
 :root {
-  /* 1Win Design System Theme (Dark-First Surface Ladder) */
-  --bg-base: #141415;
-  --bg-surface: #2e3035;
-  --bg-card: #2e3035;
-  --bg-surface-elevated: #23252a;
-  --bg-surface-card: rgba(46, 48, 53, 0.96);
-  --bg-glass: rgba(20, 20, 21, 0.94);
-  --input-bg: #1e2024;
-  --table-header-bg: #23252a;
+  /* Airtable Design System Theme (Editorial Light Canvas) */
+  --bg-base: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-surface-elevated: #f8fafc;
+  --bg-surface-card: rgba(255, 255, 255, 0.98);
+  --bg-glass: rgba(255, 255, 255, 0.94);
+  --input-bg: #ffffff;
+  --table-header-bg: #f8fafc;
 
-  --border-subtle: #2d2f33;
-  --border-color: #2d2f33;
-  --border-medium: #53575f;
-  --border-glow: rgba(0, 178, 75, 0.35);
+  --border-subtle: #ebebeb;
+  --border-color: #dddddd;
+  --border-medium: #9297a0;
+  --border-glow: rgba(27, 97, 201, 0.25);
 
-  --text-primary: #f0f2f5;
-  --text-secondary: #cbd2df;
-  --text-muted: #9aa1b1;
+  --text-primary: #181d26;
+  --text-secondary: #333840;
+  --text-muted: #41454d;
   --text-inverse: #ffffff;
 
-  /* 1Win Vivid Green Primary & Electric Blue Secondary */
-  --accent-primary: #00b24b;
-  --accent-primary-hover: #009940;
-  --accent-primary-light: rgba(0, 178, 75, 0.16);
-  --accent-primary-glow: rgba(0, 178, 75, 0.24);
+  /* Airtable Near-Black Primary & Cobalt Link Accent */
+  --accent-primary: #181d26;
+  --accent-primary-hover: #0d1218;
+  --accent-primary-light: #eef4ff;
+  --accent-primary-glow: rgba(27, 97, 201, 0.2);
   --accent-cyan: #0891b2;
   --accent-cyan-light: #ecfeff;
   --accent-emerald: #059669;
@@ -130,23 +130,23 @@
 
 /* Optional Dark Theme Switcher */
 [data-theme="dark"] {
-  --bg-base: #141415;
-  --bg-surface: #2e3035;
-  --bg-card: #2e3035;
-  --bg-surface-elevated: #23252a;
-  --bg-surface-card: rgba(46, 48, 53, 0.96);
-  --bg-glass: rgba(20, 20, 21, 0.94);
-  --input-bg: #1e2024;
-  --table-header-bg: #23252a;
+  --bg-base: #181d26;
+  --bg-surface: #1d1f25;
+  --bg-card: #1d1f25;
+  --bg-surface-elevated: #262a33;
+  --bg-surface-card: rgba(29, 31, 37, 0.96);
+  --bg-glass: rgba(24, 29, 38, 0.94);
+  --input-bg: #181d26;
+  --table-header-bg: #262a33;
 
-  --border-subtle: #2d2f33;
-  --border-color: #2d2f33;
-  --border-medium: #53575f;
-  --border-glow: rgba(0, 117, 255, 0.4);
+  --border-subtle: #2d323d;
+  --border-color: #2d323d;
+  --border-medium: #41454d;
+  --border-glow: rgba(69, 143, 255, 0.35);
 
-  --text-primary: #f0f2f5;
-  --text-secondary: #cbd2df;
-  --text-muted: #9aa1b1;
+  --text-primary: #ffffff;
+  --text-secondary: #e0e2e6;
+  --text-muted: #9297a0;
   --text-inverse: #0f172a;
 
   --accent-primary: #38bdf8;
@@ -10012,56 +10012,72 @@ body {
 }
 
 /* ==========================================================================
-   1WIN DESIGN SYSTEM LAYER (from DESIGN.md)
+   AIRTABLE DESIGN SYSTEM LAYER (from DESIGN.md)
    ========================================================================== */
 body {
-  background: #141415;
-  color: #f0f2f5;
+  background: var(--bg-base);
+  color: var(--text-primary);
 }
 
 .kakap-header {
-  background: #141415;
-  border-bottom: 1px solid #2d2f33;
+  background: #ffffff;
+  border-bottom: 1px solid #dddddd;
+}
+
+[data-theme="dark"] .kakap-header {
+  background: var(--bg-surface);
+  border-bottom-color: var(--border-color);
 }
 
 .kakap-sidebar {
-  background: #141415;
-  border-right: 1px solid #2d2f33;
+  background: #f8fafc;
+  border-right: 1px solid #dddddd;
+}
+
+[data-theme="dark"] .kakap-sidebar {
+  background: var(--bg-surface);
+  border-right-color: var(--border-color);
 }
 
 .kakap-sidebar-search {
   border-radius: 10px;
-  border: 1px solid #2d2f33;
-  background: #2e3035;
+  border: 1px solid #dddddd;
+  background: #ffffff;
 }
 
-.kakap-sidebar-search input {
-  color: #f0f2f5;
+[data-theme="dark"] .kakap-sidebar-search {
+  background: var(--bg-surface-elevated);
+  border-color: var(--border-color);
 }
 
 .kakap-sidebar-nav .tab-btn {
   border-radius: 10px;
-  color: #9aa1b1;
-  font-weight: 600;
+  color: var(--text-secondary);
+  font-weight: 500;
 }
 
 .kakap-sidebar-nav .tab-btn:hover {
-  background: #2e3035;
-  color: #f0f2f5;
+  background: #e0e2e6;
+  color: #181d26;
 }
 
 .kakap-sidebar-nav .tab-btn.active {
-  background: rgba(0, 117, 255, 0.16);
-  color: #f0f2f5;
-  font-weight: 700;
+  background: #181d26;
+  color: #ffffff;
+  font-weight: 600;
 }
 
 .kakap-sidebar-nav .tab-btn.active svg {
-  color: #0075ff;
+  color: #ffffff;
 }
 
 .kakap-sidebar-nav .tab-btn.active::before {
-  background: #0075ff;
+  background: #1b61c9;
+}
+
+[data-theme="dark"] .kakap-sidebar-nav .tab-btn.active {
+  background: #1b61c9;
+  color: #ffffff;
 }
 
 .card,
@@ -10069,65 +10085,76 @@ body {
 .sk-kpi-card,
 .kpi-card,
 .bed-card {
-  background: #2e3035;
-  border-radius: 16px;
-  border-color: #2d2f33;
-  color: #f0f2f5;
+  background: var(--bg-card);
+  border-radius: 12px;
+  border-color: #dddddd;
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .card,
+[data-theme="dark"] .sk-header-card,
+[data-theme="dark"] .sk-kpi-card,
+[data-theme="dark"] .kpi-card,
+[data-theme="dark"] .bed-card {
+  border-color: var(--border-color);
 }
 
 .btn {
-  border-radius: 10px;
-  font-weight: 600;
+  border-radius: 9999px;
+  font-weight: 500;
 }
 
 .btn-primary {
-  background: #00b24b;
-  border-color: #00b24b;
+  background: #181d26;
+  border-color: #181d26;
   color: #ffffff;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #009940;
-  border-color: #009940;
+  background: #0d1218;
+  border-color: #0d1218;
 }
 
 .btn-secondary {
-  background: #23252a;
-  border-color: #53575f;
-  color: #f0f2f5;
+  background: #ffffff;
+  border-color: #dddddd;
+  color: #181d26;
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: #0075ff;
-  border-color: #0075ff;
-  color: #ffffff;
+  background: #f8fafc;
+  border-color: #9297a0;
+}
+
+[data-theme="dark"] .btn-secondary {
+  background: var(--bg-surface-elevated);
+  border-color: var(--border-color);
+  color: var(--text-primary);
 }
 
 .sk-input,
-.sk-select,
-.data-table {
-  background: #1e2024;
-  border-color: #2d2f33;
-  color: #f0f2f5;
-}
-
-.data-table th {
-  background: #23252a;
-  color: #f0f2f5;
+.sk-select {
+  border-radius: 10px;
+  border-color: #dddddd;
 }
 
 .sk-pill,
 .lb-tab-badge {
-  border-radius: 999px;
+  border-radius: 9999px;
 }
 
 .lb-tab-badge {
-  background: #0075ff;
+  background: #eef4ff;
+  color: #1b61c9;
+}
+
+.tab-btn.active .lb-tab-badge {
+  background: rgba(255, 255, 255, 0.2);
   color: #ffffff;
 }
 
 ::selection {
-  background: rgba(0, 178, 75, 0.28);
-  color: #ffffff;
+  background: rgba(27, 97, 201, 0.18);
+  color: inherit;
 }
 
