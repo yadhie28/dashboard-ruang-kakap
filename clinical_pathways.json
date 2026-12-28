@@ -68,12 +68,12 @@
         "2026-12-27",
         "2026-12-28"
       ],
-      "totalObservations": 2195,
+      "totalObservations": 2196,
       "observationsIncludedCount": 238,
-      "observationsExcludedCount": 1957,
-      "totalUniquePatients": 387,
+      "observationsExcludedCount": 1958,
+      "totalUniquePatients": 388,
       "uniqueIncludedCount": 40,
-      "uniqueExcludedCount": 347,
+      "uniqueExcludedCount": 348,
       "uniqueCoveragePct": 10.3,
       "perCpSummary": {
         "CP-MAMMAE-001": {
@@ -610,7 +610,7 @@
                 "2026-12-27",
                 "2026-12-28"
               ],
-              "diagnosis": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi",
+              "diagnosis": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi | Ileus Obstruksi",
               "reason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)"
             },
             {
@@ -3972,13 +3972,13 @@
               "diagnosis": "DHF -G2 Kolesistitis akut | DHF -G2 // Kolesistitis akut // Obs Abdominal Pain"
             }
           ],
-          "pct": 68.3
+          "pct": 68.1
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
           "label": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "color": "#ef4444",
-          "count": 81,
+          "count": 82,
           "patients": [
             {
               "mrNo": "0030****",
@@ -5078,9 +5078,18 @@
                 "2026-12-27"
               ],
               "diagnosis": "edema paru dt uremic lung dd heart failure AKI dd ackd"
+            },
+            {
+              "mrNo": "0029****",
+              "name": "Tn. M*** B***",
+              "bed": "8.1",
+              "datesSeen": [
+                "2026-12-28"
+              ],
+              "diagnosis": "CKD on HD febris h1 susp Infected CDL Hipertensi"
             }
           ],
-          "pct": 23.3
+          "pct": 23.6
         },
         "DM_NON_CKD": {
           "category": "DM_NON_CKD",
@@ -5477,7 +5486,7 @@
               "diagnosis": "- syok hipoglikemia - DM tipe 2"
             }
           ],
-          "pct": 8.4
+          "pct": 8.3
         }
       },
       "dailyBreakdown": [
@@ -5868,10 +5877,10 @@
         },
         {
           "date": "2026-12-28",
-          "total": 38,
+          "total": 39,
           "included": 8,
-          "excluded": 30,
-          "coveragePct": 21.1
+          "excluded": 31,
+          "coveragePct": 20.5
         }
       ],
       "uniquePatientsList": [
@@ -24156,7 +24165,8 @@
           "daysInWard": 6,
           "diagnoses": [
             "CKD std V pro HD Inisiasi DM HT",
-            "hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi"
+            "hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi",
+            "Ileus Obstruksi"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -24167,7 +24177,7 @@
           "age": "43 th",
           "mrHash": "2b3400bd8ab3d0cc",
           "nameHash": "626ec75d49dc21b9",
-          "diagnosisSpreadsheet": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi"
+          "diagnosisSpreadsheet": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi | Ileus Obstruksi"
         },
         {
           "key": "57820202e5f34a42",
@@ -24886,6 +24896,34 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "fdd6e769133f71f0",
+          "mrNo": "0029****",
+          "name": "Tn. M*** B***",
+          "bedLatest": "8.1",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "28/12/2026",
+          "datesSeen": [
+            "2026-12-28"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CKD on HD febris h1 susp Infected CDL Hipertensi"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "57 th",
+          "mrHash": "fdd6e769133f71f0",
+          "nameHash": "7cf5c4f485895b51",
+          "diagnosisSpreadsheet": "CKD on HD febris h1 susp Infected CDL Hipertensi",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
         },
         {
           "key": "6d8afdc848fba0f8",
@@ -32398,7 +32436,8 @@
           "daysInWard": 6,
           "diagnoses": [
             "CKD std V pro HD Inisiasi DM HT",
-            "hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi"
+            "hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi",
+            "Ileus Obstruksi"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -32409,7 +32448,7 @@
           "age": "43 th",
           "mrHash": "2b3400bd8ab3d0cc",
           "nameHash": "626ec75d49dc21b9",
-          "diagnosisSpreadsheet": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi"
+          "diagnosisSpreadsheet": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi | Ileus Obstruksi"
         },
         {
           "key": "5f80c02246fcf6f4",
@@ -44216,14 +44255,42 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "fdd6e769133f71f0",
+          "mrNo": "0029****",
+          "name": "Tn. M*** B***",
+          "bedLatest": "8.1",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "28/12/2026",
+          "datesSeen": [
+            "2026-12-28"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CKD on HD febris h1 susp Infected CDL Hipertensi"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "57 th",
+          "mrHash": "fdd6e769133f71f0",
+          "nameHash": "7cf5c4f485895b51",
+          "diagnosisSpreadsheet": "CKD on HD febris h1 susp Infected CDL Hipertensi",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
         }
       ]
     },
     "today": {
-      "totalInpatients": 38,
+      "totalInpatients": 39,
       "denominatorIncluded": 9,
-      "totalExcluded": 29,
-      "wardCoveragePct": 23.7,
+      "totalExcluded": 30,
+      "wardCoveragePct": 23.1,
       "perCpDenominator": {
         "CP-MAMMAE-001": 1,
         "CP-DMCKD-002": 5,
@@ -44634,7 +44701,7 @@
           "bed": "6.3",
           "name": "Ny. A***",
           "mrNo": "0031****",
-          "diagnosis": "hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi",
+          "diagnosis": "Ileus Obstruksi",
           "doctor": "dr. Yustar Mulyadi, Sp.PD",
           "los": 6,
           "gender": "P",
@@ -44642,7 +44709,7 @@
           "admissionDate": "23/12/2026",
           "date": "2026-12-28",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "6.4",
@@ -44682,6 +44749,20 @@
           "gender": "L",
           "age": "",
           "admissionDate": "17/12/2026",
+          "date": "2026-12-28",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+        },
+        {
+          "bed": "8.1",
+          "name": "Tn. M*** B***",
+          "mrNo": "0029****",
+          "diagnosis": "CKD on HD febris h1 susp Infected CDL Hipertensi",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "los": 1,
+          "gender": "L",
+          "age": "57 th",
+          "admissionDate": "28/12/2026",
           "date": "2026-12-28",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
@@ -44787,9 +44868,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 2195,
+      "totalRecords": 2196,
       "uniqueIncludedCount": 40,
-      "totalExcludedRecords": 1957,
+      "totalExcludedRecords": 1958,
       "perCpDenominator": {
         "CP-MAMMAE-001": 1,
         "CP-DMCKD-002": 31,
@@ -52150,7 +52231,8 @@
           "daysInWard": 6,
           "diagnoses": [
             "CKD std V pro HD Inisiasi DM HT",
-            "hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi"
+            "hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi",
+            "Ileus Obstruksi"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -52161,7 +52243,7 @@
           "age": "43 th",
           "mrHash": "2b3400bd8ab3d0cc",
           "nameHash": "626ec75d49dc21b9",
-          "diagnosisSpreadsheet": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi"
+          "diagnosisSpreadsheet": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi | Ileus Obstruksi"
         },
         {
           "key": "5f80c02246fcf6f4",
@@ -63968,6 +64050,34 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "fdd6e769133f71f0",
+          "mrNo": "0029****",
+          "name": "Tn. M*** B***",
+          "bedLatest": "8.1",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "28/12/2026",
+          "datesSeen": [
+            "2026-12-28"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "CKD on HD febris h1 susp Infected CDL Hipertensi"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "57 th",
+          "mrHash": "fdd6e769133f71f0",
+          "nameHash": "7cf5c4f485895b51",
+          "diagnosisSpreadsheet": "CKD on HD febris h1 susp Infected CDL Hipertensi",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
         }
       ]
     }
@@ -79954,8 +80064,8 @@
           "isRealPatient": true,
           "denominatorStatus": "INCLUDED",
           "inclusionReason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)",
-          "diagnosisSpreadsheet": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi",
-          "diagnosisOfficial": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi",
+          "diagnosisSpreadsheet": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi | Ileus Obstruksi",
+          "diagnosisOfficial": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi | Ileus Obstruksi",
           "icd10Codes": [],
           "auditSource": "MENUNGGU_AUDIT_SIMRS",
           "simrsEvidence": null,
@@ -84811,8 +84921,8 @@
         "Sheet 2026-12-27",
         "Sheet 2026-12-28"
       ],
-      "totalUniqueInpatients": 387,
-      "totalObservations": 2195,
+      "totalUniqueInpatients": 388,
+      "totalObservations": 2196,
       "auditedWithSimrs": 24
     },
     "realSummary": {
@@ -90317,7 +90427,7 @@
         "statusEnrollment": "AKTIF",
         "auditSource": "MENUNGGU_AUDIT_SIMRS",
         "icd10Codes": [],
-        "diagnosisOfficial": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi",
+        "diagnosisOfficial": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi | Ileus Obstruksi",
         "simrsEvidence": null,
         "rawScore": null,
         "adjScore": null,
@@ -91740,7 +91850,7 @@
         "date": "2026-12-28",
         "sheetTab": "Tab 2026-12-28",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 386,
+        "totalInpatients": 387,
         "denominator": 39,
         "nominator": 0,
         "complianceRatePct": 0.0,
