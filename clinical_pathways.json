@@ -69,11 +69,11 @@
         "2026-12-28"
       ],
       "totalObservations": 2197,
-      "observationsIncludedCount": 238,
-      "observationsExcludedCount": 1959,
-      "totalUniquePatients": 389,
+      "observationsIncludedCount": 237,
+      "observationsExcludedCount": 1960,
+      "totalUniquePatients": 390,
       "uniqueIncludedCount": 40,
-      "uniqueExcludedCount": 349,
+      "uniqueExcludedCount": 350,
       "uniqueCoveragePct": 10.3,
       "perCpSummary": {
         "CP-MAMMAE-001": {
@@ -101,7 +101,7 @@
                 "2026-12-27",
                 "2026-12-28"
               ],
-              "diagnosis": "Obs vomitus Profuse HT grade II HCC | Abdominal pain Ca Related Pain HCC Ca Mammae",
+              "diagnosis": "Obs vomitus Profuse HT grade II HCC | Abdominal pain Ca Related Pain HCC Ca Mammae | HCC Abdominal pain Ca Related Pain HCC Ca Mammae",
               "reason": "Inklusi: Diagnosa sesuai Clinical Pathway Kanker Payudara (ICD-10 C50)"
             }
           ]
@@ -112,7 +112,7 @@
           "kodeIcd10": "E11.22",
           "uniqueCount": 31,
           "pctOfIncluded": 77.5,
-          "pctOfTotal": 8.0,
+          "pctOfTotal": 7.9,
           "patients": [
             {
               "mrNo": "0030****",
@@ -610,7 +610,7 @@
                 "2026-12-27",
                 "2026-12-28"
               ],
-              "diagnosis": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi | Ileus Obstruksi",
+              "diagnosis": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi | Infected CDL CKD std V pro HD rutin DM2NO HT | Ileus Obstruksi",
               "reason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)"
             },
             {
@@ -1506,8 +1506,7 @@
                 "2026-12-24",
                 "2026-12-25",
                 "2026-12-26",
-                "2026-12-27",
-                "2026-12-28"
+                "2026-12-27"
               ],
               "diagnosis": "bisitopenia | bisitopenia pasca perdarahan | evans sindrome | Melena ec PSCBA ec Ulkus Peptikum ? evans sindrome"
             },
@@ -3981,13 +3980,13 @@
               "diagnosis": "Obs. vomitus low intake hiponatremia"
             }
           ],
-          "pct": 68.2
+          "pct": 68.0
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
           "label": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "color": "#ef4444",
-          "count": 82,
+          "count": 83,
           "patients": [
             {
               "mrNo": "0030****",
@@ -5096,9 +5095,18 @@
                 "2026-12-28"
               ],
               "diagnosis": "CKD on HD febris h1 susp Infected CDL Hipertensi"
+            },
+            {
+              "mrNo": "0031****",
+              "name": "Tn. N*** L***",
+              "bed": "8.4",
+              "datesSeen": [
+                "2026-12-28"
+              ],
+              "diagnosis": "Hipokalemia AKI dd CKD"
             }
           ],
-          "pct": 23.5
+          "pct": 23.7
         },
         "DM_NON_CKD": {
           "category": "DM_NON_CKD",
@@ -5887,9 +5895,9 @@
         {
           "date": "2026-12-28",
           "total": 40,
-          "included": 8,
-          "excluded": 32,
-          "coveragePct": 20.0
+          "included": 7,
+          "excluded": 33,
+          "coveragePct": 17.5
         }
       ],
       "uniquePatientsList": [
@@ -12848,10 +12856,9 @@
             "2026-12-24",
             "2026-12-25",
             "2026-12-26",
-            "2026-12-27",
-            "2026-12-28"
+            "2026-12-27"
           ],
-          "daysInWard": 13,
+          "daysInWard": 12,
           "diagnoses": [
             "bisitopenia",
             "bisitopenia pasca perdarahan",
@@ -12862,7 +12869,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "L",
           "age": "",
           "mrHash": "4a4a6a1d7ea9c1e6",
@@ -21285,7 +21292,8 @@
           "daysInWard": 11,
           "diagnoses": [
             "Obs vomitus Profuse HT grade II HCC",
-            "Abdominal pain Ca Related Pain HCC Ca Mammae"
+            "Abdominal pain Ca Related Pain HCC Ca Mammae",
+            "HCC Abdominal pain Ca Related Pain HCC Ca Mammae"
           ],
           "status": "INCLUDED",
           "cpId": "CP-MAMMAE-001",
@@ -21296,7 +21304,7 @@
           "age": "",
           "mrHash": "b5c51b42dd0a0d75",
           "nameHash": "e6376f9d603e47b0",
-          "diagnosisSpreadsheet": "Obs vomitus Profuse HT grade II HCC | Abdominal pain Ca Related Pain HCC Ca Mammae"
+          "diagnosisSpreadsheet": "Obs vomitus Profuse HT grade II HCC | Abdominal pain Ca Related Pain HCC Ca Mammae | HCC Abdominal pain Ca Related Pain HCC Ca Mammae"
         },
         {
           "key": "edcdb2fc44721905",
@@ -24175,6 +24183,7 @@
           "diagnoses": [
             "CKD std V pro HD Inisiasi DM HT",
             "hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi",
+            "Infected CDL CKD std V pro HD rutin DM2NO HT",
             "Ileus Obstruksi"
           ],
           "status": "INCLUDED",
@@ -24186,7 +24195,7 @@
           "age": "43 th",
           "mrHash": "2b3400bd8ab3d0cc",
           "nameHash": "626ec75d49dc21b9",
-          "diagnosisSpreadsheet": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi | Ileus Obstruksi"
+          "diagnosisSpreadsheet": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi | Infected CDL CKD std V pro HD rutin DM2NO HT | Ileus Obstruksi"
         },
         {
           "key": "57820202e5f34a42",
@@ -24959,6 +24968,34 @@
           "mrHash": "fdd6e769133f71f0",
           "nameHash": "7cf5c4f485895b51",
           "diagnosisSpreadsheet": "CKD on HD febris h1 susp Infected CDL Hipertensi",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "217342246514f7a7",
+          "mrNo": "0031****",
+          "name": "Tn. N*** L***",
+          "bedLatest": "8.4",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "28/12/2026",
+          "datesSeen": [
+            "2026-12-28"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Hipokalemia AKI dd CKD"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "47 th",
+          "mrHash": "217342246514f7a7",
+          "nameHash": "125a3df3466328f9",
+          "diagnosisSpreadsheet": "Hipokalemia AKI dd CKD",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -32270,7 +32307,8 @@
           "daysInWard": 11,
           "diagnoses": [
             "Obs vomitus Profuse HT grade II HCC",
-            "Abdominal pain Ca Related Pain HCC Ca Mammae"
+            "Abdominal pain Ca Related Pain HCC Ca Mammae",
+            "HCC Abdominal pain Ca Related Pain HCC Ca Mammae"
           ],
           "status": "INCLUDED",
           "cpId": "CP-MAMMAE-001",
@@ -32281,7 +32319,7 @@
           "age": "",
           "mrHash": "b5c51b42dd0a0d75",
           "nameHash": "e6376f9d603e47b0",
-          "diagnosisSpreadsheet": "Obs vomitus Profuse HT grade II HCC | Abdominal pain Ca Related Pain HCC Ca Mammae"
+          "diagnosisSpreadsheet": "Obs vomitus Profuse HT grade II HCC | Abdominal pain Ca Related Pain HCC Ca Mammae | HCC Abdominal pain Ca Related Pain HCC Ca Mammae"
         },
         {
           "key": "696e9919eae786fe",
@@ -32475,6 +32513,7 @@
           "diagnoses": [
             "CKD std V pro HD Inisiasi DM HT",
             "hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi",
+            "Infected CDL CKD std V pro HD rutin DM2NO HT",
             "Ileus Obstruksi"
           ],
           "status": "INCLUDED",
@@ -32486,7 +32525,7 @@
           "age": "43 th",
           "mrHash": "2b3400bd8ab3d0cc",
           "nameHash": "626ec75d49dc21b9",
-          "diagnosisSpreadsheet": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi | Ileus Obstruksi"
+          "diagnosisSpreadsheet": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi | Infected CDL CKD std V pro HD rutin DM2NO HT | Ileus Obstruksi"
         },
         {
           "key": "5f80c02246fcf6f4",
@@ -35401,10 +35440,9 @@
             "2026-12-24",
             "2026-12-25",
             "2026-12-26",
-            "2026-12-27",
-            "2026-12-28"
+            "2026-12-27"
           ],
-          "daysInWard": 13,
+          "daysInWard": 12,
           "diagnoses": [
             "bisitopenia",
             "bisitopenia pasca perdarahan",
@@ -35415,7 +35453,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "L",
           "age": "",
           "mrHash": "4a4a6a1d7ea9c1e6",
@@ -44350,17 +44388,45 @@
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "217342246514f7a7",
+          "mrNo": "0031****",
+          "name": "Tn. N*** L***",
+          "bedLatest": "8.4",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "28/12/2026",
+          "datesSeen": [
+            "2026-12-28"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Hipokalemia AKI dd CKD"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "47 th",
+          "mrHash": "217342246514f7a7",
+          "nameHash": "125a3df3466328f9",
+          "diagnosisSpreadsheet": "Hipokalemia AKI dd CKD",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
         }
       ]
     },
     "today": {
       "totalInpatients": 40,
-      "denominatorIncluded": 9,
-      "totalExcluded": 31,
-      "wardCoveragePct": 22.5,
+      "denominatorIncluded": 8,
+      "totalExcluded": 32,
+      "wardCoveragePct": 20.0,
       "perCpDenominator": {
         "CP-MAMMAE-001": 1,
-        "CP-DMCKD-002": 5,
+        "CP-DMCKD-002": 4,
         "CP-HIV-003": 3,
         "CP-STROKE-NON-004": 0,
         "CP-STROKE-PERD-005": 0
@@ -44415,24 +44481,8 @@
           "inclusionReason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)"
         },
         {
-          "bed": "6.2",
-          "name": "Ny. S***",
-          "mrNo": "0031****",
-          "diagnosis": "CKD std V pro HD Inisiasi DM HT",
-          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
-          "los": 6,
-          "gender": "P",
-          "age": "43 th",
-          "admissionDate": "23/12/2026",
-          "date": "2026-12-28",
-          "cpId": "CP-DMCKD-002",
-          "cpNama": "Diabetes Melitus Tipe II dengan Komplikasi CKD",
-          "status": "INCLUDED",
-          "inclusionReason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)"
-        },
-        {
           "bed": "7.3",
-          "name": "Sdr. D*** W*** H*** R***",
+          "name": "Sdr. D*** W*** I*** D*** T*** V*** J*** S*** O*** P*** T*** T*** P*** H*** P*** !***",
           "mrNo": "0031****",
           "diagnosis": "prolong febris syok hipovolemik GEA dgn dehidrasi disfonia b20 reaktif",
           "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
@@ -44448,7 +44498,7 @@
         },
         {
           "bed": "9.1",
-          "name": "Sdr. U*** H*** R***",
+          "name": "Sdr. U*** I*** D*** T*** V*** J*** S*** O*** P*** T*** T*** P*** H*** P*** !***",
           "mrNo": "0031****",
           "diagnosis": "Seizure Oral candidiasis ACD, B20 reaktif",
           "doctor": "dr. Dini, Sp.N",
@@ -44498,7 +44548,7 @@
           "bed": "10.3",
           "name": "Ny. M***",
           "mrNo": "0021****",
-          "diagnosis": "Abdominal pain Ca Related Pain HCC Ca Mammae",
+          "diagnosis": "HCC Abdominal pain Ca Related Pain HCC Ca Mammae",
           "doctor": "dr. Yustar Mulyadi, Sp.PD",
           "los": 7,
           "gender": "P",
@@ -44765,6 +44815,20 @@
           "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
         {
+          "bed": "6.2",
+          "name": "Ny. S***",
+          "mrNo": "0031****",
+          "diagnosis": "Infected CDL CKD std V pro HD rutin DM2NO HT",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "los": 6,
+          "gender": "P",
+          "age": "43 th",
+          "admissionDate": "23/12/2026",
+          "date": "2026-12-28",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+        },
+        {
           "bed": "6.3",
           "name": "Ny. A***",
           "mrNo": "0031****",
@@ -44878,17 +44942,17 @@
         },
         {
           "bed": "8.4",
-          "name": "Tn. B***",
-          "mrNo": "0029****",
-          "diagnosis": "Melena ec PSCBA ec Ulkus Peptikum ? evans sindrome",
-          "doctor": "dr. Ivan Lumban Toruan, Sp.PD-KHOM",
-          "los": 7,
+          "name": "Tn. N*** L***",
+          "mrNo": "0031****",
+          "diagnosis": "Hipokalemia AKI dd CKD",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "los": 1,
           "gender": "L",
-          "age": "",
-          "admissionDate": "22/12/2026",
+          "age": "47 th",
+          "admissionDate": "28/12/2026",
           "date": "2026-12-28",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
         },
         {
           "bed": "9.2",
@@ -44951,7 +45015,7 @@
     "historical": {
       "totalRecords": 2197,
       "uniqueIncludedCount": 40,
-      "totalExcludedRecords": 1959,
+      "totalExcludedRecords": 1960,
       "perCpDenominator": {
         "CP-MAMMAE-001": 1,
         "CP-DMCKD-002": 31,
@@ -52108,7 +52172,8 @@
           "daysInWard": 11,
           "diagnoses": [
             "Obs vomitus Profuse HT grade II HCC",
-            "Abdominal pain Ca Related Pain HCC Ca Mammae"
+            "Abdominal pain Ca Related Pain HCC Ca Mammae",
+            "HCC Abdominal pain Ca Related Pain HCC Ca Mammae"
           ],
           "status": "INCLUDED",
           "cpId": "CP-MAMMAE-001",
@@ -52119,7 +52184,7 @@
           "age": "",
           "mrHash": "b5c51b42dd0a0d75",
           "nameHash": "e6376f9d603e47b0",
-          "diagnosisSpreadsheet": "Obs vomitus Profuse HT grade II HCC | Abdominal pain Ca Related Pain HCC Ca Mammae"
+          "diagnosisSpreadsheet": "Obs vomitus Profuse HT grade II HCC | Abdominal pain Ca Related Pain HCC Ca Mammae | HCC Abdominal pain Ca Related Pain HCC Ca Mammae"
         },
         {
           "key": "696e9919eae786fe",
@@ -52313,6 +52378,7 @@
           "diagnoses": [
             "CKD std V pro HD Inisiasi DM HT",
             "hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi",
+            "Infected CDL CKD std V pro HD rutin DM2NO HT",
             "Ileus Obstruksi"
           ],
           "status": "INCLUDED",
@@ -52324,7 +52390,7 @@
           "age": "43 th",
           "mrHash": "2b3400bd8ab3d0cc",
           "nameHash": "626ec75d49dc21b9",
-          "diagnosisSpreadsheet": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi | Ileus Obstruksi"
+          "diagnosisSpreadsheet": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi | Infected CDL CKD std V pro HD rutin DM2NO HT | Ileus Obstruksi"
         },
         {
           "key": "5f80c02246fcf6f4",
@@ -55239,10 +55305,9 @@
             "2026-12-24",
             "2026-12-25",
             "2026-12-26",
-            "2026-12-27",
-            "2026-12-28"
+            "2026-12-27"
           ],
-          "daysInWard": 13,
+          "daysInWard": 12,
           "diagnoses": [
             "bisitopenia",
             "bisitopenia pasca perdarahan",
@@ -55253,7 +55318,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "L",
           "age": "",
           "mrHash": "4a4a6a1d7ea9c1e6",
@@ -64188,6 +64253,34 @@
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "217342246514f7a7",
+          "mrNo": "0031****",
+          "name": "Tn. N*** L***",
+          "bedLatest": "8.4",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "28/12/2026",
+          "datesSeen": [
+            "2026-12-28"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Hipokalemia AKI dd CKD"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "47 th",
+          "mrHash": "217342246514f7a7",
+          "nameHash": "125a3df3466328f9",
+          "diagnosisSpreadsheet": "Hipokalemia AKI dd CKD",
+          "exclusionCategory": "CKD_NON_DM",
+          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
+          "exclusionCategoryColor": "#ef4444"
         }
       ]
     }
@@ -69306,8 +69399,8 @@
           "isRealPatient": true,
           "denominatorStatus": "INCLUDED",
           "inclusionReason": "Inklusi: Diagnosa sesuai Clinical Pathway Kanker Payudara (ICD-10 C50)",
-          "diagnosisSpreadsheet": "Obs vomitus Profuse HT grade II HCC | Abdominal pain Ca Related Pain HCC Ca Mammae",
-          "diagnosisOfficial": "Obs vomitus Profuse HT grade II HCC | Abdominal pain Ca Related Pain HCC Ca Mammae",
+          "diagnosisSpreadsheet": "Obs vomitus Profuse HT grade II HCC | Abdominal pain Ca Related Pain HCC Ca Mammae | HCC Abdominal pain Ca Related Pain HCC Ca Mammae",
+          "diagnosisOfficial": "Obs vomitus Profuse HT grade II HCC | Abdominal pain Ca Related Pain HCC Ca Mammae | HCC Abdominal pain Ca Related Pain HCC Ca Mammae",
           "icd10Codes": [],
           "auditSource": "MENUNGGU_AUDIT_SIMRS",
           "simrsEvidence": null,
@@ -69451,7 +69544,7 @@
       "avgRealLos": 9.8,
       "totalEpisodes": 31,
       "auditedEpisodes": 21,
-      "realInpatientActive": 5,
+      "realInpatientActive": 4,
       "realInpatientHistorical": 31,
       "rawAvg": 67.1,
       "adjAvg": 72.5,
@@ -80174,8 +80267,8 @@
           "isRealPatient": true,
           "denominatorStatus": "INCLUDED",
           "inclusionReason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)",
-          "diagnosisSpreadsheet": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi | Ileus Obstruksi",
-          "diagnosisOfficial": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi | Ileus Obstruksi",
+          "diagnosisSpreadsheet": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi | Infected CDL CKD std V pro HD rutin DM2NO HT | Ileus Obstruksi",
+          "diagnosisOfficial": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi | Infected CDL CKD std V pro HD rutin DM2NO HT | Ileus Obstruksi",
           "icd10Codes": [],
           "auditSource": "MENUNGGU_AUDIT_SIMRS",
           "simrsEvidence": null,
@@ -85031,7 +85124,7 @@
         "Sheet 2026-12-27",
         "Sheet 2026-12-28"
       ],
-      "totalUniqueInpatients": 389,
+      "totalUniqueInpatients": 390,
       "totalObservations": 2197,
       "auditedWithSimrs": 24
     },
@@ -89733,7 +89826,7 @@
         "statusEnrollment": "AKTIF",
         "auditSource": "MENUNGGU_AUDIT_SIMRS",
         "icd10Codes": [],
-        "diagnosisOfficial": "Obs vomitus Profuse HT grade II HCC | Abdominal pain Ca Related Pain HCC Ca Mammae",
+        "diagnosisOfficial": "Obs vomitus Profuse HT grade II HCC | Abdominal pain Ca Related Pain HCC Ca Mammae | HCC Abdominal pain Ca Related Pain HCC Ca Mammae",
         "simrsEvidence": null,
         "rawScore": null,
         "adjScore": null,
@@ -90537,7 +90630,7 @@
         "statusEnrollment": "AKTIF",
         "auditSource": "MENUNGGU_AUDIT_SIMRS",
         "icd10Codes": [],
-        "diagnosisOfficial": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi | Ileus Obstruksi",
+        "diagnosisOfficial": "CKD std V pro HD Inisiasi DM HT | hipotensi febris h-2 anemia sepsis AKI dd CKD obs jaundice ec susp obstruksi hiponatremi hipokalemi | Infected CDL CKD std V pro HD rutin DM2NO HT | Ileus Obstruksi",
         "simrsEvidence": null,
         "rawScore": null,
         "adjScore": null,
@@ -91960,7 +92053,7 @@
         "date": "2026-12-28",
         "sheetTab": "Tab 2026-12-28",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 388,
+        "totalInpatients": 389,
         "denominator": 39,
         "nominator": 0,
         "complianceRatePct": 0.0,
