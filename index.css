@@ -7,29 +7,29 @@
    ========================================================================== */
 
 :root {
-  /* Default Bright / Fresh Theme (Light Mode Default) */
-  --bg-base: #f8fafc;
+  /* Airbnb Design System Theme (Light Mode Default) */
+  --bg-base: #ffffff;
   --bg-surface: #ffffff;
   --bg-card: #ffffff;
-  --bg-surface-elevated: #f1f5f9;
-  --bg-surface-card: rgba(255, 255, 255, 0.96);
-  --bg-glass: rgba(255, 255, 255, 0.92);
+  --bg-surface-elevated: #f7f7f7;
+  --bg-surface-card: rgba(255, 255, 255, 0.98);
+  --bg-glass: rgba(255, 255, 255, 0.94);
 
-  --border-subtle: #e2e8f0;
-  --border-color: #e2e8f0;
-  --border-medium: #cbd5e1;
-  --border-glow: rgba(2, 132, 199, 0.35);
+  --border-subtle: #ebebeb;
+  --border-color: #dddddd;
+  --border-medium: #c1c1c1;
+  --border-glow: rgba(255, 56, 92, 0.25);
 
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #52627a;
+  --text-primary: #222222;
+  --text-secondary: #3f3f3f;
+  --text-muted: #6a6a6a;
   --text-inverse: #ffffff;
 
-  /* Unified Clinical Primary & Semantic Tokens */
-  --accent-primary: #0284c7;
-  --accent-primary-hover: #0369a1;
-  --accent-primary-light: #e0f2fe;
-  --accent-primary-glow: rgba(2, 132, 199, 0.2);
+  /* Airbnb Rausch Primary & Semantic Clinical Tokens */
+  --accent-primary: #ff385c;
+  --accent-primary-hover: #e00b41;
+  --accent-primary-light: #fff0f3;
+  --accent-primary-glow: rgba(255, 56, 92, 0.2);
   --accent-cyan: #0891b2;
   --accent-cyan-light: #ecfeff;
   --accent-emerald: #059669;
@@ -10005,5 +10005,123 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+
+/* ==========================================================================
+   AIRBNB DESIGN SYSTEM LAYER (from DESIGN.md)
+   ========================================================================== */
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+}
+
+.kakap-header {
+  background: #ffffff;
+  border-bottom: 1px solid #ebebeb;
+}
+
+[data-theme="dark"] .kakap-header {
+  background: var(--bg-surface);
+  border-bottom-color: var(--border-color);
+}
+
+.kakap-sidebar {
+  background: #f7f7f7;
+  border-right: 1px solid #ebebeb;
+}
+
+[data-theme="dark"] .kakap-sidebar {
+  background: var(--bg-surface);
+  border-right-color: var(--border-color);
+}
+
+.kakap-sidebar-search {
+  border-radius: 9999px;
+  border: 1px solid #dddddd;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] .kakap-sidebar-search {
+  background: var(--bg-surface-elevated);
+  border-color: var(--border-color);
+}
+
+.kakap-sidebar-nav .tab-btn {
+  border-radius: 12px;
+  color: var(--text-secondary);
+}
+
+.kakap-sidebar-nav .tab-btn:hover {
+  background: #ebebeb;
+  color: #222222;
+}
+
+.kakap-sidebar-nav .tab-btn.active {
+  background: #fff0f3;
+  color: #e00b41;
+  font-weight: 600;
+}
+
+.kakap-sidebar-nav .tab-btn.active svg {
+  color: #ff385c;
+}
+
+.kakap-sidebar-nav .tab-btn.active::before {
+  background: #ff385c;
+}
+
+[data-theme="dark"] .kakap-sidebar-nav .tab-btn.active {
+  background: rgba(255, 56, 92, 0.16);
+  color: #ff6b86;
+}
+
+.card,
+.sk-header-card,
+.sk-kpi-card,
+.kpi-card,
+.bed-card {
+  border-radius: 14px;
+  border-color: #dddddd;
+}
+
+[data-theme="dark"] .card,
+[data-theme="dark"] .sk-header-card,
+[data-theme="dark"] .sk-kpi-card,
+[data-theme="dark"] .kpi-card,
+[data-theme="dark"] .bed-card {
+  border-color: var(--border-color);
+}
+
+.btn {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: #ff385c;
+  border-color: #ff385c;
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #e00b41;
+  border-color: #e00b41;
+}
+
+.sk-input,
+.sk-select {
+  border-radius: 10px;
+  border-color: #dddddd;
+}
+
+.sk-pill,
+.lb-tab-badge {
+  border-radius: 9999px;
+}
+
+::selection {
+  background: rgba(255, 56, 92, 0.18);
+  color: inherit;
 }
 
