@@ -7,29 +7,31 @@
    ========================================================================== */
 
 :root {
-  /* Airbnb Design System Theme (Light Mode Default) */
-  --bg-base: #ffffff;
-  --bg-surface: #ffffff;
-  --bg-card: #ffffff;
-  --bg-surface-elevated: #f7f7f7;
-  --bg-surface-card: rgba(255, 255, 255, 0.98);
-  --bg-glass: rgba(255, 255, 255, 0.94);
+  /* 1Win Design System Theme (Dark-First Surface Ladder) */
+  --bg-base: #141415;
+  --bg-surface: #2e3035;
+  --bg-card: #2e3035;
+  --bg-surface-elevated: #23252a;
+  --bg-surface-card: rgba(46, 48, 53, 0.96);
+  --bg-glass: rgba(20, 20, 21, 0.94);
+  --input-bg: #1e2024;
+  --table-header-bg: #23252a;
 
-  --border-subtle: #ebebeb;
-  --border-color: #dddddd;
-  --border-medium: #c1c1c1;
-  --border-glow: rgba(255, 56, 92, 0.25);
+  --border-subtle: #2d2f33;
+  --border-color: #2d2f33;
+  --border-medium: #53575f;
+  --border-glow: rgba(0, 178, 75, 0.35);
 
-  --text-primary: #222222;
-  --text-secondary: #3f3f3f;
-  --text-muted: #6a6a6a;
+  --text-primary: #f0f2f5;
+  --text-secondary: #cbd2df;
+  --text-muted: #9aa1b1;
   --text-inverse: #ffffff;
 
-  /* Airbnb Rausch Primary & Semantic Clinical Tokens */
-  --accent-primary: #ff385c;
-  --accent-primary-hover: #e00b41;
-  --accent-primary-light: #fff0f3;
-  --accent-primary-glow: rgba(255, 56, 92, 0.2);
+  /* 1Win Vivid Green Primary & Electric Blue Secondary */
+  --accent-primary: #00b24b;
+  --accent-primary-hover: #009940;
+  --accent-primary-light: rgba(0, 178, 75, 0.16);
+  --accent-primary-glow: rgba(0, 178, 75, 0.24);
   --accent-cyan: #0891b2;
   --accent-cyan-light: #ecfeff;
   --accent-emerald: #059669;
@@ -128,21 +130,23 @@
 
 /* Optional Dark Theme Switcher */
 [data-theme="dark"] {
-  --bg-base: #0b1220;
-  --bg-surface: #111c33;
-  --bg-card: #111c33;
-  --bg-surface-elevated: #182747;
-  --bg-surface-card: rgba(17, 28, 51, 0.92);
-  --bg-glass: rgba(15, 24, 43, 0.9);
+  --bg-base: #141415;
+  --bg-surface: #2e3035;
+  --bg-card: #2e3035;
+  --bg-surface-elevated: #23252a;
+  --bg-surface-card: rgba(46, 48, 53, 0.96);
+  --bg-glass: rgba(20, 20, 21, 0.94);
+  --input-bg: #1e2024;
+  --table-header-bg: #23252a;
 
-  --border-subtle: rgba(148, 163, 184, 0.16);
-  --border-color: rgba(148, 163, 184, 0.18);
-  --border-medium: rgba(148, 163, 184, 0.28);
-  --border-glow: rgba(56, 189, 248, 0.4);
+  --border-subtle: #2d2f33;
+  --border-color: #2d2f33;
+  --border-medium: #53575f;
+  --border-glow: rgba(0, 117, 255, 0.4);
 
-  --text-primary: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --text-primary: #f0f2f5;
+  --text-secondary: #cbd2df;
+  --text-muted: #9aa1b1;
   --text-inverse: #0f172a;
 
   --accent-primary: #38bdf8;
@@ -10008,72 +10012,56 @@ body {
 }
 
 /* ==========================================================================
-   AIRBNB DESIGN SYSTEM LAYER (from DESIGN.md)
+   1WIN DESIGN SYSTEM LAYER (from DESIGN.md)
    ========================================================================== */
 body {
-  background: var(--bg-base);
-  color: var(--text-primary);
+  background: #141415;
+  color: #f0f2f5;
 }
 
 .kakap-header {
-  background: #ffffff;
-  border-bottom: 1px solid #ebebeb;
-}
-
-[data-theme="dark"] .kakap-header {
-  background: var(--bg-surface);
-  border-bottom-color: var(--border-color);
+  background: #141415;
+  border-bottom: 1px solid #2d2f33;
 }
 
 .kakap-sidebar {
-  background: #f7f7f7;
-  border-right: 1px solid #ebebeb;
-}
-
-[data-theme="dark"] .kakap-sidebar {
-  background: var(--bg-surface);
-  border-right-color: var(--border-color);
+  background: #141415;
+  border-right: 1px solid #2d2f33;
 }
 
 .kakap-sidebar-search {
-  border-radius: 9999px;
-  border: 1px solid #dddddd;
-  background: #ffffff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  border-radius: 10px;
+  border: 1px solid #2d2f33;
+  background: #2e3035;
 }
 
-[data-theme="dark"] .kakap-sidebar-search {
-  background: var(--bg-surface-elevated);
-  border-color: var(--border-color);
+.kakap-sidebar-search input {
+  color: #f0f2f5;
 }
 
 .kakap-sidebar-nav .tab-btn {
-  border-radius: 12px;
-  color: var(--text-secondary);
-}
-
-.kakap-sidebar-nav .tab-btn:hover {
-  background: #ebebeb;
-  color: #222222;
-}
-
-.kakap-sidebar-nav .tab-btn.active {
-  background: #fff0f3;
-  color: #e00b41;
+  border-radius: 10px;
+  color: #9aa1b1;
   font-weight: 600;
 }
 
+.kakap-sidebar-nav .tab-btn:hover {
+  background: #2e3035;
+  color: #f0f2f5;
+}
+
+.kakap-sidebar-nav .tab-btn.active {
+  background: rgba(0, 117, 255, 0.16);
+  color: #f0f2f5;
+  font-weight: 700;
+}
+
 .kakap-sidebar-nav .tab-btn.active svg {
-  color: #ff385c;
+  color: #0075ff;
 }
 
 .kakap-sidebar-nav .tab-btn.active::before {
-  background: #ff385c;
-}
-
-[data-theme="dark"] .kakap-sidebar-nav .tab-btn.active {
-  background: rgba(255, 56, 92, 0.16);
-  color: #ff6b86;
+  background: #0075ff;
 }
 
 .card,
@@ -10081,16 +10069,10 @@ body {
 .sk-kpi-card,
 .kpi-card,
 .bed-card {
-  border-radius: 14px;
-  border-color: #dddddd;
-}
-
-[data-theme="dark"] .card,
-[data-theme="dark"] .sk-header-card,
-[data-theme="dark"] .sk-kpi-card,
-[data-theme="dark"] .kpi-card,
-[data-theme="dark"] .bed-card {
-  border-color: var(--border-color);
+  background: #2e3035;
+  border-radius: 16px;
+  border-color: #2d2f33;
+  color: #f0f2f5;
 }
 
 .btn {
@@ -10099,29 +10081,53 @@ body {
 }
 
 .btn-primary {
-  background: #ff385c;
-  border-color: #ff385c;
+  background: #00b24b;
+  border-color: #00b24b;
   color: #ffffff;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #e00b41;
-  border-color: #e00b41;
+  background: #009940;
+  border-color: #009940;
+}
+
+.btn-secondary {
+  background: #23252a;
+  border-color: #53575f;
+  color: #f0f2f5;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #0075ff;
+  border-color: #0075ff;
+  color: #ffffff;
 }
 
 .sk-input,
-.sk-select {
-  border-radius: 10px;
-  border-color: #dddddd;
+.sk-select,
+.data-table {
+  background: #1e2024;
+  border-color: #2d2f33;
+  color: #f0f2f5;
+}
+
+.data-table th {
+  background: #23252a;
+  color: #f0f2f5;
 }
 
 .sk-pill,
 .lb-tab-badge {
-  border-radius: 9999px;
+  border-radius: 999px;
+}
+
+.lb-tab-badge {
+  background: #0075ff;
+  color: #ffffff;
 }
 
 ::selection {
-  background: rgba(255, 56, 92, 0.18);
-  color: inherit;
+  background: rgba(0, 178, 75, 0.28);
+  color: #ffffff;
 }
 

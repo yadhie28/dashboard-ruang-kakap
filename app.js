@@ -278,6 +278,11 @@ function refreshAllExternalModules(force = true) {
       window.ArsipUsulanModule.refresh();
     }
   } catch (_) {}
+  try {
+    if (window.ArsipKronologiModule && typeof window.ArsipKronologiModule.refresh === 'function') {
+      window.ArsipKronologiModule.refresh();
+    }
+  } catch (_) {}
 }
 
 let _autoSyncPollTimer = null;
@@ -1452,6 +1457,9 @@ function setupEventListeners() {
       }
       if (targetId === 'tabArsipUsulan' && window.ArsipUsulanModule) {
         window.ArsipUsulanModule.init();
+      }
+      if (targetId === 'tabArsipKronologi' && window.ArsipKronologiModule) {
+        window.ArsipKronologiModule.init();
       }
       if (targetId === 'tabSuratKeluar') {
         const canAccessSk = Boolean(
