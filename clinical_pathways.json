@@ -68,9 +68,9 @@
         "2026-12-27",
         "2026-12-28"
       ],
-      "totalObservations": 2197,
+      "totalObservations": 2195,
       "observationsIncludedCount": 238,
-      "observationsExcludedCount": 1959,
+      "observationsExcludedCount": 1957,
       "totalUniquePatients": 387,
       "uniqueIncludedCount": 40,
       "uniqueExcludedCount": 347,
@@ -3764,8 +3764,7 @@
                 "2026-12-24",
                 "2026-12-25",
                 "2026-12-26",
-                "2026-12-27",
-                "2026-12-28"
+                "2026-12-27"
               ],
               "diagnosis": "Susp kolelitiasis"
             },
@@ -5076,8 +5075,7 @@
               "name": "Tn. W***",
               "bed": "7.1",
               "datesSeen": [
-                "2026-12-27",
-                "2026-12-28"
+                "2026-12-27"
               ],
               "diagnosis": "edema paru dt uremic lung dd heart failure AKI dd ackd"
             }
@@ -5870,10 +5868,10 @@
         },
         {
           "date": "2026-12-28",
-          "total": 40,
+          "total": 38,
           "included": 8,
-          "excluded": 32,
-          "coveragePct": 20.0
+          "excluded": 30,
+          "coveragePct": 21.1
         }
       ],
       "uniquePatientsList": [
@@ -23961,10 +23959,9 @@
             "2026-12-24",
             "2026-12-25",
             "2026-12-26",
-            "2026-12-27",
-            "2026-12-28"
+            "2026-12-27"
           ],
-          "daysInWard": 7,
+          "daysInWard": 6,
           "diagnoses": [
             "Susp kolelitiasis"
           ],
@@ -23972,7 +23969,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "L",
           "age": "",
           "mrHash": "c828f8dad4daaf0b",
@@ -24837,10 +24834,9 @@
           "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
           "admissionDate": "27/12/2026",
           "datesSeen": [
-            "2026-12-27",
-            "2026-12-28"
+            "2026-12-27"
           ],
-          "daysInWard": 2,
+          "daysInWard": 1,
           "diagnoses": [
             "edema paru dt uremic lung dd heart failure AKI dd ackd"
           ],
@@ -24848,7 +24844,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 2,
+          "losLatest": 1,
           "gender": "L",
           "age": "51 th",
           "mrHash": "571413f7bd37f042",
@@ -43433,10 +43429,9 @@
             "2026-12-24",
             "2026-12-25",
             "2026-12-26",
-            "2026-12-27",
-            "2026-12-28"
+            "2026-12-27"
           ],
-          "daysInWard": 7,
+          "daysInWard": 6,
           "diagnoses": [
             "Susp kolelitiasis"
           ],
@@ -43444,7 +43439,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "L",
           "age": "",
           "mrHash": "c828f8dad4daaf0b",
@@ -44165,10 +44160,9 @@
           "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
           "admissionDate": "27/12/2026",
           "datesSeen": [
-            "2026-12-27",
-            "2026-12-28"
+            "2026-12-27"
           ],
-          "daysInWard": 2,
+          "daysInWard": 1,
           "diagnoses": [
             "edema paru dt uremic lung dd heart failure AKI dd ackd"
           ],
@@ -44176,7 +44170,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 2,
+          "losLatest": 1,
           "gender": "L",
           "age": "51 th",
           "mrHash": "571413f7bd37f042",
@@ -44218,10 +44212,10 @@
       ]
     },
     "today": {
-      "totalInpatients": 40,
+      "totalInpatients": 38,
       "denominatorIncluded": 9,
-      "totalExcluded": 31,
-      "wardCoveragePct": 22.5,
+      "totalExcluded": 29,
+      "wardCoveragePct": 23.7,
       "perCpDenominator": {
         "CP-MAMMAE-001": 1,
         "CP-DMCKD-002": 5,
@@ -44657,20 +44651,6 @@
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
-          "bed": "7.1",
-          "name": "Tn. W***",
-          "mrNo": "0031****",
-          "diagnosis": "edema paru dt uremic lung dd heart failure AKI dd ackd",
-          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
-          "los": 2,
-          "gender": "L",
-          "age": "51 th",
-          "admissionDate": "27/12/2026",
-          "date": "2026-12-28",
-          "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
-        },
-        {
           "bed": "7.2",
           "name": "Tn. M***",
           "mrNo": "0031****",
@@ -44697,20 +44677,6 @@
           "date": "2026-12-28",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
-        },
-        {
-          "bed": "8.1",
-          "name": "Sdr. R*** P***",
-          "mrNo": "0031****",
-          "diagnosis": "Susp kolelitiasis",
-          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "los": 7,
-          "gender": "L",
-          "age": "",
-          "admissionDate": "22/12/2026",
-          "date": "2026-12-28",
-          "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "8.2",
@@ -44813,9 +44779,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 2197,
+      "totalRecords": 2195,
       "uniqueIncludedCount": 40,
-      "totalExcludedRecords": 1959,
+      "totalExcludedRecords": 1957,
       "perCpDenominator": {
         "CP-MAMMAE-001": 1,
         "CP-DMCKD-002": 31,
@@ -63211,10 +63177,9 @@
             "2026-12-24",
             "2026-12-25",
             "2026-12-26",
-            "2026-12-27",
-            "2026-12-28"
+            "2026-12-27"
           ],
-          "daysInWard": 7,
+          "daysInWard": 6,
           "diagnoses": [
             "Susp kolelitiasis"
           ],
@@ -63222,7 +63187,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "L",
           "age": "",
           "mrHash": "c828f8dad4daaf0b",
@@ -63943,10 +63908,9 @@
           "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
           "admissionDate": "27/12/2026",
           "datesSeen": [
-            "2026-12-27",
-            "2026-12-28"
+            "2026-12-27"
           ],
-          "daysInWard": 2,
+          "daysInWard": 1,
           "diagnoses": [
             "edema paru dt uremic lung dd heart failure AKI dd ackd"
           ],
@@ -63954,7 +63918,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 2,
+          "losLatest": 1,
           "gender": "L",
           "age": "51 th",
           "mrHash": "571413f7bd37f042",
@@ -84836,7 +84800,7 @@
         "Sheet 2026-12-28"
       ],
       "totalUniqueInpatients": 387,
-      "totalObservations": 2197,
+      "totalObservations": 2195,
       "auditedWithSimrs": 24
     },
     "realSummary": {

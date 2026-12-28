@@ -411,6 +411,26 @@
             <span class="tab-label">Arsip Dokter Kakap</span>
             <span class="lb-tab-badge" id="arsipDokterCountBadge" style="display:none;">33/36</span>
           </button>
+          <button class="tab-btn" data-tab="tabArsipJadwalDinas" data-group-label="Penunjang &amp; Admin"
+            id="btnTabArsipJadwalDinas" title="Arsip Jadwal Dinas Perawat Ruang Kakap per Bulan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span class="tab-label">Arsip Jadwal Dinas</span>
+            <span class="lb-tab-badge" id="arsipJadwalDinasCountBadge" style="display:none;">3 Bln</span>
+          </button>
+          <button class="tab-btn" data-tab="tabArsipUraianTugas" data-group-label="Penunjang &amp; Admin"
+            id="btnTabArsipUraianTugas" title="Arsip Uraian Tugas 2026 Perawat Ruang Kakap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+            <span class="tab-label">Arsip Uraian Tugas</span>
+            <span class="lb-tab-badge" id="arsipUraianTugasCountBadge" style="display:none;">21/22</span>
+          </button>
         </div>
       </nav>
 
@@ -2887,6 +2907,12 @@
       <!-- TAB 21: ARSIP SIP, SPK & RKK DOKTER (DPJP RUANG KAKAP) -->
       <section id="tabArsipDokter" class="tab-content"></section>
 
+      <!-- TAB 22: ARSIP JADWAL DINAS PERAWAT RUANG KAKAP -->
+      <section id="tabArsipJadwalDinas" class="tab-content"></section>
+
+      <!-- TAB 23: ARSIP URAIAN TUGAS 2026 PERAWAT RUANG KAKAP -->
+      <section id="tabArsipUraianTugas" class="tab-content"></section>
+
       <!-- FOOTER SUMBER DATA RESMI (OTOMATIS DARI DATA NYATA) -->
       <footer id="globalDataSourceFooter"
         style="margin:24px 0 10px 0;padding:10px 14px;border-radius:8px;border:1px solid var(--border-color);background:var(--bg-surface);font-size:0.8rem;color:var(--text-muted);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
@@ -3730,6 +3756,8 @@
   <script defer src="arsip_spk_rkk_module.js?v=20261224-2"></script>
   <script defer src="arsip_spo_alur_module.js?v=20261224-2"></script>
   <script defer src="arsip_dokter_module.js?v=20261224-3"></script>
+  <script defer src="arsip_jadwal_dinas_module.js?v=20261228-1"></script>
+  <script defer src="arsip_uraian_tugas_module.js?v=20261228-1"></script>
   <script defer src="layar_perawat_3s.js?v=20261222-nocl1"></script>
   <script defer src="app.js?v=20261228-autosync1"></script>
 </body>

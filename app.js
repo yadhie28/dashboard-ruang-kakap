@@ -248,6 +248,16 @@ function refreshAllExternalModules(force = true) {
       window.PembagianPasienModule.refresh();
     }
   } catch (_) {}
+  try {
+    if (window.ArsipJadwalDinasModule && typeof window.ArsipJadwalDinasModule.refresh === 'function') {
+      window.ArsipJadwalDinasModule.refresh();
+    }
+  } catch (_) {}
+  try {
+    if (window.ArsipUraianTugasModule && typeof window.ArsipUraianTugasModule.refresh === 'function') {
+      window.ArsipUraianTugasModule.refresh();
+    }
+  } catch (_) {}
 }
 
 let _autoSyncPollTimer = null;
