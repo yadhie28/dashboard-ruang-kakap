@@ -67,13 +67,13 @@
         "2026-12-26",
         "2026-12-27"
       ],
-      "totalObservations": 2156,
+      "totalObservations": 2157,
       "observationsIncludedCount": 230,
-      "observationsExcludedCount": 1926,
-      "totalUniquePatients": 384,
+      "observationsExcludedCount": 1927,
+      "totalUniquePatients": 387,
       "uniqueIncludedCount": 40,
-      "uniqueExcludedCount": 344,
-      "uniqueCoveragePct": 10.4,
+      "uniqueExcludedCount": 347,
+      "uniqueCoveragePct": 10.3,
       "perCpSummary": {
         "CP-MAMMAE-001": {
           "templateId": "CP-MAMMAE-001",
@@ -110,7 +110,7 @@
           "kodeIcd10": "E11.22",
           "uniqueCount": 31,
           "pctOfIncluded": 77.5,
-          "pctOfTotal": 8.1,
+          "pctOfTotal": 8.0,
           "patients": [
             {
               "mrNo": "0030****",
@@ -796,7 +796,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 233,
+          "count": 237,
           "patients": [
             {
               "mrNo": "0026****",
@@ -3674,8 +3674,7 @@
                 "2026-12-23",
                 "2026-12-24",
                 "2026-12-25",
-                "2026-12-26",
-                "2026-12-27"
+                "2026-12-26"
               ],
               "diagnosis": "GEA | GEA anemia | GEA anemia thypoid fever"
             },
@@ -3887,6 +3886,42 @@
               "diagnosis": "-"
             },
             {
+              "mrNo": "0022****",
+              "name": "Tn. M***",
+              "bed": "1.2",
+              "datesSeen": [
+                "2026-12-27"
+              ],
+              "diagnosis": "abdominal pain LBP"
+            },
+            {
+              "mrNo": "0031****",
+              "name": "Ny. L*** N*** T***",
+              "bed": "2.2",
+              "datesSeen": [
+                "2026-12-27"
+              ],
+              "diagnosis": "AKI Hipokalemia Hiponatremia"
+            },
+            {
+              "mrNo": "0023****",
+              "name": "Ny. M*** H*** S***",
+              "bed": "2.3",
+              "datesSeen": [
+                "2026-12-27"
+              ],
+              "diagnosis": "abdominal pain ec susp gastritis akut low intake"
+            },
+            {
+              "mrNo": "0031****",
+              "name": "Ny. H***",
+              "bed": "3.2",
+              "datesSeen": [
+                "2026-12-27"
+              ],
+              "diagnosis": "febris h-3 low intake"
+            },
+            {
               "mrNo": "0031****",
               "name": "Ny. S*** S***",
               "bed": "3.4",
@@ -3905,13 +3940,13 @@
               "diagnosis": "DHF -G2 Kolesistitis akut"
             }
           ],
-          "pct": 67.7
+          "pct": 68.3
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
           "label": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "color": "#ef4444",
-          "count": 82,
+          "count": 81,
           "patients": [
             {
               "mrNo": "0030****",
@@ -4823,8 +4858,7 @@
                 "2026-12-23",
                 "2026-12-24",
                 "2026-12-25",
-                "2026-12-26",
-                "2026-12-27"
+                "2026-12-26"
               ],
               "diagnosis": "syok hipovolemik CKD on hd hipokalemia k: 2.20 hyponatremia na: 128.63 | DES CKD on hd hipokalemia k: 2.20 hyponatremia na: 128.63 | //DES //CKD on HD //Hipokalemia k: 2.20 //Hyponatremia na: 128.63"
             },
@@ -5000,15 +5034,6 @@
               "diagnosis": "febris h-2 ec ISK anoreksia low intake riw. SNH AKI dd CKD"
             },
             {
-              "mrNo": "****",
-              "name": "A*** T*** E*** T*** P***",
-              "bed": "1.2",
-              "datesSeen": [
-                "2026-12-27"
-              ],
-              "diagnosis": "AKI DD CKD, HIPERKALEMI, EFUSI PLEURA, HIPOGLIKEMI"
-            },
-            {
               "mrNo": "0031****",
               "name": "Tn. W***",
               "bed": "7.1",
@@ -5018,7 +5043,7 @@
               "diagnosis": "edema paru dt uremic lung dd heart failure AKI dd ackd"
             }
           ],
-          "pct": 23.8
+          "pct": 23.3
         },
         "DM_NON_CKD": {
           "category": "DM_NON_CKD",
@@ -5798,10 +5823,10 @@
         },
         {
           "date": "2026-12-27",
-          "total": 39,
+          "total": 40,
           "included": 8,
-          "excluded": 31,
-          "coveragePct": 20.5
+          "excluded": 32,
+          "coveragePct": 20.0
         }
       ],
       "uniquePatientsList": [
@@ -22470,10 +22495,9 @@
             "2026-12-23",
             "2026-12-24",
             "2026-12-25",
-            "2026-12-26",
-            "2026-12-27"
+            "2026-12-26"
           ],
-          "daysInWard": 13,
+          "daysInWard": 12,
           "diagnoses": [
             "syok hipovolemik CKD on hd hipokalemia k: 2.20 hyponatremia na: 128.63",
             "DES CKD on hd hipokalemia k: 2.20 hyponatremia na: 128.63",
@@ -22483,7 +22507,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 13,
+          "losLatest": 12,
           "gender": "P",
           "age": "",
           "mrHash": "6577cef347509c94",
@@ -23685,10 +23709,9 @@
             "2026-12-23",
             "2026-12-24",
             "2026-12-25",
-            "2026-12-26",
-            "2026-12-27"
+            "2026-12-26"
           ],
-          "daysInWard": 7,
+          "daysInWard": 6,
           "diagnoses": [
             "GEA",
             "GEA anemia",
@@ -23698,7 +23721,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "P",
           "age": "",
           "mrHash": "6f5620d9c37773b2",
@@ -24558,32 +24581,32 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
-          "key": "c9d7c933c512d6f2",
-          "mrNo": "****",
-          "name": "A*** T*** E*** T*** P***",
+          "key": "f5366d02a3dfb7da",
+          "mrNo": "0022****",
+          "name": "Tn. M***",
           "bedLatest": "1.2",
-          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "admissionDate": "2026-12-27",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "28/12/2026",
           "datesSeen": [
             "2026-12-27"
           ],
           "daysInWard": 1,
           "diagnoses": [
-            "AKI DD CKD, HIPERKALEMI, EFUSI PLEURA, HIPOGLIKEMI"
+            "abdominal pain LBP"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
-          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
           "losLatest": 1,
-          "gender": "P",
+          "gender": "L",
           "age": "",
-          "mrHash": "c9d7c933c512d6f2",
-          "nameHash": "965d8b3fd2708bc0",
-          "diagnosisSpreadsheet": "AKI DD CKD, HIPERKALEMI, EFUSI PLEURA, HIPOGLIKEMI",
-          "exclusionCategory": "CKD_NON_DM",
-          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
-          "exclusionCategoryColor": "#ef4444"
+          "mrHash": "f5366d02a3dfb7da",
+          "nameHash": "7a64727ab34382fc",
+          "diagnosisSpreadsheet": "abdominal pain LBP",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         },
         {
           "key": "9d1c9b9e105389cb",
@@ -24609,6 +24632,90 @@
           "mrHash": "9d1c9b9e105389cb",
           "nameHash": "6c56eb1cb5fa0b88",
           "diagnosisSpreadsheet": "Acute on CKD ec DN, HN Urosepsis Uremic ensefalopati Anemia renal Hiponatremia DM tipe 2"
+        },
+        {
+          "key": "a2391d56eaea5bd6",
+          "mrNo": "0031****",
+          "name": "Ny. L*** N*** T***",
+          "bedLatest": "2.2",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "28/12/2026",
+          "datesSeen": [
+            "2026-12-27"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "AKI Hipokalemia Hiponatremia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "a2391d56eaea5bd6",
+          "nameHash": "37bc10af01ab6d70",
+          "diagnosisSpreadsheet": "AKI Hipokalemia Hiponatremia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "502b0884880ce152",
+          "mrNo": "0023****",
+          "name": "Ny. M*** H*** S***",
+          "bedLatest": "2.3",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "28/12/2026",
+          "datesSeen": [
+            "2026-12-27"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "abdominal pain ec susp gastritis akut low intake"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "502b0884880ce152",
+          "nameHash": "806cdc4b18aafa33",
+          "diagnosisSpreadsheet": "abdominal pain ec susp gastritis akut low intake",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "0d80f2ee8ddd5418",
+          "mrNo": "0031****",
+          "name": "Ny. H***",
+          "bedLatest": "3.2",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "28/12/2026",
+          "datesSeen": [
+            "2026-12-27"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "febris h-3 low intake"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "0d80f2ee8ddd5418",
+          "nameHash": "e61fbf3f60864ae5",
+          "diagnosisSpreadsheet": "febris h-3 low intake",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         },
         {
           "key": "1931659e7e8a872c",
@@ -41950,10 +42057,9 @@
             "2026-12-23",
             "2026-12-24",
             "2026-12-25",
-            "2026-12-26",
-            "2026-12-27"
+            "2026-12-26"
           ],
-          "daysInWard": 13,
+          "daysInWard": 12,
           "diagnoses": [
             "syok hipovolemik CKD on hd hipokalemia k: 2.20 hyponatremia na: 128.63",
             "DES CKD on hd hipokalemia k: 2.20 hyponatremia na: 128.63",
@@ -41963,7 +42069,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 13,
+          "losLatest": 12,
           "gender": "P",
           "age": "",
           "mrHash": "6577cef347509c94",
@@ -43031,10 +43137,9 @@
             "2026-12-23",
             "2026-12-24",
             "2026-12-25",
-            "2026-12-26",
-            "2026-12-27"
+            "2026-12-26"
           ],
-          "daysInWard": 7,
+          "daysInWard": 6,
           "diagnoses": [
             "GEA",
             "GEA anemia",
@@ -43044,7 +43149,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "P",
           "age": "",
           "mrHash": "6f5620d9c37773b2",
@@ -43790,32 +43895,116 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
-          "key": "c9d7c933c512d6f2",
-          "mrNo": "****",
-          "name": "A*** T*** E*** T*** P***",
+          "key": "f5366d02a3dfb7da",
+          "mrNo": "0022****",
+          "name": "Tn. M***",
           "bedLatest": "1.2",
-          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "admissionDate": "2026-12-27",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "28/12/2026",
           "datesSeen": [
             "2026-12-27"
           ],
           "daysInWard": 1,
           "diagnoses": [
-            "AKI DD CKD, HIPERKALEMI, EFUSI PLEURA, HIPOGLIKEMI"
+            "abdominal pain LBP"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
-          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "f5366d02a3dfb7da",
+          "nameHash": "7a64727ab34382fc",
+          "diagnosisSpreadsheet": "abdominal pain LBP",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "a2391d56eaea5bd6",
+          "mrNo": "0031****",
+          "name": "Ny. L*** N*** T***",
+          "bedLatest": "2.2",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "28/12/2026",
+          "datesSeen": [
+            "2026-12-27"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "AKI Hipokalemia Hiponatremia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
           "losLatest": 1,
           "gender": "P",
           "age": "",
-          "mrHash": "c9d7c933c512d6f2",
-          "nameHash": "965d8b3fd2708bc0",
-          "diagnosisSpreadsheet": "AKI DD CKD, HIPERKALEMI, EFUSI PLEURA, HIPOGLIKEMI",
-          "exclusionCategory": "CKD_NON_DM",
-          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
-          "exclusionCategoryColor": "#ef4444"
+          "mrHash": "a2391d56eaea5bd6",
+          "nameHash": "37bc10af01ab6d70",
+          "diagnosisSpreadsheet": "AKI Hipokalemia Hiponatremia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "502b0884880ce152",
+          "mrNo": "0023****",
+          "name": "Ny. M*** H*** S***",
+          "bedLatest": "2.3",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "28/12/2026",
+          "datesSeen": [
+            "2026-12-27"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "abdominal pain ec susp gastritis akut low intake"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "502b0884880ce152",
+          "nameHash": "806cdc4b18aafa33",
+          "diagnosisSpreadsheet": "abdominal pain ec susp gastritis akut low intake",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "0d80f2ee8ddd5418",
+          "mrNo": "0031****",
+          "name": "Ny. H***",
+          "bedLatest": "3.2",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "28/12/2026",
+          "datesSeen": [
+            "2026-12-27"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "febris h-3 low intake"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "0d80f2ee8ddd5418",
+          "nameHash": "e61fbf3f60864ae5",
+          "diagnosisSpreadsheet": "febris h-3 low intake",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         },
         {
           "key": "1931659e7e8a872c",
@@ -43904,10 +44093,10 @@
       ]
     },
     "today": {
-      "totalInpatients": 39,
+      "totalInpatients": 40,
       "denominatorIncluded": 9,
-      "totalExcluded": 30,
-      "wardCoveragePct": 23.1,
+      "totalExcluded": 31,
+      "wardCoveragePct": 22.5,
       "perCpDenominator": {
         "CP-MAMMAE-001": 1,
         "CP-DMCKD-002": 5,
@@ -44078,17 +44267,17 @@
         },
         {
           "bed": "1.2",
-          "name": "A*** T*** E*** T*** P***",
-          "mrNo": "****",
-          "diagnosis": "AKI DD CKD, HIPERKALEMI, EFUSI PLEURA, HIPOGLIKEMI",
-          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
+          "name": "Tn. M***",
+          "mrNo": "0022****",
+          "diagnosis": "abdominal pain LBP",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
           "los": 1,
-          "gender": "P",
+          "gender": "L",
           "age": "",
-          "admissionDate": "2026-12-27",
+          "admissionDate": "28/12/2026",
           "date": "2026-12-27",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "1.3",
@@ -44120,17 +44309,31 @@
         },
         {
           "bed": "2.2",
-          "name": "Ny. H***",
-          "mrNo": "0008****",
-          "diagnosis": "//DES //CKD on HD //Hipokalemia k: 2.20 //Hyponatremia na: 128.63",
-          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
-          "los": 13,
+          "name": "Ny. L*** N*** T***",
+          "mrNo": "0031****",
+          "diagnosis": "AKI Hipokalemia Hiponatremia",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "los": 1,
           "gender": "P",
           "age": "",
-          "admissionDate": "15/12/2026",
+          "admissionDate": "28/12/2026",
           "date": "2026-12-27",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
+          "bed": "2.3",
+          "name": "Ny. M*** H*** S***",
+          "mrNo": "0023****",
+          "diagnosis": "abdominal pain ec susp gastritis akut low intake",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "los": 1,
+          "gender": "P",
+          "age": "",
+          "admissionDate": "28/12/2026",
+          "date": "2026-12-27",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "2.4",
@@ -44162,14 +44365,14 @@
         },
         {
           "bed": "3.2",
-          "name": "An. Q*** L*** N***",
-          "mrNo": "0011****",
-          "diagnosis": "GEA anemia thypoid fever",
-          "doctor": "dr. Decky Andrea, Sp.PD",
-          "los": 7,
+          "name": "Ny. H***",
+          "mrNo": "0031****",
+          "diagnosis": "febris h-3 low intake",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "los": 1,
           "gender": "P",
           "age": "",
-          "admissionDate": "21/12/2026",
+          "admissionDate": "28/12/2026",
           "date": "2026-12-27",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -44485,9 +44688,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 2156,
+      "totalRecords": 2157,
       "uniqueIncludedCount": 40,
-      "totalExcludedRecords": 1926,
+      "totalExcludedRecords": 1927,
       "perCpDenominator": {
         "CP-MAMMAE-001": 1,
         "CP-DMCKD-002": 31,
@@ -61593,10 +61796,9 @@
             "2026-12-23",
             "2026-12-24",
             "2026-12-25",
-            "2026-12-26",
-            "2026-12-27"
+            "2026-12-26"
           ],
-          "daysInWard": 13,
+          "daysInWard": 12,
           "diagnoses": [
             "syok hipovolemik CKD on hd hipokalemia k: 2.20 hyponatremia na: 128.63",
             "DES CKD on hd hipokalemia k: 2.20 hyponatremia na: 128.63",
@@ -61606,7 +61808,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 13,
+          "losLatest": 12,
           "gender": "P",
           "age": "",
           "mrHash": "6577cef347509c94",
@@ -62674,10 +62876,9 @@
             "2026-12-23",
             "2026-12-24",
             "2026-12-25",
-            "2026-12-26",
-            "2026-12-27"
+            "2026-12-26"
           ],
-          "daysInWard": 7,
+          "daysInWard": 6,
           "diagnoses": [
             "GEA",
             "GEA anemia",
@@ -62687,7 +62888,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "P",
           "age": "",
           "mrHash": "6f5620d9c37773b2",
@@ -63433,32 +63634,116 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
-          "key": "c9d7c933c512d6f2",
-          "mrNo": "****",
-          "name": "A*** T*** E*** T*** P***",
+          "key": "f5366d02a3dfb7da",
+          "mrNo": "0022****",
+          "name": "Tn. M***",
           "bedLatest": "1.2",
-          "doctor": "dr. Darmawan, M.Kes., Sp.PD-KGH, FINASIM",
-          "admissionDate": "2026-12-27",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "28/12/2026",
           "datesSeen": [
             "2026-12-27"
           ],
           "daysInWard": 1,
           "diagnoses": [
-            "AKI DD CKD, HIPERKALEMI, EFUSI PLEURA, HIPOGLIKEMI"
+            "abdominal pain LBP"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
-          "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "f5366d02a3dfb7da",
+          "nameHash": "7a64727ab34382fc",
+          "diagnosisSpreadsheet": "abdominal pain LBP",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "a2391d56eaea5bd6",
+          "mrNo": "0031****",
+          "name": "Ny. L*** N*** T***",
+          "bedLatest": "2.2",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "28/12/2026",
+          "datesSeen": [
+            "2026-12-27"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "AKI Hipokalemia Hiponatremia"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
           "losLatest": 1,
           "gender": "P",
           "age": "",
-          "mrHash": "c9d7c933c512d6f2",
-          "nameHash": "965d8b3fd2708bc0",
-          "diagnosisSpreadsheet": "AKI DD CKD, HIPERKALEMI, EFUSI PLEURA, HIPOGLIKEMI",
-          "exclusionCategory": "CKD_NON_DM",
-          "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
-          "exclusionCategoryColor": "#ef4444"
+          "mrHash": "a2391d56eaea5bd6",
+          "nameHash": "37bc10af01ab6d70",
+          "diagnosisSpreadsheet": "AKI Hipokalemia Hiponatremia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "502b0884880ce152",
+          "mrNo": "0023****",
+          "name": "Ny. M*** H*** S***",
+          "bedLatest": "2.3",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "28/12/2026",
+          "datesSeen": [
+            "2026-12-27"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "abdominal pain ec susp gastritis akut low intake"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "502b0884880ce152",
+          "nameHash": "806cdc4b18aafa33",
+          "diagnosisSpreadsheet": "abdominal pain ec susp gastritis akut low intake",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "0d80f2ee8ddd5418",
+          "mrNo": "0031****",
+          "name": "Ny. H***",
+          "bedLatest": "3.2",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "28/12/2026",
+          "datesSeen": [
+            "2026-12-27"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "febris h-3 low intake"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "0d80f2ee8ddd5418",
+          "nameHash": "e61fbf3f60864ae5",
+          "diagnosisSpreadsheet": "febris h-3 low intake",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         },
         {
           "key": "1931659e7e8a872c",
@@ -84378,8 +84663,8 @@
         "Sheet 2026-12-26",
         "Sheet 2026-12-27"
       ],
-      "totalUniqueInpatients": 384,
-      "totalObservations": 2156,
+      "totalUniqueInpatients": 387,
+      "totalObservations": 2157,
       "auditedWithSimrs": 24
     },
     "realSummary": {
@@ -91289,7 +91574,7 @@
         "date": "2026-12-27",
         "sheetTab": "Tab 2026-12-27",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 383,
+        "totalInpatients": 386,
         "denominator": 39,
         "nominator": 0,
         "complianceRatePct": 0.0,

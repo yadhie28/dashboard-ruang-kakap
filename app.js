@@ -243,24 +243,54 @@ function refreshAllExternalModules(force = true) {
       window.PpraModule.refresh();
     }
   } catch (_) {}
+  try {
+    if (window.PembagianPasienModule && typeof window.PembagianPasienModule.refresh === 'function') {
+      window.PembagianPasienModule.refresh();
+    }
+  } catch (_) {}
 }
 
 let _autoSyncPollTimer = null;
 
-async function triggerAutoSyncOnOpen(trigger = 'on_open') {
+async function triggerAutoSyncOnOpen(trigger = 'on_open', options = {}) {
+  const force = Boolean(options && options.force);
+  const user = options && options.user ? options.user : null;
+  const reloadStatic = Boolean(options && options.reloadStatic);
+  const isLoginTrigger = String(trigger || '').startsWith('on_login');
+
   // 1. Di SEMUA komputer (lokal maupun GitHub Pages), langsung tarik ulang modul live Google Sheets & JSON terbaru
   refreshAllExternalModules(true);
 
-  // 2. Jika berjalan di server lokal (localhost / 127.0.0.1 / LAN server Python), picu auto-sync backend (Sheets + SIMRS + Amprah + Auto-Publish)
+  // 2. Jika berjalan di server lokal (localhost / 127.0.0.1 / LAN server Python), picu auto-sync backend (Sheets + SIMRS + Amprah + Mutu + PPRA + Auto-Publish)
   const host = (window.location && window.location.hostname) || '';
   const isStaticCloud = host.endsWith('github.io') || host === '';
-  if (isStaticCloud) return;
+  if (isStaticCloud) {
+    if (reloadStatic) {
+      try {
+        await loadData({
+          silent: true,
+          onlyIfUpdated: true,
+          reason: user && user.shortName
+            ? `✅ Data terbaru dimuat untuk akun ${user.shortName}`
+            : '✅ Data terbaru dimuat'
+        });
+        refreshAllExternalModules(true);
+      } catch (_) {}
+    }
+    return;
+  }
 
   try {
     const resp = await fetch('/api/auto-sync-all', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ trigger, force: false, publish: true })
+      body: JSON.stringify({
+        trigger,
+        force,
+        publish: true,
+        user_id: user && user.id ? user.id : '',
+        user_name: user && user.shortName ? user.shortName : ''
+      })
     });
     if (!resp.ok) return;
     const ct = (resp.headers.get('content-type') || '').toLowerCase();
@@ -269,7 +299,12 @@ async function triggerAutoSyncOnOpen(trigger = 'on_open') {
     if (!data || (!data.started && !data.already_running)) return;
 
     if (data.started) {
-      showToast('🔄 Sinkronisasi otomatis sumber data (Google Sheets, SIMRS, Amprah) berjalan di latar belakang...', 'info');
+      const msg = isLoginTrigger && user && user.shortName
+        ? `🔄 Menarik data terbaru dari semua sumber (Sheets, SIMRS, Amprah, Mutu, PPRA) untuk ${user.shortName}...`
+        : '🔄 Sinkronisasi otomatis sumber data (Google Sheets, SIMRS, Amprah) berjalan di latar belakang...';
+      showToast(msg, 'info');
+    } else if (data.already_running && isLoginTrigger && user && user.shortName) {
+      showToast(`🔄 Sinkronisasi semua sumber sedang berjalan untuk ${user.shortName}...`, 'info');
     }
 
     if (_autoSyncPollTimer) {
@@ -296,8 +331,8 @@ async function triggerAutoSyncOnOpen(trigger = 'on_open') {
             silent: true,
             onlyIfUpdated: false,
             reason: st.last_published
-              ? '✅ Data terbaru selesai disinkronkan & dipublikasikan ke semua komputer'
-              : '✅ Sinkronisasi otomatis sumber data selesai'
+              ? '✅ Data terbaru dari semua sumber selesai ditarik & dipublikasikan'
+              : '✅ Penarikan data otomatis dari semua sumber selesai'
           });
           refreshAllExternalModules(true);
         }
@@ -308,8 +343,18 @@ async function triggerAutoSyncOnOpen(trigger = 'on_open') {
   }
 }
 
+async function triggerAutoSyncOnLogin(user) {
+  const userId = user && user.id ? String(user.id).trim() : 'unknown';
+  return triggerAutoSyncOnOpen(`on_login:${userId}`, {
+    force: true,
+    user: user || null,
+    reloadStatic: true
+  });
+}
+
 window.refreshAllExternalModules = refreshAllExternalModules;
 window.triggerAutoSyncOnOpen = triggerAutoSyncOnOpen;
+window.triggerAutoSyncOnLogin = triggerAutoSyncOnLogin;
 
 // Theme Management
 function initTheme() {

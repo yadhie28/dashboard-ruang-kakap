@@ -1,15 +1,231 @@
 {
-  "fetchedAt": "2026-12-22T08:30:36.627581Z",
-  "fetchedAtWib": "2026-12-22 15:30:04 WIB",
-  "sensusDate": "2026-12-21",
-  "totalPatients": 35,
+  "fetchedAt": "2026-12-28T01:50:53.216340Z",
+  "fetchedAtWib": "2026-12-28 08:50:13 WIB",
+  "sensusDate": "2026-12-27",
+  "totalPatients": 41,
   "patients": [
     {
-      "mrHash": "323f3aa20e8762d6",
-      "nameHash": "6d9984a4360fe835",
+      "mrHash": "f5366d02a3dfb7da",
+      "nameHash": "7a64727ab34382fc",
       "simrsBed": "",
-      "bed": "",
-      "matchedBy": "unmatched",
+      "bed": "1.2",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 5,
+        "cpptDokterCount": 2,
+        "cpptDokterUnverifiedCount": 2,
+        "cpptPerawatCount": 0,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "a2391d56eaea5bd6",
+      "nameHash": "37bc10af01ab6d70",
+      "simrsBed": "",
+      "bed": "2.2",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 5,
+        "cpptDokterCount": 2,
+        "cpptDokterUnverifiedCount": 2,
+        "cpptPerawatCount": 0,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "502b0884880ce152",
+      "nameHash": "806cdc4b18aafa33",
+      "simrsBed": "",
+      "bed": "2.3",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 5,
+        "cpptDokterCount": 2,
+        "cpptDokterUnverifiedCount": 2,
+        "cpptPerawatCount": 0,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "0d80f2ee8ddd5418",
+      "nameHash": "e61fbf3f60864ae5",
+      "simrsBed": "",
+      "bed": "3.2",
+      "matchedBy": "nameHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 5,
+        "cpptDokterCount": 2,
+        "cpptDokterUnverifiedCount": 2,
+        "cpptPerawatCount": 0,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "cb9268054d82b911",
+      "nameHash": "daa6c4fa5c7c510f",
+      "simrsBed": "",
+      "bed": "10.1",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 11,
+        "cpptDokterCount": 3,
+        "cpptDokterUnverifiedCount": 3,
+        "cpptPerawatCount": 0,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "9d1c9b9e105389cb",
+      "nameHash": "6c56eb1cb5fa0b88",
+      "simrsBed": "",
+      "bed": "2.1",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 3,
+        "cpptDokterCount": 1,
+        "cpptDokterUnverifiedCount": 1,
+        "cpptPerawatCount": 0,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "6ffedde161991b27",
+      "nameHash": "af809cff7e4007d3",
+      "simrsBed": "",
+      "bed": "4.1",
+      "matchedBy": "mrHash",
       "ermCounts": {
         "101": 0,
         "102": 0,
@@ -27,6 +243,42 @@
       "ermNonZero": [],
       "cppt": {
         "cpptTotal": 2,
+        "cpptDokterCount": 1,
+        "cpptDokterUnverifiedCount": 1,
+        "cpptPerawatCount": 0,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "1931659e7e8a872c",
+      "nameHash": "c02b5ea257f52818",
+      "simrsBed": "",
+      "bed": "3.4",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 3,
         "cpptDokterCount": 2,
         "cpptDokterUnverifiedCount": 2,
         "cpptPerawatCount": 0,
@@ -41,11 +293,11 @@
       }
     },
     {
-      "mrHash": "c828f8dad4daaf0b",
-      "nameHash": "9d9aeb984039e690",
+      "mrHash": "5c5481efb2fe4269",
+      "nameHash": "ded160300192c28f",
       "simrsBed": "",
-      "bed": "",
-      "matchedBy": "unmatched",
+      "bed": "4.3",
+      "matchedBy": "mrHash",
       "ermCounts": {
         "101": 0,
         "102": 0,
@@ -62,9 +314,9 @@
       },
       "ermNonZero": [],
       "cppt": {
-        "cpptTotal": 6,
-        "cpptDokterCount": 2,
-        "cpptDokterUnverifiedCount": 2,
+        "cpptTotal": 3,
+        "cpptDokterCount": 1,
+        "cpptDokterUnverifiedCount": 1,
         "cpptPerawatCount": 0,
         "cpptPerawatTodayCount": 0
       },
@@ -77,83 +329,11 @@
       }
     },
     {
-      "mrHash": "696e9919eae786fe",
-      "nameHash": "1c93fdd8b7e63694",
+      "mrHash": "6d4ad9cad4345138",
+      "nameHash": "f56605502b639832",
       "simrsBed": "",
-      "bed": "",
-      "matchedBy": "unmatched",
-      "ermCounts": {
-        "101": 0,
-        "102": 0,
-        "202": 0,
-        "203": 0,
-        "041": 0,
-        "44": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "55": 0,
-        "21": 0,
-        "32": 0
-      },
-      "ermNonZero": [],
-      "cppt": {
-        "cpptTotal": 5,
-        "cpptDokterCount": 2,
-        "cpptDokterUnverifiedCount": 2,
-        "cpptPerawatCount": 1,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": false,
-        "kebutuhan": false,
-        "perencanaan": false,
-        "materiCount": 0,
-        "any": false
-      }
-    },
-    {
-      "mrHash": "6f5620d9c37773b2",
-      "nameHash": "5180b04158264ce8",
-      "simrsBed": "",
-      "bed": "",
-      "matchedBy": "unmatched",
-      "ermCounts": {
-        "101": 0,
-        "102": 0,
-        "202": 0,
-        "203": 0,
-        "041": 0,
-        "44": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "55": 0,
-        "21": 0,
-        "32": 0
-      },
-      "ermNonZero": [],
-      "cppt": {
-        "cpptTotal": 5,
-        "cpptDokterCount": 2,
-        "cpptDokterUnverifiedCount": 2,
-        "cpptPerawatCount": 1,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": false,
-        "kebutuhan": false,
-        "perencanaan": false,
-        "materiCount": 0,
-        "any": false
-      }
-    },
-    {
-      "mrHash": "f66c69eb622bdbe9",
-      "nameHash": "bca8091d90081f02",
-      "simrsBed": "",
-      "bed": "",
-      "matchedBy": "unmatched",
+      "bed": "7.3",
+      "matchedBy": "mrHash",
       "ermCounts": {
         "101": 0,
         "102": 0,
@@ -171,10 +351,10 @@
       "ermNonZero": [],
       "cppt": {
         "cpptTotal": 4,
-        "cpptDokterCount": 3,
-        "cpptDokterUnverifiedCount": 3,
-        "cpptPerawatCount": 1,
-        "cpptPerawatTodayCount": 1
+        "cpptDokterCount": 2,
+        "cpptDokterUnverifiedCount": 2,
+        "cpptPerawatCount": 0,
+        "cpptPerawatTodayCount": 0
       },
       "hasFormEdukasi": {
         "asesmen": false,
@@ -185,8 +365,80 @@
       }
     },
     {
-      "mrHash": "277dca2d005e0371",
-      "nameHash": "fc0c35f6f78b2583",
+      "mrHash": "461cbe36b56bda60",
+      "nameHash": "2597080ff72c7392",
+      "simrsBed": "",
+      "bed": "9.1",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 8,
+        "cpptDokterCount": 6,
+        "cpptDokterUnverifiedCount": 6,
+        "cpptPerawatCount": 0,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "50f5276a6e244162",
+      "nameHash": "dff45a7c45998543",
+      "simrsBed": "",
+      "bed": "",
+      "matchedBy": "unmatched",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 5,
+        "cpptDokterCount": 3,
+        "cpptDokterUnverifiedCount": 1,
+        "cpptPerawatCount": 0,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "bf7c2cc11f6567c8",
+      "nameHash": "d003b6ff5763b0ec",
       "simrsBed": "",
       "bed": "6.4",
       "matchedBy": "mrHash",
@@ -206,9 +458,657 @@
       },
       "ermNonZero": [],
       "cppt": {
-        "cpptTotal": 8,
+        "cpptTotal": 6,
         "cpptDokterCount": 4,
         "cpptDokterUnverifiedCount": 4,
+        "cpptPerawatCount": 0,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "5c587e089adceadb",
+      "nameHash": "6453cbb70987ced8",
+      "simrsBed": "",
+      "bed": "3.1",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 5,
+        "cpptDokterCount": 3,
+        "cpptDokterUnverifiedCount": 3,
+        "cpptPerawatCount": 0,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "4798e7f90d4d9950",
+      "nameHash": "dff9dec255db37cb",
+      "simrsBed": "Isolasi",
+      "bed": "2.4",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 11,
+        "cpptDokterCount": 7,
+        "cpptDokterUnverifiedCount": 7,
+        "cpptPerawatCount": 0,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "5121949494a8cd88",
+      "nameHash": "0aa5082ac4bcab28",
+      "simrsBed": "",
+      "bed": "5.1",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 4,
+        "cpptDokterCount": 1,
+        "cpptDokterUnverifiedCount": 1,
+        "cpptPerawatCount": 1,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "e28e1159364cc325",
+      "nameHash": "50af388a338d72ce",
+      "simrsBed": "",
+      "bed": "5.3",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 7,
+        "cpptDokterCount": 4,
+        "cpptDokterUnverifiedCount": 4,
+        "cpptPerawatCount": 1,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "b5eb6ee236c2d7f1",
+      "nameHash": "9b80dcffedce808b",
+      "simrsBed": "",
+      "bed": "5.4",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 5,
+        "cpptDokterCount": 1,
+        "cpptDokterUnverifiedCount": 1,
+        "cpptPerawatCount": 1,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "961ca3de73782f26",
+      "nameHash": "c6814eba213b1856",
+      "simrsBed": "",
+      "bed": "5.2",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 6,
+        "cpptDokterCount": 4,
+        "cpptDokterUnverifiedCount": 4,
+        "cpptPerawatCount": 1,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "407741a37737405e",
+      "nameHash": "437f71f48e3c920a",
+      "simrsBed": "",
+      "bed": "1.3",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 10,
+        "cpptDokterCount": 5,
+        "cpptDokterUnverifiedCount": 5,
+        "cpptPerawatCount": 1,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "57820202e5f34a42",
+      "nameHash": "51b18b30f4d0e73a",
+      "simrsBed": "",
+      "bed": "9.2",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 2,
+        "cpptDokterCount": 1,
+        "cpptDokterUnverifiedCount": 1,
+        "cpptPerawatCount": 0,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "b3d2111f3a294de5",
+      "nameHash": "8b02d617881c2175",
+      "simrsBed": "",
+      "bed": "4.2",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 7,
+        "cpptDokterCount": 5,
+        "cpptDokterUnverifiedCount": 5,
+        "cpptPerawatCount": 0,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "065fb0fcde762a73",
+      "nameHash": "e4ed466469bdaa69",
+      "simrsBed": "",
+      "bed": "",
+      "matchedBy": "unmatched",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 5,
+        "cpptDokterCount": 5,
+        "cpptDokterUnverifiedCount": 2,
+        "cpptPerawatCount": 0,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "5f80c02246fcf6f4",
+      "nameHash": "4f6a0d47b7a284a2",
+      "simrsBed": "",
+      "bed": "9.4",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 5,
+        "cpptDokterCount": 5,
+        "cpptDokterUnverifiedCount": 2,
+        "cpptPerawatCount": 0,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "2b3400bd8ab3d0cc",
+      "nameHash": "b5c9202edf026a7d",
+      "simrsBed": "",
+      "bed": "6.3",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 3,
+        "cpptDokterCount": 1,
+        "cpptDokterUnverifiedCount": 1,
+        "cpptPerawatCount": 0,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "9641696d61c98fc0",
+      "nameHash": "30e8e60522fad891",
+      "simrsBed": "",
+      "bed": "10.4",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 3,
+        "cpptDokterCount": 1,
+        "cpptDokterUnverifiedCount": 1,
+        "cpptPerawatCount": 0,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "30608208ee96f385",
+      "nameHash": "3b71c26cd2623fb7",
+      "simrsBed": "",
+      "bed": "1.1",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 12,
+        "cpptDokterCount": 6,
+        "cpptDokterUnverifiedCount": 6,
+        "cpptPerawatCount": 2,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "b5c51b42dd0a0d75",
+      "nameHash": "e6376f9d603e47b0",
+      "simrsBed": "",
+      "bed": "10.3",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 4,
+        "cpptDokterCount": 1,
+        "cpptDokterUnverifiedCount": 1,
+        "cpptPerawatCount": 0,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "4a4a6a1d7ea9c1e6",
+      "nameHash": "ba47665567bdc35c",
+      "simrsBed": "",
+      "bed": "8.4",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 5,
+        "cpptDokterCount": 2,
+        "cpptDokterUnverifiedCount": 2,
+        "cpptPerawatCount": 1,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "bdc46db3a12e1ee4",
+      "nameHash": "f09d3e7ac81a22d1",
+      "simrsBed": "",
+      "bed": "7.2",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 12,
+        "cpptDokterCount": 7,
+        "cpptDokterUnverifiedCount": 7,
+        "cpptPerawatCount": 1,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
+    {
+      "mrHash": "d2b31bf603ee9721",
+      "nameHash": "c6cfa70943b50f7c",
+      "simrsBed": "",
+      "bed": "8.2",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 20,
+        "cpptDokterCount": 7,
+        "cpptDokterUnverifiedCount": 7,
         "cpptPerawatCount": 2,
         "cpptPerawatTodayCount": 1
       },
@@ -242,155 +1142,11 @@
       },
       "ermNonZero": [],
       "cppt": {
-        "cpptTotal": 8,
-        "cpptDokterCount": 4,
-        "cpptDokterUnverifiedCount": 4,
-        "cpptPerawatCount": 2,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": false,
-        "kebutuhan": false,
-        "perencanaan": false,
-        "materiCount": 0,
-        "any": false
-      }
-    },
-    {
-      "mrHash": "2bd55f76013b5d61",
-      "nameHash": "9d4a71685f398e03",
-      "simrsBed": "",
-      "bed": "6.3",
-      "matchedBy": "mrHash",
-      "ermCounts": {
-        "101": 0,
-        "102": 0,
-        "202": 0,
-        "203": 0,
-        "041": 0,
-        "44": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "55": 0,
-        "21": 0,
-        "32": 0
-      },
-      "ermNonZero": [],
-      "cppt": {
-        "cpptTotal": 8,
-        "cpptDokterCount": 3,
-        "cpptDokterUnverifiedCount": 3,
-        "cpptPerawatCount": 2,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": false,
-        "kebutuhan": false,
-        "perencanaan": false,
-        "materiCount": 0,
-        "any": false
-      }
-    },
-    {
-      "mrHash": "e937a4011fa14de5",
-      "nameHash": "c86980189d5cdd8f",
-      "simrsBed": "",
-      "bed": "5.2",
-      "matchedBy": "mrHash",
-      "ermCounts": {
-        "101": 0,
-        "102": 0,
-        "202": 0,
-        "203": 0,
-        "041": 0,
-        "44": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "55": 0,
-        "21": 0,
-        "32": 0
-      },
-      "ermNonZero": [],
-      "cppt": {
-        "cpptTotal": 7,
-        "cpptDokterCount": 3,
-        "cpptDokterUnverifiedCount": 3,
-        "cpptPerawatCount": 1,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": false,
-        "kebutuhan": false,
-        "perencanaan": false,
-        "materiCount": 0,
-        "any": false
-      }
-    },
-    {
-      "mrHash": "fcf3b5ad184fc87d",
-      "nameHash": "a85e82d5de373eea",
-      "simrsBed": "",
-      "bed": "2.3",
-      "matchedBy": "mrHash",
-      "ermCounts": {
-        "101": 0,
-        "102": 0,
-        "202": 0,
-        "203": 0,
-        "041": 0,
-        "44": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "55": 0,
-        "21": 0,
-        "32": 0
-      },
-      "ermNonZero": [],
-      "cppt": {
-        "cpptTotal": 7,
-        "cpptDokterCount": 3,
-        "cpptDokterUnverifiedCount": 3,
-        "cpptPerawatCount": 2,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": false,
-        "kebutuhan": false,
-        "perencanaan": false,
-        "materiCount": 0,
-        "any": false
-      }
-    },
-    {
-      "mrHash": "e79265ee48c9209f",
-      "nameHash": "2d1e2220bfdd8559",
-      "simrsBed": "",
-      "bed": "4.4",
-      "matchedBy": "mrHash",
-      "ermCounts": {
-        "101": 0,
-        "102": 0,
-        "202": 0,
-        "203": 0,
-        "041": 0,
-        "44": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "55": 0,
-        "21": 0,
-        "32": 0
-      },
-      "ermNonZero": [],
-      "cppt": {
-        "cpptTotal": 8,
-        "cpptDokterCount": 3,
-        "cpptDokterUnverifiedCount": 3,
-        "cpptPerawatCount": 2,
-        "cpptPerawatTodayCount": 1
+        "cpptTotal": 13,
+        "cpptDokterCount": 8,
+        "cpptDokterUnverifiedCount": 8,
+        "cpptPerawatCount": 3,
+        "cpptPerawatTodayCount": 0
       },
       "hasFormEdukasi": {
         "asesmen": false,
@@ -404,8 +1160,8 @@
       "mrHash": "1ec1ea04c568c2e9",
       "nameHash": "ac4b9f187e2c02b1",
       "simrsBed": "",
-      "bed": "1.2",
-      "matchedBy": "mrHash",
+      "bed": "",
+      "matchedBy": "unmatched",
       "ermCounts": {
         "101": 0,
         "102": 0,
@@ -422,11 +1178,11 @@
       },
       "ermNonZero": [],
       "cppt": {
-        "cpptTotal": 8,
-        "cpptDokterCount": 3,
-        "cpptDokterUnverifiedCount": 3,
-        "cpptPerawatCount": 3,
-        "cpptPerawatTodayCount": 1
+        "cpptTotal": 16,
+        "cpptDokterCount": 8,
+        "cpptDokterUnverifiedCount": 8,
+        "cpptPerawatCount": 5,
+        "cpptPerawatTodayCount": 0
       },
       "hasFormEdukasi": {
         "asesmen": false,
@@ -458,154 +1214,10 @@
       },
       "ermNonZero": [],
       "cppt": {
-        "cpptTotal": 10,
-        "cpptDokterCount": 3,
-        "cpptDokterUnverifiedCount": 3,
-        "cpptPerawatCount": 4,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": false,
-        "kebutuhan": false,
-        "perencanaan": false,
-        "materiCount": 0,
-        "any": false
-      }
-    },
-    {
-      "mrHash": "0dd3ceef346bafee",
-      "nameHash": "28be084fcccb247c",
-      "simrsBed": "",
-      "bed": "9.1",
-      "matchedBy": "mrHash",
-      "ermCounts": {
-        "101": 0,
-        "102": 0,
-        "202": 0,
-        "203": 0,
-        "041": 0,
-        "44": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "55": 0,
-        "21": 0,
-        "32": 0
-      },
-      "ermNonZero": [],
-      "cppt": {
-        "cpptTotal": 10,
-        "cpptDokterCount": 2,
-        "cpptDokterUnverifiedCount": 2,
-        "cpptPerawatCount": 4,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": false,
-        "kebutuhan": false,
-        "perencanaan": false,
-        "materiCount": 0,
-        "any": false
-      }
-    },
-    {
-      "mrHash": "de68968966e22bfa",
-      "nameHash": "3a3a39dd37807515",
-      "simrsBed": "Isolasi",
-      "bed": "",
-      "matchedBy": "unmatched",
-      "ermCounts": {
-        "101": 0,
-        "102": 0,
-        "202": 0,
-        "203": 0,
-        "041": 0,
-        "44": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "55": 0,
-        "21": 0,
-        "32": 0
-      },
-      "ermNonZero": [],
-      "cppt": {
-        "cpptTotal": 8,
-        "cpptDokterCount": 1,
-        "cpptDokterUnverifiedCount": 1,
+        "cpptTotal": 17,
+        "cpptDokterCount": 8,
+        "cpptDokterUnverifiedCount": 8,
         "cpptPerawatCount": 5,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": false,
-        "kebutuhan": false,
-        "perencanaan": false,
-        "materiCount": 0,
-        "any": false
-      }
-    },
-    {
-      "mrHash": "3b59eb6685591019",
-      "nameHash": "242351c6104d5a02",
-      "simrsBed": "",
-      "bed": "6.2",
-      "matchedBy": "mrHash",
-      "ermCounts": {
-        "101": 0,
-        "102": 0,
-        "202": 0,
-        "203": 0,
-        "041": 0,
-        "44": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "55": 0,
-        "21": 0,
-        "32": 0
-      },
-      "ermNonZero": [],
-      "cppt": {
-        "cpptTotal": 16,
-        "cpptDokterCount": 10,
-        "cpptDokterUnverifiedCount": 10,
-        "cpptPerawatCount": 4,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": false,
-        "kebutuhan": false,
-        "perencanaan": false,
-        "materiCount": 0,
-        "any": false
-      }
-    },
-    {
-      "mrHash": "6c2471632f8ec1ab",
-      "nameHash": "c2b1187d98be32d1",
-      "simrsBed": "",
-      "bed": "5.4",
-      "matchedBy": "mrHash",
-      "ermCounts": {
-        "101": 0,
-        "102": 0,
-        "202": 0,
-        "203": 0,
-        "041": 0,
-        "44": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "55": 0,
-        "21": 0,
-        "32": 0
-      },
-      "ermNonZero": [],
-      "cppt": {
-        "cpptTotal": 10,
-        "cpptDokterCount": 5,
-        "cpptDokterUnverifiedCount": 5,
-        "cpptPerawatCount": 3,
         "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
@@ -638,119 +1250,11 @@
       },
       "ermNonZero": [],
       "cppt": {
-        "cpptTotal": 24,
-        "cpptDokterCount": 8,
-        "cpptDokterUnverifiedCount": 8,
-        "cpptPerawatCount": 6,
-        "cpptPerawatTodayCount": 2
-      },
-      "hasFormEdukasi": {
-        "asesmen": false,
-        "kebutuhan": false,
-        "perencanaan": false,
-        "materiCount": 0,
-        "any": false
-      }
-    },
-    {
-      "mrHash": "ed3fb83769bb0996",
-      "nameHash": "1698f27f97a2d1e2",
-      "simrsBed": "",
-      "bed": "7.3",
-      "matchedBy": "mrHash",
-      "ermCounts": {
-        "101": 0,
-        "102": 0,
-        "202": 0,
-        "203": 0,
-        "041": 0,
-        "44": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "55": 0,
-        "21": 0,
-        "32": 0
-      },
-      "ermNonZero": [],
-      "cppt": {
-        "cpptTotal": 9,
-        "cpptDokterCount": 4,
-        "cpptDokterUnverifiedCount": 4,
-        "cpptPerawatCount": 4,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": false,
-        "kebutuhan": false,
-        "perencanaan": false,
-        "materiCount": 0,
-        "any": false
-      }
-    },
-    {
-      "mrHash": "18bcd07e316bfc6d",
-      "nameHash": "97df8624d5e671ad",
-      "simrsBed": "",
-      "bed": "10.4",
-      "matchedBy": "mrHash",
-      "ermCounts": {
-        "101": 0,
-        "102": 0,
-        "202": 0,
-        "203": 0,
-        "041": 0,
-        "44": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "55": 0,
-        "21": 0,
-        "32": 0
-      },
-      "ermNonZero": [],
-      "cppt": {
-        "cpptTotal": 15,
-        "cpptDokterCount": 4,
-        "cpptDokterUnverifiedCount": 4,
-        "cpptPerawatCount": 4,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": false,
-        "kebutuhan": false,
-        "perencanaan": false,
-        "materiCount": 0,
-        "any": false
-      }
-    },
-    {
-      "mrHash": "4381e65a5b3641f0",
-      "nameHash": "20847ed3099eadce",
-      "simrsBed": "",
-      "bed": "9.4",
-      "matchedBy": "mrHash",
-      "ermCounts": {
-        "101": 0,
-        "102": 0,
-        "202": 0,
-        "203": 0,
-        "041": 0,
-        "44": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "55": 0,
-        "21": 0,
-        "32": 0
-      },
-      "ermNonZero": [],
-      "cppt": {
-        "cpptTotal": 9,
-        "cpptDokterCount": 4,
-        "cpptDokterUnverifiedCount": 4,
-        "cpptPerawatCount": 5,
-        "cpptPerawatTodayCount": 1
+        "cpptTotal": 31,
+        "cpptDokterCount": 14,
+        "cpptDokterUnverifiedCount": 14,
+        "cpptPerawatCount": 7,
+        "cpptPerawatTodayCount": 0
       },
       "hasFormEdukasi": {
         "asesmen": false,
@@ -782,82 +1286,10 @@
       },
       "ermNonZero": [],
       "cppt": {
-        "cpptTotal": 15,
-        "cpptDokterCount": 6,
-        "cpptDokterUnverifiedCount": 6,
-        "cpptPerawatCount": 7,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": false,
-        "kebutuhan": false,
-        "perencanaan": false,
-        "materiCount": 0,
-        "any": false
-      }
-    },
-    {
-      "mrHash": "5cc1df4260e0bd4c",
-      "nameHash": "bd5fe21fbd0476fc",
-      "simrsBed": "",
-      "bed": "8.4",
-      "matchedBy": "mrHash",
-      "ermCounts": {
-        "101": 0,
-        "102": 0,
-        "202": 0,
-        "203": 0,
-        "041": 0,
-        "44": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "55": 0,
-        "21": 0,
-        "32": 0
-      },
-      "ermNonZero": [],
-      "cppt": {
-        "cpptTotal": 11,
-        "cpptDokterCount": 6,
-        "cpptDokterUnverifiedCount": 6,
-        "cpptPerawatCount": 5,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": false,
-        "kebutuhan": false,
-        "perencanaan": false,
-        "materiCount": 0,
-        "any": false
-      }
-    },
-    {
-      "mrHash": "c551a3b770a63656",
-      "nameHash": "1a35de610d8e0bbc",
-      "simrsBed": "",
-      "bed": "2.1",
-      "matchedBy": "mrHash",
-      "ermCounts": {
-        "101": 0,
-        "102": 0,
-        "202": 0,
-        "203": 0,
-        "041": 0,
-        "44": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "55": 0,
-        "21": 0,
-        "32": 0
-      },
-      "ermNonZero": [],
-      "cppt": {
-        "cpptTotal": 12,
-        "cpptDokterCount": 6,
-        "cpptDokterUnverifiedCount": 6,
-        "cpptPerawatCount": 5,
+        "cpptTotal": 24,
+        "cpptDokterCount": 12,
+        "cpptDokterUnverifiedCount": 12,
+        "cpptPerawatCount": 10,
         "cpptPerawatTodayCount": 0
       },
       "hasFormEdukasi": {
@@ -890,47 +1322,11 @@
       },
       "ermNonZero": [],
       "cppt": {
-        "cpptTotal": 15,
-        "cpptDokterCount": 6,
-        "cpptDokterUnverifiedCount": 6,
-        "cpptPerawatCount": 7,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": false,
-        "kebutuhan": false,
-        "perencanaan": false,
-        "materiCount": 0,
-        "any": false
-      }
-    },
-    {
-      "mrHash": "6ffedde161991b27",
-      "nameHash": "af809cff7e4007d3",
-      "simrsBed": "",
-      "bed": "ISOLASI",
-      "matchedBy": "mrHash",
-      "ermCounts": {
-        "101": 0,
-        "102": 0,
-        "202": 0,
-        "203": 0,
-        "041": 0,
-        "44": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "55": 0,
-        "21": 0,
-        "32": 0
-      },
-      "ermNonZero": [],
-      "cppt": {
-        "cpptTotal": 14,
-        "cpptDokterCount": 7,
-        "cpptDokterUnverifiedCount": 7,
-        "cpptPerawatCount": 4,
-        "cpptPerawatTodayCount": 1
+        "cpptTotal": 23,
+        "cpptDokterCount": 11,
+        "cpptDokterUnverifiedCount": 11,
+        "cpptPerawatCount": 10,
+        "cpptPerawatTodayCount": 0
       },
       "hasFormEdukasi": {
         "asesmen": false,
@@ -962,11 +1358,11 @@
       },
       "ermNonZero": [],
       "cppt": {
-        "cpptTotal": 18,
-        "cpptDokterCount": 5,
-        "cpptDokterUnverifiedCount": 5,
-        "cpptPerawatCount": 6,
-        "cpptPerawatTodayCount": 1
+        "cpptTotal": 20,
+        "cpptDokterCount": 6,
+        "cpptDokterUnverifiedCount": 6,
+        "cpptPerawatCount": 7,
+        "cpptPerawatTodayCount": 0
       },
       "hasFormEdukasi": {
         "asesmen": false,
@@ -980,8 +1376,8 @@
       "mrHash": "6577cef347509c94",
       "nameHash": "894c6f8796df0814",
       "simrsBed": "",
-      "bed": "2.2",
-      "matchedBy": "mrHash",
+      "bed": "",
+      "matchedBy": "unmatched",
       "ermCounts": {
         "101": 0,
         "102": 0,
@@ -998,118 +1394,10 @@
       },
       "ermNonZero": [],
       "cppt": {
-        "cpptTotal": 18,
-        "cpptDokterCount": 7,
-        "cpptDokterUnverifiedCount": 7,
-        "cpptPerawatCount": 7,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": false,
-        "kebutuhan": false,
-        "perencanaan": false,
-        "materiCount": 0,
-        "any": false
-      }
-    },
-    {
-      "mrHash": "d49c8cab2a395bb2",
-      "nameHash": "c9272d7fb1048d2d",
-      "simrsBed": "",
-      "bed": "9.2",
-      "matchedBy": "mrHash",
-      "ermCounts": {
-        "101": 0,
-        "102": 0,
-        "202": 0,
-        "203": 0,
-        "041": 0,
-        "44": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "55": 0,
-        "21": 0,
-        "32": 0
-      },
-      "ermNonZero": [],
-      "cppt": {
-        "cpptTotal": 19,
-        "cpptDokterCount": 7,
-        "cpptDokterUnverifiedCount": 7,
+        "cpptTotal": 24,
+        "cpptDokterCount": 11,
+        "cpptDokterUnverifiedCount": 11,
         "cpptPerawatCount": 9,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": false,
-        "kebutuhan": false,
-        "perencanaan": false,
-        "materiCount": 0,
-        "any": false
-      }
-    },
-    {
-      "mrHash": "4c2491c0c7418d01",
-      "nameHash": "f6362acd0c76007a",
-      "simrsBed": "",
-      "bed": "4.2",
-      "matchedBy": "mrHash",
-      "ermCounts": {
-        "101": 0,
-        "102": 0,
-        "202": 0,
-        "203": 0,
-        "041": 0,
-        "44": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "55": 0,
-        "21": 0,
-        "32": 0
-      },
-      "ermNonZero": [],
-      "cppt": {
-        "cpptTotal": 22,
-        "cpptDokterCount": 12,
-        "cpptDokterUnverifiedCount": 12,
-        "cpptPerawatCount": 7,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": false,
-        "kebutuhan": false,
-        "perencanaan": false,
-        "materiCount": 0,
-        "any": false
-      }
-    },
-    {
-      "mrHash": "7d1435b88386cad6",
-      "nameHash": "7bc5edbc3c54262c",
-      "simrsBed": "",
-      "bed": "8.1",
-      "matchedBy": "mrHash",
-      "ermCounts": {
-        "101": 0,
-        "102": 0,
-        "202": 0,
-        "203": 0,
-        "041": 0,
-        "44": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "55": 0,
-        "21": 0,
-        "32": 0
-      },
-      "ermNonZero": [],
-      "cppt": {
-        "cpptTotal": 22,
-        "cpptDokterCount": 10,
-        "cpptDokterUnverifiedCount": 10,
-        "cpptPerawatCount": 8,
         "cpptPerawatTodayCount": 0
       },
       "hasFormEdukasi": {
@@ -1142,83 +1430,11 @@
       },
       "ermNonZero": [],
       "cppt": {
-        "cpptTotal": 14,
-        "cpptDokterCount": 5,
-        "cpptDokterUnverifiedCount": 5,
-        "cpptPerawatCount": 9,
-        "cpptPerawatTodayCount": 1
-      },
-      "hasFormEdukasi": {
-        "asesmen": false,
-        "kebutuhan": false,
-        "perencanaan": false,
-        "materiCount": 0,
-        "any": false
-      }
-    },
-    {
-      "mrHash": "edcdb2fc44721905",
-      "nameHash": "409d8a330a83c9e5",
-      "simrsBed": "",
-      "bed": "3.4",
-      "matchedBy": "mrHash",
-      "ermCounts": {
-        "101": 0,
-        "102": 0,
-        "202": 0,
-        "203": 0,
-        "041": 0,
-        "44": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "55": 0,
-        "21": 0,
-        "32": 0
-      },
-      "ermNonZero": [],
-      "cppt": {
-        "cpptTotal": 23,
-        "cpptDokterCount": 7,
-        "cpptDokterUnverifiedCount": 7,
+        "cpptTotal": 15,
+        "cpptDokterCount": 6,
+        "cpptDokterUnverifiedCount": 6,
         "cpptPerawatCount": 9,
         "cpptPerawatTodayCount": 0
-      },
-      "hasFormEdukasi": {
-        "asesmen": false,
-        "kebutuhan": false,
-        "perencanaan": false,
-        "materiCount": 0,
-        "any": false
-      }
-    },
-    {
-      "mrHash": "340fdec91100d941",
-      "nameHash": "4c3b45ab5664c3ce",
-      "simrsBed": "",
-      "bed": "7.1",
-      "matchedBy": "mrHash",
-      "ermCounts": {
-        "101": 0,
-        "102": 0,
-        "202": 0,
-        "203": 0,
-        "041": 0,
-        "44": 0,
-        "41": 0,
-        "42": 0,
-        "43": 0,
-        "55": 0,
-        "21": 0,
-        "32": 0
-      },
-      "ermNonZero": [],
-      "cppt": {
-        "cpptTotal": 23,
-        "cpptDokterCount": 8,
-        "cpptDokterUnverifiedCount": 8,
-        "cpptPerawatCount": 11,
-        "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
         "asesmen": false,
@@ -1232,7 +1448,7 @@
       "mrHash": "ef1052ae57461db5",
       "nameHash": "b52c160865725a9e",
       "simrsBed": "",
-      "bed": "5.1",
+      "bed": "4.4",
       "matchedBy": "mrHash",
       "ermCounts": {
         "101": 0,
@@ -1250,11 +1466,11 @@
       },
       "ermNonZero": [],
       "cppt": {
-        "cpptTotal": 35,
-        "cpptDokterCount": 17,
-        "cpptDokterUnverifiedCount": 17,
-        "cpptPerawatCount": 15,
-        "cpptPerawatTodayCount": 1
+        "cpptTotal": 42,
+        "cpptDokterCount": 22,
+        "cpptDokterUnverifiedCount": 22,
+        "cpptPerawatCount": 17,
+        "cpptPerawatTodayCount": 0
       },
       "hasFormEdukasi": {
         "asesmen": false,

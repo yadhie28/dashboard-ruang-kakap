@@ -662,6 +662,11 @@
         if (typeof window.showToast === 'function') {
           window.showToast(`Selamat bertugas, ${user.shortName} (${user.role})! Sesi keluar otomatis jika 15 menit tidak aktif.`, 'success');
         }
+        if (typeof window.triggerAutoSyncOnLogin === 'function') {
+          window.triggerAutoSyncOnLogin(user);
+        } else if (typeof window.triggerAutoSyncOnOpen === 'function') {
+          window.triggerAutoSyncOnOpen(`on_login:${user.id}`, { force: true, user, reloadStatic: true });
+        }
       });
     }
   }

@@ -262,6 +262,8 @@ auto_sync_all_state = {
     "last_completed_ts": 0.0,
     "last_completed_wib": None,
     "last_trigger": None,
+    "last_user_id": "",
+    "last_user_name": "",
     "last_published": False,
     "last_publish_message": "",
     "sources": {},
@@ -422,7 +424,7 @@ def _auto_sync_all_worker(trigger_type="on_open", auto_publish=True):
         auto_sync_all_lock.release()
 
 
-def trigger_auto_sync_all(trigger_type="on_open", force=False, auto_publish=True):
+def trigger_auto_sync_all(trigger_type="on_open", force=False, auto_publish=True, user_id="", user_name=""):
     now_ts = time.time()
     elapsed = now_ts - float(auto_sync_all_state.get("last_completed_ts") or 0.0)
     if not force and auto_sync_all_state.get("last_completed_ts") and elapsed < AUTO_SYNC_COOLDOWN_SECONDS:
@@ -442,6 +444,10 @@ def trigger_auto_sync_all(trigger_type="on_open", force=False, auto_publish=True
     auto_sync_all_state["is_syncing"] = True
     auto_sync_all_state["last_started_ts"] = now_ts
     auto_sync_all_state["last_trigger"] = trigger_type
+    auto_sync_all_state["last_user_id"] = str(user_id or "")
+    auto_sync_all_state["last_user_name"] = str(user_name or "")
+    if user_id or user_name:
+        print(f"[AUTO-SYNC-ALL] Dipicu oleh akun: {user_name or user_id} ({trigger_type})")
     threading.Thread(
         target=_auto_sync_all_worker,
         args=(trigger_type, auto_publish),
@@ -1030,7 +1036,15 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
             force = bool(body.get("force", False))
             trigger = str(body.get("trigger") or "on_open")
             auto_publish = bool(body.get("publish", True))
-            result = trigger_auto_sync_all(trigger_type=trigger, force=force, auto_publish=auto_publish)
+            user_id = str(body.get("user_id") or "").strip()
+            user_name = str(body.get("user_name") or "").strip()
+            result = trigger_auto_sync_all(
+                trigger_type=trigger,
+                force=force,
+                auto_publish=auto_publish,
+                user_id=user_id,
+                user_name=user_name,
+            )
             return self._send_json(200, result)
 
         if req_path == "/api/ppra-login-sync":
