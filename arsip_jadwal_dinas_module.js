@@ -132,7 +132,7 @@
       <html><head><meta charset="utf-8"><title>Arsip Jadwal Dinas - ${esc(period.label)}</title>
       <style>
         @page { size: landscape; margin: 8mm; }
-        body { font-family: Arial, sans-serif; font-size: 9px; color: #111; }
+        body { font-family: system-ui, -apple-system, sans-serif; font-size: 9px; color: #111; }
         h2, p { margin: 2px 0; text-align: center; }
         table { width: 100%; border-collapse: collapse; margin-top: 8px; }
         th, td { border: 1px solid #333; padding: 2px 3px; }

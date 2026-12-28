@@ -373,8 +373,6 @@ body::before {
   height: 7px;
   border-radius: 50%;
   background-color: var(--accent-emerald);
-  box-shadow: 0 0 8px var(--accent-emerald);
-  animation: pulse-dot 1.8s infinite ease-in-out;
 }
 
 @keyframes pulse-dot {
