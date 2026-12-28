@@ -268,6 +268,11 @@ function refreshAllExternalModules(force = true) {
       window.ArsipProgramKerjaModule.refresh();
     }
   } catch (_) {}
+  try {
+    if (window.ArsipPenyuluhanModule && typeof window.ArsipPenyuluhanModule.refresh === 'function') {
+      window.ArsipPenyuluhanModule.refresh();
+    }
+  } catch (_) {}
 }
 
 let _autoSyncPollTimer = null;
