@@ -1472,7 +1472,7 @@ function setupEventListeners() {
         );
         if (!canAccessAk) {
           if (typeof showToast === 'function') {
-            showToast('Menu Arsip Kronologi hanya dapat diakses oleh akun Rusmulyadi.', 'warning');
+            showToast('Menu Kronologi hanya dapat diakses oleh akun Rusmulyadi.', 'warning');
           }
           if (window.KakapPortalAuth && typeof window.KakapPortalAuth.applyMenuRoleVisibility === 'function') {
             window.KakapPortalAuth.applyMenuRoleVisibility();

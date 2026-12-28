@@ -482,7 +482,7 @@
 
     setMenuLockVisual(btnSurat, !allowedSurat, 'Surat Keluar', 'Kepala Ruang');
     setMenuLockVisual(btnRoster, !allowedRoster, 'Pembuatan Roster Dinas', 'Rusmulyadi');
-    setMenuLockVisual(btnKronologi, !allowedKronologi, 'Arsip Kronologi', 'Rusmulyadi');
+    setMenuLockVisual(btnKronologi, !allowedKronologi, 'Kronologi', 'Rusmulyadi');
 
     const closeLockedPanel = (btn, panel) => {
       if (btn) btn.classList.remove('active');
