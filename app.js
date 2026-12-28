@@ -1435,6 +1435,24 @@ function setupEventListeners() {
       if (targetId === 'tabArsipDokter' && window.ArsipDokterModule) {
         window.ArsipDokterModule.init();
       }
+      if (targetId === 'tabArsipJadwalDinas' && window.ArsipJadwalDinasModule) {
+        window.ArsipJadwalDinasModule.init();
+      }
+      if (targetId === 'tabArsipUraianTugas' && window.ArsipUraianTugasModule) {
+        window.ArsipUraianTugasModule.init();
+      }
+      if (targetId === 'tabArsipIndeksPegawai' && window.ArsipIndeksPegawaiModule) {
+        window.ArsipIndeksPegawaiModule.init();
+      }
+      if (targetId === 'tabArsipProgramKerja' && window.ArsipProgramKerjaModule) {
+        window.ArsipProgramKerjaModule.init();
+      }
+      if (targetId === 'tabArsipPenyuluhan' && window.ArsipPenyuluhanModule) {
+        window.ArsipPenyuluhanModule.init();
+      }
+      if (targetId === 'tabArsipUsulan' && window.ArsipUsulanModule) {
+        window.ArsipUsulanModule.init();
+      }
       if (targetId === 'tabSuratKeluar') {
         const canAccessSk = Boolean(
           window.KakapPortalAuth &&
