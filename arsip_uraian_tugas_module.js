@@ -306,7 +306,7 @@
     const dlUrl = driveDownloadUrl(item.fileId);
 
     return `
-      <div id="arsipUraianTugasModal" style="position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.68);display:flex;align-items:center;justify-content:center;padding:16px;" data-aut-backdrop="true">
+      <div id="arsipUraianTugasModal" role="dialog" aria-modal="true" aria-label="Pratinjau ${esc(item.fileName)}" style="position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.68);display:flex;align-items:center;justify-content:center;padding:16px;" data-aut-backdrop="true">
         <div style="background:var(--bg-surface, #ffffff);border-radius:14px;width:min(1040px,100%);height:min(88vh,860px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 48px rgba(15,23,42,0.28);border:1px solid var(--border-color);">
           <div style="padding:12px 16px;border-bottom:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
             <div>
@@ -515,6 +515,15 @@
     if (btn && !btn.dataset.autBound) {
       btn.dataset.autBound = '1';
       btn.addEventListener('click', () => init(false));
+    }
+    if (!document.body.dataset.autEscBound) {
+      document.body.dataset.autEscBound = '1';
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.previewItem) {
+          state.previewItem = null;
+          render();
+        }
+      });
     }
     const panel = document.getElementById('tabArsipUraianTugas');
     if (panel && panel.classList.contains('active')) {

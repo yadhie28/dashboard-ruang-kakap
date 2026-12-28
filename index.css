@@ -3985,8 +3985,6 @@ body::before {
   height: 8px;
   border-radius: 50%;
   background: #10b981;
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-  animation: pulseEmerald 2s infinite;
 }
 
 @keyframes pulseEmerald {
@@ -9220,6 +9218,33 @@ td {
 }
 
 /* Mobile Slide-Over Drawer */
+/* Impeccable + UI/UX Pro Max: browser surface polish & tabular numerals */
+::selection {
+  background: rgba(37, 99, 235, 0.18);
+  color: inherit;
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--accent-primary, #2563eb);
+}
+
+.sk-kpi-val,
+.data-table th,
+.data-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: coarse) {
+  .btn,
+  .kakap-sidebar-nav .tab-btn,
+  .sk-select,
+  .sk-input {
+    min-height: 44px;
+  }
+}
+
 .kakap-sidebar-backdrop {
   display: none;
   position: fixed;
@@ -9246,7 +9271,34 @@ td {
     transform: translateX(0);
   }
 
-  .kakap-app-shell.sidebar-mobile-open .kakap-sidebar-backdrop {
+  .kakap-app-shell.sidebar-mobile-open /* Impeccable + UI/UX Pro Max: browser surface polish & tabular numerals */
+::selection {
+  background: rgba(37, 99, 235, 0.18);
+  color: inherit;
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--accent-primary, #2563eb);
+}
+
+.sk-kpi-val,
+.data-table th,
+.data-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: coarse) {
+  .btn,
+  .kakap-sidebar-nav .tab-btn,
+  .sk-select,
+  .sk-input {
+    min-height: 44px;
+  }
+}
+
+.kakap-sidebar-backdrop {
     display: block;
   }
 

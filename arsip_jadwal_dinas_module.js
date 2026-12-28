@@ -231,7 +231,7 @@
         </div>
       </div>
 
-      ${state.error ? `<div class="card" style="padding:14px;border-left:4px solid #ef4444;margin-bottom:14px;color:#b91c1c;">${esc(state.error)}</div>` : ''}
+      ${state.error ? `<div class="card" role="alert" style="padding:14px;border:1px solid rgba(239,68,68,0.45);background:rgba(239,68,68,0.06);margin-bottom:14px;color:#b91c1c;">⚠️ ${esc(state.error)}</div>` : ''}
 
       <div class="card" style="padding:14px 16px;margin-bottom:16px;">
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
