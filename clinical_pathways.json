@@ -69,13 +69,13 @@
         "2026-12-28",
         "2026-12-29"
       ],
-      "totalObservations": 2237,
+      "totalObservations": 2238,
       "observationsIncludedCount": 244,
-      "observationsExcludedCount": 1993,
-      "totalUniquePatients": 390,
+      "observationsExcludedCount": 1994,
+      "totalUniquePatients": 391,
       "uniqueIncludedCount": 40,
-      "uniqueExcludedCount": 350,
-      "uniqueCoveragePct": 10.3,
+      "uniqueExcludedCount": 351,
+      "uniqueCoveragePct": 10.2,
       "perCpSummary": {
         "CP-MAMMAE-001": {
           "templateId": "CP-MAMMAE-001",
@@ -816,7 +816,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 238,
+          "count": 239,
           "patients": [
             {
               "mrNo": "0026****",
@@ -4010,9 +4010,18 @@
                 "2026-12-29"
               ],
               "diagnosis": "Obs. vomitus low intake hiponatremia | Obs. vomitus low intake hiponatremia akut"
+            },
+            {
+              "mrNo": "0031****",
+              "name": "Ny. S***",
+              "bed": "6.4",
+              "datesSeen": [
+                "2026-12-29"
+              ],
+              "diagnosis": "//Ascites //Efusi pleura bilateral //Massa ovarium"
             }
           ],
-          "pct": 68.0
+          "pct": 68.1
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -5145,7 +5154,7 @@
               "diagnosis": "Hipokalemia AKI dd CKD | Hipokalemia AKI dd CKD Susp Polisitemia vera"
             }
           ],
-          "pct": 23.7
+          "pct": 23.6
         },
         "DM_NON_CKD": {
           "category": "DM_NON_CKD",
@@ -5941,10 +5950,10 @@
         },
         {
           "date": "2026-12-29",
-          "total": 40,
+          "total": 41,
           "included": 7,
-          "excluded": 33,
-          "coveragePct": 17.5
+          "excluded": 34,
+          "coveragePct": 17.1
         }
       ],
       "uniquePatientsList": [
@@ -25094,6 +25103,34 @@
           "exclusionCategoryColor": "#ef4444"
         },
         {
+          "key": "7d0a99d6c08765d1",
+          "mrNo": "0031****",
+          "name": "Ny. S***",
+          "bedLatest": "6.4",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "2026-12-29",
+          "datesSeen": [
+            "2026-12-29"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "//Ascites //Efusi pleura bilateral //Massa ovarium"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "47 th",
+          "mrHash": "7d0a99d6c08765d1",
+          "nameHash": "0a7bd4fca34329f6",
+          "diagnosisSpreadsheet": "//Ascites //Efusi pleura bilateral //Massa ovarium",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "6d8afdc848fba0f8",
           "mrNo": "0019****",
           "name": "Ny. S*** S***",
@@ -44555,14 +44592,42 @@
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "7d0a99d6c08765d1",
+          "mrNo": "0031****",
+          "name": "Ny. S***",
+          "bedLatest": "6.4",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "2026-12-29",
+          "datesSeen": [
+            "2026-12-29"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "//Ascites //Efusi pleura bilateral //Massa ovarium"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "47 th",
+          "mrHash": "7d0a99d6c08765d1",
+          "nameHash": "0a7bd4fca34329f6",
+          "diagnosisSpreadsheet": "//Ascites //Efusi pleura bilateral //Massa ovarium",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     },
     "today": {
-      "totalInpatients": 40,
+      "totalInpatients": 41,
       "denominatorIncluded": 8,
-      "totalExcluded": 32,
-      "wardCoveragePct": 20.0,
+      "totalExcluded": 33,
+      "wardCoveragePct": 19.5,
       "perCpDenominator": {
         "CP-MAMMAE-001": 1,
         "CP-DMCKD-002": 4,
@@ -44982,6 +45047,20 @@
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
+          "bed": "6.4",
+          "name": "Ny. S***",
+          "mrNo": "0031****",
+          "diagnosis": "//Ascites //Efusi pleura bilateral //Massa ovarium",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "los": 1,
+          "gender": "P",
+          "age": "47 th",
+          "admissionDate": "2026-12-29",
+          "date": "2026-12-29",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
           "bed": "7.1",
           "name": "Tn. M*** I***",
           "mrNo": "0031****",
@@ -45152,9 +45231,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 2237,
+      "totalRecords": 2238,
       "uniqueIncludedCount": 40,
-      "totalExcludedRecords": 1993,
+      "totalExcludedRecords": 1994,
       "perCpDenominator": {
         "CP-MAMMAE-001": 1,
         "CP-DMCKD-002": 31,
@@ -64466,6 +64545,34 @@
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "7d0a99d6c08765d1",
+          "mrNo": "0031****",
+          "name": "Ny. S***",
+          "bedLatest": "6.4",
+          "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
+          "admissionDate": "2026-12-29",
+          "datesSeen": [
+            "2026-12-29"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "//Ascites //Efusi pleura bilateral //Massa ovarium"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "47 th",
+          "mrHash": "7d0a99d6c08765d1",
+          "nameHash": "0a7bd4fca34329f6",
+          "diagnosisSpreadsheet": "//Ascites //Efusi pleura bilateral //Massa ovarium",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     }
@@ -85314,8 +85421,8 @@
         "Sheet 2026-12-28",
         "Sheet 2026-12-29"
       ],
-      "totalUniqueInpatients": 390,
-      "totalObservations": 2237,
+      "totalUniqueInpatients": 391,
+      "totalObservations": 2238,
       "auditedWithSimrs": 24
     },
     "realSummary": {
@@ -92258,7 +92365,7 @@
         "date": "2026-12-29",
         "sheetTab": "Tab 2026-12-29",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 389,
+        "totalInpatients": 390,
         "denominator": 39,
         "nominator": 0,
         "complianceRatePct": 0.0,
