@@ -1271,23 +1271,37 @@ function isPatientMissingSimrsEdukasi(pt) {
 
 function buildSimrsPatientAlertHtml(pt) {
   if (!pt || pt.isEmpty) return '';
+  const ermRec = getSimrsErmStatusForPatient(pt);
   const simrsStat = getSimrsDailyStatusForPatient(pt);
-  const ermComp = evaluateErmCompliance(getSimrsErmStatusForPatient(pt));
+  const ermComp = evaluateErmCompliance(ermRec);
+
+  const hasCpptToday = Boolean(
+    (ermRec && ermRec.cppt && (ermRec.cppt.cpptPerawatTodayCount || 0) > 0) ||
+    (simrsStat && simrsStat.hasCpptPagi)
+  );
+  const missingEdu = isPatientMissingSimrsEdukasi(pt);
+  const hasEduData = Boolean(ermRec || simrsStat) && !missingEdu;
+
   const alerts = [];
-  if (ermComp && ermComp.missing.length > 0) {
-    const tip = ermComp.missing.map(m => `${m.label} (${m.std})`).join(' • ');
-    alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="e-RM Perawat belum lengkap (${ermComp.completedChecks}/${ermComp.totalChecks}): ${escapeHtml(tip)}">📋 e-RM Perawat ${ermComp.completedChecks}/${ermComp.totalChecks} • Belum: ${escapeHtml(ermComp.missing.map(m => m.label).join(', '))}</span>`);
-  } else if (ermComp && ermComp.missing.length === 0) {
-    alerts.push(`<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Seluruh item wajib e-RM Perawat Ruang Kakap (CPPT Perawat Hari Ini & Form Informasi & Edukasi Terintegrasi) lengkap">✅ e-RM Perawat (Kakap) ${ermComp.completedChecks}/${ermComp.totalChecks} Lengkap</span>`);
-  } else if (simrsStat) {
-    const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
-    if (!simrsStat.hasCpptPagi) {
+
+  if (hasCpptToday && hasEduData) {
+    alerts.push('<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="CPPT Perawat Kakap hari berjalan dan Form Pemberian Informasi &amp; Edukasi Terintegrasi di SIMRS sudah terisi">✅ CPPT Perawat Pagi &amp; Edukasi SIMRS Lengkap</span>');
+  } else {
+    if (hasCpptToday) {
+      alerts.push('<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="CPPT Perawat Ruang Kakap hari berjalan sudah terisi">✅ CPPT Perawat Pagi (Kakap)</span>');
+    } else if (ermComp && ermComp.missing.length > 0) {
+      const tip = ermComp.missing.map(m => `${m.label} (${m.std})`).join(' • ');
+      alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="e-RM Perawat belum lengkap (${ermComp.completedChecks}/${ermComp.totalChecks}): ${escapeHtml(tip)}">📋 e-RM Perawat ${ermComp.completedChecks}/${ermComp.totalChecks} • Belum: ${escapeHtml(ermComp.missing.map(m => m.label).join(', '))}</span>`);
+    } else if (simrsStat && !simrsStat.hasCpptPagi) {
+      const simrsDateLabel = (state.simrsDailyStatus && state.simrsDailyStatus.todayLabel) ? state.simrsDailyStatus.todayLabel : 'hari ini';
       alerts.push(`<span class="simrs-alert-badge simrs-alert-cppt" title="Data pasien di SIMRS belum memiliki entri CPPT pagi oleh Perawat Ruang Kakap (${escapeHtml(simrsDateLabel)})">⚠️ Belum CPPT Perawat Pagi</span>`);
     }
-  }
 
-  if (isPatientMissingSimrsEdukasi(pt)) {
-    alerts.push('<span class="simrs-alert-badge simrs-alert-edukasi" title="Form PEMBERIAN INFORMASI &amp; EDUKASI TERINTEGRASI di SIMRS belum terisi untuk pasien ini">📋 Belum Edukasi SIMRS [PEMBERIAN INFORMASI &amp; EDUKASI TERINTEGRASI]</span>');
+    if (hasEduData) {
+      alerts.push('<span class="simrs-alert-badge" style="background:rgba(16,185,129,0.14);color:#059669;border-color:rgba(16,185,129,0.35);" title="Form Pemberian Informasi &amp; Edukasi Terintegrasi di SIMRS sudah terisi">✅ Edukasi SIMRS Terisi</span>');
+    } else if (missingEdu) {
+      alerts.push('<span class="simrs-alert-badge simrs-alert-edukasi" title="Form PEMBERIAN INFORMASI &amp; EDUKASI TERINTEGRASI di SIMRS belum terisi untuk pasien ini">📋 Belum Edukasi SIMRS [PEMBERIAN INFORMASI &amp; EDUKASI TERINTEGRASI]</span>');
+    }
   }
 
   return alerts.length > 0 ? `<div class="simrs-alert-stack">${alerts.join('')}</div>` : '';
