@@ -154,13 +154,35 @@ def test_server_http_endpoints():
             )
             assert st == 401
 
-            # 7. Reset password -> kembali kosong di sistem
-            st, data = http_json(
+            # 7. Reset password tanpa otorisasi ditolak (401)
+            st_unauth, _ = http_json(
                 f"{base}/api/portal/reset-password",
                 method="POST",
                 body={"userId": "tri_herda", "publish": False},
             )
+            assert st_unauth == 401
+
+            # 8. Reset password dengan otorisasi pemilik akun -> kembali kosong di sistem
+            st, data = http_json(
+                f"{base}/api/portal/reset-password",
+                method="POST",
+                body={
+                    "userId": "tri_herda",
+                    "actorUserId": "tri_herda",
+                    "actorHash": new_hash,
+                    "publish": False,
+                },
+            )
             assert st == 200 and data["ok"] is True and "tri_herda" not in data["passwords"]
+
+            # 9. Akses file sensitif diblokir (403) dan header keamanan terpasang
+            try:
+                urllib.request.urlopen(f"{base}/.simrs_credentials.json")
+                raise AssertionError("Akses ke .simrs_credentials.json seharusnya diblokir (403)")
+            except urllib.error.HTTPError as he:
+                assert he.code == 403
+                assert he.headers.get("X-Content-Type-Options") == "nosniff"
+                assert he.headers.get("X-Frame-Options") == "SAMEORIGIN"
         finally:
             httpd.shutdown()
             httpd.server_close()

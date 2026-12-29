@@ -35,29 +35,13 @@ const state = {
 };
 window.state = state;
 
-// Patient Identity Masking for Role Separation (UU PDP No. 27/2022)
+// Identitas pasien ditampilkan penuh setelah login Portal Perawat
 function maskPatientName(name) {
-  if (!name || name.includes('Kosong') || name.includes('Rusak') || name.includes('BAU')) return name;
-  if (state.role === 'clinical') return name;
-
-  const titleMatch = name.match(/^(Tn\.|Ny\.|An\.|By\.|Sdr\.|Sdri\.|Nn\.)\s*(.*)/i);
-  if (titleMatch) {
-    const title = titleMatch[1];
-    const rest = titleMatch[2].trim();
-    const parts = rest.split(/\s+/).map(p => p ? p[0] + '***' : '');
-    return `${title} ${parts.join(' ')}`;
-  }
-  const parts = name.split(/\s+/).map(p => p ? p[0] + '***' : '');
-  return parts.join(' ');
+  return name || '';
 }
 
 function maskMrNo(mr) {
-  if (!mr) return '-';
-  if (state.role === 'clinical') return mr;
-  if (mr.length > 4) {
-    return mr.slice(0, 4) + '****';
-  }
-  return '****';
+  return mr || '-';
 }
 
 // Indonesian Day and Month Names
@@ -2726,7 +2710,6 @@ function createBedCard(pt, roomDef) {
   // Patient display information
   const displayName = maskPatientName(pt.name);
   const displayMr = maskMrNo(pt.mrNo);
-  const isMasked = state.role === 'management';
 
   // Saran Diagnosis Keperawatan SDKI (berdasarkan data spreadsheet)
   const sdkiSuggestions = (window.KakapELogbook && typeof window.KakapELogbook.suggestSdkiForPatient === 'function')
@@ -2797,7 +2780,7 @@ function createBedCard(pt, roomDef) {
 
     <div class="bed-patient-info">
       <div class="patient-name-row">
-        <h3 class="patient-name">${escapeHtml(displayName)} ${isMasked ? '<span class="patient-masked-badge" title="Identitas disamarkan sesuai UU PDP">🔒 Disamarkan</span>' : ''}</h3>
+        <h3 class="patient-name">${escapeHtml(displayName)}</h3>
         ${pt.age ? `<span class="patient-meta-pill">${pt.age}</span>` : ''}
       </div>
       ${pt.mrNo ? `<span class="patient-mr">No. MR: ${displayMr}</span>` : ''}
@@ -3459,13 +3442,12 @@ function renderDirectoryTable(dataToUse) {
   allPatients.forEach(pt => {
     const displayName = maskPatientName(pt.name);
     const displayMr = maskMrNo(pt.mrNo);
-    const isMasked = state.role === 'management';
 
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td><strong>${pt.room} • Bed ${pt.bed}</strong></td>
-      <td><strong>${escapeHtml(displayName)}</strong> ${isMasked ? '<span class="patient-masked-badge">🔒</span>' : ''}</td>
-      <td><code>${displayMr}</code></td>
+      <td><strong>${escapeHtml(displayName)}</strong></td>
+      <td><code>${escapeHtml(displayMr)}</code></td>
       <td>${pt.admissionDate} (${pt.los}h)</td>
       <td><span class="badge badge-primary">${pt.insurance}</span></td>
       <td>${escapeHtml(pt.doctorPrimary)}</td>
@@ -3538,13 +3520,12 @@ function filterDirectoryTable() {
   filtered.forEach(pt => {
     const displayName = maskPatientName(pt.name);
     const displayMr = maskMrNo(pt.mrNo);
-    const isMasked = state.role === 'management';
 
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td><strong>${pt.room} • Bed ${pt.bed}</strong></td>
-      <td><strong>${escapeHtml(displayName)}</strong> ${isMasked ? '<span class="patient-masked-badge">🔒</span>' : ''}</td>
-      <td><code>${displayMr}</code></td>
+      <td><strong>${escapeHtml(displayName)}</strong></td>
+      <td><code>${escapeHtml(displayMr)}</code></td>
       <td>${pt.admissionDate} (${pt.los}h)</td>
       <td><span class="badge badge-primary">${pt.insurance}</span></td>
       <td>${escapeHtml(pt.doctorPrimary)}</td>
@@ -6105,7 +6086,6 @@ function renderChronologyTimeline(patientKey) {
     return;
   }
 
-  const isMasked = state.role === 'management';
   const displayName = maskPatientName(profile.name);
   const displayMr = maskMrNo(profile.mrNo);
   const cleanName = profile.name.replace(/^(Tn\.|Ny\.|An\.|By\.|Sdr\.|Sdri\.|Nn\.)\s*/i, '');
@@ -6141,10 +6121,9 @@ function renderChronologyTimeline(patientKey) {
         <div>
           <h2 class="patient-name-title">
             ${escapeHtml(displayName)}
-            ${isMasked ? '<span class="patient-masked-badge">🔒</span>' : ''}
           </h2>
           <div class="patient-sub-meta">
-            <span>No. RM: <code>${displayMr}</code></span> &bull;
+            <span>No. RM: <code>${escapeHtml(displayMr)}</code></span> &bull;
             <span>${profile.gender === 'L' ? 'Laki-laki' : 'Perempuan'} ${profile.age ? '• ' + profile.age : ''}</span> &bull;
             <span>Kamar / Bed Terakhir: <strong>${profile.room} - Bed ${profile.bed}</strong></span> &bull;
             <span>Jaminan: <strong class="badge badge-primary">${profile.insurance}</strong></span>

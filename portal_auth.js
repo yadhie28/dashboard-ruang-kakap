@@ -51,10 +51,41 @@
   const DEFAULT_PASS_HASH = '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab';
   const DEFAULT_VAULT_CODES = [50, 48, 50, 54]; // kode pembuka brankas bawaan server
 
+  const LOCKOUT_STORAGE_KEY = 'kakap_portal_lockout_v1';
   let currentUser = null;
+  let currentUserPassHash = null; // Hanya disimpan di memori closure selama sesi aktif
   let vaultUnlocked = false;
   let failedAttempts = 0;
   let lockoutUntil = 0;
+
+  function loadLockoutState() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LOCKOUT_STORAGE_KEY) || 'null');
+      if (raw && typeof raw === 'object') {
+        failedAttempts = Number(raw.failedAttempts || 0) || 0;
+        lockoutUntil = Number(raw.lockoutUntil || 0) || 0;
+        if (lockoutUntil && Date.now() >= lockoutUntil) {
+          lockoutUntil = 0;
+          failedAttempts = 0;
+          localStorage.removeItem(LOCKOUT_STORAGE_KEY);
+        }
+      }
+    } catch (_) {}
+  }
+
+  function saveLockoutState() {
+    try {
+      if (!failedAttempts && !lockoutUntil) {
+        localStorage.removeItem(LOCKOUT_STORAGE_KEY);
+      } else {
+        localStorage.setItem(LOCKOUT_STORAGE_KEY, JSON.stringify({
+          failedAttempts,
+          lockoutUntil
+        }));
+      }
+    } catch (_) {}
+  }
+  loadLockoutState();
   let lastActivityWrite = 0;
   let idleWarned = false;
   let idleWatcherStarted = false;
@@ -677,21 +708,27 @@
           if (failedAttempts >= MAX_LOGIN_ATTEMPTS) {
             lockoutUntil = Date.now() + LOCKOUT_MS;
             failedAttempts = 0;
+            saveLockoutState();
             if (errEl) {
               errEl.textContent = 'Terlalu banyak percobaan gagal (5x). Akun dikunci sementara 60 detik.';
               errEl.style.display = 'block';
             }
-          } else if (errEl) {
-            const sisa = MAX_LOGIN_ATTEMPTS - failedAttempts;
-            errEl.textContent = `Password salah. Sisa percobaan sebelum kunci sementara: ${sisa}x.`;
-            errEl.style.display = 'block';
+          } else {
+            saveLockoutState();
+            if (errEl) {
+              const sisa = MAX_LOGIN_ATTEMPTS - failedAttempts;
+              errEl.textContent = `Password salah. Sisa percobaan sebelum kunci sementara: ${sisa}x.`;
+              errEl.style.display = 'block';
+            }
           }
           return;
         }
 
         failedAttempts = 0;
         lockoutUntil = 0;
+        saveLockoutState();
         currentUser = user;
+        currentUserPassHash = (await sha256Hex(pw)).toLowerCase();
         saveSession(user);
         overlay.style.display = 'none';
         updateHeaderUserUI();
@@ -854,8 +891,12 @@
         const newPw = document.getElementById('settingNewPw').value.trim();
         const confPw = document.getElementById('settingConfirmPw').value.trim();
 
-        if (newPw.length < 4) {
-          showFb('Password baru minimal 4 karakter.', 'err');
+        if (newPw.length < 6) {
+          showFb('Password baru minimal 6 karakter demi keamanan akun.', 'err');
+          return;
+        }
+        if (newPw === '2026' || newPw === '123456' || newPw === oldPw) {
+          showFb('Gunakan password baru yang unik (bukan password awal atau sama dengan sebelumnya).', 'err');
           return;
         }
         if (newPw !== confPw) {
@@ -949,6 +990,7 @@
             savePasswordsMap(updatedMap);
           }
           lastPasswordSyncAt = Date.now();
+          currentUserPassHash = newHash;
           pwForm.reset();
 
           if (savedServer && publishedGithub) {
@@ -982,6 +1024,12 @@
     if (typeof window.confirm === 'function' && !window.confirm('Kembalikan password akun Anda ke password awal di seluruh sistem?')) {
       return;
     }
+    let actorHash = currentUserPassHash;
+    if (!actorHash && typeof window.prompt === 'function') {
+      const confirmPw = window.prompt('Masukkan password Anda saat ini untuk konfirmasi reset:');
+      if (!confirmPw) return;
+      actorHash = (await sha256Hex(confirmPw.trim())).toLowerCase();
+    }
     let savedSystem = false;
 
     const srvRes = await fetchJsonWithTimeout('/api/portal/reset-password', {
@@ -989,10 +1037,18 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         userId: currentUser.id,
+        actorUserId: currentUser.id,
+        actorHash: actorHash || '',
         updatedBy: currentUser.id,
         publish: true
       })
     }, 15000);
+    if (srvRes.status === 401 || srvRes.status === 403) {
+      if (typeof window.showToast === 'function') {
+        window.showToast((srvRes.data && srvRes.data.error) || 'Verifikasi password untuk reset gagal.', 'error');
+      }
+      return;
+    }
     if (srvRes.ok && srvRes.data && srvRes.data.ok) {
       savedSystem = true;
       if (srvRes.data.passwords) savePasswordsMap(srvRes.data.passwords);
@@ -1035,6 +1091,12 @@
     if (typeof window.confirm === 'function' && !window.confirm(`Kembalikan password ${target.shortName} (${target.role}) ke password awal di seluruh sistem?`)) {
       return;
     }
+    let actorHash = currentUserPassHash;
+    if (!actorHash && typeof window.prompt === 'function') {
+      const confirmPw = window.prompt('Masukkan password Kepala Ruang untuk konfirmasi reset:');
+      if (!confirmPw) return;
+      actorHash = (await sha256Hex(confirmPw.trim())).toLowerCase();
+    }
     let savedSystem = false;
 
     const srvRes = await fetchJsonWithTimeout('/api/portal/reset-password', {
@@ -1042,10 +1104,18 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         userId: target.id,
+        actorUserId: currentUser.id,
+        actorHash: actorHash || '',
         updatedBy: currentUser.id,
         publish: true
       })
     }, 15000);
+    if (srvRes.status === 401 || srvRes.status === 403) {
+      if (typeof window.showToast === 'function') {
+        window.showToast((srvRes.data && srvRes.data.error) || 'Verifikasi admin untuk reset gagal.', 'error');
+      }
+      return;
+    }
     if (srvRes.ok && srvRes.data && srvRes.data.ok) {
       savedSystem = true;
       if (srvRes.data.passwords) savePasswordsMap(srvRes.data.passwords);
@@ -1117,6 +1187,7 @@
     closeSettingsModal();
     clearSession();
     currentUser = null;
+    currentUserPassHash = null;
     vaultUnlocked = false;
     idleWarned = false;
     if (typeof window.clearClinicalVaultData === 'function') {

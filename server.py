@@ -459,6 +459,43 @@ def trigger_auto_sync_all(trigger_type="on_open", force=False, auto_publish=True
         "status": dict(auto_sync_all_state),
     }
 
+MAX_JSON_BODY_BYTES = 10 * 1024 * 1024  # 10 MB batas aman payload JSON
+AUTH_RATE_WINDOW_SEC = 60
+AUTH_RATE_MAX_ATTEMPTS = 15
+_auth_rate_lock = threading.Lock()
+_auth_rate_buckets = {}
+
+
+def _is_sensitive_static_path(req_path):
+    """Blokir akses HTTP langsung ke file sensitif, konfigurasi tersembunyi, DB, & skrip server."""
+    decoded = urllib.parse.unquote(req_path or "")
+    norm = posixpath_norm = os.path.normpath(decoded.lstrip("/"))
+    if norm.startswith("..") or "/.." in norm:
+        return True
+    parts = [p for p in decoded.split("/") if p]
+    if any(p.startswith(".") for p in parts):
+        return True
+    lower = decoded.lower()
+    blocked_exts = (".db", ".sqlite", ".sqlite3", ".py", ".sh", ".command", ".log", ".env")
+    if lower.endswith(blocked_exts):
+        return True
+    return False
+
+
+def _check_auth_rate_limit(client_ip):
+    """Batasi frekuensi permintaan auth/login per IP untuk mencegah brute-force."""
+    now = time.time()
+    ip = str(client_ip or "unknown")
+    with _auth_rate_lock:
+        timestamps = [t for t in _auth_rate_buckets.get(ip, []) if now - t < AUTH_RATE_WINDOW_SEC]
+        if len(timestamps) >= AUTH_RATE_MAX_ATTEMPTS:
+            _auth_rate_buckets[ip] = timestamps
+            return False
+        timestamps.append(now)
+        _auth_rate_buckets[ip] = timestamps
+        return True
+
+
 class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=DIRECTORY, **kwargs)
@@ -467,6 +504,21 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
         self.send_header("Pragma", "no-cache")
         self.send_header("Expires", "0")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "SAMEORIGIN")
+        self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
+        self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+        self.send_header("Cross-Origin-Opener-Policy", "same-origin")
+        self.send_header(
+            "Content-Security-Policy",
+            "default-src 'self'; "
+            "script-src 'self' 'unsafe-inline'; "
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+            "font-src 'self' https://fonts.gstatic.com data:; "
+            "img-src 'self' data: blob:; "
+            "connect-src 'self' https://script.google.com https://script.googleusercontent.com; "
+            "frame-ancestors 'self'; base-uri 'self'; form-action 'self';"
+        )
         super().end_headers()
 
     def _send_json(self, status_code, payload):
@@ -477,16 +529,33 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
         self.wfile.write(json.dumps(payload, ensure_ascii=False).encode("utf-8"))
 
     def _read_json_body(self):
-        content_length = int(self.headers.get("Content-Length", 0))
-        post_data = self.rfile.read(content_length) if content_length > 0 else b"{}"
         try:
-            return json.loads(post_data.decode("utf-8"))
+            content_length = int(self.headers.get("Content-Length", 0))
+        except (TypeError, ValueError):
+            return {}
+        if content_length <= 0 or content_length > MAX_JSON_BODY_BYTES:
+            return {}
+        post_data = self.rfile.read(content_length)
+        try:
+            parsed = json.loads(post_data.decode("utf-8"))
+            return parsed if isinstance(parsed, dict) else {}
         except Exception:
             return {}
+
+    def do_HEAD(self):
+        parsed = urllib.parse.urlparse(self.path)
+        if _is_sensitive_static_path(parsed.path):
+            self.send_error(403, "Forbidden")
+            return
+        super().do_HEAD()
 
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         req_path = parsed.path
+
+        if not req_path.startswith("/api/") and _is_sensitive_static_path(req_path):
+            self.send_error(403, "Forbidden")
+            return
 
         if req_path == "/api/erd/master":
             conn = cdb.get_conn(CLINICAL_DB_PATH)
@@ -919,6 +988,8 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
             return
 
         if self.path == "/api/simrs-login-sync":
+            if not _check_auth_rate_limit(self.client_address[0]):
+                return self._send_json(429, {"success": False, "error": "Terlalu banyak percobaan login. Coba lagi dalam 1 menit."})
             content_length = int(self.headers.get("Content-Length", 0))
             post_data = self.rfile.read(content_length) if content_length > 0 else b"{}"
             try:
@@ -964,6 +1035,8 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
             return
 
         if req_path == "/api/portal/change-password":
+            if not _check_auth_rate_limit(self.client_address[0]):
+                return self._send_json(429, {"ok": False, "error": "Terlalu banyak permintaan. Coba lagi dalam 1 menit."})
             body = self._read_json_body()
             user_id = str(body.get("userId") or "").strip()
             old_hash = str(body.get("oldHash") or "").strip().lower()
@@ -1002,18 +1075,28 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
             })
 
         if req_path == "/api/portal/reset-password":
+            if not _check_auth_rate_limit(self.client_address[0]):
+                return self._send_json(429, {"ok": False, "error": "Terlalu banyak permintaan. Coba lagi dalam 1 menit."})
             body = self._read_json_body()
             user_id = str(body.get("userId") or "").strip()
+            actor_user_id = str(body.get("actorUserId") or "").strip()
+            actor_hash = str(body.get("actorHash") or "").strip().lower()
             should_publish = bool(body.get("publish", True))
 
             if user_id not in cdb.PORTAL_STAFF_IDS:
                 return self._send_json(400, {"ok": False, "error": "Akun petugas tidak terdaftar di sistem."})
+            if actor_user_id not in cdb.PORTAL_STAFF_IDS or not cdb.is_valid_password_hash(actor_hash):
+                return self._send_json(401, {"ok": False, "error": "Otorisasi reset password diperlukan."})
+            if actor_user_id != user_id and actor_user_id != "rusmulyadi":
+                return self._send_json(403, {"ok": False, "error": "Hanya Kepala Ruang atau pemilik akun yang dapat mereset password."})
 
             with portal_auth_lock:
                 conn = cdb.get_conn(CLINICAL_DB_PATH)
                 try:
                     cdb.init_schema(conn)
                     cdb.seed_portal_passwords_from_json(conn, PORTAL_PASSWORDS_FILE)
+                    if not cdb.verify_portal_password_hash(conn, actor_user_id, actor_hash):
+                        return self._send_json(401, {"ok": False, "error": "Verifikasi password otorisasi gagal."})
                     cdb.reset_portal_password(conn, user_id)
                     exported = cdb.export_portal_passwords_json(conn, PORTAL_PASSWORDS_FILE)
                 finally:
@@ -1048,6 +1131,8 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
             return self._send_json(200, result)
 
         if req_path == "/api/ppra-login-sync":
+            if not _check_auth_rate_limit(self.client_address[0]):
+                return self._send_json(429, {"success": False, "error": "Terlalu banyak percobaan login. Coba lagi dalam 1 menit."})
             body = self._read_json_body()
             email = str(body.get("email") or "").strip()
             password = str(body.get("password") or "").strip()
@@ -1063,6 +1148,8 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
                 return self._send_json(500, {"success": False, "error": str(e)})
 
         if req_path == "/api/mutu-login-sync":
+            if not _check_auth_rate_limit(self.client_address[0]):
+                return self._send_json(429, {"success": False, "error": "Terlalu banyak percobaan login. Coba lagi dalam 1 menit."})
             body = self._read_json_body()
             username = str(body.get("username") or "").strip()
             password = str(body.get("password") or "").strip()
