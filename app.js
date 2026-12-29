@@ -6705,6 +6705,132 @@ function buildChronologySoftfileTitle(profile) {
   return `${initial}_${cleanMr}_Kakap_${printDate}`.replace(/[\/\\:*?"<>|]/g, '').trim();
 }
 
+function buildChronologyExportItems(profile, days, customEntries) {
+  const simrsCpptData = getChronologySimrsCpptData(profile, days);
+  const relRows = (profile && profile.mrNo && state.relationalCpptByMr && Array.isArray(state.relationalCpptByMr[profile.mrNo]))
+    ? state.relationalCpptByMr[profile.mrNo]
+    : [];
+  const vitalsMap = getChronologyVitalsMap(profile, days);
+
+  const items = [];
+  let lastDisplayedShiftText = '';
+
+  const relEntries = relRows.map(r => ({
+    dateIso: String(r.waktu_catat || '').slice(0, 10),
+    timeStr: String(r.waktu_catat || '').slice(11, 16),
+    tglCPPT: r.waktu_catat || '',
+    pemeriksa: r.user_id || 'Perawat Ruangan',
+    jenisPegawai: r.profesi || 'Keperawatan',
+    namaRuangan: 'Ruang Kakap (Relasional)',
+    verifikasi: '',
+    subjek: r.subjektif || '',
+    objek: r.objektif || '',
+    asesmen: r.asesmen || '',
+    planning: [r.plan, r.instruksi_ppa].filter(Boolean).join(' | ')
+  }));
+
+  const formatCpptHeader = (c) => {
+    const meta = [c.jenisPegawai, c.namaRuangan].filter(Boolean).join(' • ');
+    return meta ? `${c.pemeriksa} (${meta})` : c.pemeriksa;
+  };
+  const formatCpptBody = (c) => {
+    const lines = [
+      `S: ${c.subjek || '-'}`,
+      `O: ${c.objek || '-'}`,
+      `A: ${c.asesmen || '-'}`,
+      `P: ${c.planning || '-'}`
+    ];
+    if (c.verifikasi) lines.push(`Status: ${c.verifikasi}`);
+    return lines.join('\n');
+  };
+
+  days.forEach(d => {
+    const pt = d.patient;
+    const dateFormatted = formatIndonesianDate(d.date);
+    const dayVitals = vitalsMap[d.date] || { pagi: [], sore: [], malam: [] };
+
+    const shiftCandidates = [
+      { name: 'Shift Pagi', time: '07.00 - 14.00 WIB', text: composeShiftUraianWithVitals(pt.notes?.pagi, dayVitals.pagi) },
+      { name: 'Shift Sore', time: '14.00 - 21.00 WIB', text: composeShiftUraianWithVitals(pt.notes?.sore, dayVitals.sore) },
+      { name: 'Shift Malam', time: '21.00 - 07.00 WIB', text: composeShiftUraianWithVitals(pt.notes?.malam, dayVitals.malam) }
+    ];
+
+    shiftCandidates.forEach(cand => {
+      if (!cand.text || cand.text.length < 3 || cand.text === '-') return;
+      if (isDuplicateUraian(cand.text, lastDisplayedShiftText)) return;
+      items.push({
+        date: d.date,
+        dateFormatted,
+        waktuTitle: cand.name,
+        waktuSub: `(${cand.time})`,
+        author: '',
+        text: cand.text
+      });
+      lastDisplayedShiftText = cand.text;
+    });
+
+    const daySimrs = simrsCpptData.byDate[d.date] || [];
+    const dayRel = relEntries.filter(r => r.dateIso === d.date);
+    [...daySimrs, ...dayRel].forEach(c => {
+      const cpptTxt = formatCpptBody(c);
+      items.push({
+        date: d.date,
+        dateFormatted,
+        waktuTitle: 'CPPT SIMRS',
+        waktuSub: `(${c.timeStr ? c.timeStr + ' WIB' : (c.tglCPPT || 'SIMRS')})`,
+        author: formatCpptHeader(c),
+        text: cpptTxt
+      });
+    });
+
+    const dayCustom = customEntries.filter(c => c.date === d.date);
+    dayCustom.forEach(c => {
+      const customTxt = `S: ${c.s || '-'}\nO: ${c.o || '-'}\nA: ${c.a || '-'}\nP: ${c.p || '-'}`;
+      if (isDuplicateUraian(customTxt, lastDisplayedShiftText)) return;
+      items.push({
+        date: d.date,
+        dateFormatted,
+        waktuTitle: c.shiftTitle,
+        waktuSub: `(${c.time ? c.time + ' WIB' : '-'})`,
+        author: c.ppa || 'Petugas Ruangan',
+        text: customTxt
+      });
+      lastDisplayedShiftText = customTxt;
+    });
+  });
+
+  // Sertakan pula entri CPPT SIMRS / Relasional / Tambahan di luar tanggal sensus Kakap (mis. pra-Kakap / lintas ruangan)
+  const knownDates = new Set(days.map(d => d.date));
+  const extraCppt = [...simrsCpptData.allEntries, ...relEntries]
+    .filter(c => !c.dateIso || !knownDates.has(c.dateIso))
+    .sort((a, b) => `${a.dateIso || ''} ${a.timeStr || ''}`.localeCompare(`${b.dateIso || ''} ${b.timeStr || ''}`));
+  extraCppt.forEach(c => {
+    items.push({
+      date: c.dateIso || 'extra',
+      dateFormatted: c.dateIso ? formatIndonesianDate(c.dateIso) : (c.tglCPPT || 'Lintas Ruangan'),
+      waktuTitle: 'CPPT SIMRS',
+      waktuSub: `(${c.timeStr ? c.timeStr + ' WIB' : 'Lintas Ruangan'})`,
+      author: formatCpptHeader(c),
+      text: formatCpptBody(c)
+    });
+  });
+
+  customEntries
+    .filter(c => !knownDates.has(c.date))
+    .forEach(c => {
+      items.push({
+        date: c.date || 'extra-custom',
+        dateFormatted: c.date ? formatIndonesianDate(c.date) : 'Catatan Tambahan',
+        waktuTitle: c.shiftTitle || 'Catatan',
+        waktuSub: `(${c.time ? c.time + ' WIB' : '-'})`,
+        author: c.ppa || 'Petugas Ruangan',
+        text: `S: ${c.s || '-'}\nO: ${c.o || '-'}\nA: ${c.a || '-'}\nP: ${c.p || '-'}`
+      });
+    });
+
+  return items;
+}
+
 function printChronologyResume(patientKey) {
   const { days, customEntries, profile } = getPatientChronologyData(patientKey);
   if (!profile) return;
@@ -6717,87 +6843,34 @@ function printChronologyResume(patientKey) {
   const initialDiagnosis = days[0]?.patient?.diagnosis || profile.diagnosis || '-';
   const finalDiagnosis = days[days.length - 1]?.patient?.diagnosis || profile.diagnosis || '-';
 
+  const exportItems = buildChronologyExportItems(profile, days, customEntries);
   const allRowItems = [];
   let rowNum = 1;
-  let lastDisplayedShiftText = '';
   let lastRenderedDate = '';
-  const vitalsMap = getChronologyVitalsMap(profile, days);
 
-  days.forEach(d => {
-    const pt = d.patient;
-    const dateFormatted = formatIndonesianDate(d.date);
-    const dayCustom = customEntries.filter(c => c.date === d.date);
-    const dayVitals = vitalsMap[d.date] || { pagi: [], sore: [], malam: [] };
+  exportItems.forEach(item => {
+    let dateCellHtml = '';
+    if (item.date !== lastRenderedDate) {
+      dateCellHtml = `<strong>${escapeHtml(item.dateFormatted)}</strong>`;
+      lastRenderedDate = item.date;
+    }
 
-    const shiftCandidates = [
-      { name: 'Shift Pagi', time: '07.00 - 14.00 WIB', text: composeShiftUraianWithVitals(pt.notes?.pagi, dayVitals.pagi) },
-      { name: 'Shift Sore', time: '14.00 - 21.00 WIB', text: composeShiftUraianWithVitals(pt.notes?.sore, dayVitals.sore) },
-      { name: 'Shift Malam', time: '21.00 - 07.00 WIB', text: composeShiftUraianWithVitals(pt.notes?.malam, dayVitals.malam) }
-    ];
+    const rowHtml = `
+      <tr>
+        <td style="text-align: center; vertical-align: top; font-weight: bold; width: 5%;">${rowNum++}</td>
+        <td style="text-align: center; vertical-align: top; width: 17%;">${dateCellHtml}</td>
+        <td style="text-align: center; vertical-align: top; width: 16%;">
+          <div style="font-weight: bold;">${escapeHtml(item.waktuTitle)}</div>
+          <div style="font-size: 8pt; color: #444; margin-top: 2px;">${escapeHtml(item.waktuSub)}</div>
+        </td>
+        <td style="vertical-align: top; width: 62%;">
+          ${item.author ? `<div style="font-weight: bold; font-size: 9pt; margin-bottom: 2px;">${escapeHtml(item.author)}:</div>` : ''}
+          <div style="white-space: pre-line; line-height: 1.35;">${escapeHtml(item.text)}</div>
+        </td>
+      </tr>
+    `;
 
-    shiftCandidates.forEach(cand => {
-      if (!cand.text || cand.text.length < 3 || cand.text === '-') return;
-
-      // Pastikan tidak mengulangi isi uraian yang sama di waktu berikutnya
-      if (isDuplicateUraian(cand.text, lastDisplayedShiftText)) {
-        return;
-      }
-
-      // Hapus penulisan tanggal yang berulang (cukup ditulis sekali jika tanggal sama)
-      let dateCellHtml = '';
-      if (d.date !== lastRenderedDate) {
-        dateCellHtml = `<strong>${dateFormatted}</strong>`;
-        lastRenderedDate = d.date;
-      }
-
-      const rowHtml = `
-        <tr>
-          <td style="text-align: center; vertical-align: top; font-weight: bold; width: 5%;">${rowNum++}</td>
-          <td style="text-align: center; vertical-align: top; width: 17%;">${dateCellHtml}</td>
-          <td style="text-align: center; vertical-align: top; width: 16%;">
-            <div style="font-weight: bold;">${escapeHtml(cand.name)}</div>
-            <div style="font-size: 8pt; color: #444; margin-top: 2px;">(${cand.time})</div>
-          </td>
-          <td style="vertical-align: top; width: 62%;">
-            <div style="white-space: pre-line; line-height: 1.35;">${escapeHtml(cand.text)}</div>
-          </td>
-        </tr>
-      `;
-
-      allRowItems.push({ html: rowHtml, date: d.date });
-      lastDisplayedShiftText = cand.text;
-    });
-
-    dayCustom.forEach(c => {
-      const customTxt = `S: ${c.s || '-'}\nO: ${c.o || '-'}\nA: ${c.a || '-'}\nP: ${c.p || '-'}`;
-      if (isDuplicateUraian(customTxt, lastDisplayedShiftText)) {
-        return;
-      }
-
-      let dateCellHtml = '';
-      if (d.date !== lastRenderedDate) {
-        dateCellHtml = `<strong>${dateFormatted}</strong>`;
-        lastRenderedDate = d.date;
-      }
-
-      const rowHtml = `
-        <tr>
-          <td style="text-align: center; vertical-align: top; font-weight: bold; width: 5%;">${rowNum++}</td>
-          <td style="text-align: center; vertical-align: top; width: 17%;">${dateCellHtml}</td>
-          <td style="text-align: center; vertical-align: top; width: 16%;">
-            <div style="font-weight: bold;">${escapeHtml(c.shiftTitle)}</div>
-            <div style="font-size: 8pt; color: #444; margin-top: 2px;">(${c.time ? c.time + ' WIB' : '-'})</div>
-          </td>
-          <td style="vertical-align: top; width: 62%;">
-            <div style="font-weight: bold; font-size: 9pt; margin-bottom: 2px;">${escapeHtml(c.ppa || 'Petugas Ruangan')}:</div>
-            <div style="white-space: pre-line; line-height: 1.35;">${escapeHtml(customTxt)}</div>
-          </td>
-        </tr>
-      `;
-
-      allRowItems.push({ html: rowHtml, date: d.date });
-      lastDisplayedShiftText = customTxt;
-    });
+    allRowItems.push({ html: rowHtml, date: item.date });
   });
 
   // Susun body tabel agar minimal 1 baris berada di halaman tanda tangan
@@ -6953,48 +7026,19 @@ function copyChronologySummary(patientKey) {
   text += `Diagnosa Awal     : ${initialDiagnosis}\n`;
   text += `Diagnosa Akhir    : ${finalDiagnosis}\n`;
   text += `----------------------------------------------------------------------\n`;
-  text += `URAIAN PERJALANAN KLINIS (PER SHIFT):\n`;
+  text += `URAIAN PERJALANAN KLINIS & DETAIL CPPT:\n`;
 
-  let lastShiftCopy = '';
+  const exportItems = buildChronologyExportItems(profile, days, customEntries);
   let copyIndex = 1;
   let lastCopyDate = '';
-  const vitalsMap = getChronologyVitalsMap(profile, days);
 
-  days.forEach(d => {
-    const pt = d.patient;
-    const dateFormatted = formatIndonesianDate(d.date);
-    const dayVitals = vitalsMap[d.date] || { pagi: [], sore: [], malam: [] };
-
-    const candidates = [
-      { name: 'Shift Pagi (07.00 - 14.00 WIB)', text: composeShiftUraianWithVitals(pt.notes?.pagi, dayVitals.pagi) },
-      { name: 'Shift Sore (14.00 - 21.00 WIB)', text: composeShiftUraianWithVitals(pt.notes?.sore, dayVitals.sore) },
-      { name: 'Shift Malam (21.00 - 07.00 WIB)', text: composeShiftUraianWithVitals(pt.notes?.malam, dayVitals.malam) }
-    ];
-
-    candidates.forEach(c => {
-      if (!c.text || c.text.length < 3 || c.text === '-') return;
-      if (isDuplicateUraian(c.text, lastShiftCopy)) return;
-
-      const dateStr = (d.date !== lastCopyDate) ? dateFormatted : `(Tanggal sama: ${dateFormatted})`;
-      text += `\n[${copyIndex++}] Tanggal : ${dateStr}\n`;
-      text += `    Waktu   : ${c.name}\n`;
-      text += `    Uraian  : ${c.text.replace(/\n+/g, '\n              ')}\n`;
-      lastCopyDate = d.date;
-      lastShiftCopy = c.text;
-    });
-
-    const dayCustom = customEntries.filter(c => c.date === d.date);
-    dayCustom.forEach(c => {
-      const customTxt = `S: ${c.s || '-'} | O: ${c.o || '-'} | A: ${c.a || '-'} | P: ${c.p || '-'}`;
-      if (isDuplicateUraian(customTxt, lastShiftCopy)) return;
-
-      const dateStr = (d.date !== lastCopyDate) ? dateFormatted : `(Tanggal sama: ${dateFormatted})`;
-      text += `\n[${copyIndex++}] Tanggal : ${dateStr}\n`;
-      text += `    Waktu   : ${c.shiftTitle} (${c.time || '-'} WIB) - ${c.ppa || 'Petugas Ruangan'}\n`;
-      text += `    Uraian  : ${customTxt}\n`;
-      lastCopyDate = d.date;
-      lastShiftCopy = customTxt;
-    });
+  exportItems.forEach(item => {
+    const dateStr = (item.date !== lastCopyDate) ? item.dateFormatted : `(Tanggal sama: ${item.dateFormatted})`;
+    const authorPart = item.author ? ` - ${item.author}` : '';
+    text += `\n[${copyIndex++}] Tanggal : ${dateStr}\n`;
+    text += `    Waktu   : ${item.waktuTitle} ${item.waktuSub}${authorPart}\n`;
+    text += `    Uraian  : ${item.text.replace(/\n+/g, '\n              ')}\n`;
+    lastCopyDate = item.date;
   });
 
   text += `\n======================================================================\n`;
@@ -7030,87 +7074,34 @@ function exportChronologyWord(patientKey) {
   // Get embedded logo (Base64 PNG from logo_asset.js)
   const logoBase64 = window.LOGO_KALBAR_BASE64 || '';
 
+  const exportItems = buildChronologyExportItems(profile, days, customEntries);
   let rowNum = 1;
-  let lastDisplayedShiftText = '';
   let lastRenderedDate = '';
   let rowsHtml = '';
-  const vitalsMap = getChronologyVitalsMap(profile, days);
 
-  days.forEach(d => {
-    const pt = d.patient;
-    const dateFormatted = formatIndonesianDate(d.date);
-    const dayCustom = customEntries.filter(c => c.date === d.date);
-    const dayVitals = vitalsMap[d.date] || { pagi: [], sore: [], malam: [] };
+  exportItems.forEach(item => {
+    let dateCellHtml = '';
+    if (item.date !== lastRenderedDate) {
+      dateCellHtml = `<strong>${escapeHtml(item.dateFormatted)}</strong>`;
+      lastRenderedDate = item.date;
+    }
 
-    const shiftCandidates = [
-      { name: 'Shift Pagi', time: '07.00 - 14.00 WIB', text: composeShiftUraianWithVitals(pt.notes?.pagi, dayVitals.pagi) },
-      { name: 'Shift Sore', time: '14.00 - 21.00 WIB', text: composeShiftUraianWithVitals(pt.notes?.sore, dayVitals.sore) },
-      { name: 'Shift Malam', time: '21.00 - 07.00 WIB', text: composeShiftUraianWithVitals(pt.notes?.malam, dayVitals.malam) }
-    ];
+    const formattedUraian = escapeHtml(item.text).replace(/\n/g, '<br/>');
 
-    shiftCandidates.forEach(cand => {
-      if (!cand.text || cand.text.length < 3 || cand.text === '-') return;
-
-      if (isDuplicateUraian(cand.text, lastDisplayedShiftText)) {
-        return;
-      }
-
-      let dateCellHtml = '';
-      if (d.date !== lastRenderedDate) {
-        dateCellHtml = `<strong>${dateFormatted}</strong>`;
-        lastRenderedDate = d.date;
-      }
-
-      const formattedUraian = escapeHtml(cand.text).replace(/\n/g, '<br/>');
-
-      rowsHtml += `
-        <tr>
-          <td style="border: 0.5pt solid #000000; text-align: center; vertical-align: top; font-weight: bold; width: 5%; font-size: 9.5pt; padding: 4.5pt 4pt;">${rowNum++}</td>
-          <td style="border: 0.5pt solid #000000; text-align: center; vertical-align: top; width: 17%; font-size: 9.5pt; padding: 4.5pt 4pt;">${dateCellHtml}</td>
-          <td style="border: 0.5pt solid #000000; text-align: center; vertical-align: top; width: 16%; font-size: 9.5pt; padding: 4.5pt 4pt;">
-            <div style="font-weight: bold;">${escapeHtml(cand.name)}</div>
-            <div style="font-size: 8pt; color: #444;">(${cand.time})</div>
-          </td>
-          <td style="border: 0.5pt solid #000000; vertical-align: top; width: 62%; font-size: 9.5pt; line-height: 1.35; padding: 4.5pt 6pt;">
-            ${formattedUraian}
-          </td>
-        </tr>
-      `;
-
-      lastDisplayedShiftText = cand.text;
-    });
-
-    dayCustom.forEach(c => {
-      const customTxt = `S: ${c.s || '-'}\nO: ${c.o || '-'}\nA: ${c.a || '-'}\nP: ${c.p || '-'}`;
-      if (isDuplicateUraian(customTxt, lastDisplayedShiftText)) {
-        return;
-      }
-
-      let dateCellHtml = '';
-      if (d.date !== lastRenderedDate) {
-        dateCellHtml = `<strong>${dateFormatted}</strong>`;
-        lastRenderedDate = d.date;
-      }
-
-      const formattedCustom = escapeHtml(customTxt).replace(/\n/g, '<br/>');
-
-      rowsHtml += `
-        <tr>
-          <td style="border: 0.5pt solid #000000; text-align: center; vertical-align: top; font-weight: bold; width: 5%; font-size: 9.5pt; padding: 4.5pt 4pt;">${rowNum++}</td>
-          <td style="border: 0.5pt solid #000000; text-align: center; vertical-align: top; width: 17%; font-size: 9.5pt; padding: 4.5pt 4pt;">${dateCellHtml}</td>
-          <td style="border: 0.5pt solid #000000; text-align: center; vertical-align: top; width: 16%; font-size: 9.5pt; padding: 4.5pt 4pt;">
-            <div style="font-weight: bold;">${escapeHtml(c.shiftTitle)}</div>
-            <div style="font-size: 8pt; color: #444;">(${c.time ? c.time + ' WIB' : '-'})</div>
-          </td>
-          <td style="border: 0.5pt solid #000000; vertical-align: top; width: 62%; font-size: 9.5pt; line-height: 1.35; padding: 4.5pt 6pt;">
-            <div style="font-weight: bold; font-size: 9pt;">${escapeHtml(c.ppa || 'Petugas Ruangan')}:</div>
-            ${formattedCustom}
-          </td>
-        </tr>
-      `;
-
-      lastDisplayedShiftText = customTxt;
-    });
+    rowsHtml += `
+      <tr>
+        <td style="border: 0.5pt solid #000000; text-align: center; vertical-align: top; font-weight: bold; width: 5%; font-size: 9.5pt; padding: 4.5pt 4pt;">${rowNum++}</td>
+        <td style="border: 0.5pt solid #000000; text-align: center; vertical-align: top; width: 17%; font-size: 9.5pt; padding: 4.5pt 4pt;">${dateCellHtml}</td>
+        <td style="border: 0.5pt solid #000000; text-align: center; vertical-align: top; width: 16%; font-size: 9.5pt; padding: 4.5pt 4pt;">
+          <div style="font-weight: bold;">${escapeHtml(item.waktuTitle)}</div>
+          <div style="font-size: 8pt; color: #444;">${escapeHtml(item.waktuSub)}</div>
+        </td>
+        <td style="border: 0.5pt solid #000000; vertical-align: top; width: 62%; font-size: 9.5pt; line-height: 1.35; padding: 4.5pt 6pt;">
+          ${item.author ? `<div style="font-weight: bold; font-size: 9pt;">${escapeHtml(item.author)}:</div>` : ''}
+          ${formattedUraian}
+        </td>
+      </tr>
+    `;
   });
 
   if (!rowsHtml) {
