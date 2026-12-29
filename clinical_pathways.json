@@ -3729,11 +3729,12 @@
             {
               "mrNo": "0025****",
               "name": "Tn. L***",
-              "bed": "1.3",
+              "bed": "5.4",
               "datesSeen": [
-                "2026-12-22"
+                "2026-12-22",
+                "2026-12-29"
               ],
-              "diagnosis": "psoriasis"
+              "diagnosis": "psoriasis | Psoriasis"
             },
             {
               "mrNo": "0024****",
@@ -5127,8 +5128,7 @@
                 "2026-12-25",
                 "2026-12-26",
                 "2026-12-27",
-                "2026-12-28",
-                "2026-12-29"
+                "2026-12-28"
               ],
               "diagnosis": "febris h-2 ec ISK anoreksia low intake riw. SNH AKI dd CKD"
             },
@@ -23937,15 +23937,17 @@
           "key": "323f3aa20e8762d6",
           "mrNo": "0025****",
           "name": "Tn. L***",
-          "bedLatest": "1.3",
+          "bedLatest": "5.4",
           "doctor": "dr. Retno Mustikaningsih, M.Kes., Sp.K",
           "admissionDate": "22/12/2026",
           "datesSeen": [
-            "2026-12-22"
+            "2026-12-22",
+            "2026-12-29"
           ],
-          "daysInWard": 1,
+          "daysInWard": 2,
           "diagnoses": [
-            "psoriasis"
+            "psoriasis",
+            "Psoriasis"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -23956,7 +23958,7 @@
           "age": "",
           "mrHash": "323f3aa20e8762d6",
           "nameHash": "6d9984a4360fe835",
-          "diagnosisSpreadsheet": "psoriasis",
+          "diagnosisSpreadsheet": "psoriasis | Psoriasis",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -24588,10 +24590,9 @@
             "2026-12-25",
             "2026-12-26",
             "2026-12-27",
-            "2026-12-28",
-            "2026-12-29"
+            "2026-12-28"
           ],
-          "daysInWard": 6,
+          "daysInWard": 5,
           "diagnoses": [
             "febris h-2 ec ISK anoreksia low intake riw. SNH AKI dd CKD"
           ],
@@ -24599,7 +24600,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "L",
           "age": "",
           "mrHash": "b5eb6ee236c2d7f1",
@@ -43607,15 +43608,17 @@
           "key": "323f3aa20e8762d6",
           "mrNo": "0025****",
           "name": "Tn. L***",
-          "bedLatest": "1.3",
+          "bedLatest": "5.4",
           "doctor": "dr. Retno Mustikaningsih, M.Kes., Sp.K",
           "admissionDate": "22/12/2026",
           "datesSeen": [
-            "2026-12-22"
+            "2026-12-22",
+            "2026-12-29"
           ],
-          "daysInWard": 1,
+          "daysInWard": 2,
           "diagnoses": [
-            "psoriasis"
+            "psoriasis",
+            "Psoriasis"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -43626,7 +43629,7 @@
           "age": "",
           "mrHash": "323f3aa20e8762d6",
           "nameHash": "6d9984a4360fe835",
-          "diagnosisSpreadsheet": "psoriasis",
+          "diagnosisSpreadsheet": "psoriasis | Psoriasis",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -44193,10 +44196,9 @@
             "2026-12-25",
             "2026-12-26",
             "2026-12-27",
-            "2026-12-28",
-            "2026-12-29"
+            "2026-12-28"
           ],
-          "daysInWard": 6,
+          "daysInWard": 5,
           "diagnoses": [
             "febris h-2 ec ISK anoreksia low intake riw. SNH AKI dd CKD"
           ],
@@ -44204,7 +44206,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "L",
           "age": "",
           "mrHash": "b5eb6ee236c2d7f1",
@@ -45068,17 +45070,17 @@
         },
         {
           "bed": "5.4",
-          "name": "Tn. S*** A***",
-          "mrNo": "0011****",
-          "diagnosis": "febris h-2 ec ISK anoreksia low intake riw. SNH AKI dd CKD",
-          "doctor": "dr. Yustar Mulyadi, Sp.PD",
-          "los": 7,
+          "name": "Tn. L***",
+          "mrNo": "0025****",
+          "diagnosis": "Psoriasis",
+          "doctor": "dr. Retno Mustikaningsih, M.Kes., Sp.K",
+          "los": 1,
           "gender": "L",
           "age": "",
-          "admissionDate": "23/12/2026",
+          "admissionDate": "29/12/2026",
           "date": "2026-12-29",
           "status": "EXCLUDED",
-          "exclusionReason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)"
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
           "bed": "6.2",
@@ -63587,15 +63589,17 @@
           "key": "323f3aa20e8762d6",
           "mrNo": "0025****",
           "name": "Tn. L***",
-          "bedLatest": "1.3",
+          "bedLatest": "5.4",
           "doctor": "dr. Retno Mustikaningsih, M.Kes., Sp.K",
           "admissionDate": "22/12/2026",
           "datesSeen": [
-            "2026-12-22"
+            "2026-12-22",
+            "2026-12-29"
           ],
-          "daysInWard": 1,
+          "daysInWard": 2,
           "diagnoses": [
-            "psoriasis"
+            "psoriasis",
+            "Psoriasis"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -63606,7 +63610,7 @@
           "age": "",
           "mrHash": "323f3aa20e8762d6",
           "nameHash": "6d9984a4360fe835",
-          "diagnosisSpreadsheet": "psoriasis",
+          "diagnosisSpreadsheet": "psoriasis | Psoriasis",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -64173,10 +64177,9 @@
             "2026-12-25",
             "2026-12-26",
             "2026-12-27",
-            "2026-12-28",
-            "2026-12-29"
+            "2026-12-28"
           ],
-          "daysInWard": 6,
+          "daysInWard": 5,
           "diagnoses": [
             "febris h-2 ec ISK anoreksia low intake riw. SNH AKI dd CKD"
           ],
@@ -64184,7 +64187,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: CKD tanpa Diabetes Mellitus (Dokumen CP khusus DM Tipe II dengan komplikasi CKD)",
-          "losLatest": 7,
+          "losLatest": 6,
           "gender": "L",
           "age": "",
           "mrHash": "b5eb6ee236c2d7f1",
