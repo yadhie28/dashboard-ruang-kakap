@@ -223,6 +223,20 @@ function refreshAllExternalModules(force = true) {
     }
   } catch (_) {}
   try {
+    if (force) {
+      state.relationalCpptByMr = {};
+    }
+    if (typeof ensureChronologySimrsArchiveLoaded === 'function') {
+      ensureChronologySimrsArchiveLoaded(Boolean(force));
+    }
+    if (force && state.chronologyPatient && typeof getPatientChronologyData === 'function') {
+      const chrono = getPatientChronologyData(state.chronologyPatient);
+      if (chrono && chrono.profile && typeof ensureChronologyRelationalCpptLoaded === 'function') {
+        ensureChronologyRelationalCpptLoaded(chrono.profile, true);
+      }
+    }
+  } catch (_) {}
+  try {
     if (window.PpraModule && typeof window.PpraModule.refresh === 'function') {
       window.PpraModule.refresh();
     }
@@ -1285,6 +1299,8 @@ async function loadData(options = {}) {
     updateDashboard();
     renderAnalyticsTab();
     renderBarberJohnsonTab();
+    state.relationalCpptByMr = {};
+    ensureChronologySimrsArchiveLoaded(true);
     initChronologyModule();
     renderClinicalPathwayTab();
     renderPpiMutuTab();
@@ -5553,6 +5569,12 @@ function extractAllPatientsList() {
   if (!state.data || !state.data.recentDays) return [];
 
   const patientMap = new Map();
+  const simrsCpptData = getChronologySimrsCpptData(profile, days);
+  const relRows = (profile && profile.mrNo && state.relationalCpptByMr && Array.isArray(state.relationalCpptByMr[profile.mrNo]))
+    ? state.relationalCpptByMr[profile.mrNo]
+    : [];
+  const simrsCpptCount = simrsCpptData.allEntries.length + relRows.length;
+
   const latestDate = state.data.metadata?.latestDate || state.currentDate;
   const recentDays = state.data.recentDays;
   const dates = Object.keys(recentDays).sort().reverse(); // newest first
@@ -5896,9 +5918,9 @@ const CHRONO_MONTH_MAP = {
   desember: '12', des: '12'
 };
 
-function ensureChronologySimrsArchiveLoaded() {
+function ensureChronologySimrsArchiveLoaded(force = false) {
   if (state.simrsCpptArchiveLoading) return;
-  if (state.simrsCpptArchive && state.simrsCpptArchive.loaded) return;
+  if (!force && state.simrsCpptArchive && state.simrsCpptArchive.loaded) return;
   state.simrsCpptArchiveLoading = true;
   fetch('simrs_cppt_instruksi.json?t=' + Date.now(), { cache: 'no-store' })
     .then(res => (res.ok ? res.json() : null))
@@ -5911,16 +5933,51 @@ function ensureChronologySimrsArchiveLoaded() {
           if (p.nameHash) byNameHash[String(p.nameHash)] = p;
         });
       }
-      state.simrsCpptArchive = { loaded: true, byMrHash, byNameHash };
+      state.simrsCpptArchive = {
+        loaded: true,
+        fetchedAtWib: data && data.fetchedAtWib ? data.fetchedAtWib : '',
+        byMrHash,
+        byNameHash
+      };
       if (state.chronologyPatient) {
         renderChronologyTimeline(state.chronologyPatient);
       }
     })
     .catch(() => {
-      state.simrsCpptArchive = { loaded: true, byMrHash: {}, byNameHash: {} };
+      if (!state.simrsCpptArchive) {
+        state.simrsCpptArchive = { loaded: true, fetchedAtWib: '', byMrHash: {}, byNameHash: {} };
+      }
     })
     .finally(() => {
       state.simrsCpptArchiveLoading = false;
+    });
+}
+window.ensureChronologySimrsArchiveLoaded = ensureChronologySimrsArchiveLoaded;
+
+function ensureChronologyRelationalCpptLoaded(profile, force = false) {
+  const host = (window.location && window.location.hostname) || '';
+  if (host.endsWith('github.io') || host === '') return;
+  const mrNo = String((profile && profile.mrNo) || '').trim();
+  if (!mrNo || mrNo === '-') return;
+  if (!state.relationalCpptByMr) state.relationalCpptByMr = {};
+  if (!state.relationalCpptLoading) state.relationalCpptLoading = {};
+  if (state.relationalCpptLoading[mrNo]) return;
+  if (!force && state.relationalCpptByMr[mrNo]) return;
+  state.relationalCpptLoading[mrNo] = true;
+  fetch(`/api/cppt/${encodeURIComponent(mrNo)}?t=${Date.now()}`, { cache: 'no-store' })
+    .then(res => (res.ok ? res.json() : null))
+    .then(data => {
+      const rows = Array.isArray(data) ? data : (data && Array.isArray(data.rows) ? data.rows : []);
+      state.relationalCpptByMr[mrNo] = rows;
+      if (state.chronologyPatient && rows.length > 0) {
+        renderChronologyTimeline(state.chronologyPatient);
+      }
+    })
+    .catch(() => {
+      state.relationalCpptByMr[mrNo] = [];
+    })
+    .finally(() => {
+      state.relationalCpptLoading[mrNo] = false;
     });
 }
 
@@ -6067,12 +6124,102 @@ function composeShiftUraianWithVitals(baseText, vitalsList) {
   return hasBase ? `${cleanBase}\n${vitalsBlock}` : vitalsBlock;
 }
 
+function getChronologySimrsCpptData(profile, days) {
+  const byDate = {};
+  const allEntries = [];
+  const archive = state.simrsCpptArchive;
+  if (!archive || !archive.loaded) return { byDate, allEntries };
+
+  let mrHash = profile && profile.mrHash ? String(profile.mrHash) : '';
+  let nameHash = profile && profile.nameHash ? String(profile.nameHash) : '';
+  if ((!mrHash || !nameHash) && Array.isArray(days)) {
+    for (let i = days.length - 1; i >= 0; i--) {
+      const p = days[i] && days[i].patient;
+      if (p) {
+        if (!mrHash && p.mrHash) mrHash = String(p.mrHash);
+        if (!nameHash && p.nameHash) nameHash = String(p.nameHash);
+        if (mrHash && nameHash) break;
+      }
+    }
+  }
+
+  const simrsRec = (mrHash && archive.byMrHash[mrHash]) || (nameHash && archive.byNameHash[nameHash]) || null;
+  if (!simrsRec || !Array.isArray(simrsRec.cppt)) return { byDate, allEntries };
+
+  simrsRec.cppt.forEach(c => {
+    const parsed = parseSimrsCpptDateShift(c.tglCPPT);
+    const det = c.detail || {};
+    const entry = {
+      id: c.idCPPT || '',
+      dateIso: parsed ? parsed.dateIso : '',
+      timeStr: parsed ? parsed.timeStr : '',
+      tglCPPT: c.tglCPPT || '',
+      pemeriksa: c.pemeriksa || 'PPA SIMRS',
+      jenisPegawai: c.jenisPegawai || '',
+      namaRuangan: c.namaRuangan || '',
+      verifikasi: det.verifikasi || '',
+      subjek: det.subjek || c.subjekRingkas || '',
+      objek: det.objek || '',
+      asesmen: det.asesmen || '',
+      planning: det.planning || det.instruksi || ''
+    };
+    if (!entry.subjek && !entry.objek && !entry.asesmen && !entry.planning) return;
+    allEntries.push(entry);
+    if (entry.dateIso) {
+      if (!byDate[entry.dateIso]) byDate[entry.dateIso] = [];
+      byDate[entry.dateIso].push(entry);
+    }
+  });
+
+  Object.keys(byDate).forEach(k => {
+    byDate[k].sort((a, b) => (a.timeStr || '').localeCompare(b.timeStr || ''));
+  });
+  return { byDate, allEntries };
+}
+
+function renderSimrsCpptEntriesHtml(entries, showFullDate = false) {
+  if (!Array.isArray(entries) || entries.length === 0) return '';
+  return `
+    <div class="timeline-custom-entries-list" style="margin-top:0.65rem;">
+      ${entries.map(c => {
+        const isVerified = c.verifikasi && !/belum/i.test(c.verifikasi);
+        const timeLabel = showFullDate
+          ? (c.tglCPPT || formatIndonesianDate(c.dateIso))
+          : (c.timeStr ? `Jam ${c.timeStr} WIB` : (c.tglCPPT || 'SIMRS'));
+        return `
+          <div class="custom-entry-card" style="border-left:3px solid #2563eb;">
+            <div class="custom-entry-header" style="flex-wrap:wrap; gap:0.4rem;">
+              <div style="display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap;">
+                <span class="ppa-badge" style="background:rgba(37,99,235,0.12); color:#1d4ed8;">🏥 ${escapeHtml(c.pemeriksa)}</span>
+                ${c.jenisPegawai ? `<span class="badge badge-outline" style="font-size:0.7rem;">${escapeHtml(c.jenisPegawai)}</span>` : ''}
+                ${c.namaRuangan ? `<span class="badge badge-outline" style="font-size:0.7rem;">${escapeHtml(c.namaRuangan)}</span>` : ''}
+                <strong style="font-size:0.78rem; color:var(--text-primary);">${escapeHtml(timeLabel)}</strong>
+              </div>
+              ${c.verifikasi ? `<span class="badge ${isVerified ? 'badge-primary' : 'badge-outline'}" style="font-size:0.68rem;">${escapeHtml(c.verifikasi)}</span>` : ''}
+            </div>
+            <div class="soap-preview-grid">
+              <div class="soap-preview-item"><strong>S (Subjektif):</strong> <span>${escapeHtml(c.subjek || '-')}</span></div>
+              <div class="soap-preview-item"><strong>O (Objektif):</strong> <span>${escapeHtml(c.objek || '-')}</span></div>
+              <div class="soap-preview-item"><strong>A (Asesmen):</strong> <span>${escapeHtml(c.asesmen || '-')}</span></div>
+              <div class="soap-preview-item"><strong>P (Planning / Instruksi):</strong> <span>${escapeHtml(c.planning || '-')}</span></div>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
 function renderChronologyTimeline(patientKey) {
   const container = document.getElementById('chronologyTimelineContainer');
   const patientCard = document.getElementById('chronologyPatientCard');
   if (!container || !patientCard) return;
 
   const { days, customEntries, profile } = getPatientChronologyData(patientKey);
+  if (profile) {
+    ensureChronologySimrsArchiveLoaded(false);
+    ensureChronologyRelationalCpptLoaded(profile);
+  }
 
   if (!profile && days.length === 0) {
     patientCard.style.display = 'none';
@@ -6108,6 +6255,12 @@ function renderChronologyTimeline(patientKey) {
     if (allNotes.includes('TRANSFUSI') || allNotes.includes('PRC') || allNotes.includes('KOLF')) procSet.add('Transfusi Darah');
     if (/\bSP\.?\s*(?:B(?:TKV|S|P|A)?|OT|U)\b/i.test(p.doctor || '')) procSet.add('Perbaikan KU (DPJP Bedah)');
   });
+
+  const simrsCpptData = getChronologySimrsCpptData(profile, days);
+  const relRows = (profile && profile.mrNo && state.relationalCpptByMr && Array.isArray(state.relationalCpptByMr[profile.mrNo]))
+    ? state.relationalCpptByMr[profile.mrNo]
+    : [];
+  const simrsCpptCount = simrsCpptData.allEntries.length + relRows.length;
 
   const latestDate = state.data.metadata?.latestDate || state.currentDate;
   const isCurrentlyAdmitted = days.length > 0 && (days[days.length - 1].date === latestDate) && !days[days.length - 1].patient.isDischargedToday;
@@ -6145,7 +6298,7 @@ function renderChronologyTimeline(patientKey) {
       </div>
       <div class="chronology-kpi-pill">
         <span class="kpi-sub-title">Total Catatan CPPT</span>
-        <span class="kpi-num-val">${totalShiftNotes + customEntries.length} Catatan</span>
+        <span class="kpi-num-val">${totalShiftNotes + customEntries.length + simrsCpptCount} Catatan</span>
       </div>
       <div class="chronology-kpi-pill">
         <span class="kpi-sub-title">Tgl Masuk (MRS)</span>
@@ -6193,8 +6346,24 @@ function renderChronologyTimeline(patientKey) {
     const soreText = composeShiftUraianWithVitals(pt.notes?.sore, dayVitals.sore);
     const malamText = composeShiftUraianWithVitals(pt.notes?.malam, dayVitals.malam);
 
-    // Filter custom entries for this date
+    // Filter custom entries & SIMRS CPPT details for this date
     const dayCustomEntries = customEntries.filter(c => c.date === d.date);
+    const daySimrsCppt = simrsCpptData.byDate[d.date] || [];
+    const dayRelCppt = relRows
+      .filter(r => String(r.waktu_catat || '').slice(0, 10) === d.date)
+      .map(r => ({
+        dateIso: d.date,
+        timeStr: String(r.waktu_catat || '').slice(11, 16),
+        tglCPPT: r.waktu_catat || d.date,
+        pemeriksa: r.user_id || 'Perawat Ruangan',
+        jenisPegawai: r.profesi || 'Keperawatan',
+        namaRuangan: 'Ruang Kakap (Relasional)',
+        verifikasi: '',
+        subjek: r.subjektif || '',
+        objek: r.objektif || '',
+        asesmen: r.asesmen || '',
+        planning: [r.plan, r.instruksi_ppa].filter(Boolean).join(' | ')
+      }));
 
     timelineHtml += `
       <div class="timeline-day-card" id="timelineDay-${d.date}">
@@ -6260,6 +6429,16 @@ function renderChronologyTimeline(patientKey) {
           </div>
         </div>
 
+        <!-- Detail CPPT SIMRS & Catatan Klinis Relasional pada Hari Rawat Ini -->
+        ${(daySimrsCppt.length > 0 || dayRelCppt.length > 0) ? `
+          <div style="margin-top:0.75rem; padding-top:0.65rem; border-top:1px dashed var(--border-color);">
+            <div style="font-size:0.78rem; font-weight:700; color:var(--accent-primary); margin-bottom:0.35rem;">
+              📋 Detail CPPT SIMRS &amp; Catatan Klinis (${daySimrsCppt.length + dayRelCppt.length} entri)
+            </div>
+            ${renderSimrsCpptEntriesHtml([...daySimrsCppt, ...dayRelCppt], false)}
+          </div>
+        ` : ''}
+
         <!-- Custom User-Added Progress Notes for this Day -->
         ${dayCustomEntries.length > 0 ? `
           <div class="timeline-custom-entries-list">
@@ -6300,8 +6479,22 @@ function renderChronologyTimeline(patientKey) {
     `;
   });
 
-  // Also check if there are custom entries with dates outside recorded sensus days
+  // Also check if there are SIMRS CPPT / custom entries with dates outside recorded sensus days (e.g. pra-Kakap / lintas ruangan)
   const knownDates = new Set(days.map(d => d.date));
+  const otherSimrsEntries = simrsCpptData.allEntries.filter(c => !c.dateIso || !knownDates.has(c.dateIso));
+  if (otherSimrsEntries.length > 0) {
+    timelineHtml += `
+      <div class="timeline-day-card" style="border-left: 4px solid #2563eb;">
+        <div class="timeline-day-header">
+          <div class="day-header-left">
+            <span class="day-number-badge" style="background:#2563eb;">CPPT SIMRS</span>
+            <span class="day-date-title">Riwayat CPPT &amp; Catatan Klinis Lintas Ruangan / Sebelum Masuk Kakap (${otherSimrsEntries.length} entri)</span>
+          </div>
+        </div>
+        ${renderSimrsCpptEntriesHtml(otherSimrsEntries, true)}
+      </div>
+    `;
+  }
   const otherCustomEntries = customEntries.filter(c => !knownDates.has(c.date));
   if (otherCustomEntries.length > 0) {
     timelineHtml += `

@@ -434,6 +434,9 @@
       vaultUnlocked = true;
       applyMenuRoleVisibility();
       if (typeof window.updateRoleUI === 'function') window.updateRoleUI();
+      if (typeof window.ensureChronologySimrsArchiveLoaded === 'function') {
+        try { window.ensureChronologySimrsArchiveLoaded(true); } catch (_) {}
+      }
       if (typeof window.initChronologyModule === 'function') {
         try { window.initChronologyModule(); } catch (_) {}
       }
