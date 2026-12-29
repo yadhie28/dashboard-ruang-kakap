@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-29T04:42:22.518816Z",
-  "fetchedAtWib": "2026-12-29 11:41:51 WIB",
+  "fetchedAt": "2026-12-29T05:48:36.545099Z",
+  "fetchedAtWib": "2026-12-29 12:48:01 WIB",
   "sensusDate": "2026-12-29",
-  "totalPatients": 40,
+  "totalPatients": 41,
   "patients": [
     {
       "bed": "6.4",
@@ -66,6 +66,71 @@
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
           "subjekRingkas": "pasien mengatakan keluhannya saat ini nyeri perut , membesar dan sesak berkurang "
+        }
+      ]
+    },
+    {
+      "bed": "3.2",
+      "simrsBed": "",
+      "matchedBy": "mrHash",
+      "bedMismatch": true,
+      "mrHash": "6b28dd0d214f1a40",
+      "nameHash": "1322f5343a74aa79",
+      "dpjp": "",
+      "cppt": [
+        {
+          "idCPPT": "2612290909",
+          "tglCPPT": "Selasa, 29 Desember 2026 Jam : 10:01",
+          "pemeriksa": "ASTRI DWI UTAMI. A.Md.Kep",
+          "jenisPegawai": "Paramedis Rawat Inap",
+          "namaRuangan": "Ruang Enggang Gading",
+          "statusVerifikasi": 0,
+          "sudahInstruksi": false,
+          "subjekRingkas": "Lemah",
+          "detail": {
+            "subjek": "Lemah",
+            "objek": "Tampak Pucat",
+            "asesmen": "",
+            "planning": "",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
+        },
+        {
+          "idCPPT": "2612290158",
+          "tglCPPT": "Selasa, 29 Desember 2026 Jam : 06:21",
+          "pemeriksa": "MUHARDANI IQBAL, DR., M.KED (PD), SP.PD",
+          "jenisPegawai": "Dokter Spesialis Penyakit Dalam",
+          "namaRuangan": "Ruang Enggang Gading",
+          "statusVerifikasi": 0,
+          "sudahInstruksi": false,
+          "subjekRingkas": "Mual dan muntah (+)\r\nBadan terasa lemah\r\n",
+          "detail": {
+            "subjek": "Mual dan muntah (+)\r\nBadan terasa lemah",
+            "objek": "TEKANAN DARAH : 125/70 MmHg \r\nSUHU : 36 0C\r\nPERNAFASAN : 20 / Menit \r\nNADI : 85 / Menit\r\nStatus Generalisata\r\nKepala: Normocephal \r\nMata: CA (-/-), SI (-/-)\r\nMulut: Sianosis (-)\r\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-) \r\nPulmo : SNDV (+/+), ronkhi (-/-), wheezing (-/-).\r\nCor : S1S2 regular, gallop (-), murmur (-)\r\nAbdomen: Soepl, BU (+), NT (-)\r\nEkstremitas: Akral hangat, CRT dibawah 2 detik, edema (-)",
+            "asesmen": "GEA, \r\nobs. vomitus, \r\nhipokalemia, anemia, \r\nCa endoserviks post histeroskopi dan kuretase endoserviks",
+            "planning": "Inf Nacl 0,9% 20 tpm makro\r\ninj. omeprazole 1x1 \r\ninj. odansentron 3x1 \r\nattapulgit 3x1 k/p\r\nksr 2x1 \r\nInj. Epodion \r\nDrip metronidazole 500mg/8 jam\r\n+inf bfluid 1 fls/24 jam\r\n+traxetat tab 2x1",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
+        },
+        {
+          "idCPPT": "2612282663",
+          "tglCPPT": "Senin, 28 Desember 2026 Jam : 23:28",
+          "pemeriksa": "YULI SUPTRIANA, A.MD,KEP",
+          "jenisPegawai": "Paramedis Rawat Inap",
+          "namaRuangan": "Ruang Enggang Gading",
+          "statusVerifikasi": 0,
+          "sudahInstruksi": false,
+          "subjekRingkas": "pasien mengatakan keluahannya saat ini mual dan bab cair 2 kali\r\n"
+        },
+        {
+          "idCPPT": "2612282416",
+          "tglCPPT": "Senin, 28 Desember 2026 Jam : 20:12",
+          "pemeriksa": "MARIA OLYVIA SERENA",
+          "jenisPegawai": "Paramedis Rawat Inap",
+          "namaRuangan": "Ruang Enggang Gading",
+          "statusVerifikasi": 0,
+          "sudahInstruksi": false,
+          "subjekRingkas": ""
         }
       ]
     },
@@ -353,6 +418,23 @@
       "dpjp": "",
       "cppt": [
         {
+          "idCPPT": "2612291400",
+          "tglCPPT": "Selasa, 29 Desember 2026 Jam : 11:48",
+          "pemeriksa": "IGNASIUS",
+          "jenisPegawai": "Paramedis Rawat Inap",
+          "namaRuangan": "Ruang Kakap",
+          "statusVerifikasi": 0,
+          "sudahInstruksi": false,
+          "subjekRingkas": "Nyeri pinggang skala 3",
+          "detail": {
+            "subjek": "Nyeri pinggang skala 3",
+            "objek": "Tampak meringis",
+            "asesmen": "Nyeri akut",
+            "planning": "Manajemen nyeri",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
+        },
+        {
           "idCPPT": "2612290204",
           "tglCPPT": "Selasa, 29 Desember 2026 Jam : 06:48",
           "pemeriksa": "MUHARDANI IQBAL, DR., M.KED (PD), SP.PD",
@@ -377,14 +459,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "nyeri pinggang\r\nskala 3",
-          "detail": {
-            "subjek": "nyeri pinggang\r\nskala 3",
-            "objek": "k/u lemah\r\nsesekali meringis",
-            "asesmen": "nyeri akut",
-            "planning": "manajemen nyeri",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
+          "subjekRingkas": "nyeri pinggang\r\nskala 3"
         },
         {
           "idCPPT": "2612280303",
@@ -402,16 +477,6 @@
             "planning": "Infus RL 20 tpm\r\nInj. Cefotaxim 3x1gr\r\nInj. Ranitidin 2x1 amp\r\nInj. Ondancetron 3x1 amp\r\njadwal usg abdomen",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
-        },
-        {
-          "idCPPT": "2612270741",
-          "tglCPPT": "Minggu, 27 Desember 2026 Jam : 15:32",
-          "pemeriksa": "YULI SUPTRIANA, A.MD,KEP",
-          "jenisPegawai": "Paramedis Rawat Inap",
-          "namaRuangan": "Ruang Enggang Gading",
-          "statusVerifikasi": 0,
-          "sudahInstruksi": false,
-          "subjekRingkas": "pasien mengatakan keluhan saat ini nyeri ulu hati  dan badan terasa lemah"
         }
       ]
     },
@@ -424,6 +489,23 @@
       "nameHash": "37bc10af01ab6d70",
       "dpjp": "",
       "cppt": [
+        {
+          "idCPPT": "2612291447",
+          "tglCPPT": "Selasa, 29 Desember 2026 Jam : 12:02",
+          "pemeriksa": "IGNASIUS",
+          "jenisPegawai": "Paramedis Rawat Inap",
+          "namaRuangan": "Ruang Kakap",
+          "statusVerifikasi": 0,
+          "sudahInstruksi": false,
+          "subjekRingkas": "Os mengatakan lemah",
+          "detail": {
+            "subjek": "Os mengatakan lemah",
+            "objek": "Tampak lemah",
+            "asesmen": "Intoleransi aktivitas",
+            "planning": "Manaajemen aktivitas",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
+        },
         {
           "idCPPT": "2612290209",
           "tglCPPT": "Selasa, 29 Desember 2026 Jam : 06:50",
@@ -449,14 +531,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Os mengatakan lemah",
-          "detail": {
-            "subjek": "Os mengatakan lemah",
-            "objek": "Os tampak lemah",
-            "asesmen": "Intoleransi aktivitas",
-            "planning": "Manajemen aktivity",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
+          "subjekRingkas": "Os mengatakan lemah"
         },
         {
           "idCPPT": "2612280312",
@@ -474,16 +549,6 @@
             "planning": "Inj. Furosemide 3x1 turunkan 2x1\r\nInj. Ranitidin 2x1\r\nPo Asam folat 3x1\r\nPo ketorenal 3x1\r\nPo KSR 3x600mg\r\ncek hbaic\r\ncek gds/hari",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
-        },
-        {
-          "idCPPT": "2612271071",
-          "tglCPPT": "Minggu, 27 Desember 2026 Jam : 21:34",
-          "pemeriksa": "Ns. SUCI MUSLIKA ANGGITARI, S.Tr.Kep",
-          "jenisPegawai": "Paramedis IRD",
-          "namaRuangan": "Gawat Darurat",
-          "statusVerifikasi": 0,
-          "sudahInstruksi": false,
-          "subjekRingkas": ""
         }
       ]
     },
@@ -496,6 +561,23 @@
       "nameHash": "806cdc4b18aafa33",
       "dpjp": "",
       "cppt": [
+        {
+          "idCPPT": "2612291454",
+          "tglCPPT": "Selasa, 29 Desember 2026 Jam : 12:06",
+          "pemeriksa": "IGNASIUS",
+          "jenisPegawai": "Paramedis Rawat Inap",
+          "namaRuangan": "Ruang Kakap",
+          "statusVerifikasi": 0,
+          "sudahInstruksi": false,
+          "subjekRingkas": "Nyeri ulu hati",
+          "detail": {
+            "subjek": "Nyeri ulu hati",
+            "objek": "Tampak meringis",
+            "asesmen": "Nyeri",
+            "planning": "Manaajemen nyeri",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
+        },
         {
           "idCPPT": "2612290212",
           "tglCPPT": "Selasa, 29 Desember 2026 Jam : 06:52",
@@ -521,14 +603,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Nyeri ulu hati",
-          "detail": {
-            "subjek": "Nyeri ulu hati",
-            "objek": "Os tampak meringis",
-            "asesmen": "Nyeri",
-            "planning": "Manajemen nyeri",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
+          "subjekRingkas": "Nyeri ulu hati"
         },
         {
           "idCPPT": "2612280322",
@@ -546,16 +621,6 @@
             "planning": "Infus RL 15 tpm\r\nInf B fluid 1 fls/24 jam\r\nInj Omeprazole 1x40mg \r\nInj ondancetron 3x4mg\r\nPo valsartan 1x80mg\r\nPo curcuma 3x1\r\nPo sucralfat 3x10cc",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
-        },
-        {
-          "idCPPT": "2612271003",
-          "tglCPPT": "Minggu, 27 Desember 2026 Jam : 20:04",
-          "pemeriksa": "DIMAS SETIAWAN, A.MD. KEP",
-          "jenisPegawai": "Paramedis IRD",
-          "namaRuangan": "Gawat Darurat",
-          "statusVerifikasi": 0,
-          "sudahInstruksi": false,
-          "subjekRingkas": ""
         }
       ]
     },
@@ -641,6 +706,23 @@
       "dpjp": "",
       "cppt": [
         {
+          "idCPPT": "2612291440",
+          "tglCPPT": "Selasa, 29 Desember 2026 Jam : 11:58",
+          "pemeriksa": "IGNASIUS",
+          "jenisPegawai": "Paramedis Rawat Inap",
+          "namaRuangan": "Ruang Kakap",
+          "statusVerifikasi": 0,
+          "sudahInstruksi": false,
+          "subjekRingkas": "Batuk",
+          "detail": {
+            "subjek": "Batuk",
+            "objek": "Os tampak batuk",
+            "asesmen": "Bersihan jalan nafas tidak efektif",
+            "planning": "Manajemen air way",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
+        },
+        {
           "idCPPT": "2612291219",
           "tglCPPT": "Selasa, 29 Desember 2026 Jam : 11:07",
           "pemeriksa": "DARMAWAN,DR., M.KES.,SP.PD-KGH.FINASIM",
@@ -665,14 +747,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Batuk",
-          "detail": {
-            "subjek": "Batuk",
-            "objek": "Os tampak batuk",
-            "asesmen": "Bersihan jalan napas in efektif",
-            "planning": "Manajemen airway",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
+          "subjekRingkas": "Batuk"
         },
         {
           "idCPPT": "2612280920",
@@ -690,16 +765,6 @@
             "planning": "",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
-        },
-        {
-          "idCPPT": "2612270579",
-          "tglCPPT": "Minggu, 27 Desember 2026 Jam : 13:30",
-          "pemeriksa": "JANUARDI, A.Md.Kep",
-          "jenisPegawai": "Paramedis IRD",
-          "namaRuangan": "Gawat Darurat",
-          "statusVerifikasi": 0,
-          "sudahInstruksi": false,
-          "subjekRingkas": ""
         }
       ]
     },
@@ -1080,6 +1145,23 @@
       "dpjp": "",
       "cppt": [
         {
+          "idCPPT": "2612291471",
+          "tglCPPT": "Selasa, 29 Desember 2026 Jam : 12:13",
+          "pemeriksa": "IGNASIUS",
+          "jenisPegawai": "Paramedis Rawat Inap",
+          "namaRuangan": "Ruang Kakap",
+          "statusVerifikasi": 0,
+          "sudahInstruksi": false,
+          "subjekRingkas": "Nafsu makan berkurang, badan terasa lemah",
+          "detail": {
+            "subjek": "Nafsu makan berkurang, badan terasa lemah",
+            "objek": "K/u lemah",
+            "asesmen": "Gangguan perubahan perfusi perifer, perubahan pola nutrisi",
+            "planning": "Manajemen nutrisi",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
+        },
+        {
           "idCPPT": "2612291248",
           "tglCPPT": "Selasa, 29 Desember 2026 Jam : 11:12",
           "pemeriksa": "DARMAWAN,DR., M.KES.,SP.PD-KGH.FINASIM",
@@ -1104,14 +1186,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "tdk nafsu makan\r\nbadan terasa lemah",
-          "detail": {
-            "subjek": "tdk nafsu makan\r\nbadan terasa lemah",
-            "objek": "k/u lemah\r\nhb 3,3\r\nkonjungtiva anemis",
-            "asesmen": "gangguan perubahan perfusi perifer\r\nperubahan pola nutrisi",
-            "planning": "obs k/u \r\n\\manajamen nutrisi",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
+          "subjekRingkas": "tdk nafsu makan\r\nbadan terasa lemah"
         },
         {
           "idCPPT": "2612280931",
@@ -1129,23 +1204,6 @@
             "planning": "",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
-        },
-        {
-          "idCPPT": "2612260300",
-          "tglCPPT": "Sabtu, 26 Desember 2026 Jam : 07:52",
-          "pemeriksa": "DARMAWAN,DR., M.KES.,SP.PD-KGH.FINASIM",
-          "jenisPegawai": "Dokter Spesialis Penyakit Dalam",
-          "namaRuangan": "Ruang Kakap",
-          "statusVerifikasi": 0,
-          "sudahInstruksi": false,
-          "subjekRingkas": "Pasien tampak lemah\r\nMual (+), muntah\r\nKemarin BAB disertai darah\r\n\r\n",
-          "detail": {
-            "subjek": "Pasien tampak lemah\r\nMual (+), muntah\r\nKemarin BAB disertai darah",
-            "objek": "ku : lemah\r\nkes: cm\r\nmata: ca (+/+) \r\nbibir : pucat \r\nthorax: terpasang cdl kanan",
-            "asesmen": "anemia ec penyakit kronis \r\nckd on hd \r\nmelena \r\nhiperkalemia",
-            "planning": "",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
         }
       ]
     },
@@ -1158,6 +1216,23 @@
       "nameHash": "dff9dec255db37cb",
       "dpjp": "",
       "cppt": [
+        {
+          "idCPPT": "2612291461",
+          "tglCPPT": "Selasa, 29 Desember 2026 Jam : 12:11",
+          "pemeriksa": "IGNASIUS",
+          "jenisPegawai": "Paramedis Rawat Inap",
+          "namaRuangan": "Ruang Kakap",
+          "statusVerifikasi": 0,
+          "sudahInstruksi": false,
+          "subjekRingkas": "Nyeri ulu hati",
+          "detail": {
+            "subjek": "Nyeri ulu hati",
+            "objek": "Tampak meringis",
+            "asesmen": "Nyeri",
+            "planning": "Manjemen nyeri",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
+        },
         {
           "idCPPT": "2612291362",
           "tglCPPT": "Selasa, 29 Desember 2026 Jam : 11:38",
@@ -1206,23 +1281,6 @@
             "objek": "TEKANAN DARAH : 108/64 MmHg SUHU : 36.6 0C\r\nPERNAFASAN : 20 / Menit BERAT / TINGGI BADAN : 0/0 gram/cm\r\nNADI : 78 / Menit KESADARAN : Compos Mentis\r\nKETERANGAN\r\nGCS : E : 4 V : 5 M : 6 \r\nReflek kaku kuduk (-)\r\nKekuatan: 5555/5555 5555/5555\r\nReflek fisiologis\r\nB: +2/+2\r\nT: +2/+2\r\nP: +2/+2\r\nA: +2/+2\r\nReflek patologis\r\nB: -/-\r\nC: -/-\r\nH: -/-\r\nT: -/-",
             "asesmen": "GEA Disfagia Riw stroke Hipokalemia",
             "planning": "terapi lanjut",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
-        },
-        {
-          "idCPPT": "2612282407",
-          "tglCPPT": "Senin, 28 Desember 2026 Jam : 19:52",
-          "pemeriksa": "MARTA SONYA, DR., SP.K.F.R.",
-          "jenisPegawai": "Dokter",
-          "namaRuangan": "Rehabilitasi Medik",
-          "statusVerifikasi": 0,
-          "sudahInstruksi": false,
-          "subjekRingkas": "Keluhan Utama: \nKeterangan: Kelemahan anggota gerak (-)\nRiwayat Penyakit Pribadi: \nRiwayat Penyakit Keluarga: ",
-          "detail": {
-            "subjek": "Keluhan Utama: \nKeterangan: Kelemahan anggota gerak (-)\nRiwayat Penyakit Pribadi: \nRiwayat Penyakit Keluarga:",
-            "objek": "Pemeriksaan Fisik: CM St neuromuscular MMT 5555/5555 5555/555\nUji Fungsi: Tidak\nHasil: \nKesimpulan:",
-            "asesmen": "GEA Disfagia Riw Stroke Hipokalemia high risk trombosis anemia ec penyakit kronik",
-            "planning": "Tata Laksana: 93.11 (Assisting exercise)\nTarget: mobilisasi meningkat\nTindakan: FT : chest therapy, general PROM dan stretching, bobath therapy, latihan mobilisasi bertahap sesuai KU\nEdukasi: proper body positioning",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
         }
@@ -1546,6 +1604,23 @@
       "dpjp": "",
       "cppt": [
         {
+          "idCPPT": "2612291414",
+          "tglCPPT": "Selasa, 29 Desember 2026 Jam : 11:51",
+          "pemeriksa": "IGNASIUS",
+          "jenisPegawai": "Paramedis Rawat Inap",
+          "namaRuangan": "Ruang Kakap",
+          "statusVerifikasi": 0,
+          "sudahInstruksi": false,
+          "subjekRingkas": "Nyeri pada kaki yg bengkak",
+          "detail": {
+            "subjek": "Nyeri pada kaki yg bengkak",
+            "objek": "Tampak meringis",
+            "asesmen": "Nyeri akut",
+            "planning": "Managemen nyeri",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
+        },
+        {
           "idCPPT": "2612291089",
           "tglCPPT": "Selasa, 29 Desember 2026 Jam : 10:40",
           "pemeriksa": "ALAM MASTAR HARAHAP, S.KEP.NERS",
@@ -1588,23 +1663,6 @@
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
           "subjekRingkas": "nyeri pd kaki\r\nbengkak"
-        },
-        {
-          "idCPPT": "2612280252",
-          "tglCPPT": "Senin, 28 Desember 2026 Jam : 06:39",
-          "pemeriksa": "DECKY ANDREA, DR, SP.PD",
-          "jenisPegawai": "Dokter",
-          "namaRuangan": "Ruang Kakap",
-          "statusVerifikasi": 1,
-          "sudahInstruksi": false,
-          "subjekRingkas": "kaki kiri bengkak dan terasa nyeri",
-          "detail": {
-            "subjek": "kaki kiri bengkak dan terasa nyeri",
-            "objek": "KU: Tampak sakit sedang \r\nKESADARAN : Compos Mentis \r\nTEKANAN DARAH : 166/89 MmHg \r\nSUHU : 36.5 0C \r\nPERNAFASAN : 20 / Menit NADI : 104 / Menit Status Generalisata Kepala: Normocephal Mata: CA (+/+), SI (-/-) Mulut: Sianosis (-) Leher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-) Pulmo : SNDV (+/+), ronkhi (-/-), wheezing (-/-). Cor : S1S2 regular, gallop (-), murmur (-) Abdomen: Soepl, BU (+), NT (-) Ekstremitas: Akral hangat, CRT dibawah 2 detik, edema (+/-) Lab 22/12/2026 Hemoglobin: 12.0 g/dL (13.2–17.3) L Eritrosit: 4.34 × 106/µL (4.40–5.90) L Hematokrit: 34.0 Vol% (40.0–52.0) L Leukosit: 21.36 × 10³/µL (4.00–11.00) H Trombosit: 160 × 10³/µL (150–450) MCV: 78.3 fL (80–100) L MCH: 27.6 pg (26–34) MCHC: 35.3 g/dL (32–36) Glukosa Darah Sewaktu: 301 mg/dL (70–150) H Ureum: 109.5 mg/dL (10.0–50.0) H Kreatinin: 2.73 mg/dL (0.70–1.30) H eGFR: 27 mL/min/1.73 m² (&amp;amp;amp;amp;amp;amp;gt;90) L HbA1c: 11.6%",
-            "asesmen": "Selulitis cruris dextra DM tipe 2 AKI\r\nnyeri dada",
-            "planning": "IVF NS 500/8 jam omeprazole 1x 40 mg ampisilin sulbactam 4x3 gr IV H5\r\nPCT 3x 1gr IV Levemir 1x14 Novorapid 3x8 Konsul dr Gerald SpB Cek GD tiap pagi\r\nEKG\r\ncek troponin",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
         }
       ]
     },
@@ -2050,6 +2108,23 @@
       "dpjp": "",
       "cppt": [
         {
+          "idCPPT": "2612291386",
+          "tglCPPT": "Selasa, 29 Desember 2026 Jam : 11:41",
+          "pemeriksa": "IGNASIUS",
+          "jenisPegawai": "Paramedis Rawat Inap",
+          "namaRuangan": "Ruang Kakap",
+          "statusVerifikasi": 0,
+          "sudahInstruksi": false,
+          "subjekRingkas": "Tampak lemah dan pucat",
+          "detail": {
+            "subjek": "Tampak lemah dan pucat",
+            "objek": "Ku baik , CM",
+            "asesmen": "Gangguan perifer jaringa",
+            "planning": "Manajemen perfusi jaringan",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
+        },
+        {
           "idCPPT": "2612290161",
           "tglCPPT": "Selasa, 29 Desember 2026 Jam : 06:23",
           "pemeriksa": "DECKY ANDREA, DR, SP.PD",
@@ -2074,14 +2149,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "KADANG TERASA BEGAH",
-          "detail": {
-            "subjek": "KADANG TERASA BEGAH",
-            "objek": "KU BAIK, TAMPAK PUCAT",
-            "asesmen": "GANGGUAN PERFUSI JARINGAN PERIFER",
-            "planning": "MANAGEMEN PERFUSI JARINGAN PERIFER",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
+          "subjekRingkas": "KADANG TERASA BEGAH"
         },
         {
           "idCPPT": "2612280251",
@@ -2097,23 +2165,6 @@
             "objek": "Ku tss\r\nKESADARAN : Compos Mentis \r\nTEKANAN DARAH : 99/54 MmHg \r\nSUHU : 36.5 0C \r\nPERNAFASAN : 20 / Menit \r\nNADI : 71 / Menit \r\nStatus Generalisata \r\nKepala: Normocephal \r\nMata: CA (+/+), SI (-/-) Mulut: Sianosis (-) Leher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-) Pulmo : SNDV (+/+), ronkhi (-/-), wheezing (-/-). Cor : S1S2 regular, gallop (-), murmur (-) Abdomen: Soepl, BU (+), NT (-) Ekstremitas: Akral hangat, CRT dibawah 2 detik, edema (-)",
             "asesmen": "Hematemesis sirosis hepatis dekompensata hepatitis B anemia AKI",
             "planning": "Ivf aminoleban 500/24 jam Transfusi prc/24 jam (3 bag)\r\n Drip lansoprazole 8 mg/ jam H3stop ganti 2x 30 mg IV\r\n Sucralfat 3x10 cc Snmc 3x1 TDF 1x 300 mg propranolol 2x 10 mg Asam traneksamat 3x500 mg iv stop\r\nspironolakton 1x 50 mg \r\nlaktulosa 3x10 cc\r\nDiet lunak",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
-        },
-        {
-          "idCPPT": "2612260184",
-          "tglCPPT": "Sabtu, 26 Desember 2026 Jam : 06:40",
-          "pemeriksa": "DECKY ANDREA, DR, SP.PD",
-          "jenisPegawai": "Dokter",
-          "namaRuangan": "Ruang Kakap",
-          "statusVerifikasi": 1,
-          "sudahInstruksi": false,
-          "subjekRingkas": "pasien masih tampak lemah\r\nMual (+), muntah (+)\r\n\r\n",
-          "detail": {
-            "subjek": "pasien masih tampak lemah\r\nMual (+), muntah (+)",
-            "objek": "KESADARAN : Compos Mentis\r\nTEKANAN DARAH : 100/64 MmHg \r\nSUHU : 36.5 0C\r\nPERNAFASAN : 20 / Menit \r\nNADI : 69 / Menit\r\nStatus Generalisata\r\nKepala: Normocephal \r\nMata: CA (+/+), SI (-/-)\r\nMulut: Sianosis (-)\r\nLeher: Pembesaran KGB (-) dan tiroid (-), Peningkatan JVP (-) \r\nPulmo : SNDV (+/+), ronkhi (-/-), wheezing (-/-).\r\nCor : S1S2 regular, gallop (-), murmur (-)\r\nAbdomen: Soepl, BU (+), NT (-)\r\nEkstremitas: Akral hangat, CRT dibawah 2 detik, edema (-)",
-            "asesmen": "Hematemesis \r\nsirosis hepatis dekompensata\r\nhepatitis B\r\nanemia\r\nAKI",
-            "planning": "Ivf aminoleban 500/24 jam\r\nTransfusi prc/24 jam (2 bag) =&amp;gt; 3 bag\r\nDrip lansoprazole 8 mg/ jam H3\r\nSucralfat 3x10 cc\r\nSnmc 3x1\r\nTDF 1x 300 mg\r\npropranolol 2x 10 mg\r\nAsam traneksamat 3x500 mg iv\r\nDiet lunak",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
         }
@@ -2554,6 +2605,23 @@
       "dpjp": "",
       "cppt": [
         {
+          "idCPPT": "2612291431",
+          "tglCPPT": "Selasa, 29 Desember 2026 Jam : 11:54",
+          "pemeriksa": "IGNASIUS",
+          "jenisPegawai": "Paramedis Rawat Inap",
+          "namaRuangan": "Ruang Kakap",
+          "statusVerifikasi": 0,
+          "sudahInstruksi": false,
+          "subjekRingkas": "Luka pada kaki kiri",
+          "detail": {
+            "subjek": "Luka pada kaki kiri",
+            "objek": "K/u lemah",
+            "asesmen": "Kerusakan integritas kulit",
+            "planning": "Obs K/u",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
+        },
+        {
           "idCPPT": "2612290171",
           "tglCPPT": "Selasa, 29 Desember 2026 Jam : 06:29",
           "pemeriksa": "DECKY ANDREA, DR, SP.PD",
@@ -2578,14 +2646,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "luka pada kaki kiri\r\ntdk dpt di gerakkan",
-          "detail": {
-            "subjek": "luka pada kaki kiri\r\ntdk dpt di gerakkan",
-            "objek": "k/u lemah",
-            "asesmen": "kerusakan integritas kulit\r\nresiko infeksi\r\ngangguan mobilitas fisik",
-            "planning": "obs k/u",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
+          "subjekRingkas": "luka pada kaki kiri\r\ntdk dpt di gerakkan"
         },
         {
           "idCPPT": "2612281200",
@@ -2596,23 +2657,6 @@
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
           "subjekRingkas": ""
-        },
-        {
-          "idCPPT": "2612280258",
-          "tglCPPT": "Senin, 28 Desember 2026 Jam : 06:41",
-          "pemeriksa": "DECKY ANDREA, DR, SP.PD",
-          "jenisPegawai": "Dokter",
-          "namaRuangan": "Ruang Kakap",
-          "statusVerifikasi": 1,
-          "sudahInstruksi": false,
-          "subjekRingkas": "luka di kaki",
-          "detail": {
-            "subjek": "luka di kaki",
-            "objek": "ku sedang",
-            "asesmen": "anemia hipokalemia hipoalbumin post orif femur sup osteomielitis",
-            "planning": "Ivf ns 500 /12 jam\r\nKSr 2x 600 mg\r\n Omeprazole 1x40 mg Vipalbumin 3x1 Sucralfat 3x 10 cc Cek GD tiap pagi levemir 1x 14 novorapid 3x 10 ceftriaxone 2x1 gr IV H11 \r\nlapor ulang ortopedi untuk debridemen",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
         }
       ]
     },
@@ -2835,6 +2879,23 @@
       "dpjp": "",
       "cppt": [
         {
+          "idCPPT": "2612291497",
+          "tglCPPT": "Selasa, 29 Desember 2026 Jam : 12:31",
+          "pemeriksa": "PRADANA MAULANA PUTRA, DR, SP.P.",
+          "jenisPegawai": "Dokter Spesialis Paru",
+          "namaRuangan": "Ruang Kakap",
+          "statusVerifikasi": 0,
+          "sudahInstruksi": false,
+          "subjekRingkas": "RIW. TB -\r\nDAHAK BELUM ADA",
+          "detail": {
+            "subjek": "RIW. TB -\r\nDAHAK BELUM ADA",
+            "objek": "IGRA NEGATIF",
+            "asesmen": "melena ec pscba + susp tb peritonitis + tb adnexa",
+            "planning": "TCM SPUTUM\r\nAMBROXOL 3X30MG\r\nNEBUL NS3% 2CC PAGI\r\nOAT TUNDA KARENA IGRA NEGATIF, TGG TCM DAN KLINIS INTRAOP",
+            "verifikasi": "BELUM DI VERIFIKASI"
+          }
+        },
+        {
           "idCPPT": "2612291267",
           "tglCPPT": "Selasa, 29 Desember 2026 Jam : 11:15",
           "pemeriksa": "DARMAWAN,DR., M.KES.,SP.PD-KGH.FINASIM",
@@ -2859,14 +2920,7 @@
           "namaRuangan": "Ruang Kakap",
           "statusVerifikasi": 0,
           "sudahInstruksi": false,
-          "subjekRingkas": "Nyeri perut bawah",
-          "detail": {
-            "subjek": "Nyeri perut bawah",
-            "objek": "Os tampak meringis",
-            "asesmen": "Nyeri",
-            "planning": "Manajemen nyeri",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
+          "subjekRingkas": "Nyeri perut bawah"
         },
         {
           "idCPPT": "2612281263",
@@ -2882,23 +2936,6 @@
             "objek": "ku baik\r\nusg : \r\ncairan bebas di rahim (+)\r\ncomplex massa adeneksa Tampak 8.04 x 6.02",
             "asesmen": "massa adeneksa kiri susp ec TB adneksa",
             "planning": "cek ca 125 , CA 19.9 \r\nterapi tbc dilanjutkan\r\nrencana evaluasi massa ulang setelah \r\nJika bukan TBC -> Evaluasi ulang tumor marker",
-            "verifikasi": "BELUM DI VERIFIKASI"
-          }
-        },
-        {
-          "idCPPT": "2612280950",
-          "tglCPPT": "Senin, 28 Desember 2026 Jam : 10:11",
-          "pemeriksa": "DARMAWAN,DR., M.KES.,SP.PD-KGH.FINASIM",
-          "jenisPegawai": "Dokter Spesialis Penyakit Dalam",
-          "namaRuangan": "Ruang Kakap",
-          "statusVerifikasi": 0,
-          "sudahInstruksi": false,
-          "subjekRingkas": "sering perdarahan dari jalan lahir, nyeri perut bawah dan sebelah kanan",
-          "detail": {
-            "subjek": "sering perdarahan dari jalan lahir, nyeri perut bawah dan sebelah kanan",
-            "objek": "TEKANAN DARAH : 96/62 MmHg \r\nSUHU : 36.4 0C\r\nPERNAFASAN : 22 / Menit \r\nNADI : 73 / Menit",
-            "asesmen": "melena ec pscba",
-            "planning": "",
             "verifikasi": "BELUM DI VERIFIKASI"
           }
         }

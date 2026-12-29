@@ -499,6 +499,10 @@ def run_sync(username: str = "", password: str = "") -> dict:
         else:
             materi_count = 0
         has_form_edukasi = has_asesmen or has_kebutuhan or has_perencanaan or materi_count > 0
+        form55_entries = fetch_form55_edukasi(opener, no_cm, min_date_iso="2026-11-03")
+        kakap_edu = [e for e in form55_entries if e.get("isKakap")]
+        if kakap_edu:
+            has_form_edukasi = True
 
         if not has_cppt_pagi:
             missing_cppt += 1
@@ -534,6 +538,8 @@ def run_sync(username: str = "", password: str = "") -> dict:
         except Exception:
             pass
 
+        erm_counts["55"] = max(erm_counts.get("55", 0), len(kakap_edu))
+
         doc_rows = [r for r in cppt_rows if "dokter" in str(r.get("JenisPegawai") or "").lower()]
         nur_rows = [r for r in cppt_rows if is_cppt_perawat_kakap(r)]
         erm_patients.append({
@@ -556,6 +562,8 @@ def run_sync(username: str = "", password: str = "") -> dict:
                 "kebutuhan": has_kebutuhan,
                 "perencanaan": has_perencanaan,
                 "materiCount": materi_count,
+                "form55Count": len(kakap_edu),
+                "entries": kakap_edu,
                 "any": has_form_edukasi,
             },
         })
@@ -678,7 +686,42 @@ def _parse_tgl_cppt_iso(tgl_str: str) -> str:
     return ""
 
 
-def _fetch_patient_edu_and_erm(opener, no_pend: str, enc_pend: str) -> tuple[dict, dict, list]:
+def fetch_form55_edukasi(opener, no_cm: str, min_date_iso: str = "2026-11-03") -> list[dict]:
+    """Tarik daftar Form 55 (Pemberian Informasi & Edukasi Terintegrasi) dari Rekammedis/get_form_data/55/<NoCM>."""
+    cm = str(no_cm or "").strip()
+    if not cm:
+        return []
+    out = []
+    try:
+        raw = fetch_html(opener, f"{SIMRS_BASE_URL}/Rekammedis/get_form_data/55/{urllib.parse.quote(cm)}")
+    except Exception:
+        return []
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", raw or "", re.IGNORECASE | re.DOTALL):
+        tds = [strip_html(td).replace("\n", " ").strip() for td in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.IGNORECASE | re.DOTALL)]
+        if len(tds) < 8:
+            continue
+        ruangan = tds[5]
+        pemberi = tds[6]
+        tgl_raw = tds[7]
+        date_iso = ""
+        m_dt = re.search(r"(\d{2})/(\d{2})/(\d{4})", tgl_raw)
+        if m_dt:
+            date_iso = f"{m_dt.group(3)}-{m_dt.group(2)}-{m_dt.group(1)}"
+        if min_date_iso and date_iso and date_iso < min_date_iso:
+            continue
+        is_kakap = "kakap" in ruangan.lower()
+        out.append({
+            "ruangan": ruangan,
+            "pemberi": pemberi,
+            "tglPembuatan": tgl_raw,
+            "dateIso": date_iso,
+            "isKakap": is_kakap,
+            "isKakapNurse": bool(is_kakap and is_kakap_staff_name(pemberi)),
+        })
+    return out
+
+
+def _fetch_patient_edu_and_erm(opener, no_pend: str, enc_pend: str, no_cm: str = "") -> tuple[dict, dict, list]:
     def _has_edu_record(obj, expected_pend):
         if not obj:
             return False
@@ -730,12 +773,18 @@ def _fetch_patient_edu_and_erm(opener, no_pend: str, enc_pend: str) -> tuple[dic
     except Exception:
         pass
 
+    form55_entries = fetch_form55_edukasi(opener, no_cm, min_date_iso="2026-11-03") if no_cm else []
+    kakap_edu = [e for e in form55_entries if e.get("isKakap")]
+    erm_counts["55"] = max(erm_counts.get("55", 0), len(kakap_edu))
+
     has_edu_any = has_asesmen or has_kebutuhan or has_perencanaan or materi_count > 0 or erm_counts.get("55", 0) > 0
     edu_obj = {
         "asesmen": has_asesmen,
         "kebutuhan": has_kebutuhan,
         "perencanaan": has_perencanaan,
         "materiCount": materi_count,
+        "form55Count": len(kakap_edu),
+        "entries": kakap_edu,
         "any": has_edu_any,
     }
     return edu_obj, erm_counts, erm_nonzero
@@ -874,7 +923,7 @@ def run_history_sync(start_date: str = "2026-11-03", end_date: str = "", force: 
                 "detail": parse_cppt_detail(crow.get("Catatan", "")),
             })
 
-        edu_obj, erm_counts, erm_nonzero = _fetch_patient_edu_and_erm(opener, no_pend, enc_pend)
+        edu_obj, erm_counts, erm_nonzero = _fetch_patient_edu_and_erm(opener, no_pend, enc_pend, no_cm=no_cm)
 
         history_patients.append({
             "noPendHash": pend_hash,

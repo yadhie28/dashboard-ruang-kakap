@@ -276,6 +276,30 @@
       };
     });
 
+    const processEduEntries = (list) => {
+      (list || []).forEach(p => {
+        const pKey = p.noPendHash || p.mrHash || p.nameHash || p.bed || '';
+        const entries = (p.hasFormEdukasi && Array.isArray(p.hasFormEdukasi.entries)) ? p.hasFormEdukasi.entries : [];
+        entries.forEach(edu => {
+          if (!edu || !edu.isKakap) return;
+          const dateIso = edu.dateIso || '';
+          if (dateIso && (dateIso < period.start || dateIso > period.end)) return;
+          const matched = matchNurseStaff(edu.pemberi, staffList);
+          if (!matched) return;
+          const m = metricsMap[matched.id];
+          if (!m) return;
+          if (pKey) {
+            m.patientSet.add(pKey);
+            m.eduPatientsSet.add(pKey);
+          }
+          if (dateIso) documentedDatesByNurse[matched.id].add(dateIso);
+        });
+      });
+    };
+
+    const documentedDatesByNurse = {};
+    staffList.forEach(st => { documentedDatesByNurse[st.id] = new Set(); });
+
     const seenCpptKeys = new Set();
     const processCpptPatientList = (list) => {
       (list || []).forEach(p => {
@@ -298,6 +322,7 @@
           const isToday = dateIso ? (dateIso === todayInfo.iso) : tgl.toLowerCase().includes(todayInfo.label.toLowerCase());
           m.cpptTotal += 1;
           if (isToday) m.cpptToday += 1;
+          if (dateIso) documentedDatesByNurse[matched.id].add(dateIso);
           if (pKey) {
             m.patientSet.add(pKey);
             if (pHasEdu) m.eduPatientsSet.add(pKey);
@@ -317,6 +342,8 @@
 
     processCpptPatientList(state.cppt && state.cppt.patients);
     processCpptPatientList(state.history && state.history.patients);
+    processEduEntries(state.erm && state.erm.patients);
+    processEduEntries(state.history && state.history.patients);
 
     const loginByUser = {};
     (state.loginLog || []).forEach(ev => {
