@@ -181,7 +181,14 @@ document.addEventListener('DOMContentLoaded', () => {
     window.KakapPortalAuth.init();
   }
   loadData().then(() => {
-    triggerAutoSyncOnOpen('on_open');
+    const loggedUser = (window.KakapPortalAuth && typeof window.KakapPortalAuth.getCurrentUser === 'function')
+      ? window.KakapPortalAuth.getCurrentUser()
+      : null;
+    triggerAutoSyncOnOpen('on_open', {
+      force: Boolean(loggedUser),
+      reloadStatic: Boolean(loggedUser),
+      user: loggedUser
+    });
   });
 });
 
@@ -5919,9 +5926,13 @@ const CHRONO_MONTH_MAP = {
 };
 
 function ensureChronologySimrsArchiveLoaded(force = false) {
-  if (state.simrsCpptArchiveLoading) return;
+  if (state.simrsCpptArchiveLoading) {
+    if (force) state.simrsCpptArchivePendingForce = true;
+    return;
+  }
   if (!force && state.simrsCpptArchive && state.simrsCpptArchive.loaded) return;
   state.simrsCpptArchiveLoading = true;
+  state.simrsCpptArchivePendingForce = false;
   fetch('simrs_cppt_instruksi.json?t=' + Date.now(), { cache: 'no-store' })
     .then(res => (res.ok ? res.json() : null))
     .then(data => {
@@ -5950,6 +5961,10 @@ function ensureChronologySimrsArchiveLoaded(force = false) {
     })
     .finally(() => {
       state.simrsCpptArchiveLoading = false;
+      if (state.simrsCpptArchivePendingForce) {
+        state.simrsCpptArchivePendingForce = false;
+        ensureChronologySimrsArchiveLoaded(true);
+      }
     });
 }
 window.ensureChronologySimrsArchiveLoaded = ensureChronologySimrsArchiveLoaded;
