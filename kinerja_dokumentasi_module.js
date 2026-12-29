@@ -295,8 +295,29 @@
     processCpptPatientList(state.cppt && state.cppt.patients);
     processCpptPatientList(state.history && state.history.patients);
 
+    const jadwalMonth = (state.jadwal && state.jadwal.month) || '';
     const rows = Object.values(metricsMap).map(m => {
       m.entries.sort((a, b) => (b.dateIso || '').localeCompare(a.dateIso || '') || b.tglCPPT.localeCompare(a.tglCPPT));
+      const documentedDates = new Set(m.entries.map(e => e.dateIso).filter(Boolean));
+      const scheduledDutyDates = [];
+      const missedDutyDates = [];
+
+      if (jadwalMonth && Array.isArray(m.shifts)) {
+        m.shifts.forEach((code, idx) => {
+          const dayNum = idx + 1;
+          const dateIso = `${jadwalMonth}-${String(dayNum).padStart(2, '0')}`;
+          if (dateIso > todayInfo.iso) return;
+          if (dateIso < period.start || dateIso > period.end) return;
+          const c = String(code || '').trim().toUpperCase();
+          if (c === 'P' || c === 'S' || c === 'M') {
+            scheduledDutyDates.push({ dateIso, day: dayNum, shiftCode: c });
+            if (!documentedDates.has(dateIso)) {
+              missedDutyDates.push({ dateIso, day: dayNum, shiftCode: c });
+            }
+          }
+        });
+      }
+
       const patientCount = m.patientSet.size;
       const eduPatientCount = m.eduPatientsSet.size;
       const score = m.cpptTotal + eduPatientCount;
@@ -305,6 +326,8 @@
         patientCount,
         eduPatientCount,
         score,
+        scheduledDutyCount: scheduledDutyDates.length,
+        missedDutyDates,
       };
     });
 
@@ -350,6 +373,8 @@
     const totalCpptToday = rows.reduce((s, r) => s + r.cpptToday, 0);
     const activeDocToday = rows.filter(r => r.cpptToday > 0).length;
     const totalCpptArchive = rows.reduce((s, r) => s + r.cpptTotal, 0);
+    const zeroDocNurses = rows.filter(r => r.cpptTotal === 0);
+    const nonDocRecords = rows.filter(r => r.cpptTotal === 0 || r.missedDutyDates.length > 0);
 
     const q = state.search.trim().toLowerCase();
     const filtered = rows.filter(r => {
@@ -357,6 +382,7 @@
       if (state.filter === 'cppt_today') return r.cpptToday > 0;
       if (state.filter === 'dinas_belum') return r.shiftMeta.onDuty && r.cpptToday === 0;
       if (state.filter === 'dinas_today') return r.shiftMeta.onDuty;
+      if (state.filter === 'zero_doc') return r.cpptTotal === 0;
       return true;
     });
 
@@ -432,6 +458,7 @@
             <button type="button" class="filter-chip ${state.filter === 'cppt_today' ? 'active' : ''}" data-kd-filter="cppt_today">Sudah CPPT Hari Ini (${activeDocToday})</button>
             <button type="button" class="filter-chip ${state.filter === 'dinas_today' ? 'active' : ''}" data-kd-filter="dinas_today">Dinas Hari Ini (${onDutyToday})</button>
             <button type="button" class="filter-chip ${state.filter === 'dinas_belum' ? 'active' : ''}" data-kd-filter="dinas_belum">Dinas Belum CPPT</button>
+            <button type="button" class="filter-chip ${state.filter === 'zero_doc' ? 'active' : ''}" data-kd-filter="zero_doc">Tanpa Dokumentasi (${zeroDocNurses.length})</button>
           </div>
         </div>
 
@@ -509,6 +536,56 @@
             </tbody>
           </table>
         </div>
+      </div>
+
+      <div class="analytics-card" style="margin-top:16px;border-left:4px solid #dc2626;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0 0 2px 0;font-size:1.05rem;color:#991b1b;">⚠️ Catatan Kinerja Perawat Tanpa Dokumentasi e-RM</h3>
+            <span style="font-size:0.78rem;color:var(--text-muted);">
+              Periode ${esc(period.label)} &bull; ${zeroDocNurses.length} perawat dengan 0 CPPT &bull; ${nonDocRecords.length} perawat tercatat memiliki hari dinas tanpa CPPT
+            </span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnKdCopyNonDoc">📋 Salin Catatan</button>
+        </div>
+        ${nonDocRecords.length === 0
+          ? `<div style="padding:14px;border-radius:8px;background:rgba(16,185,129,0.08);color:#059669;font-weight:600;">✅ Seluruh perawat pelaksana aktif membuat dokumentasi pada seluruh hari dinasnya di periode ini.</div>`
+          : `<div style="overflow-x:auto;">
+              <table class="data-table" style="width:100%;border-collapse:collapse;">
+                <thead>
+                  <tr>
+                    <th style="width:42px;text-align:center;">No.</th>
+                    <th>Nama Perawat</th>
+                    <th style="text-align:center;">Total CPPT Periode</th>
+                    <th style="text-align:center;">Hari Dinas (Des)</th>
+                    <th style="text-align:center;">Dinas Tanpa CPPT</th>
+                    <th>Tanggal Dinas Tanpa Dokumentasi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${nonDocRecords.map((r, i) => {
+                    const missedPreview = r.missedDutyDates.length > 0
+                      ? r.missedDutyDates.map(m => `${m.day}/12 (${m.shiftCode})`).join(', ')
+                      : '-';
+                    return `
+                      <tr>
+                        <td style="text-align:center;font-weight:700;">${i + 1}</td>
+                        <td>
+                          <div style="font-weight:700;">${esc(r.name)}</div>
+                          <div style="font-size:0.74rem;color:var(--text-muted);">${esc(r.role)}${r.nip ? ` • NIP ${esc(r.nip)}` : ''}</div>
+                        </td>
+                        <td style="text-align:center;font-weight:800;color:${r.cpptTotal === 0 ? '#dc2626' : 'var(--text-primary)'};">${r.cpptTotal}</td>
+                        <td style="text-align:center;">${r.scheduledDutyCount} hari</td>
+                        <td style="text-align:center;">
+                          <span class="badge" style="background:rgba(220,38,38,0.12);color:#991b1b;border:1px solid rgba(220,38,38,0.3);">${r.missedDutyDates.length} hari</span>
+                        </td>
+                        <td style="font-size:0.78rem;color:var(--text-muted);">${esc(missedPreview)}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>`}
       </div>
 
       ${selectedNurse ? `
@@ -598,6 +675,32 @@
       closeBtn.onclick = () => {
         state.selectedNurseId = null;
         render();
+      };
+    }
+
+    const copyNonDocBtn = document.getElementById('btnKdCopyNonDoc');
+    if (copyNonDocBtn) {
+      copyNonDocBtn.onclick = () => {
+        const lines = [
+          `CATATAN KINERJA PERAWAT TANPA DOKUMENTASI e-RM - RUANG KAKAP`,
+          `Periode: ${period.label}`,
+          `------------------------------------------------------------`,
+        ];
+        if (nonDocRecords.length === 0) {
+          lines.push('Seluruh perawat pelaksana aktif mendokumentasikan CPPT pada hari dinasnya.');
+        } else {
+          nonDocRecords.forEach((r, i) => {
+            const missedStr = r.missedDutyDates.length > 0
+              ? r.missedDutyDates.map(m => `${m.day}/12 (${m.shiftCode})`).join(', ')
+              : '-';
+            lines.push(`${i + 1}. ${r.name} | Total CPPT: ${r.cpptTotal} | Dinas Des: ${r.scheduledDutyCount} hari | Dinas Tanpa CPPT: ${r.missedDutyDates.length} hari (${missedStr})`);
+          });
+        }
+        navigator.clipboard.writeText(lines.join('\n')).then(() => {
+          if (typeof window.showToast === 'function') {
+            window.showToast('Catatan kinerja perawat tanpa dokumentasi berhasil disalin!', 'success');
+          }
+        }).catch(() => {});
       };
     }
   }
