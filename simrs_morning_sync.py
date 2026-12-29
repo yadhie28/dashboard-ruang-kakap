@@ -28,6 +28,7 @@ OUTPUT_FILE = os.path.join(BASE_DIR, "simrs_daily_status.json")
 OUTPUT_JS_FILE = os.path.join(BASE_DIR, "simrs_daily_status.js")
 OUTPUT_ERM_FILE = os.path.join(BASE_DIR, "simrs_erm_status.json")
 OUTPUT_CPPT_FILE = os.path.join(BASE_DIR, "simrs_cppt_instruksi.json")
+OUTPUT_HISTORY_FILE = os.path.join(BASE_DIR, "simrs_erm_history.json")
 JADWAL_DINAS_FILE = os.path.join(BASE_DIR, "jadwal_dinas_data.json")
 SENSUS_DATA_FILE = os.path.join(BASE_DIR, "dashboard_data.json")
 CREDENTIALS_FILE = os.path.join(BASE_DIR, ".simrs_credentials.json")
@@ -656,6 +657,264 @@ def run_sync(username: str = "", password: str = "") -> dict:
     }
 
 
+_MONTH_MAP_ID = {
+    "januari": 1, "jan": 1, "februari": 2, "feb": 2, "maret": 3, "mar": 3,
+    "april": 4, "apr": 4, "mei": 5, "juni": 6, "jun": 6, "juli": 7, "jul": 7,
+    "agustus": 8, "agu": 8, "agt": 8, "september": 9, "sep": 9,
+    "oktober": 10, "okt": 10, "november": 11, "nov": 11, "desember": 12, "des": 12,
+}
+
+
+def _parse_tgl_cppt_iso(tgl_str: str) -> str:
+    s = str(tgl_str or "").strip()
+    m_iso = re.search(r"(\d{4})-(\d{2})-(\d{2})", s)
+    if m_iso:
+        return f"{m_iso.group(1)}-{m_iso.group(2)}-{m_iso.group(3)}"
+    m_id = re.search(r"(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})", s)
+    if m_id:
+        mm = _MONTH_MAP_ID.get(m_id.group(2).lower())
+        if mm:
+            return f"{m_id.group(3)}-{mm:02d}-{int(m_id.group(1)):02d}"
+    return ""
+
+
+def _fetch_patient_edu_and_erm(opener, no_pend: str, enc_pend: str) -> tuple[dict, dict, list]:
+    def _has_edu_record(obj, expected_pend):
+        if not obj:
+            return False
+        if isinstance(obj, list):
+            return len(obj) > 0
+        if isinstance(obj, dict):
+            if "data" in obj:
+                return _has_edu_record(obj.get("data"), expected_pend)
+            got_pend = str(obj.get("NoPendaftaran") or "").strip()
+            if got_pend and got_pend == expected_pend:
+                return True
+            if any(obj.get(k) for k in ("IdAsesmen", "IdKebutuhan", "IdPerencanaan", "TglAsesmen", "TglInput", "PenerimaEdukasi")):
+                return True
+        return False
+
+    has_asesmen = False
+    has_kebutuhan = False
+    has_perencanaan = False
+    materi_count = 0
+    try:
+        r_a = fetch_json(opener, f"{SIMRS_BASE_URL}/Edukasi/getDataAsesmen", {"NoPendaftaran": no_pend})
+        has_asesmen = _has_edu_record(r_a, no_pend)
+    except Exception:
+        pass
+    try:
+        r_k = fetch_json(opener, f"{SIMRS_BASE_URL}/Edukasi/getDataKebutuhan", {"NoPendaftaran": no_pend})
+        has_kebutuhan = _has_edu_record(r_k, no_pend)
+    except Exception:
+        pass
+    try:
+        r_p = fetch_json(opener, f"{SIMRS_BASE_URL}/Edukasi/getDataPerencanaan", {"NoPendaftaran": no_pend})
+        has_perencanaan = _has_edu_record(r_p, no_pend)
+    except Exception:
+        pass
+    try:
+        r_m = fetch_json(opener, f"{SIMRS_BASE_URL}/Edukasi/getDataMateri", {"NoPendaftaran": no_pend})
+        if isinstance(r_m, dict) and isinstance(r_m.get("data"), list):
+            materi_count = len(r_m["data"])
+        elif isinstance(r_m, list):
+            materi_count = len(r_m)
+    except Exception:
+        pass
+
+    erm_counts = {}
+    erm_nonzero = []
+    try:
+        pt_html = fetch_html(opener, f"{SIMRS_BASE_URL}/PelayananTindakan/index/{enc_pend}")
+        erm_counts, erm_nonzero = parse_erm_riwayat(pt_html)
+    except Exception:
+        pass
+
+    has_edu_any = has_asesmen or has_kebutuhan or has_perencanaan or materi_count > 0 or erm_counts.get("55", 0) > 0
+    edu_obj = {
+        "asesmen": has_asesmen,
+        "kebutuhan": has_kebutuhan,
+        "perencanaan": has_perencanaan,
+        "materiCount": materi_count,
+        "any": has_edu_any,
+    }
+    return edu_obj, erm_counts, erm_nonzero
+
+
+def run_history_sync(start_date: str = "2026-11-03", end_date: str = "", force: bool = False, username: str = "", password: str = "") -> dict:
+    """Tarik riwayat CPPT & Edukasi pasien pulang Ruang Kakap sejak start_date (default 2026-11-03)."""
+    creds = load_credentials()
+    if username:
+        creds["username"] = username
+    if password:
+        creds["password"] = password
+    cookie_jar = http.cookiejar.MozillaCookieJar(COOKIE_FILE)
+    if os.path.exists(COOKIE_FILE):
+        try:
+            cookie_jar.load(ignore_discard=True, ignore_expires=True)
+        except Exception:
+            pass
+
+    opener = build_opener(cookie_jar, creds.get("cookie", ""))
+    now = now_wib()
+    if not end_date:
+        end_date = now.strftime("%Y-%m-%d")
+
+    def _fetch_discharged_page(start_idx: int, length: int = 100) -> dict:
+        post_data = urllib.parse.urlencode({
+            "draw": "1",
+            "start": str(start_idx),
+            "length": str(length),
+            "search[value]": "",
+            "search[regex]": "false",
+            "OptStatusPulang": "",
+            "NoCM": "",
+            "TglAwal": start_date,
+            "TglAkhir": end_date,
+            "CaraKeluar": "",
+            "Penjamin": "",
+        }).encode("utf-8")
+        req = urllib.request.Request(
+            f"{SIMRS_BASE_URL}/daftarpasienlama/datatablesource",
+            data=post_data,
+            method="POST",
+        )
+        with opener.open(req, timeout=25) as resp:
+            raw = resp.read().decode("utf-8", errors="ignore")
+        if "Login" in raw and "Password" in raw:
+            raise PermissionError("Sesi SIMRS belum login/kedaluwarsa.")
+        return json.loads(raw)
+
+    try:
+        first_page = _fetch_discharged_page(0, 100)
+    except Exception:
+        if creds.get("username") and creds.get("password"):
+            try_login(opener, creds["username"], creds["password"])
+            first_page = _fetch_discharged_page(0, 100)
+        else:
+            return {"success": False, "needs_auth": True, "error": "Sesi SIMRS belum aktif."}
+
+    total_records = int(first_page.get("recordsFiltered") or first_page.get("recordsTotal") or 0)
+    all_rows = list(first_page.get("data") or [])
+    offset = len(all_rows)
+    while offset < total_records:
+        pg = _fetch_discharged_page(offset, 100)
+        chunk = pg.get("data") or []
+        if not chunk:
+            break
+        all_rows.extend(chunk)
+        offset += len(chunk)
+
+    existing_by_pend_hash = {}
+    if not force and os.path.exists(OUTPUT_HISTORY_FILE):
+        try:
+            with open(OUTPUT_HISTORY_FILE, "r", encoding="utf-8") as f:
+                old_h = json.load(f)
+            for item in old_h.get("patients") or []:
+                if item.get("noPendHash"):
+                    existing_by_pend_hash[item["noPendHash"]] = item
+        except Exception:
+            pass
+
+    history_patients = []
+    fetched_new = 0
+    reused_cached = 0
+
+    for row in all_rows:
+        col1 = str(row[1] if len(row) > 1 else "")
+        col2 = str(row[2] if len(row) > 2 else "")
+        col3 = str(row[3] if len(row) > 3 else "")
+        col5 = str(row[5] if len(row) > 5 else "")
+        col6 = str(row[6] if len(row) > 6 else "")
+
+        m_pend = re.search(r"dpl-nodaftar[^>]*>\s*([^<\s]+)", col2)
+        no_pend = m_pend.group(1).strip() if m_pend else ""
+        if not no_pend:
+            continue
+        pend_hash = hashlib.sha256(no_pend.encode("utf-8")).hexdigest()[:16]
+
+        if pend_hash in existing_by_pend_hash:
+            history_patients.append(existing_by_pend_hash[pend_hash])
+            reused_cached += 1
+            continue
+
+        m_enc = re.search(r"pelayanantindakan/index/([^/\"']+)", col1, re.I)
+        enc_pend = m_enc.group(1).strip() if m_enc else b64_encode_simrs(no_pend)
+
+        m_cm = re.search(r"fa-id-card[^>]*></i>\s*([0-9]+)", col3)
+        no_cm = m_cm.group(1).strip() if m_cm else ""
+        m_nm = re.search(r"dpl-nama[^>]*>\s*([^<]+)", col3)
+        nama = m_nm.group(1).strip() if m_nm else ""
+
+        tgl_matches = re.findall(r"dpl-tgl[^>]*>(?:<i[^>]*></i>)?\s*([^<]+)", col5)
+        tgl_masuk_iso = _parse_tgl_cppt_iso(tgl_matches[0]) if len(tgl_matches) >= 1 else ""
+        tgl_keluar_iso = _parse_tgl_cppt_iso(tgl_matches[1]) if len(tgl_matches) >= 2 else ""
+
+        bed_txt = strip_html(col6)
+        bed = extract_bed(bed_txt) or bed_txt[:30]
+
+        cppt_resp = fetch_json(opener, f"{SIMRS_BASE_URL}/CpptPerawat/getRiwayat", {"NoPendaftaran": no_pend})
+        cppt_rows = cppt_resp.get("data", []) if isinstance(cppt_resp, dict) else []
+
+        kakap_cppt = []
+        for crow in cppt_rows:
+            if not is_cppt_perawat_kakap(crow):
+                continue
+            tgl_cppt = str(crow.get("TglCPPT") or "")
+            date_iso = _parse_tgl_cppt_iso(tgl_cppt)
+            if date_iso and date_iso < start_date:
+                continue
+            kakap_cppt.append({
+                "idCPPT": str(crow.get("IdCPPT") or ""),
+                "tglCPPT": tgl_cppt,
+                "dateIso": date_iso,
+                "pemeriksa": str(crow.get("NamaLengkapPemeriksa") or ""),
+                "jenisPegawai": str(crow.get("JenisPegawai") or ""),
+                "namaRuangan": str(crow.get("NamaRuangan") or ""),
+                "detail": parse_cppt_detail(crow.get("Catatan", "")),
+            })
+
+        edu_obj, erm_counts, erm_nonzero = _fetch_patient_edu_and_erm(opener, no_pend, enc_pend)
+
+        history_patients.append({
+            "noPendHash": pend_hash,
+            "mrHash": hash_mr(no_cm),
+            "nameHash": hash_name(nama),
+            "bed": bed,
+            "tglMasukIso": tgl_masuk_iso,
+            "tglKeluarIso": tgl_keluar_iso,
+            "hasFormEdukasi": edu_obj,
+            "ermCounts": erm_counts,
+            "cppt": kakap_cppt,
+        })
+        fetched_new += 1
+
+    payload = {
+        "fetchedAt": now.astimezone(timezone.utc).isoformat(),
+        "fetchedAtWib": now.strftime("%Y-%m-%d %H:%M:%S WIB"),
+        "startDate": start_date,
+        "endDate": end_date,
+        "totalPatients": len(history_patients),
+        "fetchedNew": fetched_new,
+        "reusedCached": reused_cached,
+        "patients": history_patients,
+    }
+    tmp_hist = OUTPUT_HISTORY_FILE + ".tmp"
+    with open(tmp_hist, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2, ensure_ascii=False)
+    os.replace(tmp_hist, OUTPUT_HISTORY_FILE)
+
+    return {
+        "success": True,
+        "fetchedAtWib": payload["fetchedAtWib"],
+        "startDate": start_date,
+        "endDate": end_date,
+        "totalPatients": len(history_patients),
+        "fetchedNew": fetched_new,
+        "reusedCached": reused_cached,
+    }
+
+
 def publish_to_github() -> bool:
     try:
         subprocess.run(["git", "add", "simrs_erm_status.json", "simrs_cppt_instruksi.json"], cwd=BASE_DIR, check=True)
@@ -676,10 +935,17 @@ def publish_to_github() -> bool:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Sinkronisasi Harian Pagi SIMRS Ruang Kakap")
-    parser.add_argument("--publish", action="store_true", help="Commit & push simrs_erm_status.json + simrs_cppt_instruksi.json ke GitHub Pages")
+    parser = argparse.ArgumentParser(description="Sinkronisasi Harian Pagi & Historis SIMRS Ruang Kakap")
+    parser.add_argument("--publish", action="store_true", help="Commit & push output JSON ke GitHub Pages")
+    parser.add_argument("--history", action="store_true", help="Tarik riwayat pasien pulang Ruang Kakap sejak --start-date")
+    parser.add_argument("--start-date", default="2026-11-03", help="Tanggal awal penarikan historis (YYYY-MM-DD)")
+    parser.add_argument("--end-date", default="", help="Tanggal akhir penarikan historis (YYYY-MM-DD)")
+    parser.add_argument("--force", action="store_true", help="Paksa tarik ulang seluruh riwayat tanpa cache")
     args = parser.parse_args()
-    res = run_sync()
+    if args.history:
+        res = run_history_sync(start_date=args.start_date, end_date=args.end_date, force=args.force)
+    else:
+        res = run_sync()
     print(json.dumps(res, indent=2, ensure_ascii=False))
     if res.get("success") and args.publish:
         publish_to_github()

@@ -49,8 +49,12 @@
     jadwal: null,
     cppt: null,
     erm: null,
+    history: null,
     search: '',
     filter: 'all', // 'all' | 'cppt_today' | 'dinas_belum' | 'dinas_today'
+    periodMode: 'since_nov3', // 'since_nov3' | 'today' | 'dec_2026' | 'nov_2026' | 'custom'
+    startDate: '2026-11-03',
+    endDate: '',
     selectedNurseId: null,
   };
 
@@ -127,6 +131,33 @@
     return { label: c || '-', badge: 'background:var(--bg-muted);color:var(--text-muted);border:1px solid var(--border-color);', onDuty: false };
   }
 
+  function parseTglCpptIso(tglStr) {
+    const s = String(tglStr || '').trim();
+    const isoM = s.match(/(\d{4})-(\d{2})-(\d{2})/);
+    if (isoM) return `${isoM[1]}-${isoM[2]}-${isoM[3]}`;
+    const idM = s.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+    if (idM) {
+      const mName = idM[2].toLowerCase();
+      const idx = MONTHS_ID.findIndex(m => m && (m.toLowerCase() === mName || m.toLowerCase().slice(0, 3) === mName.slice(0, 3)));
+      if (idx > 0) {
+        return `${idM[3]}-${String(idx).padStart(2, '0')}-${String(parseInt(idM[1], 10)).padStart(2, '0')}`;
+      }
+    }
+    return '';
+  }
+
+  function getActivePeriodRange(todayIso) {
+    if (state.periodMode === 'today') return { start: todayIso, end: todayIso, label: 'Hari Ini' };
+    if (state.periodMode === 'dec_2026') return { start: '2026-12-01', end: '2026-12-31', label: 'Desember 2026' };
+    if (state.periodMode === 'nov_2026') return { start: '2026-11-03', end: '2026-11-30', label: 'November 2026 (mulai 3 Nov)' };
+    if (state.periodMode === 'custom') {
+      const s = state.startDate || '2026-11-03';
+      const e = state.endDate || todayIso;
+      return { start: s <= e ? s : e, end: s <= e ? e : s, label: `${s} s/d ${e}` };
+    }
+    return { start: '2026-11-03', end: todayIso, label: '3 Nov 2026 – Sekarang' };
+  }
+
   async function loadData(force = false) {
     if (state.loading) return;
     if (state.loaded && !force) {
@@ -137,14 +168,16 @@
     render();
     try {
       const ts = Date.now();
-      const [jdRes, cpptRes, ermRes] = await Promise.all([
+      const [jdRes, cpptRes, ermRes, histRes] = await Promise.all([
         fetch(`jadwal_dinas_data.json?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
         fetch(`simrs_cppt_instruksi.json?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
         fetch(`simrs_erm_status.json?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+        fetch(`simrs_erm_history.json?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
       ]);
       state.jadwal = jdRes;
       state.cppt = cpptRes;
       state.erm = ermRes;
+      state.history = histRes;
       state.loaded = true;
     } finally {
       state.loading = false;
@@ -154,6 +187,7 @@
 
   function computeNurseMetrics() {
     const todayInfo = getTodayWibInfo();
+    const period = getActivePeriodRange(todayInfo.iso);
     const rawStaff = (state.jadwal && Array.isArray(state.jadwal.staff) && state.jadwal.staff.length > 0)
       ? state.jadwal.staff
       : DEFAULT_STAFF;
@@ -167,20 +201,42 @@
       _normName: normalizeName(s.name),
     }));
 
-    // Peta edukasi per mrHash / nameHash dari simrs_erm_status.json
+    const hasEduFn = (p) => {
+      const e = (p && p.hasFormEdukasi) || {};
+      const c = (p && p.ermCounts) || {};
+      return Boolean(e.any || e.asesmen || e.kebutuhan || e.perencanaan || (e.materiCount || 0) > 0 || (c['55'] || 0) > 0);
+    };
+
+    // Peta edukasi dari pasien aktif + historis
     const ermByMr = {};
     const ermByName = {};
     let wardEduFilled = 0;
     let wardErmTotal = 0;
-    if (state.erm && Array.isArray(state.erm.patients)) {
-      wardErmTotal = state.erm.patients.length;
-      state.erm.patients.forEach(p => {
-        const e = p.hasFormEdukasi || {};
-        const c = p.ermCounts || {};
-        const hasEdu = Boolean(e.any || e.asesmen || e.kebutuhan || e.perencanaan || (e.materiCount || 0) > 0 || (c['55'] || 0) > 0);
+    const countedPatients = new Set();
+
+    const registerErmPatient = (p, inPeriod) => {
+      if (!p) return;
+      const hasEdu = hasEduFn(p);
+      const pKey = p.noPendHash || p.mrHash || p.nameHash || '';
+      if (p.mrHash) ermByMr[String(p.mrHash)] = Boolean(ermByMr[String(p.mrHash)] || hasEdu);
+      if (p.nameHash) ermByName[String(p.nameHash)] = Boolean(ermByName[String(p.nameHash)] || hasEdu);
+      if (inPeriod && pKey && !countedPatients.has(pKey)) {
+        countedPatients.add(pKey);
+        wardErmTotal += 1;
         if (hasEdu) wardEduFilled += 1;
-        if (p.mrHash) ermByMr[String(p.mrHash)] = hasEdu;
-        if (p.nameHash) ermByName[String(p.nameHash)] = hasEdu;
+      }
+    };
+
+    if (state.erm && Array.isArray(state.erm.patients)) {
+      const ermInPeriod = todayInfo.iso >= period.start && todayInfo.iso <= period.end;
+      state.erm.patients.forEach(p => registerErmPatient(p, ermInPeriod));
+    }
+    if (state.history && Array.isArray(state.history.patients)) {
+      state.history.patients.forEach(p => {
+        const dIn = p.tglMasukIso || '';
+        const dOut = p.tglKeluarIso || '';
+        const overlaps = (!dIn && !dOut) || ((dOut || '9999-12-31') >= period.start && (dIn || '0000-01-01') <= period.end);
+        registerErmPatient(p, overlaps);
       });
     }
 
@@ -200,40 +256,56 @@
       };
     });
 
-    const cpptPatients = (state.cppt && Array.isArray(state.cppt.patients)) ? state.cppt.patients : [];
-    cpptPatients.forEach(p => {
-      const pKey = p.mrHash || p.nameHash || p.bed || '';
-      const pHasEdu = Boolean((p.mrHash && ermByMr[String(p.mrHash)]) || (p.nameHash && ermByName[String(p.nameHash)]));
-      (p.cppt || []).forEach(c => {
-        if (!isKakapNurseCppt(c)) return;
-        const matched = matchNurseStaff(c.pemeriksa, staffList);
-        if (!matched) return;
-        const m = metricsMap[matched.id];
-        if (!m) return;
-        const tgl = String(c.tglCPPT || '');
-        const isToday = tgl.toLowerCase().includes(todayInfo.label.toLowerCase());
-        m.cpptTotal += 1;
-        if (isToday) m.cpptToday += 1;
-        if (pKey) {
-          m.patientSet.add(pKey);
-          if (pHasEdu) m.eduPatientsSet.add(pKey);
-        }
-        m.entries.push({
-          bed: p.bed || '-',
-          tglCPPT: tgl,
-          isToday,
-          pemeriksa: c.pemeriksa || matched.name,
-          namaRuangan: c.namaRuangan || 'Ruang Kakap',
-          detail: c.detail || {},
+    const seenCpptKeys = new Set();
+    const processCpptPatientList = (list) => {
+      (list || []).forEach(p => {
+        const pKey = p.noPendHash || p.mrHash || p.nameHash || p.bed || '';
+        const pHasEdu = Boolean(hasEduFn(p) || (p.mrHash && ermByMr[String(p.mrHash)]) || (p.nameHash && ermByName[String(p.nameHash)]));
+        (p.cppt || []).forEach(c => {
+          if (!isKakapNurseCppt(c)) return;
+          const matched = matchNurseStaff(c.pemeriksa, staffList);
+          if (!matched) return;
+          const tgl = String(c.tglCPPT || '');
+          const dateIso = c.dateIso || parseTglCpptIso(tgl);
+          if (dateIso && (dateIso < period.start || dateIso > period.end)) return;
+
+          const dedupKey = `${matched.id}|${c.idCPPT || `${p.mrHash || ''}|${tgl}`}`;
+          if (seenCpptKeys.has(dedupKey)) return;
+          seenCpptKeys.add(dedupKey);
+
+          const m = metricsMap[matched.id];
+          if (!m) return;
+          const isToday = dateIso ? (dateIso === todayInfo.iso) : tgl.toLowerCase().includes(todayInfo.label.toLowerCase());
+          m.cpptTotal += 1;
+          if (isToday) m.cpptToday += 1;
+          if (pKey) {
+            m.patientSet.add(pKey);
+            if (pHasEdu) m.eduPatientsSet.add(pKey);
+          }
+          m.entries.push({
+            bed: p.bed || '-',
+            tglCPPT: tgl,
+            dateIso,
+            isToday,
+            pemeriksa: c.pemeriksa || matched.name,
+            namaRuangan: c.namaRuangan || 'Ruang Kakap',
+            detail: c.detail || {},
+          });
         });
       });
-    });
+    };
 
-    const rows = Object.values(metricsMap).map(m => ({
-      ...m,
-      patientCount: m.patientSet.size,
-      eduPatientCount: m.eduPatientsSet.size,
-    }));
+    processCpptPatientList(state.cppt && state.cppt.patients);
+    processCpptPatientList(state.history && state.history.patients);
+
+    const rows = Object.values(metricsMap).map(m => {
+      m.entries.sort((a, b) => (b.dateIso || '').localeCompare(a.dateIso || '') || b.tglCPPT.localeCompare(a.tglCPPT));
+      return {
+        ...m,
+        patientCount: m.patientSet.size,
+        eduPatientCount: m.eduPatientsSet.size,
+      };
+    });
 
     rows.sort((a, b) => {
       if (b.cpptToday !== a.cpptToday) return b.cpptToday - a.cpptToday;
@@ -244,11 +316,13 @@
 
     return {
       todayInfo,
+      period,
       rows,
       wardEduFilled,
       wardErmTotal,
       cpptFetchedAt: (state.cppt && state.cppt.fetchedAtWib) || '-',
       ermFetchedAt: (state.erm && state.erm.fetchedAtWib) || '-',
+      histFetchedAt: (state.history && state.history.fetchedAtWib) || '-',
     };
   }
 
@@ -261,7 +335,7 @@
       return;
     }
 
-    const { todayInfo, rows, wardEduFilled, wardErmTotal, cpptFetchedAt, ermFetchedAt } = computeNurseMetrics();
+    const { todayInfo, period, rows, wardEduFilled, wardErmTotal, cpptFetchedAt, ermFetchedAt, histFetchedAt } = computeNurseMetrics();
     const totalNurses = rows.length;
     const onDutyToday = rows.filter(r => r.shiftMeta.onDuty).length;
     const totalCpptToday = rows.reduce((s, r) => s + r.cpptToday, 0);
@@ -289,9 +363,9 @@
             </div>
             <h2 style="margin:0 0 4px 0;font-size:1.25rem;font-weight:800;">Pengukuran Kinerja Dokumentasi e-RM (CPPT &amp; Edukasi)</h2>
             <p class="chart-subtitle" style="margin:0;">
-              Tanggal: <strong>${esc(todayInfo.label)}</strong> &bull;
-              Sync CPPT SIMRS: <strong>${esc(cpptFetchedAt)}</strong> &bull;
-              Sync Edukasi e-RM: <strong>${esc(ermFetchedAt)}</strong>
+              Periode: <strong>${esc(period.label)}</strong> &bull;
+              Sync Aktif: <strong>${esc(cpptFetchedAt)}</strong> &bull;
+              Sync Historis (sejak 3 Nov): <strong>${esc(histFetchedAt)}</strong>
             </p>
           </div>
           <button type="button" class="btn btn-primary btn-sm" id="btnKdRefresh">
@@ -324,6 +398,23 @@
       </div>
 
       <div class="analytics-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <label for="kdPeriodSelect" style="font-size:0.82rem;font-weight:700;">Periode:</label>
+            <select id="kdPeriodSelect" class="lb-select" style="min-width:210px;">
+              <option value="since_nov3" ${state.periodMode === 'since_nov3' ? 'selected' : ''}>3 Nov 2026 – Sekarang (Semua)</option>
+              <option value="today" ${state.periodMode === 'today' ? 'selected' : ''}>Hari Ini (${esc(todayInfo.label)})</option>
+              <option value="dec_2026" ${state.periodMode === 'dec_2026' ? 'selected' : ''}>Desember 2026</option>
+              <option value="nov_2026" ${state.periodMode === 'nov_2026' ? 'selected' : ''}>November 2026 (mulai 3 Nov)</option>
+              <option value="custom" ${state.periodMode === 'custom' ? 'selected' : ''}>Rentang Tanggal Kustom</option>
+            </select>
+            ${state.periodMode === 'custom' ? `
+              <input type="date" id="kdStartDate" class="lb-input" value="${esc(state.startDate || '2026-11-03')}" min="2026-11-03" style="width:auto;">
+              <span>s/d</span>
+              <input type="date" id="kdEndDate" class="lb-input" value="${esc(state.endDate || todayInfo.iso)}" min="2026-11-03" style="width:auto;">
+            ` : ''}
+          </div>
+        </div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
           <input type="text" id="kdSearchInput" class="lb-input" value="${esc(state.search)}"
             placeholder="Cari nama perawat atau jabatan..." style="max-width:280px;flex:1;" aria-label="Cari nama perawat">
@@ -423,6 +514,28 @@
     const refreshBtn = document.getElementById('btnKdRefresh');
     if (refreshBtn) refreshBtn.onclick = () => loadData(true);
 
+    const periodSelect = document.getElementById('kdPeriodSelect');
+    if (periodSelect) {
+      periodSelect.onchange = (ev) => {
+        state.periodMode = ev.target.value || 'since_nov3';
+        render();
+      };
+    }
+    const startInput = document.getElementById('kdStartDate');
+    if (startInput) {
+      startInput.onchange = (ev) => {
+        state.startDate = ev.target.value || '2026-11-03';
+        render();
+      };
+    }
+    const endInput = document.getElementById('kdEndDate');
+    if (endInput) {
+      endInput.onchange = (ev) => {
+        state.endDate = ev.target.value || '';
+        render();
+      };
+    }
+
     const searchInput = document.getElementById('kdSearchInput');
     if (searchInput) {
       searchInput.oninput = (ev) => {
@@ -472,3 +585,4 @@
     render,
   };
 })(window, document);
+

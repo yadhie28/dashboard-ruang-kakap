@@ -19,6 +19,7 @@ REQUIRED_JSON_FILES = [
     "clinical_pathways.json",
     "amprah_data.json",
     "simrs_erm_status.json",
+    "simrs_erm_history.json",
     "simrs_cppt_instruksi.json",
     "sidekap_ikp_data.json",
     "surat_keluar_data.json",
