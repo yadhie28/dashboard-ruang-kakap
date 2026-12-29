@@ -47,6 +47,7 @@
     cppt: null,
     erm: null,
     history: null,
+    loginLog: [],
     search: '',
     filter: 'all', // 'all' | 'cppt_today' | 'dinas_belum' | 'dinas_today'
     periodMode: 'since_nov3', // 'since_nov3' | 'today' | 'dec_2026' | 'nov_2026' | 'custom'
@@ -165,16 +166,38 @@
     render();
     try {
       const ts = Date.now();
-      const [jdRes, cpptRes, ermRes, histRes] = await Promise.all([
+      const host = (window.location && window.location.hostname) || '';
+      const isStaticCloud = host.endsWith('github.io') || host === '';
+      const loginLogUrl = isStaticCloud ? `portal_login_log.json?t=${ts}` : `/api/portal/login-log?t=${ts}`;
+      const [jdRes, cpptRes, ermRes, histRes, loginRes] = await Promise.all([
         fetch(`jadwal_dinas_data.json?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
         fetch(`simrs_cppt_instruksi.json?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
         fetch(`simrs_erm_status.json?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
         fetch(`simrs_erm_history.json?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+        fetch(loginLogUrl, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
       ]);
       state.jadwal = jdRes;
       state.cppt = cpptRes;
       state.erm = ermRes;
       state.history = histRes;
+
+      const mergedLog = [];
+      const seenLogKeys = new Set();
+      const pushLog = (arr) => {
+        (arr || []).forEach(item => {
+          if (!item || !item.userId || !item.dateIso) return;
+          const k = `${item.userId}|${item.dateIso}|${item.shift || ''}`;
+          if (seenLogKeys.has(k)) return;
+          seenLogKeys.add(k);
+          mergedLog.push(item);
+        });
+      };
+      if (loginRes && Array.isArray(loginRes.entries)) pushLog(loginRes.entries);
+      try {
+        const localLog = JSON.parse(localStorage.getItem('kakap_portal_login_log_v1') || '[]');
+        if (Array.isArray(localLog)) pushLog(localLog);
+      } catch (_) {}
+      state.loginLog = mergedLog;
       state.loaded = true;
     } finally {
       state.loading = false;
@@ -295,28 +318,32 @@
     processCpptPatientList(state.cppt && state.cppt.patients);
     processCpptPatientList(state.history && state.history.patients);
 
-    const jadwalMonth = (state.jadwal && state.jadwal.month) || '';
+    const loginByUser = {};
+    (state.loginLog || []).forEach(ev => {
+      if (!ev || !ev.userId || !ev.dateIso) return;
+      if (ev.dateIso < period.start || ev.dateIso > period.end || ev.dateIso > todayInfo.iso) return;
+      if (!loginByUser[ev.userId]) loginByUser[ev.userId] = [];
+      loginByUser[ev.userId].push(ev);
+    });
+
     const rows = Object.values(metricsMap).map(m => {
       m.entries.sort((a, b) => (b.dateIso || '').localeCompare(a.dateIso || '') || b.tglCPPT.localeCompare(a.tglCPPT));
       const documentedDates = new Set(m.entries.map(e => e.dateIso).filter(Boolean));
-      const scheduledDutyDates = [];
-      const missedDutyDates = [];
+      const loginShifts = (loginByUser[m.id] || []).slice().sort((a, b) => a.dateIso.localeCompare(b.dateIso));
+      const missedLoginDates = [];
+      let didLoginToday = false;
 
-      if (jadwalMonth && Array.isArray(m.shifts)) {
-        m.shifts.forEach((code, idx) => {
-          const dayNum = idx + 1;
-          const dateIso = `${jadwalMonth}-${String(dayNum).padStart(2, '0')}`;
-          if (dateIso > todayInfo.iso) return;
-          if (dateIso < period.start || dateIso > period.end) return;
-          const c = String(code || '').trim().toUpperCase();
-          if (c === 'P' || c === 'S' || c === 'M') {
-            scheduledDutyDates.push({ dateIso, day: dayNum, shiftCode: c });
-            if (!documentedDates.has(dateIso)) {
-              missedDutyDates.push({ dateIso, day: dayNum, shiftCode: c });
-            }
-          }
-        });
-      }
+      loginShifts.forEach(ev => {
+        if (ev.dateIso === todayInfo.iso) didLoginToday = true;
+        if (!documentedDates.has(ev.dateIso)) {
+          const parts = ev.dateIso.split('-');
+          missedLoginDates.push({
+            dateIso: ev.dateIso,
+            dayLabel: parts.length === 3 ? `${parseInt(parts[2], 10)}/${parseInt(parts[1], 10)}` : ev.dateIso,
+            shiftCode: ev.shift || '-',
+          });
+        }
+      });
 
       const patientCount = m.patientSet.size;
       const eduPatientCount = m.eduPatientsSet.size;
@@ -326,8 +353,9 @@
         patientCount,
         eduPatientCount,
         score,
-        scheduledDutyCount: scheduledDutyDates.length,
-        missedDutyDates,
+        didLoginToday,
+        loginShiftCount: loginShifts.length,
+        missedLoginDates,
       };
     });
 
@@ -374,14 +402,14 @@
     const activeDocToday = rows.filter(r => r.cpptToday > 0).length;
     const totalCpptArchive = rows.reduce((s, r) => s + r.cpptTotal, 0);
     const zeroDocNurses = rows.filter(r => r.cpptTotal === 0);
-    const nonDocRecords = rows.filter(r => r.cpptTotal === 0 || r.missedDutyDates.length > 0);
+    const nonDocRecords = rows.filter(r => r.cpptTotal === 0 || r.missedLoginDates.length > 0);
 
     const q = state.search.trim().toLowerCase();
     const filtered = rows.filter(r => {
       if (q && !`${r.name} ${r.role} ${r.nip}`.toLowerCase().includes(q)) return false;
       if (state.filter === 'cppt_today') return r.cpptToday > 0;
-      if (state.filter === 'dinas_belum') return r.shiftMeta.onDuty && r.cpptToday === 0;
-      if (state.filter === 'dinas_today') return r.shiftMeta.onDuty;
+      if (state.filter === 'dinas_belum') return r.didLoginToday && r.cpptToday === 0;
+      if (state.filter === 'dinas_today') return r.didLoginToday || r.shiftMeta.onDuty;
       if (state.filter === 'zero_doc') return r.cpptTotal === 0;
       return true;
     });
@@ -491,9 +519,9 @@
                         : 'background:var(--bg-muted);color:var(--text-muted);border:1px solid var(--border-color);font-weight:700;'));
                   const statusBadge = r.cpptToday > 0
                     ? `<span class="badge" style="background:rgba(16,185,129,0.14);color:#059669;border:1px solid rgba(16,185,129,0.35);">✅ Aktif Hari Ini</span>`
-                    : (r.shiftMeta.onDuty
-                      ? `<span class="badge" style="background:rgba(245,158,11,0.14);color:#b45309;border:1px solid rgba(245,158,11,0.35);">🕒 Belum CPPT Hari Ini</span>`
-                      : `<span class="badge badge-outline" style="color:var(--text-muted);">— Tidak Dinas</span>`);
+                    : (r.didLoginToday
+                      ? `<span class="badge" style="background:rgba(245,158,11,0.14);color:#b45309;border:1px solid rgba(245,158,11,0.35);">🕒 Login Belum CPPT</span>`
+                      : `<span class="badge badge-outline" style="color:var(--text-muted);">— Belum Login</span>`);
                   const eduText = r.patientCount > 0
                     ? `${r.eduPatientCount} / ${r.patientCount}`
                     : '-';
@@ -543,13 +571,13 @@
           <div>
             <h3 style="margin:0 0 2px 0;font-size:1.05rem;color:#991b1b;">⚠️ Catatan Kinerja Perawat Tanpa Dokumentasi e-RM</h3>
             <span style="font-size:0.78rem;color:var(--text-muted);">
-              Periode ${esc(period.label)} &bull; ${zeroDocNurses.length} perawat dengan 0 CPPT &bull; ${nonDocRecords.length} perawat tercatat memiliki hari dinas tanpa CPPT
+              Berdasarkan akun e-RM yang login per shift (Periode ${esc(period.label)}) &bull; ${zeroDocNurses.length} perawat 0 CPPT &bull; ${nonDocRecords.length} perawat masuk daftar pantauan
             </span>
           </div>
           <button type="button" class="btn btn-secondary btn-sm" id="btnKdCopyNonDoc">📋 Salin Catatan</button>
         </div>
         ${nonDocRecords.length === 0
-          ? `<div style="padding:14px;border-radius:8px;background:rgba(16,185,129,0.08);color:#059669;font-weight:600;">✅ Seluruh perawat pelaksana aktif membuat dokumentasi pada seluruh hari dinasnya di periode ini.</div>`
+          ? `<div style="padding:14px;border-radius:8px;background:rgba(16,185,129,0.08);color:#059669;font-weight:600;">✅ Seluruh perawat yang login shift aktif membuat dokumentasi pada periode ini.</div>`
           : `<div style="overflow-x:auto;">
               <table class="data-table" style="width:100%;border-collapse:collapse;">
                 <thead>
@@ -557,16 +585,16 @@
                     <th style="width:42px;text-align:center;">No.</th>
                     <th>Nama Perawat</th>
                     <th style="text-align:center;">Total CPPT Periode</th>
-                    <th style="text-align:center;">Hari Dinas (Des)</th>
-                    <th style="text-align:center;">Dinas Tanpa CPPT</th>
-                    <th>Tanggal Dinas Tanpa Dokumentasi</th>
+                    <th style="text-align:center;">Shift Login Akun</th>
+                    <th style="text-align:center;">Login Tanpa CPPT</th>
+                    <th>Tanggal &amp; Shift Login Tanpa Dokumentasi</th>
                   </tr>
                 </thead>
                 <tbody>
                   ${nonDocRecords.map((r, i) => {
-                    const missedPreview = r.missedDutyDates.length > 0
-                      ? r.missedDutyDates.map(m => `${m.day}/12 (${m.shiftCode})`).join(', ')
-                      : '-';
+                    const missedPreview = r.missedLoginDates.length > 0
+                      ? r.missedLoginDates.map(m => `${m.dayLabel} (${m.shiftCode})`).join(', ')
+                      : (r.loginShiftCount === 0 ? 'Belum ada catatan login akun pada periode ini' : '-');
                     return `
                       <tr>
                         <td style="text-align:center;font-weight:700;">${i + 1}</td>
@@ -575,9 +603,9 @@
                           <div style="font-size:0.74rem;color:var(--text-muted);">${esc(r.role)}${r.nip ? ` • NIP ${esc(r.nip)}` : ''}</div>
                         </td>
                         <td style="text-align:center;font-weight:800;color:${r.cpptTotal === 0 ? '#dc2626' : 'var(--text-primary)'};">${r.cpptTotal}</td>
-                        <td style="text-align:center;">${r.scheduledDutyCount} hari</td>
+                        <td style="text-align:center;">${r.loginShiftCount} shift</td>
                         <td style="text-align:center;">
-                          <span class="badge" style="background:rgba(220,38,38,0.12);color:#991b1b;border:1px solid rgba(220,38,38,0.3);">${r.missedDutyDates.length} hari</span>
+                          <span class="badge" style="background:rgba(220,38,38,0.12);color:#991b1b;border:1px solid rgba(220,38,38,0.3);">${r.missedLoginDates.length} shift</span>
                         </td>
                         <td style="font-size:0.78rem;color:var(--text-muted);">${esc(missedPreview)}</td>
                       </tr>
@@ -690,10 +718,10 @@
           lines.push('Seluruh perawat pelaksana aktif mendokumentasikan CPPT pada hari dinasnya.');
         } else {
           nonDocRecords.forEach((r, i) => {
-            const missedStr = r.missedDutyDates.length > 0
-              ? r.missedDutyDates.map(m => `${m.day}/12 (${m.shiftCode})`).join(', ')
-              : '-';
-            lines.push(`${i + 1}. ${r.name} | Total CPPT: ${r.cpptTotal} | Dinas Des: ${r.scheduledDutyCount} hari | Dinas Tanpa CPPT: ${r.missedDutyDates.length} hari (${missedStr})`);
+            const missedStr = r.missedLoginDates.length > 0
+              ? r.missedLoginDates.map(m => `${m.dayLabel} (${m.shiftCode})`).join(', ')
+              : (r.loginShiftCount === 0 ? 'belum ada log login' : '-');
+            lines.push(`${i + 1}. ${r.name} | Total CPPT: ${r.cpptTotal} | Login Shift: ${r.loginShiftCount} | Login Tanpa CPPT: ${r.missedLoginDates.length} (${missedStr})`);
           });
         }
         navigator.clipboard.writeText(lines.join('\n')).then(() => {

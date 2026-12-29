@@ -22,6 +22,7 @@ DEFAULT_PORT = 3000
 DIRECTORY = os.path.dirname(os.path.abspath(__file__))
 CLINICAL_DB_PATH = os.path.join(DIRECTORY, "kakap_clinical.db")
 PORTAL_PASSWORDS_FILE = os.path.join(DIRECTORY, "portal_passwords.json")
+PORTAL_LOGIN_LOG_FILE = os.path.join(DIRECTORY, "portal_login_log.json")
 SDKI_JS_PATH = os.path.join(DIRECTORY, "sdki_siki_slki_data.js")
 SYNC_INFO_FILE = os.path.join(DIRECTORY, "sync_info.json")
 portal_auth_lock = threading.Lock()
@@ -298,6 +299,56 @@ def _publish_data_to_github(trigger_type="on_open"):
         return True, f"Dipublikasikan ke GitHub Pages pada {now_wib}"
     except Exception as e:
         return False, f"Publish dilewati: {e}"
+
+
+def _record_portal_login_event(user_id, user_name=""):
+    uid = str(user_id or "").strip()
+    if uid not in cdb.PORTAL_STAFF_IDS:
+        return []
+    now = datetime.now(timezone.utc).astimezone(WIB_TZ)
+    hh = now.hour
+    if 7 <= hh < 14:
+        shift = "P"
+        shift_date = now.strftime("%Y-%m-%d")
+    elif 14 <= hh < 21:
+        shift = "S"
+        shift_date = now.strftime("%Y-%m-%d")
+    else:
+        shift = "M"
+        shift_date = (now - timedelta(days=1)).strftime("%Y-%m-%d") if hh < 7 else now.strftime("%Y-%m-%d")
+    login_at_wib = now.strftime("%Y-%m-%d %H:%M:%S WIB")
+
+    with portal_auth_lock:
+        entries = []
+        if os.path.exists(PORTAL_LOGIN_LOG_FILE):
+            try:
+                with open(PORTAL_LOGIN_LOG_FILE, "r", encoding="utf-8") as f:
+                    raw = json.load(f)
+                if isinstance(raw, dict) and isinstance(raw.get("entries"), list):
+                    entries = raw["entries"]
+            except Exception:
+                entries = []
+        key = f"{uid}|{shift_date}|{shift}"
+        existing = next((e for e in entries if f"{e.get('userId')}|{e.get('dateIso')}|{e.get('shift')}" == key), None)
+        if existing is None:
+            entries.append({
+                "userId": uid,
+                "name": str(user_name or uid),
+                "dateIso": shift_date,
+                "shift": shift,
+                "loginAtWib": login_at_wib,
+            })
+        else:
+            existing["lastSeenWib"] = login_at_wib
+        entries = entries[-2000:]
+        try:
+            tmp = PORTAL_LOGIN_LOG_FILE + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump({"version": 1, "updatedAt": login_at_wib, "entries": entries}, f, indent=2, ensure_ascii=False)
+            os.replace(tmp, PORTAL_LOGIN_LOG_FILE)
+        except Exception:
+            pass
+        return entries
 
 
 def _publish_portal_passwords_to_github(action_label="update"):
@@ -710,6 +761,18 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(json.dumps(payload, ensure_ascii=False).encode("utf-8"))
             return
 
+        if req_path == "/api/portal/login-log":
+            entries = []
+            if os.path.exists(PORTAL_LOGIN_LOG_FILE):
+                try:
+                    with open(PORTAL_LOGIN_LOG_FILE, "r", encoding="utf-8") as f:
+                        raw = json.load(f)
+                    if isinstance(raw, dict) and isinstance(raw.get("entries"), list):
+                        entries = raw["entries"]
+                except Exception:
+                    entries = []
+            return self._send_json(200, {"ok": True, "entries": entries})
+
         if req_path == "/api/portal/passwords":
             with portal_auth_lock:
                 conn = cdb.get_conn(CLINICAL_DB_PATH)
@@ -1115,6 +1178,15 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
                 "passwords": exported["passwords"],
             })
 
+        if req_path == "/api/portal/login-log":
+            body = self._read_json_body()
+            user_id = str(body.get("userId") or "").strip()
+            user_name = str(body.get("name") or "").strip()
+            if user_id not in cdb.PORTAL_STAFF_IDS:
+                return self._send_json(400, {"ok": False, "error": "Akun petugas tidak terdaftar."})
+            entries = _record_portal_login_event(user_id, user_name=user_name)
+            return self._send_json(200, {"ok": True, "entries": entries})
+
         if req_path == "/api/auto-sync-all":
             body = self._read_json_body()
             force = bool(body.get("force", False))
@@ -1122,6 +1194,8 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
             auto_publish = bool(body.get("publish", True))
             user_id = str(body.get("user_id") or "").strip()
             user_name = str(body.get("user_name") or "").strip()
+            if trigger.startswith("on_login") and user_id in cdb.PORTAL_STAFF_IDS:
+                _record_portal_login_event(user_id, user_name=user_name)
             result = trigger_auto_sync_all(
                 trigger_type=trigger,
                 force=force,

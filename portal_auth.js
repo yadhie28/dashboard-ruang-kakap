@@ -52,6 +52,7 @@
   const DEFAULT_VAULT_CODES = [50, 48, 50, 54]; // kode pembuka brankas bawaan server
 
   const LOCKOUT_STORAGE_KEY = 'kakap_portal_lockout_v1';
+  const LOGIN_LOG_STORAGE_KEY = 'kakap_portal_login_log_v1';
   let currentUser = null;
   let currentUserPassHash = null; // Hanya disimpan di memori closure selama sesi aktif
   let vaultUnlocked = false;
@@ -733,6 +734,7 @@
         currentUser = user;
         currentUserPassHash = (await sha256Hex(pw)).toLowerCase();
         saveSession(user);
+        recordLoginAttendance(user);
         overlay.style.display = 'none';
         updateHeaderUserUI();
         applyMenuRoleVisibility();
@@ -1223,6 +1225,55 @@
     }
   }
 
+  function recordLoginAttendance(user) {
+    if (!user || !user.id) return;
+    try {
+      const now = new Date();
+      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+      const wib = new Date(utc + 7 * 3600000);
+      const hh = wib.getHours();
+      let shift = 'M';
+      let shiftDate = new Date(wib.getTime());
+      if (hh >= 7 && hh < 14) shift = 'P';
+      else if (hh >= 14 && hh < 21) shift = 'S';
+      else if (hh < 7) shiftDate.setDate(shiftDate.getDate() - 1);
+
+      const yyyy = shiftDate.getFullYear();
+      const mm = String(shiftDate.getMonth() + 1).padStart(2, '0');
+      const dd = String(shiftDate.getDate()).padStart(2, '0');
+      const dateIso = `${yyyy}-${mm}-${dd}`;
+      const loginAtWib = `${wib.getFullYear()}-${String(wib.getMonth() + 1).padStart(2, '0')}-${String(wib.getDate()).padStart(2, '0')} ${String(hh).padStart(2, '0')}:${String(wib.getMinutes()).padStart(2, '0')}:${String(wib.getSeconds()).padStart(2, '0')} WIB`;
+
+      let entries = [];
+      try {
+        const raw = JSON.parse(localStorage.getItem(LOGIN_LOG_STORAGE_KEY) || '[]');
+        if (Array.isArray(raw)) entries = raw;
+      } catch (_) {}
+      const key = `${user.id}|${dateIso}|${shift}`;
+      const existing = entries.find(e => e && `${e.userId}|${e.dateIso}|${e.shift}` === key);
+      if (!existing) {
+        entries.push({
+          userId: user.id,
+          name: user.shortName || user.name || user.id,
+          dateIso,
+          shift,
+          loginAtWib
+        });
+        if (entries.length > 500) entries = entries.slice(-500);
+        localStorage.setItem(LOGIN_LOG_STORAGE_KEY, JSON.stringify(entries));
+      }
+
+      const host = (window.location && window.location.hostname) || '';
+      if (!host.endsWith('github.io') && host !== '') {
+        fetch('/api/portal/login-log', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId: user.id, name: user.shortName || user.name || user.id })
+        }).catch(() => {});
+      }
+    } catch (_) {}
+  }
+
   function init() {
     startIdleWatcher();
     syncPasswordsFromSystem({ force: true });
@@ -1231,6 +1282,7 @@
     applyMenuRoleVisibility();
     if (currentUser) {
       touchActivity(true);
+      recordLoginAttendance(currentUser);
       hideLoginPortal();
       unlockDashboardDataForLoggedInUser();
     } else {

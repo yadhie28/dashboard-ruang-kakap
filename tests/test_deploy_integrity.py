@@ -27,6 +27,7 @@ REQUIRED_JSON_FILES = [
     "ppra_data.json",
     "mutu_selimuthijau_data.json",
     "portal_passwords.json",
+    "portal_login_log.json",
     "jadwal_dinas_data.json",
     "spk_rkk_data.json",
     "spo_alur_data.json",
