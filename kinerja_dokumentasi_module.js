@@ -270,12 +270,16 @@
         shiftMeta,
         cpptToday: 0,
         cpptTotal: 0,
+        eduGivenCount: 0,
+        eduGivenToday: 0,
         patientSet: new Set(),
         eduPatientsSet: new Set(),
         entries: [],
+        eduEntries: [],
       };
     });
 
+    const seenEduKeys = new Set();
     const processEduEntries = (list) => {
       (list || []).forEach(p => {
         const pKey = p.noPendHash || p.mrHash || p.nameHash || p.bed || '';
@@ -286,8 +290,21 @@
           if (dateIso && (dateIso < period.start || dateIso > period.end)) return;
           const matched = matchNurseStaff(edu.pemberi, staffList);
           if (!matched) return;
+          const dedupEduKey = `${matched.id}|${p.mrHash || pKey}|${edu.tglPembuatan || dateIso}`;
+          if (seenEduKeys.has(dedupEduKey)) return;
+          seenEduKeys.add(dedupEduKey);
+
           const m = metricsMap[matched.id];
           if (!m) return;
+          m.eduGivenCount += 1;
+          if (dateIso === todayInfo.iso) m.eduGivenToday += 1;
+          m.eduEntries.push({
+            bed: p.bed || '-',
+            tglPembuatan: edu.tglPembuatan || dateIso || '-',
+            dateIso,
+            ruangan: edu.ruangan || 'Ruang Kakap',
+            pemberi: edu.pemberi || matched.name,
+          });
           if (pKey) {
             m.patientSet.add(pKey);
             m.eduPatientsSet.add(pKey);
@@ -355,7 +372,8 @@
 
     const rows = Object.values(metricsMap).map(m => {
       m.entries.sort((a, b) => (b.dateIso || '').localeCompare(a.dateIso || '') || b.tglCPPT.localeCompare(a.tglCPPT));
-      const documentedDates = new Set(m.entries.map(e => e.dateIso).filter(Boolean));
+      m.eduEntries.sort((a, b) => (b.dateIso || '').localeCompare(a.dateIso || '') || b.tglPembuatan.localeCompare(a.tglPembuatan));
+      const documentedDates = documentedDatesByNurse[m.id] || new Set(m.entries.map(e => e.dateIso).filter(Boolean));
       const loginShifts = (loginByUser[m.id] || []).slice().sort((a, b) => a.dateIso.localeCompare(b.dateIso));
       const missedLoginDates = [];
       let didLoginToday = false;
@@ -374,7 +392,7 @@
 
       const patientCount = m.patientSet.size;
       const eduPatientCount = m.eduPatientsSet.size;
-      const score = m.cpptTotal + eduPatientCount;
+      const score = m.cpptTotal + m.eduGivenCount;
       return {
         ...m,
         patientCount,
@@ -428,8 +446,10 @@
     const totalCpptToday = rows.reduce((s, r) => s + r.cpptToday, 0);
     const activeDocToday = rows.filter(r => r.cpptToday > 0).length;
     const totalCpptArchive = rows.reduce((s, r) => s + r.cpptTotal, 0);
-    const zeroDocNurses = rows.filter(r => r.cpptTotal === 0);
-    const nonDocRecords = rows.filter(r => r.cpptTotal === 0 || r.missedLoginDates.length > 0);
+    const totalEduGiven = rows.reduce((s, r) => s + r.eduGivenCount, 0);
+    const activeEduNurses = rows.filter(r => r.eduGivenCount > 0).length;
+    const zeroDocNurses = rows.filter(r => r.cpptTotal === 0 && r.eduGivenCount === 0);
+    const nonDocRecords = rows.filter(r => (r.cpptTotal === 0 && r.eduGivenCount === 0) || r.missedLoginDates.length > 0);
 
     const q = state.search.trim().toLowerCase();
     const filtered = rows.filter(r => {
@@ -480,9 +500,9 @@
             <div style="font-size:0.76rem;color:#1e40af;">Riwayat aktif pasien Kakap</div>
           </div>
           <div class="analytics-card" style="padding:12px 14px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);">
-            <div style="font-size:0.75rem;color:#b45309;font-weight:700;">Edukasi SIMRS Bangsal</div>
-            <div style="font-size:1.45rem;font-weight:800;color:#b45309;margin-top:2px;">${wardEduFilled} / ${wardErmTotal}</div>
-            <div style="font-size:0.76rem;color:#92400e;">Pemberian Informasi &amp; Edukasi</div>
+            <div style="font-size:0.75rem;color:#b45309;font-weight:700;">Total Edukasi Diberikan</div>
+            <div style="font-size:1.45rem;font-weight:800;color:#b45309;margin-top:2px;">${totalEduGiven} Edukasi</div>
+            <div style="font-size:0.76rem;color:#92400e;">Oleh ${activeEduNurses} perawat &bull; Bangsal: ${wardEduFilled}/${wardErmTotal} pasien</div>
           </div>
         </div>
       </div>
@@ -549,9 +569,10 @@
                     : (r.didLoginToday
                       ? `<span class="badge" style="background:rgba(245,158,11,0.14);color:#b45309;border:1px solid rgba(245,158,11,0.35);">🕒 Login Belum CPPT</span>`
                       : `<span class="badge badge-outline" style="color:var(--text-muted);">— Belum Login</span>`);
-                  const eduText = r.patientCount > 0
-                    ? `${r.eduPatientCount} / ${r.patientCount}`
-                    : '-';
+                  const eduText = r.eduGivenCount > 0
+                    ? `${r.eduGivenCount} Edukasi`
+                    : '0';
+                  const totalDocItems = r.cpptTotal + r.eduGivenCount;
                   const isSelected = state.selectedNurseId === r.id;
                   const barColor = r.rank <= 3 ? '#10b981' : (r.score > 0 ? '#3b82f6' : '#cbd5e1');
                   return `
@@ -569,7 +590,7 @@
                       <td style="text-align:center;font-weight:800;color:${r.cpptToday > 0 ? '#059669' : 'var(--text-muted)'};">${r.cpptToday}</td>
                       <td style="text-align:center;font-weight:700;">${r.cpptTotal}</td>
                       <td style="text-align:center;">
-                        <span class="badge ${r.eduPatientCount > 0 ? 'badge-primary' : 'badge-outline'}">${esc(eduText)}</span>
+                        <span class="badge ${r.eduGivenCount > 0 ? 'badge-primary' : 'badge-outline'}">${esc(eduText)}</span>
                       </td>
                       <td>
                         <div style="display:flex;align-items:center;gap:8px;">
@@ -581,8 +602,8 @@
                       </td>
                       <td style="text-align:center;">${statusBadge}</td>
                       <td style="text-align:center;">
-                        <button type="button" class="btn btn-secondary btn-sm kd-detail-btn" data-nurse-id="${esc(r.id)}" ${r.cpptTotal === 0 ? 'disabled' : ''}>
-                          ${isSelected ? 'Tutup' : `Lihat (${r.cpptTotal})`}
+                        <button type="button" class="btn btn-secondary btn-sm kd-detail-btn" data-nurse-id="${esc(r.id)}" ${totalDocItems === 0 ? 'disabled' : ''}>
+                          ${isSelected ? 'Tutup' : `Lihat (${totalDocItems})`}
                         </button>
                       </td>
                     </tr>
@@ -647,11 +668,23 @@
         <div class="analytics-card" style="margin-top:16px;border-left:4px solid #2563eb;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
             <div>
-              <h3 style="margin:0;font-size:1.05rem;">📋 Rincian Dokumentasi CPPT — ${esc(selectedNurse.name)}</h3>
-              <span style="font-size:0.78rem;color:var(--text-muted);">${selectedNurse.cpptToday} entri hari ini • ${selectedNurse.cpptTotal} entri terpantau</span>
+              <h3 style="margin:0;font-size:1.05rem;">📋 Rincian Dokumentasi CPPT &amp; Edukasi — ${esc(selectedNurse.name)}</h3>
+              <span style="font-size:0.78rem;color:var(--text-muted);">${selectedNurse.cpptToday} CPPT hari ini &bull; ${selectedNurse.cpptTotal} CPPT terpantau &bull; ${selectedNurse.eduGivenCount} Edukasi Form 55</span>
             </div>
             <button type="button" class="btn btn-secondary btn-sm" id="btnKdCloseDetail">Tutup</button>
           </div>
+          ${selectedNurse.eduEntries.length > 0 ? `
+            <div style="margin-bottom:14px;">
+              <div style="font-size:0.82rem;font-weight:700;color:#b45309;margin-bottom:6px;">📘 Pemberian Informasi &amp; Edukasi Terintegrasi (${selectedNurse.eduEntries.length} entri)</div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                ${selectedNurse.eduEntries.map(ed => `
+                  <div style="padding:8px 10px;border-radius:8px;border:1px solid rgba(245,158,11,0.3);background:rgba(245,158,11,0.06);font-size:0.8rem;">
+                    <strong>Bed ${esc(ed.bed)}</strong> &bull; ${esc(ed.tglPembuatan)} &bull; <span style="color:var(--text-muted);">${esc(ed.ruangan)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
           <div style="display:flex;flex-direction:column;gap:10px;">
             ${selectedNurse.entries.map(e => `
               <div style="padding:10px 12px;border-radius:8px;border:1px solid var(--border-color);background:var(--bg-muted);">
