@@ -69,9 +69,9 @@
         "2026-12-28",
         "2026-12-29"
       ],
-      "totalObservations": 2236,
+      "totalObservations": 2237,
       "observationsIncludedCount": 244,
-      "observationsExcludedCount": 1992,
+      "observationsExcludedCount": 1993,
       "totalUniquePatients": 390,
       "uniqueIncludedCount": 40,
       "uniqueExcludedCount": 350,
@@ -584,7 +584,7 @@
                 "2026-12-28",
                 "2026-12-29"
               ],
-              "diagnosis": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD",
+              "diagnosis": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD | Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD hipokalemia",
               "reason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)"
             },
             {
@@ -1876,9 +1876,10 @@
                 "2026-11-28",
                 "2026-11-29",
                 "2026-11-30",
-                "2026-12-01"
+                "2026-12-01",
+                "2026-12-29"
               ],
-              "diagnosis": "Pansitopenia | Pansitopenia kardiomegali | Pansitopenia Kardiomegali Skoliosis | Pansitopenia Kardiomegali Skoliosis Bronkitis | Pansitopenia Kardiomegali Skoliosis HAP Asma bronkiale | Pansitopenia Kardiomegali Skoliosis Bronkitis leukopenia"
+              "diagnosis": "Pansitopenia | Pansitopenia kardiomegali | Pansitopenia Kardiomegali Skoliosis | Pansitopenia Kardiomegali Skoliosis Bronkitis | Pansitopenia Kardiomegali Skoliosis HAP Asma bronkiale | Pansitopenia Kardiomegali Skoliosis Bronkitis leukopenia | Pansitopenia Hipokalemia"
             },
             {
               "mrNo": "0030****",
@@ -3523,7 +3524,7 @@
                 "2026-12-28",
                 "2026-12-29"
               ],
-              "diagnosis": "anemia hipokalemia hipoalbumin posr orif femur | anemia hipokalemia hipoalbumin post orif femur sup osteomielitis"
+              "diagnosis": "anemia hipokalemia hipoalbumin posr orif femur | anemia hipokalemia hipoalbumin post orif femur sup osteomielitis | Anemia Hipokalemia Hipoalbumin Post orif femur Susp osteomielitis"
             },
             {
               "mrNo": "0011****",
@@ -4008,7 +4009,7 @@
                 "2026-12-28",
                 "2026-12-29"
               ],
-              "diagnosis": "Obs. vomitus low intake hiponatremia"
+              "diagnosis": "Obs. vomitus low intake hiponatremia | Obs. vomitus low intake hiponatremia akut"
             }
           ],
           "pct": 68.0
@@ -5131,7 +5132,7 @@
                 "2026-12-28",
                 "2026-12-29"
               ],
-              "diagnosis": "CKD on HD febris h1 susp Infected CDL Hipertensi"
+              "diagnosis": "CKD on HD febris h1 susp Infected CDL Hipertensi | CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD"
             },
             {
               "mrNo": "0031****",
@@ -5141,7 +5142,7 @@
                 "2026-12-28",
                 "2026-12-29"
               ],
-              "diagnosis": "Hipokalemia AKI dd CKD"
+              "diagnosis": "Hipokalemia AKI dd CKD | Hipokalemia AKI dd CKD Susp Polisitemia vera"
             }
           ],
           "pct": 23.7
@@ -5940,10 +5941,10 @@
         },
         {
           "date": "2026-12-29",
-          "total": 39,
+          "total": 40,
           "included": 7,
-          "excluded": 32,
-          "coveragePct": 17.9
+          "excluded": 33,
+          "coveragePct": 17.5
         }
       ],
       "uniquePatientsList": [
@@ -15278,27 +15279,29 @@
             "2026-11-28",
             "2026-11-29",
             "2026-11-30",
-            "2026-12-01"
+            "2026-12-01",
+            "2026-12-29"
           ],
-          "daysInWard": 13,
+          "daysInWard": 14,
           "diagnoses": [
             "Pansitopenia",
             "Pansitopenia kardiomegali",
             "Pansitopenia Kardiomegali Skoliosis",
             "Pansitopenia Kardiomegali Skoliosis Bronkitis",
             "Pansitopenia Kardiomegali Skoliosis HAP Asma bronkiale",
-            "Pansitopenia Kardiomegali Skoliosis Bronkitis leukopenia"
+            "Pansitopenia Kardiomegali Skoliosis Bronkitis leukopenia",
+            "Pansitopenia Hipokalemia"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 13,
+          "losLatest": 1,
           "gender": "P",
           "age": "",
           "mrHash": "632afdf75bbd2d9e",
           "nameHash": "d3d9d003f5c0ff20",
-          "diagnosisSpreadsheet": "Pansitopenia | Pansitopenia kardiomegali | Pansitopenia Kardiomegali Skoliosis | Pansitopenia Kardiomegali Skoliosis Bronkitis | Pansitopenia Kardiomegali Skoliosis HAP Asma bronkiale | Pansitopenia Kardiomegali Skoliosis Bronkitis leukopenia",
+          "diagnosisSpreadsheet": "Pansitopenia | Pansitopenia kardiomegali | Pansitopenia Kardiomegali Skoliosis | Pansitopenia Kardiomegali Skoliosis Bronkitis | Pansitopenia Kardiomegali Skoliosis HAP Asma bronkiale | Pansitopenia Kardiomegali Skoliosis Bronkitis leukopenia | Pansitopenia Hipokalemia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -22882,7 +22885,8 @@
           "diagnoses": [
             "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4",
             "Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4",
-            "Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD"
+            "Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD",
+            "Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD hipokalemia"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -22893,7 +22897,7 @@
           "age": "",
           "mrHash": "d852c6572b5b7d53",
           "nameHash": "421a629b775ba545",
-          "diagnosisSpreadsheet": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD"
+          "diagnosisSpreadsheet": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD | Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD hipokalemia"
         },
         {
           "key": "3ac93615681b2fe2",
@@ -23055,7 +23059,8 @@
           "daysInWard": 13,
           "diagnoses": [
             "anemia hipokalemia hipoalbumin posr orif femur",
-            "anemia hipokalemia hipoalbumin post orif femur sup osteomielitis"
+            "anemia hipokalemia hipoalbumin post orif femur sup osteomielitis",
+            "Anemia Hipokalemia Hipoalbumin Post orif femur Susp osteomielitis"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -23066,7 +23071,7 @@
           "age": "",
           "mrHash": "7ef3672170cf7a8a",
           "nameHash": "c8e9308420da4ba7",
-          "diagnosisSpreadsheet": "anemia hipokalemia hipoalbumin posr orif femur | anemia hipokalemia hipoalbumin post orif femur sup osteomielitis",
+          "diagnosisSpreadsheet": "anemia hipokalemia hipoalbumin posr orif femur | anemia hipokalemia hipoalbumin post orif femur sup osteomielitis | Anemia Hipokalemia Hipoalbumin Post orif femur Susp osteomielitis",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -25011,7 +25016,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Obs. vomitus low intake hiponatremia"
+            "Obs. vomitus low intake hiponatremia",
+            "Obs. vomitus low intake hiponatremia akut"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -25022,7 +25028,7 @@
           "age": "25 th",
           "mrHash": "9b6aaf7e95b099b0",
           "nameHash": "b362c73bcc525cd6",
-          "diagnosisSpreadsheet": "Obs. vomitus low intake hiponatremia",
+          "diagnosisSpreadsheet": "Obs. vomitus low intake hiponatremia | Obs. vomitus low intake hiponatremia akut",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -25040,7 +25046,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "CKD on HD febris h1 susp Infected CDL Hipertensi"
+            "CKD on HD febris h1 susp Infected CDL Hipertensi",
+            "CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -25051,7 +25058,7 @@
           "age": "57 th",
           "mrHash": "fdd6e769133f71f0",
           "nameHash": "7cf5c4f485895b51",
-          "diagnosisSpreadsheet": "CKD on HD febris h1 susp Infected CDL Hipertensi",
+          "diagnosisSpreadsheet": "CKD on HD febris h1 susp Infected CDL Hipertensi | CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -25069,7 +25076,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Hipokalemia AKI dd CKD"
+            "Hipokalemia AKI dd CKD",
+            "Hipokalemia AKI dd CKD Susp Polisitemia vera"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -25080,7 +25088,7 @@
           "age": "47 th",
           "mrHash": "217342246514f7a7",
           "nameHash": "125a3df3466328f9",
-          "diagnosisSpreadsheet": "Hipokalemia AKI dd CKD",
+          "diagnosisSpreadsheet": "Hipokalemia AKI dd CKD | Hipokalemia AKI dd CKD Susp Polisitemia vera",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -32472,7 +32480,8 @@
           "diagnoses": [
             "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4",
             "Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4",
-            "Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD"
+            "Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD",
+            "Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD hipokalemia"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -32483,7 +32492,7 @@
           "age": "",
           "mrHash": "d852c6572b5b7d53",
           "nameHash": "421a629b775ba545",
-          "diagnosisSpreadsheet": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD"
+          "diagnosisSpreadsheet": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD | Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD hipokalemia"
         },
         {
           "key": "18bcd07e316bfc6d",
@@ -36906,27 +36915,29 @@
             "2026-11-28",
             "2026-11-29",
             "2026-11-30",
-            "2026-12-01"
+            "2026-12-01",
+            "2026-12-29"
           ],
-          "daysInWard": 13,
+          "daysInWard": 14,
           "diagnoses": [
             "Pansitopenia",
             "Pansitopenia kardiomegali",
             "Pansitopenia Kardiomegali Skoliosis",
             "Pansitopenia Kardiomegali Skoliosis Bronkitis",
             "Pansitopenia Kardiomegali Skoliosis HAP Asma bronkiale",
-            "Pansitopenia Kardiomegali Skoliosis Bronkitis leukopenia"
+            "Pansitopenia Kardiomegali Skoliosis Bronkitis leukopenia",
+            "Pansitopenia Hipokalemia"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 13,
+          "losLatest": 1,
           "gender": "P",
           "age": "",
           "mrHash": "632afdf75bbd2d9e",
           "nameHash": "d3d9d003f5c0ff20",
-          "diagnosisSpreadsheet": "Pansitopenia | Pansitopenia kardiomegali | Pansitopenia Kardiomegali Skoliosis | Pansitopenia Kardiomegali Skoliosis Bronkitis | Pansitopenia Kardiomegali Skoliosis HAP Asma bronkiale | Pansitopenia Kardiomegali Skoliosis Bronkitis leukopenia",
+          "diagnosisSpreadsheet": "Pansitopenia | Pansitopenia kardiomegali | Pansitopenia Kardiomegali Skoliosis | Pansitopenia Kardiomegali Skoliosis Bronkitis | Pansitopenia Kardiomegali Skoliosis HAP Asma bronkiale | Pansitopenia Kardiomegali Skoliosis Bronkitis leukopenia | Pansitopenia Hipokalemia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -42761,7 +42772,8 @@
           "daysInWard": 13,
           "diagnoses": [
             "anemia hipokalemia hipoalbumin posr orif femur",
-            "anemia hipokalemia hipoalbumin post orif femur sup osteomielitis"
+            "anemia hipokalemia hipoalbumin post orif femur sup osteomielitis",
+            "Anemia Hipokalemia Hipoalbumin Post orif femur Susp osteomielitis"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -42772,7 +42784,7 @@
           "age": "",
           "mrHash": "7ef3672170cf7a8a",
           "nameHash": "c8e9308420da4ba7",
-          "diagnosisSpreadsheet": "anemia hipokalemia hipoalbumin posr orif femur | anemia hipokalemia hipoalbumin post orif femur sup osteomielitis",
+          "diagnosisSpreadsheet": "anemia hipokalemia hipoalbumin posr orif femur | anemia hipokalemia hipoalbumin post orif femur sup osteomielitis | Anemia Hipokalemia Hipoalbumin Post orif femur Susp osteomielitis",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -44467,7 +44479,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Obs. vomitus low intake hiponatremia"
+            "Obs. vomitus low intake hiponatremia",
+            "Obs. vomitus low intake hiponatremia akut"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -44478,7 +44491,7 @@
           "age": "25 th",
           "mrHash": "9b6aaf7e95b099b0",
           "nameHash": "b362c73bcc525cd6",
-          "diagnosisSpreadsheet": "Obs. vomitus low intake hiponatremia",
+          "diagnosisSpreadsheet": "Obs. vomitus low intake hiponatremia | Obs. vomitus low intake hiponatremia akut",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -44496,7 +44509,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "CKD on HD febris h1 susp Infected CDL Hipertensi"
+            "CKD on HD febris h1 susp Infected CDL Hipertensi",
+            "CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -44507,7 +44521,7 @@
           "age": "57 th",
           "mrHash": "fdd6e769133f71f0",
           "nameHash": "7cf5c4f485895b51",
-          "diagnosisSpreadsheet": "CKD on HD febris h1 susp Infected CDL Hipertensi",
+          "diagnosisSpreadsheet": "CKD on HD febris h1 susp Infected CDL Hipertensi | CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -44525,7 +44539,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Hipokalemia AKI dd CKD"
+            "Hipokalemia AKI dd CKD",
+            "Hipokalemia AKI dd CKD Susp Polisitemia vera"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -44536,7 +44551,7 @@
           "age": "47 th",
           "mrHash": "217342246514f7a7",
           "nameHash": "125a3df3466328f9",
-          "diagnosisSpreadsheet": "Hipokalemia AKI dd CKD",
+          "diagnosisSpreadsheet": "Hipokalemia AKI dd CKD | Hipokalemia AKI dd CKD Susp Polisitemia vera",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -44544,10 +44559,10 @@
       ]
     },
     "today": {
-      "totalInpatients": 39,
+      "totalInpatients": 40,
       "denominatorIncluded": 8,
-      "totalExcluded": 31,
-      "wardCoveragePct": 20.5,
+      "totalExcluded": 32,
+      "wardCoveragePct": 20.0,
       "perCpDenominator": {
         "CP-MAMMAE-001": 1,
         "CP-DMCKD-002": 4,
@@ -44592,7 +44607,7 @@
           "bed": "6.1",
           "name": "Ny. L***",
           "mrNo": "0031****",
-          "diagnosis": "Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD",
+          "diagnosis": "Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD hipokalemia",
           "doctor": "dr. Decky Andrea, Sp.PD",
           "los": 14,
           "gender": "P",
@@ -44732,7 +44747,7 @@
           "bed": "1.4",
           "name": "Tn. B*** S***",
           "mrNo": "0030****",
-          "diagnosis": "anemia hipokalemia hipoalbumin post orif femur sup osteomielitis",
+          "diagnosis": "Anemia Hipokalemia Hipoalbumin Post orif femur Susp osteomielitis",
           "doctor": "dr. Decky Andrea, Sp.PD",
           "los": 13,
           "gender": "L",
@@ -44970,7 +44985,7 @@
           "bed": "7.1",
           "name": "Tn. M*** I***",
           "mrNo": "0031****",
-          "diagnosis": "Obs. vomitus low intake hiponatremia",
+          "diagnosis": "Obs. vomitus low intake hiponatremia akut",
           "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
           "los": 2,
           "gender": "L",
@@ -45012,7 +45027,7 @@
           "bed": "8.1",
           "name": "Tn. M*** B***",
           "mrNo": "0029****",
-          "diagnosis": "CKD on HD febris h1 susp Infected CDL Hipertensi",
+          "diagnosis": "CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD",
           "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
           "los": 2,
           "gender": "L",
@@ -45054,7 +45069,7 @@
           "bed": "8.4",
           "name": "Tn. N*** L***",
           "mrNo": "0031****",
-          "diagnosis": "Hipokalemia AKI dd CKD",
+          "diagnosis": "Hipokalemia AKI dd CKD Susp Polisitemia vera",
           "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
           "los": 2,
           "gender": "L",
@@ -45119,13 +45134,27 @@
           "date": "2026-12-29",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
+          "bed": "ISOLASI",
+          "name": "Ny. T*** S*** L***",
+          "mrNo": "0030****",
+          "diagnosis": "Pansitopenia Hipokalemia",
+          "doctor": "dr. Danar Anggrahini K.D., Sp.PD-KGH, FINASIM",
+          "los": 1,
+          "gender": "P",
+          "age": "88 th",
+          "admissionDate": "29/12/2026",
+          "date": "2026-12-29",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         }
       ]
     },
     "historical": {
-      "totalRecords": 2236,
+      "totalRecords": 2237,
       "uniqueIncludedCount": 40,
-      "totalExcludedRecords": 1992,
+      "totalExcludedRecords": 1993,
       "perCpDenominator": {
         "CP-MAMMAE-001": 1,
         "CP-DMCKD-002": 31,
@@ -52362,7 +52391,8 @@
           "diagnoses": [
             "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4",
             "Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4",
-            "Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD"
+            "Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD",
+            "Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD hipokalemia"
           ],
           "status": "INCLUDED",
           "cpId": "CP-DMCKD-002",
@@ -52373,7 +52403,7 @@
           "age": "",
           "mrHash": "d852c6572b5b7d53",
           "nameHash": "421a629b775ba545",
-          "diagnosisSpreadsheet": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD"
+          "diagnosisSpreadsheet": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD | Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD hipokalemia"
         },
         {
           "key": "18bcd07e316bfc6d",
@@ -56796,27 +56826,29 @@
             "2026-11-28",
             "2026-11-29",
             "2026-11-30",
-            "2026-12-01"
+            "2026-12-01",
+            "2026-12-29"
           ],
-          "daysInWard": 13,
+          "daysInWard": 14,
           "diagnoses": [
             "Pansitopenia",
             "Pansitopenia kardiomegali",
             "Pansitopenia Kardiomegali Skoliosis",
             "Pansitopenia Kardiomegali Skoliosis Bronkitis",
             "Pansitopenia Kardiomegali Skoliosis HAP Asma bronkiale",
-            "Pansitopenia Kardiomegali Skoliosis Bronkitis leukopenia"
+            "Pansitopenia Kardiomegali Skoliosis Bronkitis leukopenia",
+            "Pansitopenia Hipokalemia"
           ],
           "status": "EXCLUDED",
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 13,
+          "losLatest": 1,
           "gender": "P",
           "age": "",
           "mrHash": "632afdf75bbd2d9e",
           "nameHash": "d3d9d003f5c0ff20",
-          "diagnosisSpreadsheet": "Pansitopenia | Pansitopenia kardiomegali | Pansitopenia Kardiomegali Skoliosis | Pansitopenia Kardiomegali Skoliosis Bronkitis | Pansitopenia Kardiomegali Skoliosis HAP Asma bronkiale | Pansitopenia Kardiomegali Skoliosis Bronkitis leukopenia",
+          "diagnosisSpreadsheet": "Pansitopenia | Pansitopenia kardiomegali | Pansitopenia Kardiomegali Skoliosis | Pansitopenia Kardiomegali Skoliosis Bronkitis | Pansitopenia Kardiomegali Skoliosis HAP Asma bronkiale | Pansitopenia Kardiomegali Skoliosis Bronkitis leukopenia | Pansitopenia Hipokalemia",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -62651,7 +62683,8 @@
           "daysInWard": 13,
           "diagnoses": [
             "anemia hipokalemia hipoalbumin posr orif femur",
-            "anemia hipokalemia hipoalbumin post orif femur sup osteomielitis"
+            "anemia hipokalemia hipoalbumin post orif femur sup osteomielitis",
+            "Anemia Hipokalemia Hipoalbumin Post orif femur Susp osteomielitis"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -62662,7 +62695,7 @@
           "age": "",
           "mrHash": "7ef3672170cf7a8a",
           "nameHash": "c8e9308420da4ba7",
-          "diagnosisSpreadsheet": "anemia hipokalemia hipoalbumin posr orif femur | anemia hipokalemia hipoalbumin post orif femur sup osteomielitis",
+          "diagnosisSpreadsheet": "anemia hipokalemia hipoalbumin posr orif femur | anemia hipokalemia hipoalbumin post orif femur sup osteomielitis | Anemia Hipokalemia Hipoalbumin Post orif femur Susp osteomielitis",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -64357,7 +64390,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Obs. vomitus low intake hiponatremia"
+            "Obs. vomitus low intake hiponatremia",
+            "Obs. vomitus low intake hiponatremia akut"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -64368,7 +64402,7 @@
           "age": "25 th",
           "mrHash": "9b6aaf7e95b099b0",
           "nameHash": "b362c73bcc525cd6",
-          "diagnosisSpreadsheet": "Obs. vomitus low intake hiponatremia",
+          "diagnosisSpreadsheet": "Obs. vomitus low intake hiponatremia | Obs. vomitus low intake hiponatremia akut",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -64386,7 +64420,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "CKD on HD febris h1 susp Infected CDL Hipertensi"
+            "CKD on HD febris h1 susp Infected CDL Hipertensi",
+            "CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -64397,7 +64432,7 @@
           "age": "57 th",
           "mrHash": "fdd6e769133f71f0",
           "nameHash": "7cf5c4f485895b51",
-          "diagnosisSpreadsheet": "CKD on HD febris h1 susp Infected CDL Hipertensi",
+          "diagnosisSpreadsheet": "CKD on HD febris h1 susp Infected CDL Hipertensi | CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -64415,7 +64450,8 @@
           ],
           "daysInWard": 2,
           "diagnoses": [
-            "Hipokalemia AKI dd CKD"
+            "Hipokalemia AKI dd CKD",
+            "Hipokalemia AKI dd CKD Susp Polisitemia vera"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -64426,7 +64462,7 @@
           "age": "47 th",
           "mrHash": "217342246514f7a7",
           "nameHash": "125a3df3466328f9",
-          "diagnosisSpreadsheet": "Hipokalemia AKI dd CKD",
+          "diagnosisSpreadsheet": "Hipokalemia AKI dd CKD | Hipokalemia AKI dd CKD Susp Polisitemia vera",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -80096,8 +80132,8 @@
           "isRealPatient": true,
           "denominatorStatus": "INCLUDED",
           "inclusionReason": "Inklusi: Diagnosa sesuai Clinical Pathway DM Tipe II + CKD (ICD-10 E11.22)",
-          "diagnosisSpreadsheet": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD",
-          "diagnosisOfficial": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD",
+          "diagnosisSpreadsheet": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD | Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD hipokalemia",
+          "diagnosisOfficial": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD | Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD hipokalemia",
           "icd10Codes": [],
           "auditSource": "MENUNGGU_AUDIT_SIMRS",
           "simrsEvidence": null,
@@ -85279,7 +85315,7 @@
         "Sheet 2026-12-29"
       ],
       "totalUniqueInpatients": 390,
-      "totalObservations": 2236,
+      "totalObservations": 2237,
       "auditedWithSimrs": 24
     },
     "realSummary": {
@@ -90245,7 +90281,7 @@
         "statusEnrollment": "AKTIF",
         "auditSource": "MENUNGGU_AUDIT_SIMRS",
         "icd10Codes": [],
-        "diagnosisOfficial": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD",
+        "diagnosisOfficial": "Selulitis pedis dx DM type 2 susp PAD Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx DM type 2 Anemia Hipoalbumin CKD stg 3-4 | Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD | Selulitis pedis dx PAD DM type 2 Anemia Hipoalbumin AKI dd CKD hipokalemia",
         "simrsEvidence": null,
         "rawScore": null,
         "adjScore": null,
