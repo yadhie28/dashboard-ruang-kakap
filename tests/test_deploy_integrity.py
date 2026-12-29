@@ -49,6 +49,7 @@ REQUIRED_JS_FILES = [
     "arsip_spk_rkk_module.js",
     "arsip_spo_alur_module.js",
     "arsip_dokter_module.js",
+    "kinerja_dokumentasi_module.js",
 ]
 
 

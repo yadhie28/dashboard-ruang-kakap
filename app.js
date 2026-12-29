@@ -249,6 +249,11 @@ function refreshAllExternalModules(force = true) {
     }
   } catch (_) {}
   try {
+    if (window.KinerjaDokumentasiModule && typeof window.KinerjaDokumentasiModule.refresh === 'function') {
+      window.KinerjaDokumentasiModule.refresh();
+    }
+  } catch (_) {}
+  try {
     if (window.PembagianPasienModule && typeof window.PembagianPasienModule.refresh === 'function') {
       window.PembagianPasienModule.refresh();
     }
