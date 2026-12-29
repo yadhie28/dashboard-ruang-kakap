@@ -999,6 +999,9 @@
               <button type="button" class="btn btn-secondary btn-sm" id="ppToggleWaPreviewBtn">
                 ${state.showWaPreview ? '✕ Tutup Pratinjau WA' : '👁️ Pratinjau WA'}
               </button>
+              <button type="button" class="btn btn-primary btn-sm" id="ppSaveFormasiBtn" title="Simpan formasi perawat dinas nyata Shift Pagi untuk cek silang dengan dokumentasi SIMRS">
+                💾 Simpan Formasi
+              </button>
               ${
                 assignment.isCustomized
                   ? `<button type="button" class="btn btn-secondary btn-sm" id="ppResetDayBtn" style="color:#d97706;border-color:#fcd34d;">↺ Reset Jadwal Resmi</button>`
@@ -1350,6 +1353,76 @@
         mutateDayOverride((ov) => {
           if (!ov.nurseIds.includes(uid)) ov.nurseIds.push(uid);
         });
+      });
+    }
+
+    const saveFormasiBtn = document.getElementById('ppSaveFormasiBtn');
+    if (saveFormasiBtn) {
+      saveFormasiBtn.addEventListener('click', async () => {
+        const dayNum = state.selectedDay;
+        const month = (state.schedule && state.schedule.month) || '';
+        const dateIso = month ? `${month}-${String(dayNum).padStart(2, '0')}` : new Date().toISOString().slice(0, 10);
+        const assignment = getActiveAssignment(dayNum);
+        const user = (window.KakapPortalAuth && typeof window.KakapPortalAuth.getCurrentUser === 'function')
+          ? window.KakapPortalAuth.getCurrentUser()
+          : null;
+        const now = new Date();
+        const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+        const wib = new Date(utc + 7 * 3600000);
+        const savedAtWib = `${wib.getFullYear()}-${String(wib.getMonth() + 1).padStart(2, '0')}-${String(wib.getDate()).padStart(2, '0')} ${String(wib.getHours()).padStart(2, '0')}:${String(wib.getMinutes()).padStart(2, '0')}:${String(wib.getSeconds()).padStart(2, '0')} WIB`;
+
+        const payload = {
+          dateIso,
+          shift: 'P',
+          pjKatim1Id: assignment.pjKatim1Id || '',
+          pjKatim2Id: assignment.pjKatim2Id || '',
+          nurseIds: Array.isArray(assignment.nurseIds) ? assignment.nurseIds.slice() : [],
+          nurseNames: (assignment.nurseIds || []).map((uid) => {
+            const st = getStaffById(uid);
+            return st ? st.name : uid;
+          }),
+          savedBy: user ? (user.shortName || user.name || user.id) : 'Petugas',
+          savedAtWib,
+        };
+
+        try {
+          const raw = JSON.parse(localStorage.getItem('kakap_formasi_shift_v1') || '{}');
+          const store = (raw && typeof raw === 'object') ? raw : {};
+          store[dateIso] = payload;
+          localStorage.setItem('kakap_formasi_shift_v1', JSON.stringify(store));
+        } catch (_) {}
+
+        let savedServer = false;
+        const host = (window.location && window.location.hostname) || '';
+        if (!host.endsWith('github.io') && host !== '') {
+          try {
+            saveFormasiBtn.disabled = true;
+            saveFormasiBtn.textContent = '⏳ Menyimpan...';
+            const resp = await fetch('/api/pembagian/save-formasi', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            if (resp.ok) {
+              const j = await resp.json();
+              savedServer = Boolean(j && j.ok);
+            }
+          } catch (_) {
+          } finally {
+            saveFormasiBtn.disabled = false;
+            saveFormasiBtn.textContent = '💾 Simpan Formasi';
+          }
+        }
+
+        if (window.KinerjaDokumentasiModule && typeof window.KinerjaDokumentasiModule.refresh === 'function') {
+          try { window.KinerjaDokumentasiModule.refresh(); } catch (_) {}
+        }
+        if (typeof window.showToast === 'function') {
+          window.showToast(
+            `✅ Formasi Shift Pagi (${dateIso}) tersimpan (${payload.nurseIds.length} perawat pelaksana${savedServer ? ' • Server & Lokal' : ' • Lokal'}) untuk cek silang dokumentasi SIMRS.`,
+            'success'
+          );
+        }
       });
     }
 

@@ -48,6 +48,7 @@
     erm: null,
     history: null,
     loginLog: [],
+    formations: {},
     search: '',
     filter: 'all', // 'all' | 'cppt_today' | 'dinas_belum' | 'dinas_today'
     periodMode: 'since_nov3', // 'since_nov3' | 'today' | 'dec_2026' | 'nov_2026' | 'custom'
@@ -169,17 +170,30 @@
       const host = (window.location && window.location.hostname) || '';
       const isStaticCloud = host.endsWith('github.io') || host === '';
       const loginLogUrl = isStaticCloud ? `portal_login_log.json?t=${ts}` : `/api/portal/login-log?t=${ts}`;
-      const [jdRes, cpptRes, ermRes, histRes, loginRes] = await Promise.all([
+      const formasiUrl = isStaticCloud ? `kakap_formasi_shift.json?t=${ts}` : `/api/pembagian/formasi?t=${ts}`;
+      const [jdRes, cpptRes, ermRes, histRes, loginRes, formasiRes] = await Promise.all([
         fetch(`jadwal_dinas_data.json?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
         fetch(`simrs_cppt_instruksi.json?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
         fetch(`simrs_erm_status.json?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
         fetch(`simrs_erm_history.json?t=${ts}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
         fetch(loginLogUrl, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+        fetch(formasiUrl, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
       ]);
       state.jadwal = jdRes;
       state.cppt = cpptRes;
       state.erm = ermRes;
       state.history = histRes;
+
+      const mergedFormations = Object.assign({}, (formasiRes && formasiRes.formations) ? formasiRes.formations : {});
+      try {
+        const localF = JSON.parse(localStorage.getItem('kakap_formasi_shift_v1') || '{}');
+        if (localF && typeof localF === 'object') {
+          Object.keys(localF).forEach(dt => {
+            if (localF[dt] && typeof localF[dt] === 'object') mergedFormations[dt] = localF[dt];
+          });
+        }
+      } catch (_) {}
+      state.formations = mergedFormations;
 
       const mergedLog = [];
       const seenLogKeys = new Set();
@@ -370,23 +384,57 @@
       loginByUser[ev.userId].push(ev);
     });
 
+    const formasiByUser = {};
+    Object.keys(state.formations || {}).forEach(dt => {
+      const f = state.formations[dt];
+      const dateIso = (f && f.dateIso) || dt;
+      if (!dateIso || dateIso < period.start || dateIso > period.end || dateIso > todayInfo.iso) return;
+      (f && Array.isArray(f.nurseIds) ? f.nurseIds : []).forEach(uid => {
+        if (!formasiByUser[uid]) formasiByUser[uid] = [];
+        formasiByUser[uid].push({ dateIso, shift: f.shift || 'P', source: 'Formasi Pagi' });
+      });
+    });
+
     const rows = Object.values(metricsMap).map(m => {
       m.entries.sort((a, b) => (b.dateIso || '').localeCompare(a.dateIso || '') || b.tglCPPT.localeCompare(a.tglCPPT));
       m.eduEntries.sort((a, b) => (b.dateIso || '').localeCompare(a.dateIso || '') || b.tglPembuatan.localeCompare(a.tglPembuatan));
       const documentedDates = documentedDatesByNurse[m.id] || new Set(m.entries.map(e => e.dateIso).filter(Boolean));
       const loginShifts = (loginByUser[m.id] || []).slice().sort((a, b) => a.dateIso.localeCompare(b.dateIso));
+      const formasiShifts = (formasiByUser[m.id] || []).slice().sort((a, b) => a.dateIso.localeCompare(b.dateIso));
       const missedLoginDates = [];
+      const seenMissedKey = new Set();
       let didLoginToday = false;
+      let inFormasiToday = false;
+
+      formasiShifts.forEach(ev => {
+        if (ev.dateIso === todayInfo.iso) inFormasiToday = true;
+        if (!documentedDates.has(ev.dateIso)) {
+          const mk = `${ev.dateIso}|${ev.shift}`;
+          if (!seenMissedKey.has(mk)) {
+            seenMissedKey.add(mk);
+            const parts = ev.dateIso.split('-');
+            missedLoginDates.push({
+              dateIso: ev.dateIso,
+              dayLabel: parts.length === 3 ? `${parseInt(parts[2], 10)}/${parseInt(parts[1], 10)}` : ev.dateIso,
+              shiftCode: 'Formasi P',
+            });
+          }
+        }
+      });
 
       loginShifts.forEach(ev => {
         if (ev.dateIso === todayInfo.iso) didLoginToday = true;
         if (!documentedDates.has(ev.dateIso)) {
-          const parts = ev.dateIso.split('-');
-          missedLoginDates.push({
-            dateIso: ev.dateIso,
-            dayLabel: parts.length === 3 ? `${parseInt(parts[2], 10)}/${parseInt(parts[1], 10)}` : ev.dateIso,
-            shiftCode: ev.shift || '-',
-          });
+          const mk = `${ev.dateIso}|${ev.shift || 'P'}`;
+          if (!seenMissedKey.has(mk)) {
+            seenMissedKey.add(mk);
+            const parts = ev.dateIso.split('-');
+            missedLoginDates.push({
+              dateIso: ev.dateIso,
+              dayLabel: parts.length === 3 ? `${parseInt(parts[2], 10)}/${parseInt(parts[1], 10)}` : ev.dateIso,
+              shiftCode: `Login ${ev.shift || '-'}`,
+            });
+          }
         }
       });
 
@@ -398,8 +446,8 @@
         patientCount,
         eduPatientCount,
         score,
-        didLoginToday,
-        loginShiftCount: loginShifts.length,
+        didLoginToday: didLoginToday || inFormasiToday,
+        loginShiftCount: loginShifts.length + formasiShifts.length,
         missedLoginDates,
       };
     });

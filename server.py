@@ -23,6 +23,7 @@ DIRECTORY = os.path.dirname(os.path.abspath(__file__))
 CLINICAL_DB_PATH = os.path.join(DIRECTORY, "kakap_clinical.db")
 PORTAL_PASSWORDS_FILE = os.path.join(DIRECTORY, "portal_passwords.json")
 PORTAL_LOGIN_LOG_FILE = os.path.join(DIRECTORY, "portal_login_log.json")
+FORMASI_SHIFT_FILE = os.path.join(DIRECTORY, "kakap_formasi_shift.json")
 SDKI_JS_PATH = os.path.join(DIRECTORY, "sdki_siki_slki_data.js")
 SYNC_INFO_FILE = os.path.join(DIRECTORY, "sync_info.json")
 portal_auth_lock = threading.Lock()
@@ -761,6 +762,20 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(json.dumps(payload, ensure_ascii=False).encode("utf-8"))
             return
 
+        if req_path == "/api/pembagian/formasi":
+            formations = {}
+            updated_at = ""
+            if os.path.exists(FORMASI_SHIFT_FILE):
+                try:
+                    with open(FORMASI_SHIFT_FILE, "r", encoding="utf-8") as f:
+                        raw = json.load(f)
+                    if isinstance(raw, dict):
+                        formations = raw.get("formations") or {}
+                        updated_at = raw.get("updatedAt") or ""
+                except Exception:
+                    pass
+            return self._send_json(200, {"ok": True, "updatedAt": updated_at, "formations": formations})
+
         if req_path == "/api/portal/login-log":
             entries = []
             if os.path.exists(PORTAL_LOGIN_LOG_FILE):
@@ -1177,6 +1192,39 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
                 "publishMessage": pub_msg,
                 "passwords": exported["passwords"],
             })
+
+        if req_path == "/api/pembagian/save-formasi":
+            body = self._read_json_body()
+            date_iso = str(body.get("dateIso") or "").strip()
+            if not re.match(r"^\d{4}-\d{2}-\d{2}$", date_iso):
+                return self._send_json(400, {"ok": False, "error": "Format dateIso harus YYYY-MM-DD."})
+            nurse_ids = [str(x).strip() for x in (body.get("nurseIds") or []) if str(x).strip() in cdb.PORTAL_STAFF_IDS]
+            now_wib = datetime.now(timezone.utc).astimezone(WIB_TZ).strftime("%Y-%m-%d %H:%M:%S WIB")
+            with portal_auth_lock:
+                formations = {}
+                if os.path.exists(FORMASI_SHIFT_FILE):
+                    try:
+                        with open(FORMASI_SHIFT_FILE, "r", encoding="utf-8") as f:
+                            raw = json.load(f)
+                        if isinstance(raw, dict) and isinstance(raw.get("formations"), dict):
+                            formations = raw["formations"]
+                    except Exception:
+                        formations = {}
+                formations[date_iso] = {
+                    "dateIso": date_iso,
+                    "shift": str(body.get("shift") or "P"),
+                    "pjKatim1Id": str(body.get("pjKatim1Id") or ""),
+                    "pjKatim2Id": str(body.get("pjKatim2Id") or ""),
+                    "nurseIds": nurse_ids,
+                    "nurseNames": body.get("nurseNames") if isinstance(body.get("nurseNames"), list) else [],
+                    "savedBy": str(body.get("savedBy") or ""),
+                    "savedAtWib": str(body.get("savedAtWib") or now_wib),
+                }
+                tmp = FORMASI_SHIFT_FILE + ".tmp"
+                with open(tmp, "w", encoding="utf-8") as f:
+                    json.dump({"version": 1, "updatedAt": now_wib, "formations": formations}, f, indent=2, ensure_ascii=False)
+                os.replace(tmp, FORMASI_SHIFT_FILE)
+            return self._send_json(200, {"ok": True, "dateIso": date_iso, "formations": formations})
 
         if req_path == "/api/portal/login-log":
             body = self._read_json_body()

@@ -28,6 +28,7 @@ REQUIRED_JSON_FILES = [
     "mutu_selimuthijau_data.json",
     "portal_passwords.json",
     "portal_login_log.json",
+    "kakap_formasi_shift.json",
     "jadwal_dinas_data.json",
     "spk_rkk_data.json",
     "spo_alur_data.json",
