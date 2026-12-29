@@ -1,9 +1,45 @@
 {
-  "fetchedAt": "2026-12-29T04:15:09.546541Z",
-  "fetchedAtWib": "2026-12-29 11:14:41 WIB",
+  "fetchedAt": "2026-12-29T04:42:22.518816Z",
+  "fetchedAtWib": "2026-12-29 11:41:51 WIB",
   "sensusDate": "2026-12-29",
-  "totalPatients": 39,
+  "totalPatients": 40,
   "patients": [
+    {
+      "mrHash": "7d0a99d6c08765d1",
+      "nameHash": "0a7bd4fca34329f6",
+      "simrsBed": "",
+      "bed": "6.4",
+      "matchedBy": "mrHash",
+      "ermCounts": {
+        "101": 0,
+        "102": 0,
+        "202": 0,
+        "203": 0,
+        "041": 0,
+        "44": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "55": 0,
+        "21": 0,
+        "32": 0
+      },
+      "ermNonZero": [],
+      "cppt": {
+        "cpptTotal": 13,
+        "cpptDokterCount": 3,
+        "cpptDokterUnverifiedCount": 3,
+        "cpptPerawatCount": 0,
+        "cpptPerawatTodayCount": 0
+      },
+      "hasFormEdukasi": {
+        "asesmen": false,
+        "kebutuhan": false,
+        "perencanaan": false,
+        "materiCount": 0,
+        "any": false
+      }
+    },
     {
       "mrHash": "632afdf75bbd2d9e",
       "nameHash": "d3d9d003f5c0ff20",
@@ -134,11 +170,11 @@
       },
       "ermNonZero": [],
       "cppt": {
-        "cpptTotal": 6,
+        "cpptTotal": 7,
         "cpptDokterCount": 2,
         "cpptDokterUnverifiedCount": 2,
-        "cpptPerawatCount": 1,
-        "cpptPerawatTodayCount": 0
+        "cpptPerawatCount": 2,
+        "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
         "asesmen": false,
@@ -494,9 +530,9 @@
       },
       "ermNonZero": [],
       "cppt": {
-        "cpptTotal": 12,
-        "cpptDokterCount": 8,
-        "cpptDokterUnverifiedCount": 8,
+        "cpptTotal": 13,
+        "cpptDokterCount": 9,
+        "cpptDokterUnverifiedCount": 9,
         "cpptPerawatCount": 2,
         "cpptPerawatTodayCount": 1
       },
@@ -566,7 +602,7 @@
       },
       "ermNonZero": [],
       "cppt": {
-        "cpptTotal": 15,
+        "cpptTotal": 16,
         "cpptDokterCount": 10,
         "cpptDokterUnverifiedCount": 10,
         "cpptPerawatCount": 1,
@@ -749,8 +785,8 @@
         "cpptTotal": 13,
         "cpptDokterCount": 6,
         "cpptDokterUnverifiedCount": 1,
-        "cpptPerawatCount": 3,
-        "cpptPerawatTodayCount": 1
+        "cpptPerawatCount": 2,
+        "cpptPerawatTodayCount": 0
       },
       "hasFormEdukasi": {
         "asesmen": false,
@@ -1106,11 +1142,11 @@
       },
       "ermNonZero": [],
       "cppt": {
-        "cpptTotal": 22,
+        "cpptTotal": 23,
         "cpptDokterCount": 9,
         "cpptDokterUnverifiedCount": 9,
-        "cpptPerawatCount": 2,
-        "cpptPerawatTodayCount": 0
+        "cpptPerawatCount": 3,
+        "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
         "asesmen": false,
@@ -1217,7 +1253,7 @@
         "cpptTotal": 35,
         "cpptDokterCount": 15,
         "cpptDokterUnverifiedCount": 15,
-        "cpptPerawatCount": 9,
+        "cpptPerawatCount": 8,
         "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
@@ -1253,7 +1289,7 @@
         "cpptTotal": 27,
         "cpptDokterCount": 13,
         "cpptDokterUnverifiedCount": 2,
-        "cpptPerawatCount": 12,
+        "cpptPerawatCount": 8,
         "cpptPerawatTodayCount": 0
       },
       "hasFormEdukasi": {
@@ -1289,7 +1325,7 @@
         "cpptTotal": 27,
         "cpptDokterCount": 12,
         "cpptDokterUnverifiedCount": 12,
-        "cpptPerawatCount": 13,
+        "cpptPerawatCount": 9,
         "cpptPerawatTodayCount": 1
       },
       "hasFormEdukasi": {
@@ -1394,9 +1430,9 @@
       },
       "ermNonZero": [],
       "cppt": {
-        "cpptTotal": 46,
-        "cpptDokterCount": 24,
-        "cpptDokterUnverifiedCount": 24,
+        "cpptTotal": 47,
+        "cpptDokterCount": 25,
+        "cpptDokterUnverifiedCount": 25,
         "cpptPerawatCount": 19,
         "cpptPerawatTodayCount": 1
       },
