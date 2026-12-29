@@ -512,11 +512,12 @@ class DashboardRequestHandler(http.server.SimpleHTTPRequestHandler):
         self.send_header(
             "Content-Security-Policy",
             "default-src 'self'; "
-            "script-src 'self' 'unsafe-inline'; "
+            "script-src 'self' 'unsafe-inline' https://docs.google.com; "
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
             "font-src 'self' https://fonts.gstatic.com data:; "
             "img-src 'self' data: blob:; "
-            "connect-src 'self' https://script.google.com https://script.googleusercontent.com; "
+            "frame-src 'self' https://drive.google.com https://docs.google.com; "
+            "connect-src 'self' https://script.google.com https://script.googleusercontent.com https://docs.google.com; "
             "frame-ancestors 'self'; base-uri 'self'; form-action 'self';"
         )
         super().end_headers()

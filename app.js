@@ -5576,12 +5576,6 @@ function extractAllPatientsList() {
   if (!state.data || !state.data.recentDays) return [];
 
   const patientMap = new Map();
-  const simrsCpptData = getChronologySimrsCpptData(profile, days);
-  const relRows = (profile && profile.mrNo && state.relationalCpptByMr && Array.isArray(state.relationalCpptByMr[profile.mrNo]))
-    ? state.relationalCpptByMr[profile.mrNo]
-    : [];
-  const simrsCpptCount = simrsCpptData.allEntries.length + relRows.length;
-
   const latestDate = state.data.metadata?.latestDate || state.currentDate;
   const recentDays = state.data.recentDays;
   const dates = Object.keys(recentDays).sort().reverse(); // newest first
