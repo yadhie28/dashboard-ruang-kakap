@@ -72,9 +72,9 @@
       "totalObservations": 2238,
       "observationsIncludedCount": 244,
       "observationsExcludedCount": 1994,
-      "totalUniquePatients": 391,
+      "totalUniquePatients": 392,
       "uniqueIncludedCount": 40,
-      "uniqueExcludedCount": 351,
+      "uniqueExcludedCount": 352,
       "uniqueCoveragePct": 10.2,
       "perCpSummary": {
         "CP-MAMMAE-001": {
@@ -816,7 +816,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 239,
+          "count": 240,
           "patients": [
             {
               "mrNo": "0026****",
@@ -3974,8 +3974,7 @@
               "bed": "3.2",
               "datesSeen": [
                 "2026-12-27",
-                "2026-12-28",
-                "2026-12-29"
+                "2026-12-28"
               ],
               "diagnosis": "febris h-3 low intake"
             },
@@ -4012,6 +4011,15 @@
               "diagnosis": "Obs. vomitus low intake hiponatremia | Obs. vomitus low intake hiponatremia akut"
             },
             {
+              "mrNo": "0030****",
+              "name": "Ny. J*** P***",
+              "bed": "3.2",
+              "datesSeen": [
+                "2026-12-29"
+              ],
+              "diagnosis": "GEA, obs. vomitus, hipokalemia, anemia, Ca endoserviks post histeroskopi dan kuretase endoserviks"
+            },
+            {
               "mrNo": "0031****",
               "name": "Ny. S***",
               "bed": "6.4",
@@ -4021,7 +4029,7 @@
               "diagnosis": "//Ascites //Efusi pleura bilateral //Massa ovarium"
             }
           ],
-          "pct": 68.1
+          "pct": 68.2
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -5552,7 +5560,7 @@
               "diagnosis": "- syok hipoglikemia - DM tipe 2"
             }
           ],
-          "pct": 8.3
+          "pct": 8.2
         }
       },
       "dailyBreakdown": [
@@ -24902,10 +24910,9 @@
           "admissionDate": "28/12/2026",
           "datesSeen": [
             "2026-12-27",
-            "2026-12-28",
-            "2026-12-29"
+            "2026-12-28"
           ],
-          "daysInWard": 3,
+          "daysInWard": 2,
           "diagnoses": [
             "febris h-3 low intake"
           ],
@@ -24913,7 +24920,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 1,
           "gender": "P",
           "age": "",
           "mrHash": "0d80f2ee8ddd5418",
@@ -25101,6 +25108,34 @@
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "6b28dd0d214f1a40",
+          "mrNo": "0030****",
+          "name": "Ny. J*** P***",
+          "bedLatest": "3.2",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "29/12/2026",
+          "datesSeen": [
+            "2026-12-29"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "GEA, obs. vomitus, hipokalemia, anemia, Ca endoserviks post histeroskopi dan kuretase endoserviks"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "6b28dd0d214f1a40",
+          "nameHash": "1322f5343a74aa79",
+          "diagnosisSpreadsheet": "GEA, obs. vomitus, hipokalemia, anemia, Ca endoserviks post histeroskopi dan kuretase endoserviks",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         },
         {
           "key": "7d0a99d6c08765d1",
@@ -44393,10 +44428,9 @@
           "admissionDate": "28/12/2026",
           "datesSeen": [
             "2026-12-27",
-            "2026-12-28",
-            "2026-12-29"
+            "2026-12-28"
           ],
-          "daysInWard": 3,
+          "daysInWard": 2,
           "diagnoses": [
             "febris h-3 low intake"
           ],
@@ -44404,7 +44438,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 1,
           "gender": "P",
           "age": "",
           "mrHash": "0d80f2ee8ddd5418",
@@ -44592,6 +44626,34 @@
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "6b28dd0d214f1a40",
+          "mrNo": "0030****",
+          "name": "Ny. J*** P***",
+          "bedLatest": "3.2",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "29/12/2026",
+          "datesSeen": [
+            "2026-12-29"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "GEA, obs. vomitus, hipokalemia, anemia, Ca endoserviks post histeroskopi dan kuretase endoserviks"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "6b28dd0d214f1a40",
+          "nameHash": "1322f5343a74aa79",
+          "diagnosisSpreadsheet": "GEA, obs. vomitus, hipokalemia, anemia, Ca endoserviks post histeroskopi dan kuretase endoserviks",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         },
         {
           "key": "7d0a99d6c08765d1",
@@ -44880,14 +44942,14 @@
         },
         {
           "bed": "3.2",
-          "name": "Ny. H***",
-          "mrNo": "0031****",
-          "diagnosis": "febris h-3 low intake",
+          "name": "Ny. J*** P***",
+          "mrNo": "0030****",
+          "diagnosis": "GEA, obs. vomitus, hipokalemia, anemia, Ca endoserviks post histeroskopi dan kuretase endoserviks",
           "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
-          "los": 2,
+          "los": 1,
           "gender": "P",
           "age": "",
-          "admissionDate": "28/12/2026",
+          "admissionDate": "29/12/2026",
           "date": "2026-12-29",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -64346,10 +64408,9 @@
           "admissionDate": "28/12/2026",
           "datesSeen": [
             "2026-12-27",
-            "2026-12-28",
-            "2026-12-29"
+            "2026-12-28"
           ],
-          "daysInWard": 3,
+          "daysInWard": 2,
           "diagnoses": [
             "febris h-3 low intake"
           ],
@@ -64357,7 +64418,7 @@
           "cpId": null,
           "cpNama": null,
           "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
-          "losLatest": 2,
+          "losLatest": 1,
           "gender": "P",
           "age": "",
           "mrHash": "0d80f2ee8ddd5418",
@@ -64545,6 +64606,34 @@
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
+        },
+        {
+          "key": "6b28dd0d214f1a40",
+          "mrNo": "0030****",
+          "name": "Ny. J*** P***",
+          "bedLatest": "3.2",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "29/12/2026",
+          "datesSeen": [
+            "2026-12-29"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "GEA, obs. vomitus, hipokalemia, anemia, Ca endoserviks post histeroskopi dan kuretase endoserviks"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "6b28dd0d214f1a40",
+          "nameHash": "1322f5343a74aa79",
+          "diagnosisSpreadsheet": "GEA, obs. vomitus, hipokalemia, anemia, Ca endoserviks post histeroskopi dan kuretase endoserviks",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         },
         {
           "key": "7d0a99d6c08765d1",
@@ -85421,7 +85510,7 @@
         "Sheet 2026-12-28",
         "Sheet 2026-12-29"
       ],
-      "totalUniqueInpatients": 391,
+      "totalUniqueInpatients": 392,
       "totalObservations": 2238,
       "auditedWithSimrs": 24
     },
@@ -92365,7 +92454,7 @@
         "date": "2026-12-29",
         "sheetTab": "Tab 2026-12-29",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 390,
+        "totalInpatients": 391,
         "denominator": 39,
         "nominator": 0,
         "complianceRatePct": 0.0,
