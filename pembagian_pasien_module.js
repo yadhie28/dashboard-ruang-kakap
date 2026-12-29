@@ -516,10 +516,6 @@
 
   <div class="leaders">
     <div class="leader-box">
-      <div class="leader-label">Kepala Ruang (KaRu)</div>
-      <div class="leader-name">${esc(karu ? karu.shortName : '-')} (${esc(assignment.karuShift)})</div>
-    </div>
-    <div class="leader-box">
       <div class="leader-label">PJ Katim 1 (Tim I)</div>
       <div class="leader-name">${esc(pj1 ? pj1.shortName.toUpperCase() : '-')}${assignment.pjKatim1IsSub ? ' • Pengganti' : ''}</div>
     </div>
@@ -1034,21 +1030,8 @@
           }
         </div>
 
-        <!-- STRUKTUR KOMANDO SHIFT PAGI (KARU & PJ KATIM) -->
+        <!-- STRUKTUR KOMANDO SHIFT PAGI (PJ KATIM) -->
         <div class="pp-leaders-grid">
-          <div class="pp-leader-card" style="border-left:4px solid #0f766e;">
-            <div class="pp-leader-top">
-              <span class="pp-leader-role">Kepala Ruang (KaRu)</span>
-              <span class="pp-leader-badge" style="background:${assignment.karuShift === 'P' ? 'rgba(16,185,129,0.14);color:#047857' : 'rgba(100,116,139,0.14);color:#475569'};">
-                Shift: ${esc(assignment.karuShift)}
-              </span>
-            </div>
-            <div style="font-size:0.95rem;font-weight:800;color:var(--text-primary,#0f172a);padding:4px 0;">
-              ${esc(karu ? karu.name : 'Ns. RUSMULYADI, S.Kep.,MARS')}
-            </div>
-            <div style="font-size:0.74rem;color:var(--text-muted);">Penanggung Jawab Umum Ruangan (07.15–15.45 WIB)</div>
-          </div>
-
           <div class="pp-leader-card" style="border-left:4px solid #2563eb;">
             <div class="pp-leader-top">
               <span class="pp-leader-role">PJ Katim 1 (Tim I)</span>
