@@ -28,6 +28,7 @@ OUTPUT_FILE = os.path.join(BASE_DIR, "simrs_daily_status.json")
 OUTPUT_JS_FILE = os.path.join(BASE_DIR, "simrs_daily_status.js")
 OUTPUT_ERM_FILE = os.path.join(BASE_DIR, "simrs_erm_status.json")
 OUTPUT_CPPT_FILE = os.path.join(BASE_DIR, "simrs_cppt_instruksi.json")
+JADWAL_DINAS_FILE = os.path.join(BASE_DIR, "jadwal_dinas_data.json")
 SENSUS_DATA_FILE = os.path.join(BASE_DIR, "dashboard_data.json")
 CREDENTIALS_FILE = os.path.join(BASE_DIR, ".simrs_credentials.json")
 COOKIE_FILE = os.path.join(BASE_DIR, ".simrs_cookie.txt")
@@ -260,15 +261,117 @@ def parse_cppt_detail(html: str) -> dict:
     }
 
 
+DEFAULT_KAKAP_STAFF_NAMES = [
+    "RUSMULYADI",
+    "TRI HERDA PERMANASARI",
+    "WARISYA MIFTA AMANDA",
+    "RESTU UTAMI",
+    "DIPO WIBISONO",
+    "KHAIRUNNISA",
+    "RILLIS ARUMY SUSANTO",
+    "A HARKEL",
+    "BERNADO",
+    "RUQAYYAH",
+    "BELLA ADHITYA",
+    "FATIMAH",
+    "FITRI RETNO WIDIHASTUTI",
+    "IGNASIUS",
+    "LITA SAHARA",
+    "MEGA MARDHATILLAH",
+    "MONIKA OKTAVIANI",
+    "NENI KURNIA",
+    "NENSI ASTARINA",
+    "NUR RAHMAH TIANAWATI",
+    "STEPANNY RENO P",
+    "YUNI HARDIYANTI",
+]
+
+KAKAP_SIMRS_ALIASES = {
+    "RILIS A S": "RILLIS ARUMY SUSANTO",
+    "RILIS ARUMY": "RILLIS ARUMY SUSANTO",
+    "STEFANNY RENO": "STEPANNY RENO P",
+}
+
+
+def _normalize_person_name(raw_name: str) -> str:
+    s = str(raw_name or "").upper()
+    # Hapus gelar umum keperawatan/kesehatan agar pencocokan nama dasar akurat
+    s = re.sub(
+        r"\b(?:NS|NERS|S\.?\s*KEP|S\.?\s*TR\.?\s*KEP|A\.?\s*MD\.?\s*KEP|AMD\.?\s*KEP|M\.?\s*A\.?\s*R\.?\s*S|MARS|M\.?\s*KES|DR|SP\.?\s*PD)\b\.?",
+        " ",
+        s,
+    )
+    s = re.sub(r"[^A-Z0-9]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _load_kakap_staff_base_names() -> list[str]:
+    names = list(DEFAULT_KAKAP_STAFF_NAMES)
+    if os.path.exists(JADWAL_DINAS_FILE):
+        try:
+            with open(JADWAL_DINAS_FILE, "r", encoding="utf-8") as f:
+                jd = json.load(f)
+            staff_list = jd.get("staff") if isinstance(jd, dict) else None
+            if isinstance(staff_list, list) and staff_list:
+                loaded = []
+                for item in staff_list:
+                    if isinstance(item, dict) and item.get("name"):
+                        norm = _normalize_person_name(item["name"])
+                        if norm:
+                            loaded.append(norm)
+                if loaded:
+                    return loaded
+        except Exception:
+            pass
+    return [_normalize_person_name(n) for n in names if _normalize_person_name(n)]
+
+
+_KAKAP_STAFF_BASE_NAMES_CACHE: list[str] | None = None
+
+
+def is_kakap_staff_name(pemeriksa: str) -> bool:
+    """Pastikan nama pemeriksa terdaftar sebagai perawat/paramedis yang dinas di Ruang Kakap."""
+    global _KAKAP_STAFF_BASE_NAMES_CACHE
+    if _KAKAP_STAFF_BASE_NAMES_CACHE is None:
+        _KAKAP_STAFF_BASE_NAMES_CACHE = _load_kakap_staff_base_names()
+
+    norm = _normalize_person_name(pemeriksa)
+    if not norm:
+        return False
+    norm = KAKAP_SIMRS_ALIASES.get(norm, norm)
+    tokens = norm.split()
+
+    for base in _KAKAP_STAFF_BASE_NAMES_CACHE:
+        if norm == base:
+            return True
+        base_tokens = base.split()
+        # Cocok jika seluruh token nama resmi menjadi awalan nama lengkap di SIMRS
+        # (mis. "MONIKA OKTAVIANI" vs "MONIKA OKTAVIANI DONGORAN", "NENI KURNIA" vs "NENI KURNIA HASTARI")
+        if len(base_tokens) >= 2 and len(tokens) >= len(base_tokens):
+            if tokens[: len(base_tokens)] == base_tokens:
+                return True
+        # Untuk nama resmi 1 kata (mis. "FATIMAH", "BERNADO", "RUQAYYAH", "IGNASIUS", "KHAIRUNNISA"),
+        # cocokkan jika token pertama sama persis dan nama tidak bertentangan
+        if len(base_tokens) == 1 and tokens and tokens[0] == base_tokens[0]:
+            return True
+        # Cocok jika nama SIMRS memakai singkatan (mis. "A HARKEL" vs "HARKEL")
+        if len(tokens) >= 2 and len(base_tokens) >= 2 and tokens[:2] == base_tokens[:2]:
+            return True
+    return False
+
+
 def is_cppt_perawat_kakap(row: dict) -> bool:
-    """Hanya hitung CPPT oleh Perawat Ruang Kakap; kecualikan Dokter, PPA lain, dan ruangan lain."""
+    """Hanya hitung CPPT oleh Perawat/Paramedis yang benar-benar dinas di Ruang Kakap."""
     role = str(row.get("JenisPegawai") or "").lower()
     ruangan = str(row.get("NamaRuangan") or "").lower()
+    pemeriksa = str(row.get("NamaLengkapPemeriksa") or row.get("pemeriksa") or "").strip()
     if not role or "kakap" not in ruangan:
         return False
-    if any(excl in role for excl in ("dokter", "gizi", "nutri", "apoteker", "farmasi", "fisio")):
+    if any(excl in role for excl in ("dokter", "gizi", "nutri", "apoteker", "farmasi", "fisio", "rawat jalan", "ird", "igd")):
         return False
-    return any(incl in role for incl in ("perawat", "paramedis", "ners", "bidan"))
+    if not any(incl in role for incl in ("perawat", "paramedis", "ners", "bidan")):
+        return False
+    return is_kakap_staff_name(pemeriksa)
 
 
 def parse_cppt_today_times(cppt_rows: list, today_label: str) -> tuple[list[str], int]:
