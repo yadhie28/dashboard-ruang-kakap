@@ -8,9 +8,6 @@
   'use strict';
 
   const DEFAULT_STAFF = [
-    { id: 'rusmulyadi', name: 'Ns. RUSMULYADI, S.Kep.,MARS', role: 'KaRu' },
-    { id: 'tri_herda', name: 'TRI HERDA PERMANASARI, A.Md.Kep', role: 'KaTim I' },
-    { id: 'warisya_mifta', name: 'WARISYA MIFTA AMANDA, S.Kep.,Ns', role: 'KaTim II' },
     { id: 'restu_utami', name: 'RESTU UTAMI, A.Md.Kep', role: 'Pelaksana' },
     { id: 'dipo_wibisono', name: 'DIPO WIBISONO, S.Kep.,Ns', role: 'Pelaksana' },
     { id: 'khairunnisa', name: 'KHAIRUNNISA, S.Kep.,Ns', role: 'Pelaksana' },
@@ -188,9 +185,9 @@
   function computeNurseMetrics() {
     const todayInfo = getTodayWibInfo();
     const period = getActivePeriodRange(todayInfo.iso);
-    const rawStaff = (state.jadwal && Array.isArray(state.jadwal.staff) && state.jadwal.staff.length > 0)
+    const rawStaff = ((state.jadwal && Array.isArray(state.jadwal.staff) && state.jadwal.staff.length > 0)
       ? state.jadwal.staff
-      : DEFAULT_STAFF;
+      : DEFAULT_STAFF).filter(s => !/^(?:karu|kepala ruang|katim|ketua tim)/i.test(String(s.role || '').trim()));
 
     const staffList = rawStaff.map(s => ({
       id: s.id || normalizeName(s.name).toLowerCase().replace(/\s+/g, '_'),
@@ -359,7 +356,7 @@
           <div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
               <span class="badge badge-primary">KINERJA DOKUMENTASI e-RM</span>
-              <span class="badge badge-outline">22 Perawat Ruang Kakap</span>
+              <span class="badge badge-outline">${totalNurses} Perawat Pelaksana Ruang Kakap</span>
             </div>
             <h2 style="margin:0 0 4px 0;font-size:1.25rem;font-weight:800;">Pengukuran Kinerja Dokumentasi e-RM (CPPT &amp; Edukasi)</h2>
             <p class="chart-subtitle" style="margin:0;">
