@@ -297,18 +297,30 @@
 
     const rows = Object.values(metricsMap).map(m => {
       m.entries.sort((a, b) => (b.dateIso || '').localeCompare(a.dateIso || '') || b.tglCPPT.localeCompare(a.tglCPPT));
+      const patientCount = m.patientSet.size;
+      const eduPatientCount = m.eduPatientsSet.size;
+      const score = m.cpptTotal + eduPatientCount;
       return {
         ...m,
-        patientCount: m.patientSet.size,
-        eduPatientCount: m.eduPatientsSet.size,
+        patientCount,
+        eduPatientCount,
+        score,
       };
     });
 
     rows.sort((a, b) => {
-      if (b.cpptToday !== a.cpptToday) return b.cpptToday - a.cpptToday;
+      if (b.score !== a.score) return b.score - a.score;
       if (b.cpptTotal !== a.cpptTotal) return b.cpptTotal - a.cpptTotal;
-      if (a.shiftMeta.onDuty !== b.shiftMeta.onDuty) return a.shiftMeta.onDuty ? -1 : 1;
+      if (b.eduPatientCount !== a.eduPatientCount) return b.eduPatientCount - a.eduPatientCount;
+      if (b.cpptToday !== a.cpptToday) return b.cpptToday - a.cpptToday;
+      if (b.patientCount !== a.patientCount) return b.patientCount - a.patientCount;
       return a.name.localeCompare(b.name);
+    });
+
+    const maxScore = rows.length > 0 ? Math.max(1, rows[0].score) : 1;
+    rows.forEach((r, idx) => {
+      r.rank = idx + 1;
+      r.pctOfTop = Math.round((r.score / maxScore) * 100);
     });
 
     return {
@@ -427,32 +439,44 @@
           <table class="data-table" style="width:100%;border-collapse:collapse;">
             <thead>
               <tr>
-                <th style="width:42px;text-align:center;">No.</th>
+                <th style="width:72px;text-align:center;">Ranking</th>
                 <th>Nama Perawat Ruang Kakap</th>
                 <th style="text-align:center;">Dinas Hari Ini</th>
                 <th style="text-align:center;">CPPT Hari Ini</th>
                 <th style="text-align:center;">Total CPPT</th>
-                <th style="text-align:center;">Edukasi Pasien Ditangani</th>
-                <th style="text-align:center;">Status Kinerja</th>
+                <th style="text-align:center;">Edukasi Pasien</th>
+                <th style="min-width:140px;">Skor &amp; Grafik Kinerja</th>
+                <th style="text-align:center;">Status</th>
                 <th style="text-align:center;">Rincian</th>
               </tr>
             </thead>
             <tbody>
               ${filtered.length === 0
-                ? `<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text-muted);">Tidak ada perawat yang cocok dengan filter.</td></tr>`
-                : filtered.map((r, idx) => {
+                ? `<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--text-muted);">Tidak ada perawat yang cocok dengan filter.</td></tr>`
+                : filtered.map((r) => {
+                  const rankMedal = r.rank === 1 ? '🥇' : (r.rank === 2 ? '🥈' : (r.rank === 3 ? '🥉' : ''));
+                  const rankBadgeStyle = r.rank === 1
+                    ? 'background:rgba(234,179,8,0.18);color:#a16207;border:1px solid rgba(234,179,8,0.45);font-weight:800;'
+                    : (r.rank === 2
+                      ? 'background:rgba(148,163,184,0.22);color:#334155;border:1px solid rgba(148,163,184,0.45);font-weight:800;'
+                      : (r.rank === 3
+                        ? 'background:rgba(217,119,6,0.16);color:#9a3412;border:1px solid rgba(217,119,6,0.4);font-weight:800;'
+                        : 'background:var(--bg-muted);color:var(--text-muted);border:1px solid var(--border-color);font-weight:700;'));
                   const statusBadge = r.cpptToday > 0
                     ? `<span class="badge" style="background:rgba(16,185,129,0.14);color:#059669;border:1px solid rgba(16,185,129,0.35);">✅ Aktif Hari Ini</span>`
                     : (r.shiftMeta.onDuty
                       ? `<span class="badge" style="background:rgba(245,158,11,0.14);color:#b45309;border:1px solid rgba(245,158,11,0.35);">🕒 Belum CPPT Hari Ini</span>`
                       : `<span class="badge badge-outline" style="color:var(--text-muted);">— Tidak Dinas</span>`);
                   const eduText = r.patientCount > 0
-                    ? `${r.eduPatientCount} / ${r.patientCount} Pasien`
+                    ? `${r.eduPatientCount} / ${r.patientCount}`
                     : '-';
                   const isSelected = state.selectedNurseId === r.id;
+                  const barColor = r.rank <= 3 ? '#10b981' : (r.score > 0 ? '#3b82f6' : '#cbd5e1');
                   return `
                     <tr style="${isSelected ? 'background:rgba(59,130,246,0.06);' : ''}">
-                      <td style="text-align:center;font-weight:700;">${idx + 1}</td>
+                      <td style="text-align:center;">
+                        <span class="badge" style="${rankBadgeStyle}">${rankMedal ? `${rankMedal} ` : ''}#${r.rank}</span>
+                      </td>
                       <td>
                         <div style="font-weight:700;color:var(--text-primary);">${esc(r.name)}</div>
                         <div style="font-size:0.75rem;color:var(--text-muted);">${esc(r.role)}${r.nip ? ` • NIP ${esc(r.nip)}` : ''}</div>
@@ -464,6 +488,14 @@
                       <td style="text-align:center;font-weight:700;">${r.cpptTotal}</td>
                       <td style="text-align:center;">
                         <span class="badge ${r.eduPatientCount > 0 ? 'badge-primary' : 'badge-outline'}">${esc(eduText)}</span>
+                      </td>
+                      <td>
+                        <div style="display:flex;align-items:center;gap:8px;">
+                          <div style="flex:1;height:8px;border-radius:999px;background:var(--bg-muted);overflow:hidden;">
+                            <div style="width:${r.score > 0 ? Math.max(4, r.pctOfTop) : 0}%;height:100%;background:${barColor};border-radius:999px;"></div>
+                          </div>
+                          <span style="font-size:0.78rem;font-weight:800;min-width:34px;text-align:right;">${r.score}</span>
+                        </div>
                       </td>
                       <td style="text-align:center;">${statusBadge}</td>
                       <td style="text-align:center;">
