@@ -1516,7 +1516,7 @@
           ` : '';
 
           return `
-            <div class="rel-bed-card ${cardMod}" oncontextmenu="window.KakapRelasional.openBedContextMenu(event,'${esc(b.Bed_ID)}','${esc(b.Kode_Kamar)}','${esc(b.Kategori_Gender)}')">
+            <div class="rel-bed-card ${cardMod}"${(b.Bed_ID !== 'ISOLASI' && b.Kategori_Gender !== 'Isolasi') ? ` oncontextmenu="window.KakapRelasional.openBedContextMenu(event,'${esc(b.Bed_ID)}','${esc(b.Kode_Kamar)}','${esc(b.Kategori_Gender)}')"` : ''}>
               <div>
                 <div class="rel-bed-top">
                   <strong class="rel-bed-id">Bed ${esc(b.Bed_ID)} <span class="rel-bed-room">(${esc(b.Kode_Kamar)})</span></strong>
@@ -1794,6 +1794,7 @@
   }
 
   function openBedContextMenu(ev, bedId, kodeKamar, currentGender) {
+    if (bedId === 'ISOLASI' || kodeKamar === 'Isolasi' || currentGender === 'Isolasi') return;
     if (ev && typeof ev.preventDefault === 'function') {
       ev.preventDefault();
       ev.stopPropagation();
@@ -1802,17 +1803,20 @@
 
     const menu = document.createElement('div');
     menu.id = 'relBedContextMenu';
-    menu.style.cssText = 'position:fixed;z-index:99999;min-width:225px;background:var(--bg-card,#ffffff);color:var(--text-primary,#0f172a);border:1px solid var(--border-color,#cbd5e1);border-radius:10px;box-shadow:0 12px 32px rgba(15,23,42,0.22);padding:6px;font-size:0.84rem;';
+    menu.style.cssText = 'position:fixed;z-index:99999;min-width:235px;background:var(--bg-card,#ffffff);color:var(--text-primary,#0f172a);border:1px solid var(--border-color,#cbd5e1);border-radius:10px;box-shadow:0 12px 32px rgba(15,23,42,0.22);padding:6px;font-size:0.84rem;';
 
     const options = [
       { value: 'Laki-laki', icon: '👨', label: 'Laki-laki' },
-      { value: 'Perempuan', icon: '👩', label: 'Perempuan' },
-      { value: 'Isolasi', icon: '🛡️', label: 'Isolasi' }
+      { value: 'Perempuan', icon: '👩', label: 'Perempuan' }
     ];
 
+    const roomBedCount = (db && Array.isArray(db.masterBeds))
+      ? db.masterBeds.filter(b => b.Kode_Kamar === kodeKamar).length
+      : 4;
+
     const headerHtml = `<div style="padding:6px 10px 7px;border-bottom:1px solid var(--border-color,#e2e8f0);margin-bottom:4px;font-size:0.76rem;color:var(--text-secondary,#475569);">
-      <div style="font-weight:700;color:var(--text-primary,#0f172a);">Ubah Gender Kamar: ${esc(kodeKamar)}</div>
-      <div>Bed ${esc(bedId)} &bull; Saat ini: <strong>${esc(currentGender)}</strong></div>
+      <div style="font-weight:700;color:var(--text-primary,#0f172a);">Ubah Gender 1 Kamar: ${esc(kodeKamar)}</div>
+      <div>Berlaku untuk ${roomBedCount} bed &bull; Saat ini: <strong>${esc(currentGender)}</strong></div>
     </div>`;
 
     const itemsHtml = options.map(opt => {
@@ -1849,12 +1853,12 @@
 
   function setRoomGender(kodeKamar, newGender) {
     closeBedContextMenu();
-    if (!kodeKamar || !['Laki-laki', 'Perempuan', 'Isolasi'].includes(newGender)) return;
+    if (!kodeKamar || kodeKamar === 'Isolasi' || !['Laki-laki', 'Perempuan'].includes(newGender)) return;
     loadDb();
     const ts = nowWibStr();
     let updatedCount = 0;
     (db.masterBeds || []).forEach(b => {
-      if (b.Kode_Kamar === kodeKamar) {
+      if (b.Kode_Kamar === kodeKamar && b.Bed_ID !== 'ISOLASI') {
         b.Kategori_Gender = newGender;
         b.Gender_Manual = true;
         b.Tgl_Update_Status = ts;
