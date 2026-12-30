@@ -452,7 +452,7 @@
       let migrated = false;
       db.masterBeds.forEach(b => {
         if (b.Kode_Kamar === 'Kakap 9') {
-          if (b.Kategori_Gender !== 'Laki-laki') { b.Kategori_Gender = 'Laki-laki'; migrated = true; }
+          if (!b.Gender_Manual && b.Kategori_Gender !== 'Laki-laki') { b.Kategori_Gender = 'Laki-laki'; migrated = true; }
           if (b.Alasan_NonAktif === 'Kamar Kakap 9 non-aktif / perbaikan fasilitas') {
             b.Status_Operasional = 'Aktif';
             b.Alasan_NonAktif = '';
@@ -1516,7 +1516,7 @@
           ` : '';
 
           return `
-            <div class="rel-bed-card ${cardMod}">
+            <div class="rel-bed-card ${cardMod}" oncontextmenu="window.KakapRelasional.openBedContextMenu(event,'${esc(b.Bed_ID)}','${esc(b.Kode_Kamar)}','${esc(b.Kategori_Gender)}')">
               <div>
                 <div class="rel-bed-top">
                   <strong class="rel-bed-id">Bed ${esc(b.Bed_ID)} <span class="rel-bed-room">(${esc(b.Kode_Kamar)})</span></strong>
@@ -1779,6 +1779,94 @@
   function closeModal() {
     const m = document.getElementById('relasionalActionModal');
     if (m) m.style.display = 'none';
+  }
+
+  function closeBedContextMenu() {
+    const menu = document.getElementById('relBedContextMenu');
+    if (menu) menu.remove();
+    if (window._relCtxDismissHandler) {
+      document.removeEventListener('click', window._relCtxDismissHandler);
+      document.removeEventListener('keydown', window._relCtxKeyHandler);
+      window.removeEventListener('scroll', window._relCtxDismissHandler, true);
+      window._relCtxDismissHandler = null;
+      window._relCtxKeyHandler = null;
+    }
+  }
+
+  function openBedContextMenu(ev, bedId, kodeKamar, currentGender) {
+    if (ev && typeof ev.preventDefault === 'function') {
+      ev.preventDefault();
+      ev.stopPropagation();
+    }
+    closeBedContextMenu();
+
+    const menu = document.createElement('div');
+    menu.id = 'relBedContextMenu';
+    menu.style.cssText = 'position:fixed;z-index:99999;min-width:225px;background:var(--bg-card,#ffffff);color:var(--text-primary,#0f172a);border:1px solid var(--border-color,#cbd5e1);border-radius:10px;box-shadow:0 12px 32px rgba(15,23,42,0.22);padding:6px;font-size:0.84rem;';
+
+    const options = [
+      { value: 'Laki-laki', icon: '👨', label: 'Laki-laki' },
+      { value: 'Perempuan', icon: '👩', label: 'Perempuan' },
+      { value: 'Isolasi', icon: '🛡️', label: 'Isolasi' }
+    ];
+
+    const headerHtml = `<div style="padding:6px 10px 7px;border-bottom:1px solid var(--border-color,#e2e8f0);margin-bottom:4px;font-size:0.76rem;color:var(--text-secondary,#475569);">
+      <div style="font-weight:700;color:var(--text-primary,#0f172a);">Ubah Gender Kamar: ${esc(kodeKamar)}</div>
+      <div>Bed ${esc(bedId)} &bull; Saat ini: <strong>${esc(currentGender)}</strong></div>
+    </div>`;
+
+    const itemsHtml = options.map(opt => {
+      const isActive = opt.value === currentGender;
+      return `<button type="button" onclick="window.KakapRelasional.setRoomGender('${esc(kodeKamar)}','${esc(opt.value)}')" style="display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:7px 10px;border:none;border-radius:7px;background:${isActive ? 'var(--bg-surface,#f1f5f9)' : 'transparent'};color:var(--text-primary,#0f172a);font-weight:${isActive ? '700' : '500'};cursor:pointer;font-size:0.83rem;">
+        <span>${opt.icon} ${esc(opt.label)}</span>
+        ${isActive ? '<span style="font-size:0.75rem;color:#16a34a;">✓ Aktif</span>' : ''}
+      </button>`;
+    }).join('');
+
+    menu.innerHTML = headerHtml + itemsHtml;
+    document.body.appendChild(menu);
+
+    const vw = window.innerWidth || document.documentElement.clientWidth || 1024;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 768;
+    const rect = menu.getBoundingClientRect();
+    const x = Math.min((ev && ev.clientX) || 0, Math.max(8, vw - rect.width - 8));
+    const y = Math.min((ev && ev.clientY) || 0, Math.max(8, vh - rect.height - 8));
+    menu.style.left = `${Math.max(8, x)}px`;
+    menu.style.top = `${Math.max(8, y)}px`;
+
+    window._relCtxDismissHandler = (e) => {
+      if (!e || !e.target || !menu.contains(e.target)) closeBedContextMenu();
+    };
+    window._relCtxKeyHandler = (e) => {
+      if (e && e.key === 'Escape') closeBedContextMenu();
+    };
+    setTimeout(() => {
+      document.addEventListener('click', window._relCtxDismissHandler);
+      document.addEventListener('keydown', window._relCtxKeyHandler);
+      window.addEventListener('scroll', window._relCtxDismissHandler, true);
+    }, 0);
+  }
+
+  function setRoomGender(kodeKamar, newGender) {
+    closeBedContextMenu();
+    if (!kodeKamar || !['Laki-laki', 'Perempuan', 'Isolasi'].includes(newGender)) return;
+    loadDb();
+    const ts = nowWibStr();
+    let updatedCount = 0;
+    (db.masterBeds || []).forEach(b => {
+      if (b.Kode_Kamar === kodeKamar) {
+        b.Kategori_Gender = newGender;
+        b.Gender_Manual = true;
+        b.Tgl_Update_Status = ts;
+        updatedCount++;
+      }
+    });
+    if (!updatedCount) return;
+    saveDb();
+    renderMainTab();
+    if (typeof showToast === 'function') {
+      showToast(`Gender kamar ${kodeKamar} (${updatedCount} bed) diubah menjadi ${newGender}.`, 'success');
+    }
   }
 
   function openAdmitModal(bedId, bedGender) {
@@ -2709,6 +2797,7 @@
     openDischargeModal, submitDischarge,
     openHandoverModal, addChecklistRow, submitHandover,
     completeTask, toggleBed,
+    openBedContextMenu, closeBedContextMenu, setRoomGender,
     openLockCensusModal, submitLockCensus,
     closeModal,
     exportTableCsv
