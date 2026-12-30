@@ -70,12 +70,12 @@
         "2026-12-29",
         "2026-12-30"
       ],
-      "totalObservations": 2278,
+      "totalObservations": 2279,
       "observationsIncludedCount": 248,
-      "observationsExcludedCount": 2030,
-      "totalUniquePatients": 399,
+      "observationsExcludedCount": 2031,
+      "totalUniquePatients": 400,
       "uniqueIncludedCount": 40,
-      "uniqueExcludedCount": 359,
+      "uniqueExcludedCount": 360,
       "uniqueCoveragePct": 10.0,
       "perCpSummary": {
         "CP-MAMMAE-001": {
@@ -84,7 +84,7 @@
           "kodeIcd10": "C50.-",
           "uniqueCount": 1,
           "pctOfIncluded": 2.5,
-          "pctOfTotal": 0.3,
+          "pctOfTotal": 0.2,
           "patients": [
             {
               "mrNo": "0021****",
@@ -787,7 +787,7 @@
           "kodeIcd10": "I63.9",
           "uniqueCount": 1,
           "pctOfIncluded": 2.5,
-          "pctOfTotal": 0.3,
+          "pctOfTotal": 0.2,
           "patients": [
             {
               "mrNo": "0018****",
@@ -823,7 +823,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 247,
+          "count": 248,
           "patients": [
             {
               "mrNo": "0026****",
@@ -4112,6 +4112,15 @@
               "diagnosis": "-"
             },
             {
+              "mrNo": "0023****",
+              "name": "Tn. M*** M***",
+              "bed": "9.3",
+              "datesSeen": [
+                "2026-12-30"
+              ],
+              "diagnosis": "Febris hari ke-7 (Anti Salmonella H 6) Riwayat TB paru selesai pengobatan"
+            },
+            {
               "mrNo": "0031****",
               "name": "Sdr. K*** N***",
               "bed": "9.4",
@@ -4121,7 +4130,7 @@
               "diagnosis": "Anemia berat Hipokalemia"
             }
           ],
-          "pct": 68.8
+          "pct": 68.9
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -6063,10 +6072,10 @@
         },
         {
           "date": "2026-12-30",
-          "total": 40,
+          "total": 41,
           "included": 4,
-          "excluded": 36,
-          "coveragePct": 10.0
+          "excluded": 37,
+          "coveragePct": 9.8
         }
       ],
       "uniquePatientsList": [
@@ -25478,6 +25487,34 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "314c95dd620fe7b7",
+          "mrNo": "0023****",
+          "name": "Tn. M*** M***",
+          "bedLatest": "9.3",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "30/12/2026",
+          "datesSeen": [
+            "2026-12-30"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Febris hari ke-7 (Anti Salmonella H 6) Riwayat TB paru selesai pengobatan"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "314c95dd620fe7b7",
+          "nameHash": "7d0f00d1d80bea07",
+          "diagnosisSpreadsheet": "Febris hari ke-7 (Anti Salmonella H 6) Riwayat TB paru selesai pengobatan",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "0d346f413d364097",
           "mrNo": "0031****",
           "name": "Sdr. K*** N***",
@@ -45231,6 +45268,34 @@
           "exclusionCategoryColor": "#dc2626"
         },
         {
+          "key": "314c95dd620fe7b7",
+          "mrNo": "0023****",
+          "name": "Tn. M*** M***",
+          "bedLatest": "9.3",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "30/12/2026",
+          "datesSeen": [
+            "2026-12-30"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Febris hari ke-7 (Anti Salmonella H 6) Riwayat TB paru selesai pengobatan"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "314c95dd620fe7b7",
+          "nameHash": "7d0f00d1d80bea07",
+          "diagnosisSpreadsheet": "Febris hari ke-7 (Anti Salmonella H 6) Riwayat TB paru selesai pengobatan",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
           "key": "0d346f413d364097",
           "mrNo": "0031****",
           "name": "Sdr. K*** N***",
@@ -45261,10 +45326,10 @@
       ]
     },
     "today": {
-      "totalInpatients": 40,
+      "totalInpatients": 41,
       "denominatorIncluded": 5,
-      "totalExcluded": 35,
-      "wardCoveragePct": 12.5,
+      "totalExcluded": 36,
+      "wardCoveragePct": 12.2,
       "perCpDenominator": {
         "CP-MAMMAE-001": 1,
         "CP-DMCKD-002": 3,
@@ -45776,6 +45841,20 @@
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
         },
         {
+          "bed": "9.3",
+          "name": "Tn. M*** M***",
+          "mrNo": "0023****",
+          "diagnosis": "Febris hari ke-7 (Anti Salmonella H 6) Riwayat TB paru selesai pengobatan",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "los": 1,
+          "gender": "L",
+          "age": "",
+          "admissionDate": "30/12/2026",
+          "date": "2026-12-30",
+          "status": "EXCLUDED",
+          "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
+        },
+        {
           "bed": "9.4",
           "name": "Sdr. K*** N***",
           "mrNo": "0031****",
@@ -45848,9 +45927,9 @@
       ]
     },
     "historical": {
-      "totalRecords": 2278,
+      "totalRecords": 2279,
       "uniqueIncludedCount": 40,
-      "totalExcludedRecords": 2030,
+      "totalExcludedRecords": 2031,
       "perCpDenominator": {
         "CP-MAMMAE-001": 1,
         "CP-DMCKD-002": 31,
@@ -65421,6 +65500,34 @@
           "mrHash": "a868aa7af81a7736",
           "nameHash": "ee67e619e9f7eed4",
           "diagnosisSpreadsheet": "-",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "314c95dd620fe7b7",
+          "mrNo": "0023****",
+          "name": "Tn. M*** M***",
+          "bedLatest": "9.3",
+          "doctor": "dr. Muhardani Iqbal, M.Ked(PD), Sp.PD",
+          "admissionDate": "30/12/2026",
+          "datesSeen": [
+            "2026-12-30"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "Febris hari ke-7 (Anti Salmonella H 6) Riwayat TB paru selesai pengobatan"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "L",
+          "age": "",
+          "mrHash": "314c95dd620fe7b7",
+          "nameHash": "7d0f00d1d80bea07",
+          "diagnosisSpreadsheet": "Febris hari ke-7 (Anti Salmonella H 6) Riwayat TB paru selesai pengobatan",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -86303,8 +86410,8 @@
         "Sheet 2026-12-29",
         "Sheet 2026-12-30"
       ],
-      "totalUniqueInpatients": 399,
-      "totalObservations": 2278,
+      "totalUniqueInpatients": 400,
+      "totalObservations": 2279,
       "auditedWithSimrs": 24
     },
     "realSummary": {
@@ -93260,7 +93367,7 @@
         "date": "2026-12-30",
         "sheetTab": "Tab 2026-12-30",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 398,
+        "totalInpatients": 399,
         "denominator": 39,
         "nominator": 0,
         "complianceRatePct": 0.0,
