@@ -451,6 +451,12 @@
     if (db && Array.isArray(db.masterBeds)) {
       let migrated = false;
       db.masterBeds.forEach(b => {
+        if (b.Bed_ID !== 'ISOLASI' && b.Kode_Kamar !== 'Isolasi' && b.Kategori_Gender === 'Isolasi') {
+          const roomNum = parseInt(String(b.Kode_Kamar || '').replace(/\D/g, ''), 10);
+          b.Kategori_Gender = [1, 5, 6, 7, 9].includes(roomNum) ? 'Laki-laki' : 'Perempuan';
+          b.Gender_Manual = false;
+          migrated = true;
+        }
         if (b.Kode_Kamar === 'Kakap 9') {
           if (!b.Gender_Manual && b.Kategori_Gender !== 'Laki-laki') { b.Kategori_Gender = 'Laki-laki'; migrated = true; }
           if (b.Alasan_NonAktif === 'Kamar Kakap 9 non-aktif / perbaikan fasilitas') {
@@ -1516,7 +1522,7 @@
           ` : '';
 
           return `
-            <div class="rel-bed-card ${cardMod}"${(b.Bed_ID !== 'ISOLASI' && b.Kategori_Gender !== 'Isolasi') ? ` oncontextmenu="window.KakapRelasional.openBedContextMenu(event,'${esc(b.Bed_ID)}','${esc(b.Kode_Kamar)}','${esc(b.Kategori_Gender)}')"` : ''}>
+            <div class="rel-bed-card ${cardMod}"${(b.Bed_ID !== 'ISOLASI' && b.Kode_Kamar !== 'Isolasi') ? ` oncontextmenu="window.KakapRelasional.openBedContextMenu(event,'${esc(b.Bed_ID)}','${esc(b.Kode_Kamar)}','${esc(b.Kategori_Gender)}')"` : ''}>
               <div>
                 <div class="rel-bed-top">
                   <strong class="rel-bed-id">Bed ${esc(b.Bed_ID)} <span class="rel-bed-room">(${esc(b.Kode_Kamar)})</span></strong>
