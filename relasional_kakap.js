@@ -1839,14 +1839,32 @@
     pushCloudAction('admit', newEp);
   }
 
+  function normalizeGenderLabel(rawGender, fallbackBedId) {
+    const g = String(rawGender || '').trim().toLowerCase();
+    if (g === 'l' || g === 'laki-laki' || g === 'pria' || g === 'lk') return 'Laki-laki';
+    if (g === 'p' || g === 'perempuan' || g === 'wanita' || g === 'pr') return 'Perempuan';
+    if (fallbackBedId) {
+      const bedDef = (db.masterBeds || []).find(b => b.Bed_ID === fallbackBedId);
+      if (bedDef && (bedDef.Kategori_Gender === 'Laki-laki' || bedDef.Kategori_Gender === 'Perempuan')) {
+        return bedDef.Kategori_Gender;
+      }
+    }
+    return '';
+  }
+
   function openTransferModal(epId) {
     const st = getEnrichedState();
     const pt = st.activeEpisodes.find(e => e.ID_Episode === epId);
     if (!pt) return;
-    const avail = st.beds.filter(b => b.Status_Operasional === 'Aktif' && !b.patient && (b.Kategori_Gender === 'Isolasi' || b.Kategori_Gender === pt.Gender));
+    const ptGender = normalizeGenderLabel(pt.Gender, pt.Bed_Saat_Ini);
+    const avail = st.beds.filter(b =>
+      b.Status_Operasional === 'Aktif' &&
+      !b.patient &&
+      (b.Kategori_Gender === 'Isolasi' || !ptGender || b.Kategori_Gender === ptGender)
+    );
     openModal(`⇄ Pindah Bed — ${esc(pt.Nama_Pasien)}`, `
       <form onsubmit="window.KakapRelasional.submitTransfer(event,'${esc(epId)}')" style="display:flex;flex-direction:column;gap:10px;font-size:0.85rem;">
-        <div>Bed saat ini: <strong>Bed ${esc(pt.Bed_Saat_Ini)}</strong> (${esc(pt.Gender)})</div>
+        <div>Bed saat ini: <strong>Bed ${esc(pt.Bed_Saat_Ini)}</strong> (${esc(ptGender || pt.Gender || '-')})</div>
         <div><label style="font-weight:700;">Pilih Bed Tujuan (Otomatis Tervalidasi Gender)</label>
           <select id="relNewBed" required style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border-color);margin-top:4px;">
             ${avail.length ? avail.map(b => `<option value="${esc(b.Bed_ID)}">Bed ${esc(b.Bed_ID)} (${esc(b.Kode_Kamar)} - ${esc(b.Kategori_Gender)})</option>`).join('') : '<option value="">Tidak ada bed kosong sesuai gender</option>'}
@@ -2428,8 +2446,8 @@
         const epId = `EP-LIVE-${bedId.replace('.', '')}-${String(lp.mrNo || '0').replace(/\D/g, '') || Date.now()}`;
         const bedDef = db.masterBeds.find(b => b.Bed_ID === bedId);
         const gender = /\b(ny\.|nn\.|sdri\.|ibu)\b/i.test(lp.name)
-          ? 'P'
-          : (/\b(tn\.|sdr\.|bpk\.)\b/i.test(lp.name) ? 'L' : (bedDef && bedDef.Kategori_Gender === 'Perempuan' ? 'P' : 'L'));
+          ? 'Perempuan'
+          : (/\b(tn\.|sdr\.|bpk\.)\b/i.test(lp.name) ? 'Laki-laki' : (bedDef && bedDef.Kategori_Gender === 'Perempuan' ? 'Perempuan' : 'Laki-laki'));
         ep = {
           ID_Episode: epId,
           No_RM: lp.mrNo || '-',
@@ -2480,6 +2498,8 @@
           const normP = normalizePayer(lp.jaminan);
           if (ep.Penjamin !== normP) { ep.Penjamin = normP; changed = true; }
         }
+        const normG = normalizeGenderLabel(ep.Gender, bedId);
+        if (normG && ep.Gender !== normG) { ep.Gender = normG; changed = true; }
       }
 
       // Perbarui atau buat log SBAR & instruksi pending live untuk pasien ini
