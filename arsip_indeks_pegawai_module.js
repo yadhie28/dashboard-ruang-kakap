@@ -279,26 +279,18 @@
       return `<div style="font-size:0.74rem;color:var(--text-muted);font-style:italic;">Belum ada berkas</div>`;
     }
     const isPrimary = PRIMARY_CAT_KEYS.has(catKey);
-    return files.map((f, idx) => {
-      const isRestricted = Boolean(f.restricted);
-      const chipBg = isRestricted
-        ? 'rgba(245,158,11,0.09)'
-        : (isPrimary ? 'rgba(14,165,233,0.09)' : 'rgba(20,184,166,0.08)');
-      const chipColor = isRestricted ? '#92400e' : (isPrimary ? '#0369a1' : '#0f766e');
-      const actions = isRestricted
-        ? `<a href="${esc(driveViewUrl(f.id))}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="padding:2px 7px;font-size:0.72rem;text-decoration:none;" title="Berkas tersimpan privat di Google Drive bidangkeperawatanrsds2026@gmail.com">🔒 Buka Drive</a>`
-        : `<button type="button" class="btn btn-primary btn-sm" style="padding:2px 7px;font-size:0.72rem;"
-            data-aip-action="preview" data-staff-id="${esc(item.staffId)}" data-cat="${esc(catKey)}" data-idx="${idx}">Lihat</button>
-          <a href="${esc(driveDownloadUrl(f.id))}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="padding:2px 7px;font-size:0.72rem;text-decoration:none;">Unduh</a>`;
-      return `
+    const chipBg = isPrimary ? 'rgba(14,165,233,0.09)' : 'rgba(20,184,166,0.08)';
+    const chipColor = isPrimary ? '#0369a1' : '#0f766e';
+    return files.map((f, idx) => `
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 8px;border-radius:7px;background:${chipBg};margin-top:4px;">
-        <span style="font-size:0.75rem;color:${chipColor};word-break:break-word;flex:1;">${isRestricted ? '🔒' : '📄'} ${esc(f.name)}${f.size && f.size !== 'Google Drive' ? ` <small style="color:var(--text-muted);">(${esc(f.size)})</small>` : ''}</span>
+        <span style="font-size:0.75rem;color:${chipColor};word-break:break-word;flex:1;">📄 ${esc(f.name)}${f.size && f.size !== 'Google Drive' ? ` <small style="color:var(--text-muted);">(${esc(f.size)})</small>` : ''}</span>
         <div style="display:flex;gap:4px;flex-shrink:0;">
-          ${actions}
+          <button type="button" class="btn btn-primary btn-sm" style="padding:2px 7px;font-size:0.72rem;"
+            data-aip-action="preview" data-staff-id="${esc(item.staffId)}" data-cat="${esc(catKey)}" data-idx="${idx}">Lihat</button>
+          <a href="${esc(driveDownloadUrl(f.id))}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="padding:2px 7px;font-size:0.72rem;text-decoration:none;">Unduh</a>
         </div>
       </div>
-    `;
-    }).join('');
+    `).join('');
   }
 
   function renderGrid(filtered) {
@@ -383,13 +375,15 @@
       const cellFiles = (catKey, labelOverride) => {
         const list = (item.docs && item.docs[catKey]) || [];
         if (!list.length) return `<span style="color:#92400e;font-size:0.76rem;">—</span>`;
-        return list.map((f, fIdx) => f.restricted
-          ? `<a href="${esc(driveViewUrl(f.id))}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="margin:2px;padding:2px 7px;font-size:0.72rem;text-decoration:none;" title="${esc(f.name)} (Akses privat Drive bidangkeperawatanrsds2026@gmail.com)">🔒 ${esc(labelOverride || 'Drive')}</a>`
-          : `<button type="button" class="btn btn-secondary btn-sm" style="margin:2px;padding:2px 7px;font-size:0.72rem;"
-            data-aip-action="preview" data-staff-id="${esc(item.staffId)}" data-cat="${esc(catKey)}" data-idx="${fIdx}" title="${esc(f.name)}">
-            📄 ${esc(labelOverride || (f.size && f.size !== 'Google Drive' ? f.size : 'Lihat'))}
-          </button>`
-        ).join('');
+        return list.map((f, fIdx) => `
+          <span style="display:inline-flex;gap:3px;align-items:center;margin:2px;">
+            <button type="button" class="btn btn-secondary btn-sm" style="padding:2px 7px;font-size:0.72rem;"
+              data-aip-action="preview" data-staff-id="${esc(item.staffId)}" data-cat="${esc(catKey)}" data-idx="${fIdx}" title="Lihat ${esc(f.name)}">
+              📄 ${esc(labelOverride || (f.size && f.size !== 'Google Drive' ? f.size : 'Lihat'))}
+            </button>
+            <a href="${esc(driveDownloadUrl(f.id))}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="padding:2px 6px;font-size:0.7rem;text-decoration:none;" title="Unduh ${esc(f.name)}">⬇</a>
+          </span>
+        `).join('');
       };
 
       const sippSt = getSippStatus(item);
@@ -400,13 +394,12 @@
 
       const otherButtons = otherCats.map(oc => {
         const list = (item.docs && item.docs[oc.key]) || [];
-        return list.map((f, fIdx) => f.restricted
-          ? `<a href="${esc(driveViewUrl(f.id))}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="margin:2px;padding:2px 6px;font-size:0.7rem;text-decoration:none;" title="${esc(f.name)} (Akses privat Drive bidangkeperawatanrsds2026@gmail.com)">🔒 ${esc(oc.short)}</a>`
-          : `<button type="button" class="btn btn-secondary btn-sm" style="margin:2px;padding:2px 6px;font-size:0.7rem;"
+        return list.map((f, fIdx) => `
+          <button type="button" class="btn btn-secondary btn-sm" style="margin:2px;padding:2px 6px;font-size:0.7rem;"
             data-aip-action="preview" data-staff-id="${esc(item.staffId)}" data-cat="${esc(oc.key)}" data-idx="${fIdx}" title="${esc(f.name)}">
-            ${esc(oc.short)}
-          </button>`
-        ).join('');
+            📄 ${esc(oc.short)}
+          </button>
+        `).join('');
       }).join('') || `<span style="color:#92400e;font-size:0.76rem;">—</span>`;
 
       const strStatusText = item.yankep && item.yankep.statusStr ? item.yankep.statusStr : '';
@@ -504,16 +497,6 @@
     const totalFiles = state.items.reduce((sum, i) => sum + (Number(i.totalFiles) || 0), 0);
     const filtered = getFilteredItems();
 
-    const restrictedCount = state.items.reduce(
-      (sum, i) => sum + Object.values(i.docs || {}).flat().filter(f => f && f.restricted).length,
-      0
-    );
-    const restrictedBanner = restrictedCount > 0
-      ? `<div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:0.8rem;color:#92400e;line-height:1.45;">
-          <strong>Info Akses Berkas (${restrictedCount} terkunci 🔒):</strong> Sebagian berkas unggahan masih berizin privat di Google Drive pemilik form. Berkas berikon 📄 dapat langsung dipratinjau &amp; diunduh.
-        </div>`
-      : '';
-
     container.innerHTML = `
       <div class="sk-wrap">
         <div class="sk-header-card">
@@ -565,8 +548,6 @@
             <div class="sk-kpi-sub">${state.categories.length} kategori dokumen</div>
           </div>
         </div>
-
-        ${restrictedBanner}
 
         <div style="background:var(--bg-surface);border:1px solid var(--border-color);border-radius:12px;padding:12px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1;min-width:260px;">
