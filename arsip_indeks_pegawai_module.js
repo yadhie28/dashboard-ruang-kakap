@@ -1,29 +1,39 @@
 /**
- * Modul Arsip Indeks Pegawai Perawat Ruang Kakap
- * (Bukti Masa Kerja, Pangkat/Golongan, Ijazah Terakhir, Sertifikat Fungsional Khusus)
+ * Modul Arsip Indeks Pegawai, STR & SIPP Perawat Ruang Kakap
+ * (STR, SIP/SIPP, SPK & RKK, Ijazah, Bukti Masa Kerja, Pangkat/Golongan, Sertifikat Fungsional, CV, Pasfoto)
  *
- * Sumber berkas: Google Drive Folder "Update Data Indeks Pegawai Enggang Gading 2 (File responses)"
- * https://drive.google.com/drive/folders/1HmtALcTQKh8MhAfh2N27U-JPuxogVGlvwN-YZ5taGpp9qb9_BAbmFT4scexPMSZpoWnxD4F_
+ * Sumber berkas:
+ * 1. Google Drive Folder "Update Data Indeks Pegawai Enggang Gading 2 (File responses)"
+ * 2. Google Sheet "FORM YANKEP RSDS 2026 (Jawaban)" (disaring khusus 22 perawat aktif Ruang Kakap)
  */
 (function (window, document) {
   'use strict';
 
   const DEFAULT_FOLDER_ID = '1HmtALcTQKh8MhAfh2N27U-JPuxogVGlvwN-YZ5taGpp9qb9_BAbmFT4scexPMSZpoWnxD4F_';
   const DEFAULT_FOLDER_URL = `https://drive.google.com/drive/folders/${DEFAULT_FOLDER_ID}`;
+  const DEFAULT_YANKEP_URL = 'https://docs.google.com/spreadsheets/d/1OD05WHIryjlLySV3RbPqtivBd05mNM66NIG9cSm1N6w/edit?usp=sharing';
   const DATA_URL = 'arsip_indeks_pegawai_data.json';
 
   const CATEGORIES = [
-    { key: 'masaKerja', label: 'Bukti Masa Kerja' },
-    { key: 'pangkat', label: 'Pangkat / Golongan' },
+    { key: 'str', label: 'STR' },
+    { key: 'sipp', label: 'SIP / SIPP' },
+    { key: 'spkRkk', label: 'SPK & RKK' },
     { key: 'ijazah', label: 'Ijazah Terakhir' },
+    { key: 'masaKerja', label: 'Bukti Masa Kerja / Pengalaman' },
+    { key: 'pangkat', label: 'Pangkat / Golongan' },
     { key: 'sertifikat', label: 'Sertifikat Fungsional' },
+    { key: 'cv', label: 'Curriculum Vitae (CV)' },
+    { key: 'pasfoto', label: 'Pasfoto Terbaru' },
   ];
+
+  const PRIMARY_CAT_KEYS = new Set(['str', 'sipp']);
 
   const state = {
     initialized: false,
     loading: false,
     folderUrl: DEFAULT_FOLDER_URL,
-    updatedAt: '2026-12-28',
+    yankepSheetUrl: DEFAULT_YANKEP_URL,
+    updatedAt: '2026-12-31',
     categories: CATEGORIES,
     items: [],
     search: '',
@@ -77,6 +87,27 @@
     );
   }
 
+  function getSippStatus(item) {
+    const y = item && item.yankep;
+    if (!y || !y.sippBerakhirIso) {
+      return { code: 'NONE', label: 'Belum ada data SIPP', dateText: '' };
+    }
+    const expDate = new Date(`${y.sippBerakhirIso}T00:00:00`);
+    if (Number.isNaN(expDate.getTime())) {
+      return { code: 'UNKNOWN', label: `SIPP: ${y.sippBerakhir || '-'}`, dateText: y.sippBerakhir || '' };
+    }
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const diffDays = Math.floor((expDate.getTime() - today.getTime()) / 86400000);
+    if (diffDays < 0) {
+      return { code: 'EXPIRED', label: `SIPP Habis (${y.sippBerakhir})`, dateText: y.sippBerakhir, diffDays };
+    }
+    if (diffDays <= 180) {
+      return { code: 'EXPIRING', label: `SIPP Segera Habis (${y.sippBerakhir})`, dateText: y.sippBerakhir, diffDays };
+    }
+    return { code: 'ACTIVE', label: `SIPP s.d. ${y.sippBerakhir}`, dateText: y.sippBerakhir, diffDays };
+  }
+
   function updateSidebarBadge() {
     const badge = document.getElementById('arsipIndeksPegawaiCountBadge');
     if (!badge) return;
@@ -87,7 +118,7 @@
     const total = state.items.length || 22;
     const ready = state.items.length
       ? state.items.filter(item => Number(item.totalFiles) > 0).length
-      : 8;
+      : 19;
     badge.textContent = `${ready}/${total}`;
     badge.style.display = 'inline-flex';
   }
@@ -108,7 +139,8 @@
         if (json && Array.isArray(json.items)) {
           state.items = json.items;
           state.folderUrl = json.folderUrl || DEFAULT_FOLDER_URL;
-          state.updatedAt = json.updatedAt || '2026-12-28';
+          state.yankepSheetUrl = json.yankepSheetUrl || DEFAULT_YANKEP_URL;
+          state.updatedAt = json.updatedAt || '2026-12-31';
           if (Array.isArray(json.categories) && json.categories.length) {
             state.categories = json.categories;
           }
@@ -127,8 +159,10 @@
     const q = state.search.trim().toLowerCase();
     return state.items.filter(item => {
       const hasFiles = Number(item.totalFiles) > 0;
+      const sippSt = getSippStatus(item);
       if (state.filterStatus === 'AVAILABLE' && !hasFiles) return false;
       if (state.filterStatus === 'MISSING' && hasFiles) return false;
+      if (state.filterStatus === 'SIPP_ALERT' && sippSt.code !== 'EXPIRED' && sippSt.code !== 'EXPIRING') return false;
       if (state.filterKepegawaian !== 'ALL' && item.statusKepegawaian !== state.filterKepegawaian) return false;
       if (state.filterCategory !== 'ALL') {
         const catFiles = (item.docs && item.docs[state.filterCategory]) || [];
@@ -136,7 +170,8 @@
       }
       if (!q) return true;
       const allNames = Object.values(item.docs || {}).flat().map(f => f.name).join(' ');
-      const hay = `${item.name} ${item.shortName} ${item.nip} ${item.role} ${allNames}`.toLowerCase();
+      const y = item.yankep || {};
+      const hay = `${item.name} ${item.shortName} ${item.nip} ${item.role} ${y.pendidikan || ''} ${y.peminatan || ''} ${y.statusStr || ''} ${y.sippBerakhir || ''} ${allNames}`.toLowerCase();
       return hay.includes(q);
     });
   }
@@ -170,22 +205,38 @@
   function copyWhatsappSummary() {
     const ready = state.items.filter(i => Number(i.totalFiles) > 0);
     const missing = state.items.filter(i => Number(i.totalFiles) === 0);
+    const strReady = state.items.filter(i => ((i.docs && i.docs.str) || []).length > 0);
+    const sippReady = state.items.filter(i => ((i.docs && i.docs.sipp) || []).length > 0);
+    const sippAlerts = state.items
+      .map(i => ({ item: i, st: getSippStatus(i) }))
+      .filter(x => x.st.code === 'EXPIRED' || x.st.code === 'EXPIRING');
+
     const lines = [
-      `*REKAP ARSIP INDEKS PEGAWAI PERAWAT RUANG KAKAP*`,
+      `*REKAP ARSIP INDEKS PEGAWAI, STR & SIPP PERAWAT RUANG KAKAP*`,
       `RSUD dr. Soedarso Pontianak`,
-      `Kelengkapan: *${ready.length}/${state.items.length} Perawat*`,
+      `Kelengkapan Berkas: *${ready.length}/${state.items.length} Perawat*`,
+      `STR Tersedia: *${strReady.length}/${state.items.length}* | SIP/SIPP Tersedia: *${sippReady.length}/${state.items.length}*`,
       ``,
     ];
     if (missing.length > 0) {
-      lines.push(`*Belum Mengunggah (${missing.length}):*`);
+      lines.push(`*Belum Terdata di Form Yankep (${missing.length}):*`);
       missing.forEach((m, idx) => {
         lines.push(`${idx + 1}. ${m.name} (${m.role})`);
       });
       lines.push('');
     }
-    lines.push(`Folder Arsip Google Drive:`);
+    if (sippAlerts.length > 0) {
+      lines.push(`*Perhatian Masa Berlaku SIPP (${sippAlerts.length}):*`);
+      sippAlerts.forEach((x, idx) => {
+        lines.push(`${idx + 1}. ${x.item.shortName} — ${x.st.label}`);
+      });
+      lines.push('');
+    }
+    lines.push(`Sheet Form Yankep RSDS 2026:`);
+    lines.push(state.yankepSheetUrl);
+    lines.push(`Folder Indeks Pegawai Google Drive:`);
     lines.push(state.folderUrl);
-    copyText(lines.join('\n'), 'Rekap kelengkapan Indeks Pegawai berhasil disalin untuk WhatsApp.');
+    copyText(lines.join('\n'), 'Rekap kelengkapan Indeks Pegawai, STR & SIPP berhasil disalin untuk WhatsApp.');
   }
 
   function roleBadgeStyle(role) {
@@ -194,14 +245,45 @@
     return 'background:rgba(100,116,139,0.12);color:#475569;border:1px solid rgba(100,116,139,0.22);';
   }
 
-  function renderFileChips(item, catKey, catLabel) {
+  function renderLegalitasPills(item) {
+    const y = item.yankep;
+    if (!y) {
+      return `<div style="font-size:0.74rem;color:#92400e;margin-bottom:6px;">Belum terdata pada Form Yankep RSDS 2026</div>`;
+    }
+    const strUpper = String(y.statusStr || '').toUpperCase();
+    const strStyle = strUpper.includes('SEUMUR HIDUP')
+      ? 'background:#dcfce7;color:#166534;'
+      : 'background:#fef3c7;color:#92400e;';
+    const strLabel = strUpper.includes('SEUMUR HIDUP') ? 'STR Seumur Hidup' : (y.statusStr || 'STR');
+
+    const sippSt = getSippStatus(item);
+    let sippStyle = 'background:#e2e8f0;color:#475569;';
+    if (sippSt.code === 'ACTIVE') sippStyle = 'background:#dcfce7;color:#166534;';
+    else if (sippSt.code === 'EXPIRING') sippStyle = 'background:#fef3c7;color:#92400e;';
+    else if (sippSt.code === 'EXPIRED') sippStyle = 'background:#fee2e2;color:#991b1b;';
+
+    const metaParts = [y.pendidikan, y.peminatan ? `Minat ${y.peminatan}` : '', y.tmtPegawai ? `TMT ${y.tmtPegawai}` : ''].filter(Boolean);
+
+    return `
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 4px 0;">
+        <span style="display:inline-flex;padding:2px 8px;border-radius:999px;font-size:0.71rem;font-weight:700;${strStyle}">${esc(strLabel)}</span>
+        <span style="display:inline-flex;padding:2px 8px;border-radius:999px;font-size:0.71rem;font-weight:700;${sippStyle}">${esc(sippSt.label)}</span>
+      </div>
+      ${metaParts.length ? `<div style="font-size:0.74rem;color:var(--text-muted);margin-bottom:4px;">${esc(metaParts.join(' • '))}</div>` : ''}
+    `;
+  }
+
+  function renderFileChips(item, catKey) {
     const files = (item.docs && item.docs[catKey]) || [];
     if (!files.length) {
       return `<div style="font-size:0.74rem;color:var(--text-muted);font-style:italic;">Belum ada berkas</div>`;
     }
+    const isPrimary = PRIMARY_CAT_KEYS.has(catKey);
+    const chipBg = isPrimary ? 'rgba(14,165,233,0.09)' : 'rgba(20,184,166,0.08)';
+    const chipColor = isPrimary ? '#0369a1' : '#0f766e';
     return files.map((f, idx) => `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 8px;border-radius:7px;background:rgba(20,184,166,0.08);margin-top:4px;">
-        <span style="font-size:0.75rem;color:#0f766e;word-break:break-word;flex:1;">📄 ${esc(f.name)} <small style="color:var(--text-muted);">(${esc(f.size)})</small></span>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 8px;border-radius:7px;background:${chipBg};margin-top:4px;">
+        <span style="font-size:0.75rem;color:${chipColor};word-break:break-word;flex:1;">📄 ${esc(f.name)}${f.size && f.size !== 'Google Drive' ? ` <small style="color:var(--text-muted);">(${esc(f.size)})</small>` : ''}</span>
         <div style="display:flex;gap:4px;flex-shrink:0;">
           <button type="button" class="btn btn-primary btn-sm" style="padding:2px 7px;font-size:0.72rem;"
             data-aip-action="preview" data-staff-id="${esc(item.staffId)}" data-cat="${esc(catKey)}" data-idx="${idx}">Lihat</button>
@@ -226,14 +308,26 @@
         ? `<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:0.72rem;font-weight:700;background:#dcfce7;color:#166534;">${item.totalFiles} Berkas</span>`
         : `<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:0.72rem;font-weight:700;background:#fef3c7;color:#92400e;">Belum Unggah</span>`;
 
+      const missingOptionalLabels = [];
       const catBlocks = state.categories
         .filter(c => state.filterCategory === 'ALL' || c.key === state.filterCategory)
-        .map(c => `
-          <div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--border-color);">
-            <div style="font-size:0.73rem;font-weight:700;color:var(--text-secondary);">${esc(c.label)}</div>
-            ${renderFileChips(item, c.key, c.label)}
-          </div>
-        `).join('');
+        .map(c => {
+          const files = (item.docs && item.docs[c.key]) || [];
+          if (state.filterCategory === 'ALL' && !PRIMARY_CAT_KEYS.has(c.key) && files.length === 0) {
+            missingOptionalLabels.push(c.label);
+            return '';
+          }
+          return `
+            <div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--border-color);">
+              <div style="font-size:0.73rem;font-weight:700;color:var(--text-secondary);">${esc(c.label)}</div>
+              ${renderFileChips(item, c.key)}
+            </div>
+          `;
+        }).join('');
+
+      const missingFooter = missingOptionalLabels.length
+        ? `<div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--border-color);font-size:0.72rem;color:var(--text-muted);">Belum ada: ${esc(missingOptionalLabels.join(', '))}</div>`
+        : '';
 
       return `
         <article style="background:var(--bg-surface);border:1px solid var(--border-color);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 2px rgba(15,23,42,0.04);">
@@ -246,16 +340,18 @@
               ${statusBadge}
             </div>
             <h3 style="margin:0 0 4px 0;font-size:0.95rem;font-weight:700;color:var(--text-primary);line-height:1.35;">${esc(item.name)}</h3>
-            <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:4px;">
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:2px;">
               NIP/Status: <strong style="color:var(--text-secondary);">${esc(item.nip)}</strong>
             </div>
+            ${renderLegalitasPills(item)}
             ${catBlocks}
+            ${missingFooter}
           </div>
         </article>
       `;
     }).join('');
 
-    return `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;">${cards}</div>`;
+    return `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:14px;">${cards}</div>`;
   }
 
   function renderTable(filtered) {
@@ -267,31 +363,63 @@
       `;
     }
 
+    const otherCats = [
+      { key: 'spkRkk', short: 'SPK/RKK' },
+      { key: 'pangkat', short: 'Pangkat' },
+      { key: 'sertifikat', short: 'Sertifikat' },
+      { key: 'cv', short: 'CV' },
+      { key: 'pasfoto', short: 'Foto' },
+    ];
+
     const rows = filtered.map((item, idx) => {
-      const cellCount = (catKey) => {
+      const cellFiles = (catKey, labelOverride) => {
         const list = (item.docs && item.docs[catKey]) || [];
         if (!list.length) return `<span style="color:#92400e;font-size:0.76rem;">—</span>`;
         return list.map((f, fIdx) => `
           <button type="button" class="btn btn-secondary btn-sm" style="margin:2px;padding:2px 7px;font-size:0.72rem;"
             data-aip-action="preview" data-staff-id="${esc(item.staffId)}" data-cat="${esc(catKey)}" data-idx="${fIdx}" title="${esc(f.name)}">
-            📄 ${esc(f.size)}
+            📄 ${esc(labelOverride || (f.size && f.size !== 'Google Drive' ? f.size : 'Lihat'))}
           </button>
         `).join('');
       };
+
+      const sippSt = getSippStatus(item);
+      let sippNoteColor = 'var(--text-muted)';
+      if (sippSt.code === 'EXPIRED') sippNoteColor = '#b91c1c';
+      else if (sippSt.code === 'EXPIRING') sippNoteColor = '#b45309';
+      else if (sippSt.code === 'ACTIVE') sippNoteColor = '#15803d';
+
+      const otherButtons = otherCats.map(oc => {
+        const list = (item.docs && item.docs[oc.key]) || [];
+        return list.map((f, fIdx) => `
+          <button type="button" class="btn btn-secondary btn-sm" style="margin:2px;padding:2px 6px;font-size:0.7rem;"
+            data-aip-action="preview" data-staff-id="${esc(item.staffId)}" data-cat="${esc(oc.key)}" data-idx="${fIdx}" title="${esc(f.name)}">
+            ${esc(oc.short)}
+          </button>
+        `).join('');
+      }).join('') || `<span style="color:#92400e;font-size:0.76rem;">—</span>`;
+
+      const strStatusText = item.yankep && item.yankep.statusStr ? item.yankep.statusStr : '';
 
       return `
         <tr>
           <td style="text-align:center;">${idx + 1}</td>
           <td>
             <div style="font-weight:700;color:var(--text-primary);">${esc(item.name)}</div>
-            <div style="font-size:0.76rem;color:var(--text-muted);">${esc(item.nip)}${item.gol ? ` &bull; Gol ${esc(item.gol)}` : ''}</div>
+            <div style="font-size:0.76rem;color:var(--text-muted);">${esc(item.nip)}${item.gol ? ` &bull; Gol ${esc(item.gol)}` : ''}${item.yankep && item.yankep.pendidikan ? ` &bull; ${esc(item.yankep.pendidikan)}` : ''}</div>
           </td>
           <td><span style="display:inline-flex;padding:2px 8px;border-radius:999px;font-size:0.74rem;font-weight:700;${roleBadgeStyle(item.role)}">${esc(item.role)}</span></td>
-          <td>${esc(item.statusKepegawaian)}</td>
-          <td>${cellCount('masaKerja')}</td>
-          <td>${cellCount('pangkat')}</td>
-          <td>${cellCount('ijazah')}</td>
-          <td>${cellCount('sertifikat')}</td>
+          <td>
+            ${cellFiles('str', 'STR')}
+            ${strStatusText ? `<div style="font-size:0.7rem;color:var(--text-muted);margin-top:2px;">${esc(strStatusText)}</div>` : ''}
+          </td>
+          <td>
+            ${cellFiles('sipp', 'SIPP')}
+            ${sippSt.dateText ? `<div style="font-size:0.7rem;font-weight:600;color:${sippNoteColor};margin-top:2px;">s.d. ${esc(sippSt.dateText)}</div>` : ''}
+          </td>
+          <td>${cellFiles('ijazah', 'Ijazah')}</td>
+          <td>${cellFiles('masaKerja', 'Masa Kerja')}</td>
+          <td>${otherButtons}</td>
         </tr>
       `;
     }).join('');
@@ -304,11 +432,11 @@
               <th style="width:44px;text-align:center;">No</th>
               <th>Nama Perawat</th>
               <th>Jabatan</th>
-              <th>Status</th>
-              <th>Masa Kerja</th>
-              <th>Pangkat / Gol</th>
+              <th>STR</th>
+              <th>SIP / SIPP</th>
               <th>Ijazah</th>
-              <th>Sertifikat</th>
+              <th>Masa Kerja</th>
+              <th>Berkas Lain</th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>
@@ -330,7 +458,7 @@
           <div style="padding:12px 16px;border-bottom:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
             <div>
               <div style="font-weight:700;font-size:0.98rem;color:var(--text-primary);">${esc(f.staffName)} &bull; ${esc(f.categoryLabel)}</div>
-              <div style="font-size:0.78rem;color:var(--text-muted);">${esc(f.name)} &bull; ${esc(f.size)}</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">${esc(f.name)}${f.size ? ` &bull; ${esc(f.size)}` : ''}</div>
             </div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <a href="${esc(viewUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;">Buka di Tab Baru</a>
@@ -357,6 +485,12 @@
     const total = state.items.length;
     const readyItems = state.items.filter(i => Number(i.totalFiles) > 0);
     const missingItems = state.items.filter(i => Number(i.totalFiles) === 0);
+    const strReadyCount = state.items.filter(i => ((i.docs && i.docs.str) || []).length > 0).length;
+    const sippReadyCount = state.items.filter(i => ((i.docs && i.docs.sipp) || []).length > 0).length;
+    const sippAlertCount = state.items.filter(i => {
+      const st = getSippStatus(i);
+      return st.code === 'EXPIRED' || st.code === 'EXPIRING';
+    }).length;
     const totalFiles = state.items.reduce((sum, i) => sum + (Number(i.totalFiles) || 0), 0);
     const filtered = getFilteredItems();
 
@@ -365,17 +499,20 @@
         <div class="sk-header-card">
           <div>
             <div class="sk-title-row">
-              <h2>Arsip Indeks Pegawai Perawat Ruang Kakap</h2>
+              <h2>Arsip Indeks Pegawai, STR &amp; SIPP Perawat Ruang Kakap</h2>
               <span class="sk-pill sk-pill-live">${readyItems.length}/${total} Perawat (${totalFiles} Berkas)</span>
             </div>
             <p class="sk-subtitle">
-              Arsip dokumen kepegawaian (Bukti Masa Kerja, Pangkat/Golongan, Ijazah Terakhir, Sertifikat Fungsional) yang sudah disesuaikan dengan 22 perawat Ruang Kakap.
+              Arsip legalitas praktik &amp; kepegawaian (STR, SIP/SIPP, SPK &amp; RKK, Ijazah, Bukti Masa Kerja, Pangkat, Sertifikat, CV, Pasfoto) khusus 22 perawat aktif Ruang Kakap.
             </p>
-            <div class="sk-sync-time">Pemutakhiran indeks: ${esc(state.updatedAt)} &bull; Sumber: Google Drive Update Data Indeks Pegawai</div>
+            <div class="sk-sync-time">Pemutakhiran indeks: ${esc(state.updatedAt)} &bull; Sumber: Form Yankep RSDS 2026 &amp; Google Drive Indeks Pegawai</div>
           </div>
           <div class="sk-header-actions">
-            <a href="${esc(state.folderUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="text-decoration:none;">
-              Buka Folder Google Drive
+            <a href="${esc(state.yankepSheetUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="text-decoration:none;">
+              Buka Sheet Form Yankep
+            </a>
+            <a href="${esc(state.folderUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;">
+              Folder Drive Indeks
             </a>
             <button type="button" class="btn btn-secondary btn-sm" id="aipCopyWaBtn">
               Salin Rekap WA
@@ -388,34 +525,35 @@
 
         <div class="sk-kpi-grid">
           <div class="sk-kpi-card">
-            <div class="sk-kpi-label">Total Perawat Kakap</div>
-            <div class="sk-kpi-val">${total}</div>
-            <div class="sk-kpi-sub">Sesuai daftar dinas ruang</div>
+            <div class="sk-kpi-label">STR &amp; SIP/SIPP Tersedia</div>
+            <div class="sk-kpi-val" style="color:#059669;">${strReadyCount}/${total}</div>
+            <div class="sk-kpi-sub">STR ${strReadyCount} &bull; SIPP ${sippReadyCount} (${Math.round((strReadyCount / (total || 1)) * 100)}%)</div>
           </div>
           <div class="sk-kpi-card">
-            <div class="sk-kpi-label">Sudah Mengunggah</div>
-            <div class="sk-kpi-val" style="color:#059669;">${readyItems.length}</div>
-            <div class="sk-kpi-sub">${Math.round((readyItems.length / (total || 1)) * 100)}% perawat Ruang Kakap</div>
+            <div class="sk-kpi-label">Perhatian Masa Berlaku SIPP</div>
+            <div class="sk-kpi-val" style="color:${sippAlertCount > 0 ? '#dc2626' : '#059669'};">${sippAlertCount}</div>
+            <div class="sk-kpi-sub">SIPP habis / &le; 6 bulan lagi</div>
           </div>
           <div class="sk-kpi-card">
-            <div class="sk-kpi-label">Belum Mengunggah</div>
+            <div class="sk-kpi-label">Belum Ada Berkas</div>
             <div class="sk-kpi-val" style="color:${missingItems.length > 0 ? '#d97706' : '#059669'};">${missingItems.length}</div>
-            <div class="sk-kpi-sub">Perlu pengisian form indeks</div>
+            <div class="sk-kpi-sub">Perlu pengisian Form Yankep</div>
           </div>
           <div class="sk-kpi-card">
             <div class="sk-kpi-label">Total Berkas Tersimpan</div>
             <div class="sk-kpi-val">${totalFiles}</div>
-            <div class="sk-kpi-sub">4 kategori dokumen</div>
+            <div class="sk-kpi-sub">${state.categories.length} kategori dokumen</div>
           </div>
         </div>
 
         <div style="background:var(--bg-surface);border:1px solid var(--border-color);border-radius:12px;padding:12px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1;min-width:260px;">
-            <input type="search" id="aipSearchInput" class="sk-input" placeholder="Cari nama perawat, NIP, atau nama berkas..." value="${esc(state.search)}" style="min-width:230px;flex:1;max-width:340px;" />
+            <input type="search" id="aipSearchInput" class="sk-input" placeholder="Cari nama perawat, NIP, pendidikan, STR/SIPP..." value="${esc(state.search)}" style="min-width:230px;flex:1;max-width:340px;" />
             <select id="aipFilterStatus" class="sk-select" aria-label="Filter status berkas">
               <option value="ALL" ${state.filterStatus === 'ALL' ? 'selected' : ''}>Semua Status (${total})</option>
               <option value="AVAILABLE" ${state.filterStatus === 'AVAILABLE' ? 'selected' : ''}>Sudah Unggah (${readyItems.length})</option>
               <option value="MISSING" ${state.filterStatus === 'MISSING' ? 'selected' : ''}>Belum Unggah (${missingItems.length})</option>
+              <option value="SIPP_ALERT" ${state.filterStatus === 'SIPP_ALERT' ? 'selected' : ''}>SIPP Habis / Segera Habis (${sippAlertCount})</option>
             </select>
             <select id="aipFilterCategory" class="sk-select" aria-label="Filter kategori dokumen">
               <option value="ALL" ${state.filterCategory === 'ALL' ? 'selected' : ''}>Semua Kategori</option>
