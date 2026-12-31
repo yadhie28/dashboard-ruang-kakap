@@ -26,7 +26,7 @@
     { key: 'pasfoto', label: 'Pasfoto Terbaru' },
   ];
 
-  const PRIMARY_CAT_KEYS = new Set(['str', 'sipp']);
+  const PRIMARY_CAT_KEYS = new Set(['str', 'sipp', 'spkRkk']);
 
   const state = {
     initialized: false,
@@ -118,7 +118,7 @@
     const total = state.items.length || 22;
     const ready = state.items.length
       ? state.items.filter(item => Number(item.totalFiles) > 0).length
-      : 19;
+      : 22;
     badge.textContent = `${ready}/${total}`;
     badge.style.display = 'inline-flex';
   }
@@ -364,7 +364,6 @@
     }
 
     const otherCats = [
-      { key: 'spkRkk', short: 'SPK/RKK' },
       { key: 'pangkat', short: 'Pangkat' },
       { key: 'sertifikat', short: 'Sertifikat' },
       { key: 'cv', short: 'CV' },
@@ -420,6 +419,7 @@
             ${cellFiles('sipp', 'SIPP')}
             ${sippSt.dateText ? `<div style="font-size:0.7rem;font-weight:600;color:${sippNoteColor};margin-top:2px;">s.d. ${esc(sippSt.dateText)}</div>` : ''}
           </td>
+          <td>${cellFiles('spkRkk', 'SPK/RKK')}</td>
           <td>${cellFiles('ijazah', 'Ijazah')}</td>
           <td>${cellFiles('masaKerja', 'Masa Kerja')}</td>
           <td>${otherButtons}</td>
@@ -437,6 +437,7 @@
               <th>Jabatan</th>
               <th>STR</th>
               <th>SIP / SIPP</th>
+              <th>SPK &amp; RKK</th>
               <th>Ijazah</th>
               <th>Masa Kerja</th>
               <th>Berkas Lain</th>
