@@ -504,6 +504,16 @@
     const totalFiles = state.items.reduce((sum, i) => sum + (Number(i.totalFiles) || 0), 0);
     const filtered = getFilteredItems();
 
+    const restrictedCount = state.items.reduce(
+      (sum, i) => sum + Object.values(i.docs || {}).flat().filter(f => f && f.restricted).length,
+      0
+    );
+    const restrictedBanner = restrictedCount > 0
+      ? `<div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:0.8rem;color:#92400e;line-height:1.45;">
+          <strong>Info Akses Berkas (${restrictedCount} terkunci 🔒):</strong> Sebagian berkas unggahan masih berizin privat di Google Drive pemilik form. Berkas berikon 📄 dapat langsung dipratinjau &amp; diunduh.
+        </div>`
+      : '';
+
     container.innerHTML = `
       <div class="sk-wrap">
         <div class="sk-header-card">
@@ -556,9 +566,7 @@
           </div>
         </div>
 
-        <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:0.8rem;color:#92400e;line-height:1.45;">
-          <strong>Info Akses Berkas Form Yankep 2026 (🔒):</strong> Data teks &amp; status STR/SIPP sudah terbaca dari spreadsheet, namun file PDF/foto unggahan Form Yankep tersimpan <strong>privat</strong> di Google Drive <code>bidangkeperawatanrsds2026@gmail.com</code>. Agar bisa dibuka langsung tanpa <em>"You need access"</em>, pemilik Drive perlu mengubah izin folder <em>File responses</em> menjadi <strong>Siapa saja yang memiliki link (Pelihat)</strong>. Berkas berikon 📄 (Drive Indeks Pegawai EG2) dapat langsung dipratinjau &amp; diunduh.
-        </div>
+        ${restrictedBanner}
 
         <div style="background:var(--bg-surface);border:1px solid var(--border-color);border-radius:12px;padding:12px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1;min-width:260px;">
