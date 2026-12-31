@@ -414,6 +414,9 @@
     if (!Array.isArray(db.shiftMutations)) {
       db.shiftMutations = [];
     }
+    if (!db.manualBookings || typeof db.manualBookings !== 'object') {
+      db.manualBookings = {};
+    }
     // Migrasi kunci lama (kakap_last_shift_lock_v1) ke tabel database db.shiftMutations
     try {
       const legacyLocks = JSON.parse(localStorage.getItem('kakap_last_shift_lock_v1') || '{}') || {};
@@ -480,6 +483,14 @@
   }
 
   const pushedShiftCloudIds = new Set();
+
+  function getMergedBookingMap(liveState) {
+    const base = (liveState && liveState.bookingByBed && Object.keys(liveState.bookingByBed).length)
+      ? liveState.bookingByBed
+      : (db && db.bookings ? db.bookings : {});
+    const manual = (db && db.manualBookings && typeof db.manualBookings === 'object') ? db.manualBookings : {};
+    return Object.assign({}, base, manual);
+  }
 
   function patIdentityKey(r) {
     if (!r) return '';
@@ -877,9 +888,7 @@
 
         const liveModMut = window.KakapLiveLastCol;
         const liveStMut = (liveModMut && typeof liveModMut.getState === 'function') ? liveModMut.getState() : null;
-        const bookingMapMut = (liveStMut && liveStMut.bookingByBed && Object.keys(liveStMut.bookingByBed).length)
-          ? liveStMut.bookingByBed
-          : (db && db.bookings ? db.bookings : {});
+        const bookingMapMut = getMergedBookingMap(liveStMut);
         const bookingBedList = Object.values(bookingMapMut)
           .sort((x, y) => (x.bedNum || 999) - (y.bedNum || 999))
           .map(x => x.bedId);
@@ -1434,9 +1443,7 @@
     const liveMod = window.KakapLiveLastCol;
     const liveState = (liveMod && typeof liveMod.getState === 'function') ? liveMod.getState() : null;
     const liveCount = (liveState && liveState.status === 'ready') ? Object.keys(liveState.byBed || {}).length : 0;
-    const bookingMap = (liveState && liveState.bookingByBed && Object.keys(liveState.bookingByBed).length)
-      ? liveState.bookingByBed
-      : (db && db.bookings ? db.bookings : {});
+    const bookingMap = getMergedBookingMap(liveState);
     const bookingCount = Object.keys(bookingMap).length;
     const occupiedBedSet = new Set(liveCount > 0 ? Object.keys(liveState.byBed || {}) : st.activeEpisodes.map(e => e.Bed_Saat_Ini));
     const bookingOnEmpty = Object.keys(bookingMap).filter(id => !occupiedBedSet.has(id)).length;
@@ -1593,6 +1600,7 @@
                   <button type="button" class="rel-btn rel-btn--discharge" onclick="window.KakapRelasional.openDischargeModal('${esc(pt.ID_Episode)}')">Pulang</button>
                 ` : `
                   <button type="button" class="rel-btn rel-btn--admit" onclick="window.KakapRelasional.openAdmitModal('${esc(b.Bed_ID)}','${esc(b.Kategori_Gender)}')">+ Pasien Baru</button>
+                  <button type="button" class="rel-btn rel-btn--booking${bookingMap[b.Bed_ID] ? ' rel-btn--booking-active' : ''}" onclick="window.KakapRelasional.openBookingModal('${esc(b.Bed_ID)}','${esc(b.Kategori_Gender)}')" title="${bookingMap[b.Bed_ID] ? 'Edit / Batalkan Booking Bed' : 'Tandai Bed Dibooking'}">${bookingMap[b.Bed_ID] ? 'Booking ✓' : 'Booking'}</button>
                   <button type="button" class="rel-btn rel-btn--muted" onclick="window.KakapRelasional.toggleBed('${esc(b.Bed_ID)}','Rusak-Maintenance')" title="Tandai Bed Rusak / Maintenance">Non-aktif</button>
                 `}
               </div>
@@ -1930,11 +1938,77 @@
       Updated_At: ts
     };
     db.episodes.push(newEp);
+    if (db.manualBookings && db.manualBookings[bedId]) {
+      delete db.manualBookings[bedId];
+    }
     saveDb();
     closeModal();
     renderMainTab();
     if (typeof showToast === 'function') showToast(`Pasien baru berhasil didaftarkan di Bed ${bedId}.`, 'success');
     pushCloudAction('admit', newEp);
+  }
+
+  function openBookingModal(bedId, bedGender) {
+    loadDb();
+    const liveMod = window.KakapLiveLastCol;
+    const liveState = (liveMod && typeof liveMod.getState === 'function') ? liveMod.getState() : null;
+    const bookingMap = getMergedBookingMap(liveState);
+    const existing = bookingMap[bedId] || null;
+    const isManual = Boolean(db.manualBookings && db.manualBookings[bedId]);
+    const defaultShift = (existing && existing.colName) ? String(existing.colName).toUpperCase() : currentShiftWib().toUpperCase();
+    const existingNote = (existing && (existing.text || existing.rawLabel)) ? String(existing.text || existing.rawLabel) : '';
+    const shiftOpts = ['PAGI', 'SORE', 'MALAM'].map(s => `<option value="${s}"${s === defaultShift ? ' selected' : ''}>Shift ${s}</option>`).join('');
+    openModal(`📌 Booking Bed ${esc(bedId)} (${esc(bedGender || '-')})`, `
+      <form onsubmit="window.KakapRelasional.submitBooking(event,'${esc(bedId)}')" style="display:flex;flex-direction:column;gap:10px;font-size:0.85rem;">
+        <div><label style="font-weight:700;">Shift Booking</label>
+          <select id="relBookingShift" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border-color);margin-top:4px;">${shiftOpts}</select>
+        </div>
+        <div><label style="font-weight:700;">Keterangan Booking</label>
+          <textarea id="relBookingNote" rows="3" placeholder="Contoh: Booking dari IGD / Poli — Tn./Ny. ... (Dx: ...)" style="width:100%;box-sizing:border-box;padding:8px;border-radius:8px;border:1px solid var(--border-color);margin-top:4px;">${esc(existingNote)}</textarea>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="submit" class="btn btn-primary" style="flex:1;padding:10px;font-weight:700;">📌 Simpan Booking</button>
+          ${isManual ? `<button type="button" onclick="window.KakapRelasional.cancelBooking('${esc(bedId)}')" style="padding:10px 12px;border-radius:8px;border:1px solid #fecdd3;background:#fff1f2;color:#be123c;font-weight:700;cursor:pointer;">Batal Booking</button>` : ''}
+        </div>
+      </form>
+    `);
+  }
+
+  function submitBooking(ev, bedId) {
+    ev.preventDefault();
+    loadDb();
+    const bedIdx = (db.masterBeds || []).findIndex(b => b.Bed_ID === bedId);
+    const bed = bedIdx >= 0 ? db.masterBeds[bedIdx] : null;
+    if (!bed || bed.Status_Operasional !== 'Aktif') return alert('Bed tidak aktif.');
+    const shift = (document.getElementById('relBookingShift')?.value || currentShiftWib()).toUpperCase();
+    const rawNote = (document.getElementById('relBookingNote')?.value || '').trim();
+    const note = rawNote || 'Bed dibooking';
+    db.manualBookings[bedId] = {
+      bedId,
+      bedNum: bedIdx >= 0 ? bedIdx + 1 : 999,
+      bedLabel: bedId === 'ISOLASI' ? 'Bed 41 (Isolasi)' : `Bed ${bedId} (${bed.Kode_Kamar})`,
+      colName: shift,
+      fromNameCol: false,
+      rawLabel: 'BOOKING',
+      text: note,
+      isManual: true,
+      createdAt: nowWibStr()
+    };
+    saveDb();
+    closeModal();
+    renderMainTab();
+    if (typeof showToast === 'function') showToast(`Bed ${bedId} ditandai Booking (Shift ${shift}).`, 'success');
+  }
+
+  function cancelBooking(bedId) {
+    loadDb();
+    if (db.manualBookings && db.manualBookings[bedId]) {
+      delete db.manualBookings[bedId];
+      saveDb();
+    }
+    closeModal();
+    renderMainTab();
+    if (typeof showToast === 'function') showToast(`Booking Bed ${bedId} dibatalkan.`, 'info');
   }
 
   function normalizeGenderLabel(rawGender, fallbackBedId) {
@@ -1983,6 +2057,9 @@
       oldBedId = ep.Bed_Saat_Ini;
       ep.Bed_Saat_Ini = newBed;
       ep.Updated_At = nowWibStr();
+      if (db.manualBookings && db.manualBookings[newBed]) {
+        delete db.manualBookings[newBed];
+      }
       saveDb();
     }
     closeModal();
@@ -2247,6 +2324,9 @@
     b.Status_Operasional = statusOp;
     b.Alasan_NonAktif = reason;
     b.Tgl_Update_Status = nowWibStr();
+    if (statusOp !== 'Aktif' && db.manualBookings && db.manualBookings[bedId]) {
+      delete db.manualBookings[bedId];
+    }
     saveDb();
     renderMainTab();
     pushCloudAction('toggle_bed', b);
@@ -2803,6 +2883,7 @@
     pullFromCloudSheets,
     cycleNewPatientShift,
     openAdmitModal, submitAdmit,
+    openBookingModal, submitBooking, cancelBooking,
     openTransferModal, submitTransfer,
     openDischargeModal, submitDischarge,
     openHandoverModal, addChecklistRow, submitHandover,

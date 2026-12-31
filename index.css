@@ -7319,6 +7319,19 @@ textarea:disabled,
   color: var(--text-inverse);
 }
 
+.rel-btn--booking {
+  background: var(--pill-indigo-bg);
+  color: var(--pill-indigo-ink);
+  border-color: var(--pill-indigo-border);
+}
+
+.rel-btn--booking:hover,
+.rel-btn--booking-active {
+  background: var(--pill-indigo-ink);
+  color: var(--text-inverse);
+  border-color: var(--pill-indigo-ink);
+}
+
 .rel-btn--muted {
   background: var(--bg-surface-elevated);
   color: var(--text-secondary);
