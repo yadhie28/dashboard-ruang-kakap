@@ -1509,9 +1509,6 @@ function setupEventListeners() {
       if (targetId === 'tabAmprah' && window.AmprahModule) {
         window.AmprahModule.init();
       }
-      if (targetId === 'tabArsipSpkRkk' && window.ArsipSpkRkkModule) {
-        window.ArsipSpkRkkModule.init();
-      }
       if (targetId === 'tabArsipSpoAlur' && window.ArsipSpoAlurModule) {
         window.ArsipSpoAlurModule.init();
       }
@@ -1532,7 +1529,7 @@ function setupEventListeners() {
         );
         if (!canAccessAip) {
           if (typeof showToast === 'function') {
-            showToast('Menu Indeks Pegawai hanya dapat diakses oleh akun Rusmulyadi.', 'warning');
+            showToast('Menu File Perawat hanya dapat diakses oleh akun Rusmulyadi.', 'warning');
           }
           if (window.KakapPortalAuth && typeof window.KakapPortalAuth.applyMenuRoleVisibility === 'function') {
             window.KakapPortalAuth.applyMenuRoleVisibility();
