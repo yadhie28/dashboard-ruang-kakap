@@ -74,9 +74,9 @@
       "totalObservations": 2311,
       "observationsIncludedCount": 250,
       "observationsExcludedCount": 2061,
-      "totalUniquePatients": 404,
+      "totalUniquePatients": 405,
       "uniqueIncludedCount": 40,
-      "uniqueExcludedCount": 364,
+      "uniqueExcludedCount": 365,
       "uniqueCoveragePct": 9.9,
       "perCpSummary": {
         "CP-MAMMAE-001": {
@@ -827,7 +827,7 @@
           "category": "NON_CP_DIAGNOSA_LAIN",
           "label": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "color": "#dc2626",
-          "count": 252,
+          "count": 253,
           "patients": [
             {
               "mrNo": "0026****",
@@ -4093,7 +4093,7 @@
                 "2026-12-30",
                 "2026-12-31"
               ],
-              "diagnosis": "//Ascites //Efusi pleura bilateral //Massa ovarium"
+              "diagnosis": "//Ascites //Efusi pleura bilateral //Massa ovarium | //Ascites //Efusi pleura bilateral //Massa ovarium // Meig's Syndrome"
             },
             {
               "mrNo": "0031****",
@@ -4121,8 +4121,7 @@
               "name": "A*** N*** S*** 3*** T***",
               "bed": "3.4",
               "datesSeen": [
-                "2026-12-30",
-                "2026-12-31"
+                "2026-12-30"
               ],
               "diagnosis": "-"
             },
@@ -4184,9 +4183,18 @@
                 "2026-12-31"
               ],
               "diagnosis": "Anemia berat Hipokalemia"
+            },
+            {
+              "mrNo": "****",
+              "name": "Ny. S***",
+              "bed": "3.4",
+              "datesSeen": [
+                "2026-12-31"
+              ],
+              "diagnosis": "FEMPIGUS FOLIASEUS"
             }
           ],
-          "pct": 69.2
+          "pct": 69.3
         },
         "CKD_NON_DM": {
           "category": "CKD_NON_DM",
@@ -5315,7 +5323,7 @@
                 "2026-12-30",
                 "2026-12-31"
               ],
-              "diagnosis": "CKD on HD febris h1 susp Infected CDL Hipertensi | CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD"
+              "diagnosis": "CKD on HD febris h1 susp Infected CDL Hipertensi | CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD | CKD on HD //febris h1 susp Infected CDL //Hipertensi //Post CAPD // Konstipasi"
             },
             {
               "mrNo": "0031****",
@@ -5330,7 +5338,7 @@
               "diagnosis": "Hipokalemia AKI dd CKD | Hipokalemia AKI dd CKD Susp Polisitemia vera | Hipokalemia akut AKI dd CKD Susp Polisitemia vera"
             }
           ],
-          "pct": 22.8
+          "pct": 22.7
         },
         "DM_NON_CKD": {
           "category": "DM_NON_CKD",
@@ -5732,7 +5740,7 @@
               "diagnosis": "- syok hipoglikemia - DM tipe 2"
             }
           ],
-          "pct": 8.0
+          "pct": 7.9
         }
       },
       "dailyBreakdown": [
@@ -25300,7 +25308,8 @@
           "daysInWard": 4,
           "diagnoses": [
             "CKD on HD febris h1 susp Infected CDL Hipertensi",
-            "CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD"
+            "CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD",
+            "CKD on HD //febris h1 susp Infected CDL //Hipertensi //Post CAPD // Konstipasi"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -25311,7 +25320,7 @@
           "age": "57 th",
           "mrHash": "fdd6e769133f71f0",
           "nameHash": "7cf5c4f485895b51",
-          "diagnosisSpreadsheet": "CKD on HD febris h1 susp Infected CDL Hipertensi | CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD",
+          "diagnosisSpreadsheet": "CKD on HD febris h1 susp Infected CDL Hipertensi | CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD | CKD on HD //febris h1 susp Infected CDL //Hipertensi //Post CAPD // Konstipasi",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -25481,7 +25490,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "//Ascites //Efusi pleura bilateral //Massa ovarium"
+            "//Ascites //Efusi pleura bilateral //Massa ovarium",
+            "//Ascites //Efusi pleura bilateral //Massa ovarium // Meig's Syndrome"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -25492,7 +25502,7 @@
           "age": "47 th",
           "mrHash": "7d0a99d6c08765d1",
           "nameHash": "0a7bd4fca34329f6",
-          "diagnosisSpreadsheet": "//Ascites //Efusi pleura bilateral //Massa ovarium",
+          "diagnosisSpreadsheet": "//Ascites //Efusi pleura bilateral //Massa ovarium | //Ascites //Efusi pleura bilateral //Massa ovarium // Meig's Syndrome",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -25564,10 +25574,9 @@
           "doctor": "-",
           "admissionDate": "2026-12-30",
           "datesSeen": [
-            "2026-12-30",
-            "2026-12-31"
+            "2026-12-30"
           ],
-          "daysInWard": 2,
+          "daysInWard": 1,
           "diagnoses": [
             "-"
           ],
@@ -25754,6 +25763,34 @@
           "mrHash": "0d346f413d364097",
           "nameHash": "f1b00d6b3eaabd7d",
           "diagnosisSpreadsheet": "Anemia berat Hipokalemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "8bb49768ce1bf825",
+          "mrNo": "****",
+          "name": "Ny. S***",
+          "bedLatest": "3.4",
+          "doctor": "dr. Retno Mustikaningsih, M.Kes., Sp.K",
+          "admissionDate": "31/12/2026",
+          "datesSeen": [
+            "2026-12-31"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "FEMPIGUS FOLIASEUS"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "8bb49768ce1bf825",
+          "nameHash": "63f16b20107c7cc1",
+          "diagnosisSpreadsheet": "FEMPIGUS FOLIASEUS",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -45225,7 +45262,8 @@
           "daysInWard": 4,
           "diagnoses": [
             "CKD on HD febris h1 susp Infected CDL Hipertensi",
-            "CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD"
+            "CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD",
+            "CKD on HD //febris h1 susp Infected CDL //Hipertensi //Post CAPD // Konstipasi"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -45236,7 +45274,7 @@
           "age": "57 th",
           "mrHash": "fdd6e769133f71f0",
           "nameHash": "7cf5c4f485895b51",
-          "diagnosisSpreadsheet": "CKD on HD febris h1 susp Infected CDL Hipertensi | CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD",
+          "diagnosisSpreadsheet": "CKD on HD febris h1 susp Infected CDL Hipertensi | CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD | CKD on HD //febris h1 susp Infected CDL //Hipertensi //Post CAPD // Konstipasi",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -45406,7 +45444,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "//Ascites //Efusi pleura bilateral //Massa ovarium"
+            "//Ascites //Efusi pleura bilateral //Massa ovarium",
+            "//Ascites //Efusi pleura bilateral //Massa ovarium // Meig's Syndrome"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -45417,7 +45456,7 @@
           "age": "47 th",
           "mrHash": "7d0a99d6c08765d1",
           "nameHash": "0a7bd4fca34329f6",
-          "diagnosisSpreadsheet": "//Ascites //Efusi pleura bilateral //Massa ovarium",
+          "diagnosisSpreadsheet": "//Ascites //Efusi pleura bilateral //Massa ovarium | //Ascites //Efusi pleura bilateral //Massa ovarium // Meig's Syndrome",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -45489,10 +45528,9 @@
           "doctor": "-",
           "admissionDate": "2026-12-30",
           "datesSeen": [
-            "2026-12-30",
-            "2026-12-31"
+            "2026-12-30"
           ],
-          "daysInWard": 2,
+          "daysInWard": 1,
           "diagnoses": [
             "-"
           ],
@@ -45682,6 +45720,34 @@
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "8bb49768ce1bf825",
+          "mrNo": "****",
+          "name": "Ny. S***",
+          "bedLatest": "3.4",
+          "doctor": "dr. Retno Mustikaningsih, M.Kes., Sp.K",
+          "admissionDate": "31/12/2026",
+          "datesSeen": [
+            "2026-12-31"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "FEMPIGUS FOLIASEUS"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "8bb49768ce1bf825",
+          "nameHash": "63f16b20107c7cc1",
+          "diagnosisSpreadsheet": "FEMPIGUS FOLIASEUS",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
         }
       ]
     },
@@ -45862,14 +45928,14 @@
         },
         {
           "bed": "3.4",
-          "name": "A*** N*** S*** 3*** T***",
+          "name": "Ny. S***",
           "mrNo": "****",
-          "diagnosis": "-",
-          "doctor": "-",
+          "diagnosis": "FEMPIGUS FOLIASEUS",
+          "doctor": "dr. Retno Mustikaningsih, M.Kes., Sp.K",
           "los": 1,
           "gender": "P",
           "age": "",
-          "admissionDate": "2026-12-31",
+          "admissionDate": "31/12/2026",
           "date": "2026-12-31",
           "status": "EXCLUDED",
           "exclusionReason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso"
@@ -45990,7 +46056,7 @@
           "bed": "6.4",
           "name": "Ny. S***",
           "mrNo": "0031****",
-          "diagnosis": "//Ascites //Efusi pleura bilateral //Massa ovarium",
+          "diagnosis": "//Ascites //Efusi pleura bilateral //Massa ovarium // Meig's Syndrome",
           "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
           "los": 3,
           "gender": "P",
@@ -46046,7 +46112,7 @@
           "bed": "8.1",
           "name": "Tn. M*** B***",
           "mrNo": "0029****",
-          "diagnosis": "CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD",
+          "diagnosis": "CKD on HD //febris h1 susp Infected CDL //Hipertensi //Post CAPD // Konstipasi",
           "doctor": "dr. R. Sony Yusuf Wibisono, Sp.PD-KGH",
           "los": 4,
           "gender": "L",
@@ -65476,7 +65542,8 @@
           "daysInWard": 4,
           "diagnoses": [
             "CKD on HD febris h1 susp Infected CDL Hipertensi",
-            "CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD"
+            "CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD",
+            "CKD on HD //febris h1 susp Infected CDL //Hipertensi //Post CAPD // Konstipasi"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -65487,7 +65554,7 @@
           "age": "57 th",
           "mrHash": "fdd6e769133f71f0",
           "nameHash": "7cf5c4f485895b51",
-          "diagnosisSpreadsheet": "CKD on HD febris h1 susp Infected CDL Hipertensi | CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD",
+          "diagnosisSpreadsheet": "CKD on HD febris h1 susp Infected CDL Hipertensi | CKD on HD //febris h1 susp Infected CDL //Hipertensi //Pro CAPD | CKD on HD //febris h1 susp Infected CDL //Hipertensi //Post CAPD // Konstipasi",
           "exclusionCategory": "CKD_NON_DM",
           "exclusionCategoryLabel": "CKD / Gagal Ginjal tanpa Diabetes Mellitus",
           "exclusionCategoryColor": "#ef4444"
@@ -65657,7 +65724,8 @@
           ],
           "daysInWard": 3,
           "diagnoses": [
-            "//Ascites //Efusi pleura bilateral //Massa ovarium"
+            "//Ascites //Efusi pleura bilateral //Massa ovarium",
+            "//Ascites //Efusi pleura bilateral //Massa ovarium // Meig's Syndrome"
           ],
           "status": "EXCLUDED",
           "cpId": null,
@@ -65668,7 +65736,7 @@
           "age": "47 th",
           "mrHash": "7d0a99d6c08765d1",
           "nameHash": "0a7bd4fca34329f6",
-          "diagnosisSpreadsheet": "//Ascites //Efusi pleura bilateral //Massa ovarium",
+          "diagnosisSpreadsheet": "//Ascites //Efusi pleura bilateral //Massa ovarium | //Ascites //Efusi pleura bilateral //Massa ovarium // Meig's Syndrome",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -65740,10 +65808,9 @@
           "doctor": "-",
           "admissionDate": "2026-12-30",
           "datesSeen": [
-            "2026-12-30",
-            "2026-12-31"
+            "2026-12-30"
           ],
-          "daysInWard": 2,
+          "daysInWard": 1,
           "diagnoses": [
             "-"
           ],
@@ -65930,6 +65997,34 @@
           "mrHash": "0d346f413d364097",
           "nameHash": "f1b00d6b3eaabd7d",
           "diagnosisSpreadsheet": "Anemia berat Hipokalemia",
+          "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
+          "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
+          "exclusionCategoryColor": "#dc2626"
+        },
+        {
+          "key": "8bb49768ce1bf825",
+          "mrNo": "****",
+          "name": "Ny. S***",
+          "bedLatest": "3.4",
+          "doctor": "dr. Retno Mustikaningsih, M.Kes., Sp.K",
+          "admissionDate": "31/12/2026",
+          "datesSeen": [
+            "2026-12-31"
+          ],
+          "daysInWard": 1,
+          "diagnoses": [
+            "FEMPIGUS FOLIASEUS"
+          ],
+          "status": "EXCLUDED",
+          "cpId": null,
+          "cpNama": null,
+          "reason": "Eksklusi: Diagnosa medis tidak tercakup dalam 5 Clinical Pathway resmi RSUD dr. Soedarso",
+          "losLatest": 1,
+          "gender": "P",
+          "age": "",
+          "mrHash": "8bb49768ce1bf825",
+          "nameHash": "63f16b20107c7cc1",
+          "diagnosisSpreadsheet": "FEMPIGUS FOLIASEUS",
           "exclusionCategory": "NON_CP_DIAGNOSA_LAIN",
           "exclusionCategoryLabel": "Diagnosa Medis Lain (Belum Ada Dokumen CP Resmi)",
           "exclusionCategoryColor": "#dc2626"
@@ -86786,7 +86881,7 @@
         "Sheet 2026-12-30",
         "Sheet 2026-12-31"
       ],
-      "totalUniqueInpatients": 404,
+      "totalUniqueInpatients": 405,
       "totalObservations": 2311,
       "auditedWithSimrs": 24
     },
@@ -93755,7 +93850,7 @@
         "date": "2026-12-31",
         "sheetTab": "Tab 2026-12-31",
         "morningRunTime": "07:00 WIB",
-        "totalInpatients": 403,
+        "totalInpatients": 404,
         "denominator": 39,
         "nominator": 0,
         "complianceRatePct": 0.0,
