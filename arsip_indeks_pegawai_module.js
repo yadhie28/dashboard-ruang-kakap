@@ -212,7 +212,7 @@
       .filter(x => x.st.code === 'EXPIRED' || x.st.code === 'EXPIRING');
 
     const lines = [
-      `*REKAP FILE PERAWAT RUANG KAKAP (STR, SIPP, SPK/RKK & BERKAS KEPEGAWAIAN)*`,
+      `*REKAP BERKAS PERAWAT KAKAP (STR, SIPP, SPK/RKK & KEPEGAWAIAN)*`,
       `RSUD dr. Soedarso Pontianak`,
       `Kelengkapan Berkas: *${ready.length}/${state.items.length} Perawat*`,
       `STR Tersedia: *${strReady.length}/${state.items.length}* | SIP/SIPP Tersedia: *${sippReady.length}/${state.items.length}*`,
@@ -236,7 +236,7 @@
     lines.push(state.yankepSheetUrl);
     lines.push(`Folder Indeks Pegawai Google Drive:`);
     lines.push(state.folderUrl);
-    copyText(lines.join('\n'), 'Rekap kelengkapan File Perawat berhasil disalin untuk WhatsApp.');
+    copyText(lines.join('\n'), 'Rekap kelengkapan Perawat Kakap berhasil disalin untuk WhatsApp.');
   }
 
   function roleBadgeStyle(role) {
@@ -503,7 +503,7 @@
         <div class="sk-header-card">
           <div>
             <div class="sk-title-row">
-              <h2>File Perawat Ruang Kakap</h2>
+              <h2>Perawat Kakap — Berkas &amp; Legalitas</h2>
               <span class="sk-pill sk-pill-live">${readyItems.length}/${total} Perawat (${totalFiles} Berkas)</span>
             </div>
             <p class="sk-subtitle">

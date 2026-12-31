@@ -1529,7 +1529,7 @@ function setupEventListeners() {
         );
         if (!canAccessAip) {
           if (typeof showToast === 'function') {
-            showToast('Menu File Perawat hanya dapat diakses oleh akun Rusmulyadi.', 'warning');
+            showToast('Menu Perawat Kakap hanya dapat diakses oleh akun Rusmulyadi.', 'warning');
           }
           if (window.KakapPortalAuth && typeof window.KakapPortalAuth.applyMenuRoleVisibility === 'function') {
             window.KakapPortalAuth.applyMenuRoleVisibility();
